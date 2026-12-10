@@ -1,0 +1,20 @@
+# Rime generated files and per-device state
+/build/
+/sync/
+/*.userdb/
+/*.userdb.*
+/stats.userdb/
+/installation.yaml
+/user.yaml
+
+# Personal learning and usage records
+/phrase_usage.tsv
+/new_phrase_pending.tsv
+/candidate_order.txt
+
+# Local backups and editor files
+*.bak-*
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
