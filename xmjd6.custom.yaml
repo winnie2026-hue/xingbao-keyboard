@@ -59,9 +59,6 @@ patch:
   switches/@8/reset: 0                # 输入框内嵌候选；0=关，1=开
   # switches/@9/reset: 1              # 英文自动加空格
 
-  # ===== 重复上屏记忆数量 =====
-  repeat_history/size: 5              # 输入 i 时显示最近多少条
-
   # ===== 顶功保护词库 =====
   topup/protected_dicts:
     - xmjd6.zidingyi

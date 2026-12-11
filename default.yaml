@@ -39,8 +39,8 @@ ascii_composer:
 key_binder:
   bindings:
     - { when: composing, accept: Escape, send: Escape }
-    - { when: has_menu, accept: minus, send: Page_Up }
-    - { when: has_menu, accept: equal, send: Page_Down }
+    - { when: has_menu, accept: bracketleft, send: Page_Up }
+    - { when: has_menu, accept: bracketright, send: Page_Down }
 
 punctuator:
   full_shape:

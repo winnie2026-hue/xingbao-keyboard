@@ -47,15 +47,16 @@ patch:
     # chinese: 中文26键
     # chineseNineGrid: 中文九宫格
     # 自定义键盘填写自定义键盘配置中的 name 的值。如: `useKeyboardType: 大千注音`
-    useKeyboardType: chinese
+    # 使用 hamster.yaml 中的星猫布局：单击中英；长按/上滑仅英文切换持续大写/小写。
+    useKeyboardType: xingmao
     # 关闭划动文本显示
     disableSwipeLabel: false
     # 上下显示划动文本不规则布局
     swipeLabelUpAndDownIrregularLayout: false
     # 上下显示划动文本规则布局
-    swipeLabelUpAndDownLayout: false
+    swipeLabelUpAndDownLayout: true
     # 上划显示到左侧
-    upSwipeOnLeft: true
+    upSwipeOnLeft: false
     # 显示按键气泡
     displayButtonBubbles: true
     # 启用按键声
@@ -100,8 +101,8 @@ patch:
       - /
       - "@"
       - ":"
-    # Shift状态锁定
-    lockShiftState: true
+    # 禁用仓原生 Shift 锁定；模式键的英文持续大写由 mobile_shift 独立处理。
+    lockShiftState: false
     # 启动内嵌模式
     enableEmbeddedInputMode: true
     # 单手键盘宽度

@@ -261,8 +261,8 @@ function M.processor(key, env)
 
         local comp = context.composition and context.composition:back()
 
-        -- 翻页：- 和 ， 左翻页；= 和 。 右翻页
-        if repr == "minus" or keycode == 0xBD or repr == "comma" or keycode == 0xBC then
+        -- 翻页：[ 上一页；] 下一页
+        if repr == "bracketleft" or keycode == 0x5B then
             if comp then
                 local ok_si, si = pcall(function() return comp.selected_index end)
                 local cur = (ok_si and type(si) == "number") and si or 0
@@ -271,7 +271,7 @@ function M.processor(key, env)
             end
             return 1
         end
-        if repr == "equal" or keycode == 0xBB or repr == "period" or keycode == 0xBE then
+        if repr == "bracketright" or keycode == 0x5D then
             if comp then
                 local ok_si, si = pcall(function() return comp.selected_index end)
                 local cur = (ok_si and type(si) == "number") and si or 0

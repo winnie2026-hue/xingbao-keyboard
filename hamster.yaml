@@ -81,11 +81,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: ！
-                label:
-                  text: ""
+              - action: { character: { char: "!" } }
+                label: "\uff01"
                 display: true
                 processByRIME: true
                 direction: down
@@ -104,11 +101,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "@"
-                label:
-                  text: ""
+              - action: { character: { char: "@" } }
+                label: "@"
                 display: true
                 processByRIME: true
                 direction: down
@@ -133,11 +127,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "#"
-                label:
-                  text: ""
+              - action: { character: { char: "#" } }
+                label: "#"
                 display: true
                 processByRIME: true
                 direction: down
@@ -173,11 +164,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: $
-                label:
-                  text: ""
+              - action: { character: { char: "$" } }
+                label: "\uffe5"
                 display: true
                 processByRIME: true
                 direction: down
@@ -196,11 +184,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "%"
-                label:
-                  text: ""
+              - action: { character: { char: "%" } }
+                label: "%"
                 display: true
                 processByRIME: true
                 direction: down
@@ -235,10 +220,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: ……
-                label: ^
+              - action: { character: { char: "^" } }
+                label: "\u2026\u2026"
                 display: true
                 processByRIME: true
                 direction: down
@@ -257,11 +240,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "&"
-                label:
-                  text: ""
+              - action: { character: { char: "&" } }
+                label: "&"
                 display: true
                 processByRIME: true
                 direction: down
@@ -280,11 +260,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "*"
-                label:
-                  text: ""
+              - action: { character: { char: "*" } }
+                label: "*"
                 display: true
                 processByRIME: true
                 direction: down
@@ -303,11 +280,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: （
-                label:
-                  text: ""
+              - action: { character: { char: "(" } }
+                label: "\uff08"
                 display: true
                 processByRIME: true
                 direction: down
@@ -342,11 +316,8 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: ）
-                label:
-                  text: ""
+              - action: { character: { char: ")" } }
+                label: "\uff09"
                 display: true
                 processByRIME: true
                 direction: down
@@ -364,19 +335,13 @@ keyboards:
               percentage: 0.1
             label: a
             swipe:
-              - action:
-                  character:
-                    char: "`"
-                label:
-                  text: ""
+              - action: { character: { char: "`" } }
+                label: "\u00b7"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "~"
-                label:
-                  text: ""
+              - action: { character: { char: "~" } }
+                label: "\uff5e"
                 display: true
                 processByRIME: true
                 direction: down
@@ -407,19 +372,13 @@ keyboards:
               percentage: 0.1
             label: s
             swipe:
-              - action:
-                  character:
-                    char: +
-                label:
-                  text: ""
+              - action: { character: { char: "+" } }
+                label: "+"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "-"
-                label:
-                  text: ""
+              - action: { character: { char: "-" } }
+                label: "-"
                 display: true
                 processByRIME: true
                 direction: down
@@ -430,19 +389,13 @@ keyboards:
               percentage: 0.1
             label: d
             swipe:
-              - action:
-                  character:
-                    char: /
-                label:
-                  text: ""
+              - action: { symbol: { char: "\u00f7" } }
+                label: "\u00f7"
                 display: true
-                processByRIME: true
+                processByRIME: false
                 direction: up
-              - action:
-                  character:
-                    char: =
-                label:
-                  text: ""
+              - action: { character: { char: "=" } }
+                label: "="
                 display: true
                 processByRIME: true
                 direction: down
@@ -460,19 +413,13 @@ keyboards:
               percentage: 0.1
             label: f
             swipe:
-              - action:
-                  character:
-                    char: "["
-                label:
-                  text: ""
+              - action: { character: { char: "[" } }
+                label: "\u3010"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "]"
-                label:
-                  text: ""
+              - action: { character: { char: "]" } }
+                label: "\u3011"
                 display: true
                 processByRIME: true
                 direction: down
@@ -483,19 +430,13 @@ keyboards:
               percentage: 0.1
             label: g
             swipe:
-              - action:
-                  character:
-                    char: <
-                label:
-                  text: ""
+              - action: { character: { char: "<" } }
+                label: "\u300a"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "{"
-                label:
-                  text: ""
+              - action: { character: { char: ">" } }
+                label: "\u300b"
                 display: true
                 processByRIME: true
                 direction: down
@@ -506,19 +447,13 @@ keyboards:
               percentage: 0.1
             label: h
             swipe:
-              - action:
-                  character:
-                    char: ">"
-                label:
-                  text: ""
+              - action: { character: { char: "{" } }
+                label: "\u300c"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "}"
-                label:
-                  text: ""
+              - action: { character: { char: "}" } }
+                label: "\u300d"
                 display: true
                 processByRIME: true
                 direction: down
@@ -538,19 +473,13 @@ keyboards:
               percentage: 0.1
             label: j
             swipe:
-              - action:
-                  character:
-                    char: \
-                label:
-                  text: ""
+              - action: { character: { char: "/" } }
+                label: "\u3001"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: ·
-                label:
-                  text: ""
+              - action: { character: { char: "\\" } }
+                label: "\u3001"
                 display: true
                 processByRIME: true
                 direction: down
@@ -566,19 +495,13 @@ keyboards:
               percentage: 0.1
             label: k
             swipe:
-              - action:
-                  character:
-                    char: ;
-                label:
-                  text: ""
+              - action: { character: { char: ";" } }
+                label: "\uff1b"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: ":"
-                label:
-                  text: ""
+              - action: { character: { char: ":" } }
+                label: "\uff1a"
                 display: true
                 processByRIME: true
                 direction: down
@@ -589,19 +512,13 @@ keyboards:
               percentage: 0.1
             label: l
             swipe:
-              - action:
-                  character:
-                    char: "'"
-                label:
-                  text: ""
+              - action: { character: { char: "\"" } }
+                label: "\""
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: '"'
-                label:
-                  text: ""
+              - action: { character: { char: "\"" } }
+                label: "\""
                 display: true
                 processByRIME: true
                 direction: down
@@ -612,19 +529,23 @@ keyboards:
             label:
               text: ""
       - keys:
-          - action: shift
+          # 单击中英切换；长按/上滑仅英文切换持续大写/小写，不调用原生 Shift。
+          - action:
+              shortcutCommand: "#中英切换"
             width:
               portrait:
                 percentage: 0.14
               landscape:
                 percentage: 0.13
             label:
-              text: ""
+              text: 中/英
             swipe:
               - action:
-                  shortcutCommand: "#中英切换"
-                label: zh/en
-                display: true
+                  shortcutCommand:
+                    sendKeys:
+                      keys: "Control+Shift+F12"
+                label: ⇧
+                display: false
                 processByRIME: true
                 direction: up
               - action:
@@ -643,15 +564,10 @@ keyboards:
                 direction: right
             callout:
               - action:
-                  shortcutCommand: "#中英切换"
-                label: 中英
-              - action:
-                  shortcutCommand: "#简繁切换"
-                label: 简繁
-              - action:
-                  shortcutCommand: "#RimeSwitcher"
-                label:
-                  text: ""
+                  shortcutCommand:
+                    sendKeys:
+                      keys: "Control+Shift+F12"
+                label: 大小写
           - action:
               character:
                 char: z
@@ -659,21 +575,15 @@ keyboards:
               percentage: 0.1
             label: z
             swipe:
-              - action:
-                  character:
-                    char: _
-                label:
-                  text: ""
+              - action: { character: { char: "_" } }
+                label: "\u2014\u2014"
                 display: true
-                processByRIME: false
+                processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: —
-                label:
-                  text: ""
+              - action: { character: { char: "_" } }
+                label: "\u2014\u2014"
                 display: true
-                processByRIME: false
+                processByRIME: true
                 direction: down
             callout:
               - action:
@@ -691,19 +601,13 @@ keyboards:
               percentage: 0.1
             label: x
             swipe:
-              - action:
-                  symbol:
-                    char: ？
-                label:
-                  text: ""
+              - action: { character: { char: "?" } }
+                label: "\uff1f"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: "?"
-                label:
-                  text: ""
+              - action: { character: { char: "?" } }
+                label: "\uff1f"
                 display: true
                 processByRIME: true
                 direction: down
@@ -726,21 +630,15 @@ keyboards:
               percentage: 0.1
             label: c
             swipe:
-              - action:
-                  character:
-                    char: ，
-                label:
-                  text: ""
+              - action: { character: { char: "," } }
+                label: "\uff0c"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: ","
-                label:
-                  text: ""
+              - action: { character: { char: "," } }
+                label: "\uff0c"
                 display: true
-                processByRIME: false
+                processByRIME: true
                 direction: down
             callout:
               - action:
@@ -763,19 +661,15 @@ keyboards:
               percentage: 0.1
             label: v
             swipe:
-              - action:
-                  character:
-                    char: 。
-                label: 。
+              - action: { character: { char: "." } }
+                label: "\u3002"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  character:
-                    char: .
-                label: .
+              - action: { character: { char: "." } }
+                label: "\u3002"
                 display: true
-                processByRIME: false
+                processByRIME: true
                 direction: down
             callout:
               - action:
@@ -788,21 +682,15 @@ keyboards:
               percentage: 0.1
             label: b
             swipe:
-              - action:
-                  character:
-                    char: →
-                label:
-                  text: ""
+              - action: { character: { char: "'" } }
+                label: "'"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  symbol:
-                    char: .com
-                label:
-                  text: ""
+              - action: { character: { char: "'" } }
+                label: "'"
                 display: true
-                processByRIME: false
+                processByRIME: true
                 direction: down
             callout:
               - action:
@@ -832,19 +720,13 @@ keyboards:
               percentage: 0.1
             label: n
             swipe:
-              - action:
-                  character:
-                    char: ·
-                label:
-                  text: ""
+              - action: { character: { char: "^" } }
+                label: "\u2026\u2026"
                 display: true
                 processByRIME: true
                 direction: up
-              - action:
-                  symbol:
-                    char: "|"
-                label:
-                  text: ""
+              - action: { character: { char: "|" } }
+                label: "\uff5c"
                 display: true
                 processByRIME: true
                 direction: down
@@ -956,10 +838,19 @@ keyboards:
               - action:
                   shortcutCommand: "#RimeSwitcher"
                 label: 一个慢动作
+          # 从原空格左侧分出一个独立符号键。
+          - action:
+              keyboardType: classifySymbolic
+            width:
+              portrait:
+                percentage: 0.12
+              landscape:
+                percentage: 0.1
+            label: 🔣
           - action: space
             width:
               portrait:
-                percentage: 0.7
+                percentage: 0.58
               landscape: available
             label: 🌟🐈
             swipe:

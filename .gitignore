@@ -18,3 +18,8 @@
 *.log
 .DS_Store
 Thumbs.db
+
+# Generated Python caches and release artifacts
+__pycache__/
+*.py[cod]
+*.zip

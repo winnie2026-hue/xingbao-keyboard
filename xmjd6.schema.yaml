@@ -9,8 +9,7 @@
 #  O键超级繁体(全字集)，让繁体字特殊字不再属于形码专利。
 #  V键开启二分反查功能<拼音拆分文字可打全字集>。遇到不会读的字也可以随时随地打出全字集。
 #  U键开启全拼反查功能拼音查全码，新增笔画提示>
-#  i键开启英文单词联想输入模式。
-#  '键开启整句连打模式。
+#  普通模式连续双拼；a/i 前缀模式、手动加删词及重复上屏入口已移除。
 
 schema:
   schema_id: xmjd6
@@ -88,13 +87,13 @@ switches:
 engine:
   processors:
     - lua_processor@*xmjd6/key_counter  # 打字统计计键（内存版）：始终放行，须在一切可能吞键的 processor 之前
+    - lua_processor@*xmjd6/mobile_shift # 手机：仅英文切换持续大写/小写；Windows 不接管
     - lua_processor@*xmjd6/phrase_usage # 记录多字中文候选的实际上屏时间、文字和编码
     - lua_processor@*xmjd6/help_panel   # =? 帮助面板：空格执行高亮功能、数字 1~9 直选当页功能（仅 input 恰为 =? 时接管）
     - lua_processor@*xmjd6/text_transform        # Ctrl+G：捕获当前候选并打开 =wrap 加工面板
     - lua_processor@*xmjd6/direct_ascii        # 仅保留空码数字直接上屏；标点统一交给 punctuator
     - ascii_composer
     - lua_processor@*xmjd6/o_number_select       # o 模式：数字 1~9 选中当页候选并上屏（须早于 recognizer/topup）
-    - lua_processor@*xmjd6/eng_quick # i 前缀英文：空格分词、双空格/回车上屏（与 translator 合并在同一文件）
     - recognizer
     - key_binder    
     - lua_processor@*xmjd6/xmjd6_topup_processor   #这个注释后不会顶功，使用流式请注释这两行
@@ -107,7 +106,6 @@ engine:
   segmentors:
     - ascii_segmentor
     - matcher
-    - affix_segmentor@eng_quick_mode  # i 前缀快捷英文输入
     - affix_segmentor@pinyin_simp
     - affix_segmentor@quanpinerfen
 
@@ -117,7 +115,7 @@ engine:
     - fallback_segmentor
   translators:
     - lua_translator@*xmjd6/repeated_char    # hhh/sss 起按输入长度生成等量“哈”/“啊”
-    - lua_translator@*xmjd6/dynamic_phrase   # '词'编码、''词 动态自造词
+    - lua_translator@*xmjd6/dynamic_phrase   # 读取正式动态词；保留自动学词，手动命令已禁用
     - lua_translator@*xmjd6/text_transform # =wrap / =join/N 文本加工
     - lua_translator@*xmjd6/xmjd6_tools      # = 工具集：=uuid / =pw密码 / =mem内存 / =时间戳
     - lua_translator@*xmjd6/input_statistics  # 打字统计面板：=tj今日/=qb全部/=yf7天/=yy30天/=yn365天/=jq本设备/=wx查某天/=wk文字皮肤
@@ -132,8 +130,6 @@ engine:
     - reverse_lookup_translator
 
     - table_translator@xmjd6_user
-    - lua_translator@*xmjd6/eng_quick  # i 前缀快捷英文候选（与 processor 合并在同一文件）
-    - lua_translator@*xmjd6/repeat_history
     - script_translator@quanpinerfen
     - script_translator@pinyin_simp
     - table_translator@xmjd6gbk       # O 模式五笔画（viuoa）查字
@@ -226,11 +222,6 @@ text_transform:
   hotkey: "Control+g"
   sentence_hotkey: "disabled"  # 裸标点不触发功能；文本加工只保留 Ctrl+G
 
-repeat_history:
-  input: i #重复上次上屏内容
-  size: 5
-  initial_quality: 10000
-
 emoji_cn:
   opencc_config: emoji.json
   option_name: emoji_cn
@@ -267,13 +258,6 @@ tofu:
 # 普通模式的连续双拼长句使用本地语法模型。
 grammar:
   language: zh-hans-t-essay-bgw
-
-# i 前缀快捷英文：纯字母输入，空格分词，双空格/回车上屏。
-eng_quick_mode:
-  tag: eng_quick_mode
-  prefix: "i"
-  tips: ""
-
 
 #↓O 模式五笔画查字（参考 Attiv/jd6 f9e9cab：O 键改五笔画直接查字）
 #  仅保留常用层 xmjd6.o（约 2 万字，由 xmjd6.ostroke_common 提供）。
@@ -382,13 +366,9 @@ for_hint:
 key_binder:
 #  import_preset: default
   bindings:
-    - { when: has_menu, accept: Tab, send: 2 } # tab 次选
-    # - {accept: comma, send: Page_Up, when: has_menu}     #<,>翻页功能
-    # - {accept: period, send: Page_Down, when: has_menu}   #<。>翻页功能
-    # - {accept: bracketleft, send: Page_Up, when: has_menu} # [上翻页
-    # - {accept: bracketright, send: Page_Down, when: has_menu} # ]下翻页
-    - { when: always, accept: F6, select: .next }
-    - { when: always, accept: "Control+backslash", toggle: emoji_cn }  #快捷电脑的快捷
+    # 中文键帽为【】，键盘发送的原始按键是 []；仅候选存在时翻页。
+    - { when: has_menu, accept: bracketleft, send: Page_Up }
+    - { when: has_menu, accept: bracketright, send: Page_Down }
     - {accept: KP_0, send: 0, when: composing}
     - {accept: KP_1, send: 1, when: composing}
     - {accept: KP_2, send: 2, when: composing}
@@ -464,10 +444,6 @@ recognizer:
 
     # reverse_lookup: "[a-z]+`.*" # 这样的话必须前面有字母才可以反查
 
-    # i 英文模式：排除 wxw 中含汉字的 i 码（否则这些部首/笔画永远打不出来）
-    #   被排除的会落回主词典，如 ii→〢艹刂、io→金钅⺗㣺、iu→扌手リ
-    #   纯 ASCII 码（id/idea/ima/ip/iii/iiii）与普通英文输入仍走英文模式
-    eng_quick_mode: "^i(?!(?:aiiv|aivu|iuvo|ovuo|voou|iao|ioa|vao|viv|ou|a|i|o|u)$)[a-z']*$"
     pinyin_simp: "^u[a-z']*'?$"
     quanpinerfen: "^v[a-z']*'?$"
     help_panel: "^ojd[-=]*$"    # ojd：=? 功能帮助面板别名（尾部 -= 为页偏标记）

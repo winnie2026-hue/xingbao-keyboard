@@ -1,0 +1,219 @@
+"""Build complete Hamster or universal packages from current sources. Never deploy."""
+from pathlib import Path
+import argparse
+import json
+import re
+import tempfile
+import zipfile
+import yaml
+
+from build_mobile_punctuation import build as build_punctuation, load
+
+ROOT = Path(__file__).resolve().parent.parent
+
+WINDOWS_RECORDER_GUARD = '''-- Universal package: run the existing recorder only on Windows.
+-- Lua's native path separator is backslash on Windows and slash on iOS.
+-- Unknown hosts stay disabled; no notifier, files, or learning counters.
+if not (package and type(package.config) == "string"
+        and package.config:sub(1, 1) == "\\\\") then
+    return {
+        init = function() end,
+        func = function() return 2 end,
+        fini = function() end,
+    }
+end
+
+'''
+
+
+def verify(files, universal=False):
+    """Check actual archive contents, including dictionary and Lua dependencies."""
+    archive_count = len(files)
+    # Flat ZIP matches Hamster's direct-import contract and Windows copy install.
+    assert not any(name.startswith("Rime/") for name in files)
+    for required in ("xmjd6.schema.yaml", "xmjd6.custom.yaml", "symbols.yaml", "xmjd6_punctuation.yaml",
+                     "hamster.yaml", "hamster.custom.yaml", "lua/xmjd6/direct_ascii.lua"):
+        assert required in files, required
+    for path in ROOT.glob("*.dict.yaml"):
+        assert files[path.name] == path.read_bytes(), path.name
+    # Dependency checks below use a logical Rime namespace, not an archive folder.
+    files = {("Rime/" + name if name not in {"INSTALL.md", "AI交接说明-星猫键道当前规则.md"} else name): data
+             for name, data in files.items()}
+    files["hamster.yaml"] = files["Rime/hamster.yaml"]
+    assert all(not any(part in {"build", "sync", ".git", "__pycache__"}
+                       or "userdb" in part or ".bak" in part
+                       for part in Path(name).parts) for name in files)
+    assert not any(term in name for name in files for term in
+                   ("phrase_usage.tsv", "new_phrase_pending", "candidate_order.txt",
+                    "installation.yaml", "user.yaml", "mobile_punctuation.lua"))
+    main = load(files["Rime/xmjd6.schema.yaml"].decode("utf-8"))
+    assert main["schema"]["version"] == "2026.12.10.3"
+    assert main["punctuator"]["import_preset"] == "xmjd6_punctuation"
+    custom = load(files["Rime/xmjd6.custom.yaml"].decode("utf-8"))["patch"]
+    assert custom["schema/name"] == "🌟🐈·精简1"
+    active = [item for chain in main["engine"].values() for item in chain]
+    assert not any(term in item for item in active for term in
+                   ("eng_quick", "repeat_history", "sentence_buffer", "quick_symbol", "select_character"))
+    assert "eng_quick_mode" not in main["recognizer"]["patterns"]
+    assert "lua_translator@*xmjd6/dynamic_phrase" in active
+    assert active.count("lua_processor@*xmjd6/mobile_shift") == 1
+    keyboard_patch = load(files["Rime/hamster.custom.yaml"].decode("utf-8"))["patch"]["keyboard/+"]
+    assert keyboard_patch["lockShiftState"] == "false"
+    mode_key = load(files["hamster.yaml"].decode("utf-8"))["keyboards"][0]["rows"][2]["keys"][0]
+    assert mode_key["action"] == {"shortcutCommand": "#中英切换"}
+    shift_action = {"shortcutCommand": {"sendKeys": {"keys": "Control+Shift+F12"}}}
+    assert mode_key["swipe"][0]["action"] == shift_action
+    assert mode_key["callout"][0]["action"] == shift_action
+    bindings = main["key_binder"]["bindings"]
+    assert not any(b.get("accept") in {"Tab", "F6", "Control+backslash", "Control+period", "minus", "equal", "$", "&", "%", "*", "#"} for b in bindings)
+    assert {"when": "has_menu", "accept": "bracketleft", "send": "Page_Up"} in bindings
+    assert {"when": "has_menu", "accept": "bracketright", "send": "Page_Down"} in bindings
+    assert "xmjd6_luna" in main["schema"]["dependencies"]
+    processors = custom.get("engine/processors", main["engine"]["processors"])
+    if universal:
+        assert processors.count("lua_processor@*xmjd6/phrase_usage") == 1
+        assert main["phrase_usage"]["new_phrase_threshold"] == "3"
+        recorder = files["Rime/lua/xmjd6/phrase_usage.lua"]
+        assert recorder == WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xmjd6/phrase_usage.lua").read_bytes()
+        assert "Rime/weasel.custom.yaml" in files
+    else:
+        assert "phrase_usage" not in main
+        assert not any("phrase_usage" in p for p in processors)
+        assert "Rime/lua/xmjd6/phrase_usage.lua" not in files
+    assert not any(k.startswith("punctuator/") for k in custom)
+    assert files["hamster.yaml"] == files["Rime/hamster.yaml"]
+    schemas = []
+    dictionaries = 0
+    for name, data in files.items():
+        if name.endswith(".dict.yaml"):
+            # Upstream headers contain tabs accepted by yaml-cpp; normalize only
+            # this inspection string. Archive dictionary bytes stay unchanged.
+            header = load(data.decode("utf-8-sig").split("\n...", 1)[0].expandtabs(2))
+            dictionaries += 1
+            for table in header.get("import_tables", []):
+                assert f"Rime/{table}.dict.yaml" in files, (name, table)
+            if header.get("use_preset_vocabulary") == "true":
+                assert "Rime/essay.txt" in files
+        elif name.endswith(".schema.yaml"):
+            config = load(data.decode("utf-8-sig"))
+            schemas.append(config)
+            for dep in config.get("schema", {}).get("dependencies", []):
+                assert f"Rime/{dep}.schema.yaml" in files, (name, dep)
+            for section in config.values():
+                if isinstance(section, dict) and section.get("dictionary"):
+                    assert f"Rime/{section['dictionary']}.dict.yaml" in files, (name, section)
+            for components in config.get("engine", {}).values():
+                if isinstance(components, list):
+                    for component in components:
+                        match = re.match(r"lua_\w+@\*([^@]+)", component)
+                        if match:
+                            assert f"Rime/lua/{match[1]}.lua" in files, (name, component)
+        elif name.startswith("Rime/lua/") and name.endswith(".lua"):
+            code = data.decode("utf-8-sig")
+            # Literal project requires; lfs is optional and supplied by the host.
+            for module in re.findall(r'(?:require\s*\(|pcall\s*\(\s*require\s*,)\s*[\'"]((?:xmjd6|eng)\.[^\'"]+)', code):
+                assert "Rime/lua/" + module.replace(".", "/") + ".lua" in files, (name, module)
+    assert "Rime/" + main["grammar"]["language"] + ".gram" in files
+    # lazy_simplifier reads precompiled emoji tables, not emoji.json/emoji.txt.
+    for rel in ("xmjd6_emoji_chars.lua", "xmjd6_emoji_phrases_index.lua",
+                "xmjd6_mars_chars.lua", "xmjd6_tofu_chars.lua"):
+        assert "Rime/opencc/Data/" + rel in files
+    for bucket in "0123456789abcdef":
+        assert f"Rime/opencc/Data/xmjd6_emoji_phrases_{bucket}.lua" in files
+    for name, data in files.items():
+        if name.startswith("Rime/opencc/") and name.endswith(".json") and not name.endswith("/emoji.json"):
+            def check_references(node):
+                if isinstance(node, dict):
+                    if "file" in node:
+                        assert "Rime/opencc/" + node["file"].removeprefix("./") in files, (name, node)
+                    for value in node.values():
+                        check_references(value)
+                elif isinstance(node, list):
+                    for value in node:
+                        check_references(value)
+            check_references(json.loads(data.decode("utf-8")))
+    mode = "Windows-only guarded recorder" if universal else "phone recorder exclusion"
+    print(f"PASS: {archive_count} files, {len(schemas)} schemas, {dictionaries} dictionaries; dependency closure, {mode}, archive integrity")
+
+
+def build(destination, shared, universal=False):
+    files = {}
+    # Reuse the tested punctuation builder instead of maintaining a second mapping.
+    with tempfile.TemporaryDirectory(prefix="xmjd6-phone-full-") as temp:
+        update = Path(temp) / "punctuation.zip"
+        build_punctuation(update)
+        with zipfile.ZipFile(update) as archive:
+            files.update({name: archive.read(name) for name in archive.namelist()
+                          if name != "INSTALL.md"})
+    for pattern in ("*.dict.yaml", "*.schema.yaml", "*.gram"):
+        for path in ROOT.glob(pattern):
+            files["Rime/" + path.name] = path.read_bytes()
+    for rel in ("default.yaml", "default.custom.yaml", "hamster.custom.yaml",
+                "dynamic_phrases.txt", "anniversaries.txt", "xmjd6.ico"):
+        files["Rime/" + rel] = (ROOT / rel).read_bytes()
+    files["Rime/hamster.yaml"] = files["hamster.yaml"]
+    for folder in ("lua", "opencc"):
+        for path in (ROOT / folder).rglob("*"):
+            if path.is_file() and path.suffix in {".lua", ".json", ".txt", ".ocd2"}:
+                if path.name not in {"phrase_usage.lua", "mobile_punctuation.lua", "eng_quick.lua", "repeat_history.lua"}:
+                    files["Rime/" + path.relative_to(ROOT).as_posix()] = path.read_bytes()
+    for name in ("luna_pinyin.dict.yaml", "stroke.dict.yaml", "essay.txt"):
+        files["Rime/" + name] = (shared / name).read_bytes()
+    schema = files["Rime/xmjd6.schema.yaml"].decode("utf-8")
+    schema, removed = re.subn(r"^.*- lua_processor@\*xmjd6/phrase_usage[^\n]*\n", "", schema, flags=re.M)
+    assert removed == 1
+    schema, removed = re.subn(r"^phrase_usage:\n(?:  [^\n]*\n)+", "", schema, flags=re.M)
+    assert removed == 1
+    schema = schema.replace("  - xmjd6.cx\n", "  - xmjd6.cx\n  - xmjd6_luna  # Build the double-pinyin fallback prism on fresh devices.\n", 1)
+    files["Rime/xmjd6.schema.yaml"] = schema.encode("utf-8")
+    custom = files["Rime/xmjd6.custom.yaml"].decode("utf-8")
+    custom = re.sub(r"^  # .*phrase_usage.*$", "  # Phone fallback uses no Windows three-commit recorder.", custom, flags=re.M)
+    files["Rime/xmjd6.custom.yaml"] = custom.encode("utf-8")
+    if universal:
+        # One shared schema/custom set. Each frontend reads its own UI file.
+        schema = (ROOT / "xmjd6.schema.yaml").read_text(encoding="utf-8")
+        schema = schema.replace("  - xmjd6.cx\n", "  - xmjd6.cx\n  - xmjd6_luna  # Build the fallback prism on fresh devices.\n", 1)
+        files["Rime/xmjd6.schema.yaml"] = schema.encode("utf-8")
+        files["Rime/xmjd6.custom.yaml"] = (ROOT / "xmjd6.custom.yaml").read_bytes()
+        files["Rime/weasel.custom.yaml"] = (ROOT / "weasel.custom.yaml").read_bytes()
+        files["Rime/lua/xmjd6/phrase_usage.lua"] = (
+            WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xmjd6/phrase_usage.lua").read_bytes()
+        )
+    # Dedicated preset avoids relying on the frontend's shared symbols.yaml.
+    schema = files["Rime/xmjd6.schema.yaml"].decode("utf-8")
+    schema, changed = re.subn(r"^  import_preset: symbols$", "  import_preset: xmjd6_punctuation", schema, flags=re.M)
+    assert changed == 1
+    schema, changed = re.subn(r'^  version: "1"$', '  version: "2026.12.10.3"', schema, flags=re.M)
+    assert changed == 1
+    files["Rime/xmjd6.schema.yaml"] = schema.encode("utf-8")
+    # Make the loaded config identifiable in the frontend's schema menu.
+    custom = files["Rime/xmjd6.custom.yaml"].decode("utf-8")
+    custom, changed = re.subn(r"^  schema/name: .*", "  schema/name: 🌟🐈·精简1", custom, flags=re.M)
+    assert changed == 1
+    files["Rime/xmjd6.custom.yaml"] = custom.encode("utf-8")
+    instructions = "通用安装说明.md" if universal else "手机完整安装说明.md"
+    files["INSTALL.md"] = (ROOT / instructions).read_bytes()
+    files["AI交接说明-星猫键道当前规则.md"] = (ROOT / "AI交接说明-星猫键道当前规则.md").read_bytes()
+    flat = {}
+    for name, data in files.items():
+        name = name.removeprefix("Rime/")
+        assert name not in flat or flat[name] == data, name
+        flat[name] = data
+    files = flat
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, data in sorted(files.items()):
+            archive.writestr(name, data)
+    with zipfile.ZipFile(destination) as archive:
+        assert archive.testzip() is None
+        verify({name: archive.read(name) for name in archive.namelist()}, universal=universal)
+    print(f"{destination}\n{destination.stat().st_size:,} bytes")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--shared", type=Path, default=Path("D:/Rime/weasel-0.15.0/data"))
+    parser.add_argument("--universal", action="store_true", help="One Rime folder for Windows and iOS; recorder runs on Windows only")
+    args = parser.parse_args()
+    build(args.destination, args.shared, universal=args.universal)
