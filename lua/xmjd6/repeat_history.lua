@@ -4,8 +4,8 @@
 
 local M = {}
 
-local DEFAULT_INPUT = "i"
-local DEFAULT_SIZE = 3
+local DEFAULT_INPUT = "a"
+local DEFAULT_SIZE = 6
 
 local function get_config_string(env, key, default)
     local config = env and env.engine and env.engine.schema and env.engine.schema.config
@@ -48,6 +48,10 @@ local function make_candidate(seg, text, comment, quality)
 end
 
 local function translator(input, seg, env)
+    local context = env and env.engine and env.engine.context
+    if context and context:get_option("ascii_mode") then
+        return
+    end
     local trigger = get_config_string(env, "repeat_history/input", DEFAULT_INPUT)
     if input ~= trigger then
         return

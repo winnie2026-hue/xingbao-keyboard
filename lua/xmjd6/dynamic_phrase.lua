@@ -406,22 +406,44 @@ end
 
 function M.save_entries(entries, path)
     path = path or M.store_path()
-    local f, err = io.open(path, "w")
+    -- Write completely before replacing the original; keep a recoverable copy
+    -- during Windows' non-overwriting rename sequence.
+    local temp, backup = path .. ".new", path .. ".previous"
+    for _, pending in ipairs({temp, backup}) do
+        local probe = io.open(pending, "r")
+        if probe then probe:close(); return false, "存在未完成保存文件：" .. pending end
+    end
+    local f, err = io.open(temp, "w")
     if not f then
         return false, err or "无法写入动态词库"
     end
 
-    f:write("# xmjd6 dynamic phrases\n")
-    f:write("# text<TAB>code; edited by '/'' commands\n")
+    local written = f:write("# xmjd6 dynamic phrases\n# text<TAB>code; explicit phrase creation\n")
     for _, entry in ipairs(entries or {}) do
         if entry.text and entry.code and entry.text ~= "" and entry.code ~= "" then
-            f:write(entry.text, "\t", entry.code, "\n")
+            written = written and f:write(entry.text, "\t", entry.code, "\n")
         end
     end
     local ok, close_err = f:close()
-    if ok == false then
+    if not written or not ok then
+        os.remove(temp)
         return false, close_err or "保存动态词库失败"
     end
+
+    local probe = io.open(path, "r")
+    local existed = probe ~= nil
+    if probe then probe:close() end
+    if existed and not os.rename(path, backup) then
+        os.remove(temp)
+        return false, "无法备份原词库"
+    end
+    local replaced = os.rename(temp, path)
+    if not replaced then
+        if existed then os.rename(backup, path) end
+        os.remove(temp)
+        return false, "无法替换词库；原词库或 .previous 备份保留"
+    end
+    if existed then os.remove(backup) end
 
     -- Clear cache after saving to force reload on next access
     clear_cache()
@@ -484,7 +506,7 @@ function M.add_phrase(text, code, path)
     if text == "" then return false, "词不能为空" end
     if code == "" then return false, "编码不能为空" end
 
-    local entries = M.load_entries(path)
+    local entries = M.load_entries_uncached(path)
     local new_entry = { text = text, code = code }
     local exists = false
     for _, entry in ipairs(entries) do

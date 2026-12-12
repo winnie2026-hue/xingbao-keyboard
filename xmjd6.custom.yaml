@@ -2,7 +2,7 @@
 # 修改后需要重新部署。true=开启，false=关闭。
 patch:
   # ===== 方案显示与基础输入 =====
-  schema/name: 🌟🐈       # 方案名称
+  schema/name: 星宝键道       # 方案名称
   schema/icon: xmjd6.ico  # 方案图标，部署与状态栏显示
   speller/auto_select: false          # 自动上屏；默认关闭
   hint_text: ''                     # 顶功提示符
@@ -16,8 +16,6 @@ patch:
 
   # ===== 功能总开关 =====
   direct_ascii/digits: true                 # 空码数字直接上屏
-  text_transform/hotkey: "Control+g"        # 当前候选进入文本加工面板
-  text_transform/sentence_hotkey: "disabled" # 裸标点不触发功能；文本加工只保留 Ctrl+G
 
   # ===== 追顶（顶功）总开关 =====
   # ★【关掉追顶】= 把下面这一行整行注释掉（行首加 #）。
@@ -37,8 +35,9 @@ patch:
   phrase_learning/enable_user_dict: true
   phrase_learning/enable_sentence: false
   phrase_learning/user_dict: xmjd6_personal
-  # 纯双拼后备的新词不立即学习，由 phrase_usage 满 3 次后正式加入。
-  phonetic_fallback/enable_user_dict: false
+  # 双拼长句记住候选中的纠正；单字学习候选由过滤器拦截。
+  # 与 = 手动指定词码分开，不恢复三次自动写入动态词文件。
+  phonetic_fallback/enable_user_dict: true
 
   # ===== 追顶强度（仅在追顶总开关为开时有意义）=====
   # true  = 任意字母键追加后无候选也回退上屏（更激进：lks+m 会顶出「劳科所」）

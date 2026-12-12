@@ -529,7 +529,7 @@ keyboards:
             label:
               text: ""
       - keys:
-          # 单击中英切换；长按/上滑仅英文切换持续大写/小写，不调用原生 Shift。
+          # 单击中英切换；上滑仅英文切换持续大写/小写；取消长按菜单。
           - action:
               shortcutCommand: "#中英切换"
             width:
@@ -562,12 +562,6 @@ keyboards:
                 display: true
                 processByRIME: true
                 direction: right
-            callout:
-              - action:
-                  shortcutCommand:
-                    sendKeys:
-                      keys: "Control+Shift+F12"
-                label: 大小写
           - action:
               character:
                 char: z

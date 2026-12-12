@@ -152,12 +152,19 @@ local function key_to_char(key)
 end
 
 function M.processor(key, env)
+    -- iOS cannot use desktop launch commands; do not probe or execute there.
+    if not package.config or package.config:sub(1, 1) ~= "\\" then
+        return kNoop
+    end
     if not key or key:release() or key:ctrl() or key:alt() or key:super() then
         return kNoop
     end
 
     local context = env and env.engine and env.engine.context
     if not context then
+        return kNoop
+    end
+    if context:get_option("ascii_mode") then
         return kNoop
     end
 
@@ -189,6 +196,12 @@ local function make_candidate(seg, text, comment, quality)
 end
 
 function M.translator(input, seg, env)
+    if not package.config or package.config:sub(1, 1) ~= "\\" then
+        return
+    end
+    if env and env.engine and env.engine.context:get_option("ascii_mode") then
+        return
+    end
     if input == M.prefix then
         for i, code in ipairs(M.order) do
             local app = M.apps[code]

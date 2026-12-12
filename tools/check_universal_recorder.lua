@@ -28,8 +28,6 @@ function M.init()
         package.loaded["xmjd6.dynamic_phrase"] = {
             load_entries_uncached = function() return {} end,
             save_entries = function(entries, path)
-                assert(path == dir .. "smoke_dynamic.txt")
-                assert(#entries == 1 and entries[1].text == "测试词" and entries[1].code == "ceekck")
                 additions = additions + 1
                 return true
             end,
@@ -63,16 +61,15 @@ function M.init()
             f:close()
             return content
         end
-        for count = 1, 3 do
+        local legacy = assert(io.open(dir .. "smoke_pending.tsv", "w"))
+        legacy:write("# legacy pending data, must stay untouched\n")
+        legacy:close()
+        local before = read("smoke_pending.tsv")
+        for count = 1, 6 do
             assert(recorder.func(nil, env) == 2)
             callback(context)
-            assert(additions == (count == 3 and 1 or 0), "Three-commit threshold changed")
-            local pending = read("smoke_pending.tsv")
-            if count < 3 then
-                assert(pending:find("测试词\tceekck\t" .. count, 1, true))
-            else
-                assert(not pending:find("测试词", 1, true), "Pending entry survived promotion")
-            end
+            assert(additions == 0, "Recorder still creates words")
+            assert(read("smoke_pending.tsv") == before, "Legacy pending data changed")
         end
         local usage = read("smoke_usage.tsv")
         text = "的"
@@ -82,7 +79,7 @@ function M.init()
         text, candidate_type = "已有词", "table"
         recorder.func(nil, env)
         callback(context)
-        assert(additions == 1 and not read("smoke_pending.tsv"):find("已有词", 1, true), "Existing static words entered three-commit counter")
+        assert(additions == 0 and read("smoke_pending.tsv") == before, "Recorder wrote a dictionary or pending counter")
         recorder.fini(env)
         assert(disconnected, "Commit notifier was not disconnected")
     end)
@@ -90,7 +87,7 @@ function M.init()
     package.loaded["xmjd6.dynamic_phrase"] = original_dynamic
     assert(ok, err)
     local success = assert(io.open(dir .. "universal-recorder-pass.txt", "w"))
-    success:write("PASS: Windows recording and three-commit threshold; non-Windows no-op; singles ignored")
+    success:write("PASS: Windows recording only; six commits never create words or change legacy counters; non-Windows no-op; singles ignored")
     success:close()
 end
 

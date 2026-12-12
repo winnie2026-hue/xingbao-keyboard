@@ -45,6 +45,9 @@ local ZIMU_ALPHABET3 = {
 }
 
 function M.zimu(input, seg, env)
+    -- Keep punctuation literal; the active schema enters this tool with =ft.
+    if input:sub(1, 3) ~= "=ft" then return end
+    input = "\\" .. input:sub(4)
     local trans_table = ZIMU_ALPHABET2
     local start_pos = 0
     if string.sub(input, 1, 3) == "\\\\\\" then

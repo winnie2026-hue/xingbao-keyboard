@@ -6,20 +6,19 @@
 # 方案git： https://github.com/hugh7007/xmjd6-rere
 # 本方案特色：
 #  增加百万词语，优化打字体验。
-#  O键超级繁体(全字集)，让繁体字特殊字不再属于形码专利。
+#  个人版“星宝键道”；O 前缀查字功能已停用，U/V 反查保留。
 #  V键开启二分反查功能<拼音拆分文字可打全字集>。遇到不会读的字也可以随时随地打出全字集。
 #  U键开启全拼反查功能拼音查全码，新增笔画提示>
-#  普通模式连续双拼；a/i 前缀模式、手动加删词及重复上屏入口已移除。
+#  普通模式连续双拼；a 单键重复历史，a 长句/i 英文前缀及单引号手动命令停用。
 
 schema:
   schema_id: xmjd6
-  name: 键道6·仰望星空
-  version: "1"
+  name: 星宝键道
+  version: "2026.12.12.4"
   dependencies:
   - xmjd6.cx
   - pinyin_simp
   - liangfen
-  - xmjd6.o          # O 模式五笔画（viuoa）常用层；需 xmjd6.o.schema.yaml 才能被编译出 xmjd6.o.table.bin
 
 
 # Layout config
@@ -86,14 +85,13 @@ switches:
 
 engine:
   processors:
-    - lua_processor@*xmjd6/key_counter  # 打字统计计键（内存版）：始终放行，须在一切可能吞键的 processor 之前
+    - lua_processor@*xmjd6/manual_phrase # 编码后按 = 自填词组；回车保存并上屏
     - lua_processor@*xmjd6/mobile_shift # 手机：仅英文切换持续大写/小写；Windows 不接管
+    - lua_processor@*xmjd6/app_launcher # Windows：=oc 等启动指定应用；手机与英文模式不接管
     - lua_processor@*xmjd6/phrase_usage # 记录多字中文候选的实际上屏时间、文字和编码
     - lua_processor@*xmjd6/help_panel   # =? 帮助面板：空格执行高亮功能、数字 1~9 直选当页功能（仅 input 恰为 =? 时接管）
-    - lua_processor@*xmjd6/text_transform        # Ctrl+G：捕获当前候选并打开 =wrap 加工面板
     - lua_processor@*xmjd6/direct_ascii        # 仅保留空码数字直接上屏；标点统一交给 punctuator
     - ascii_composer
-    - lua_processor@*xmjd6/o_number_select       # o 模式：数字 1~9 选中当页候选并上屏（须早于 recognizer/topup）
     - recognizer
     - key_binder    
     - lua_processor@*xmjd6/xmjd6_topup_processor   #这个注释后不会顶功，使用流式请注释这两行
@@ -109,20 +107,21 @@ engine:
     - affix_segmentor@pinyin_simp
     - affix_segmentor@quanpinerfen
 
-    - affix_segmentor@xmjd6gbk
     - abc_segmentor
     - punct_segmentor
     - fallback_segmentor
   translators:
+    - lua_translator@*xmjd6/manual_phrase # 快捷加词预览
     - lua_translator@*xmjd6/repeated_char    # hhh/sss 起按输入长度生成等量“哈”/“啊”
-    - lua_translator@*xmjd6/dynamic_phrase   # 读取正式动态词；保留自动学词，手动命令已禁用
-    - lua_translator@*xmjd6/text_transform # =wrap / =join/N 文本加工
+    - lua_translator@*xmjd6/dynamic_phrase   # 读取正式动态词；旧单引号命令已禁用
+    - lua_translator@*xmjd6/repeat_history   # 单独 a = again：显示最近上屏内容
     - lua_translator@*xmjd6/xmjd6_tools      # = 工具集：=uuid / =pw密码 / =mem内存 / =时间戳
-    - lua_translator@*xmjd6/input_statistics  # 打字统计面板：=tj今日/=qb全部/=yf7天/=yy30天/=yn365天/=jq本设备/=wx查某天/=wk文字皮肤
+    - lua_translator@*xmjd6/app_launcher # Windows 的 =o 应用列表
     - lua_translator@*xmjd6/number_tools     # 金额、进制、单位转换
     - lua_translator@*xmjd6/xmjd6_jisuanqi
     - lua_translator@*xmjd6/xmjd6_shijian
     - lua_translator@*xmjd6/text_utils@shuzi   # =数字 转大小写汉字
+    - lua_translator@*xmjd6/text_utils@zimu    # =ftabc → 花体英文，不占用裸反斜杠
     - punct_translator
     - table_translator@phrase_learning      # 多字个人词频优先；单字学习副本由过滤器隐藏
     - table_translator                      # 静态词库兜底，保证单字保持原始顺序
@@ -132,15 +131,14 @@ engine:
     - table_translator@xmjd6_user
     - script_translator@quanpinerfen
     - script_translator@pinyin_simp
-    - table_translator@xmjd6gbk       # O 模式五笔画（viuoa）查字
   filters:
     - simplifier
     - reverse_lookup_filter@pinyin_simp_lookup
     - reverse_lookup_filter@quanpinerfen_lookup
     - lua_filter@*xmjd6/cx_pinyin_hint # 反查/单字候选追加拼音提示，拼音只从源注释读取，不进入 prism
     - lua_filter@*xmjd6/lazy_simplifier@emoji_cn #按需加载的 emoji,降低常驻内存
-    - lua_filter@*xmjd6/for_hint
     - lua_filter@*xmjd6/no_single_char_user_dict # 单字不使用学习库；屏蔽已知错误词
+    - lua_filter@*xmjd6/for_hint
     - simplifier@jffh
     - lua_filter@*xmjd6/lazy_simplifier@mars #按需加载的火星文
     - lua_filter@*xmjd6/lazy_simplifier@tofu # 雪松佬替换手机上显示不出来的字
@@ -148,9 +146,10 @@ engine:
     - lua_filter@*xmjd6/xmjd6_embeded_cands@embeded_cands #嵌入候选
     - lua_filter@*xmjd6/text_cleanup@split # 含空格候选按 ` 拆分正文与注释
     - lua_filter@*xmjd6/add_en_space # 英文上屏自动加空格
-    - lua_filter@*xmjd6/text_transform # 隐藏 / 加工面板内部使用的 =wrap 编码（与 processor/translator 合并在同一文件）
     - lua_filter@*xmjd6/jieqi_countdown # 节气候选追加倒计时
     - uniquifier
+    - lua_filter@*xmjd6/unique_candidates # 同文本同输入范围只保留首项，不重建候选
+    - lua_filter@*xmjd6/manual_phrase # 仅加词期间暂存选字，回车前不向应用输出
 
 #导入符号
 punctuator:
@@ -203,7 +202,7 @@ phonetic_fallback:
   enable_sentence: true
   sentence_over_completion: true
   enable_completion: false
-  enable_user_dict: false   # 新词由 phrase_usage 满 3 次后写入 dynamic_phrases.txt
+  enable_user_dict: true    # 双拼长句纠错学习；单字仍按静态词库顺序
   encode_commit_history: true
   disable_user_dict_for_patterns:
     - "^[a-z]{1,2}$"
@@ -214,13 +213,6 @@ direct_ascii:
 
 phrase_usage:
   file: phrase_usage.tsv
-  pending_file: new_phrase_pending.tsv
-  new_phrase_threshold: 3
-
-# 当前候选尚未上屏时，按热键直接进入包裹/格式转换面板。
-text_transform:
-  hotkey: "Control+g"
-  sentence_hotkey: "disabled"  # 裸标点不触发功能；文本加工只保留 Ctrl+G
 
 emoji_cn:
   opencc_config: emoji.json
@@ -258,24 +250,6 @@ tofu:
 # 普通模式的连续双拼长句使用本地语法模型。
 grammar:
   language: zh-hans-t-essay-bgw
-
-#↓O 模式五笔画查字（参考 Attiv/jd6 f9e9cab：O 键改五笔画直接查字）
-#  仅保留常用层 xmjd6.o（约 2 万字，由 xmjd6.ostroke_common 提供）。
-xmjd6gbk:
-  tag: xmjd6gbk
-  dictionary: xmjd6.o
-  enable_sentence: false
-  enable_completion: true
-  enable_user_dict: false
-  prefix: "o"
-
-# o 模式的数字选重（o_number_select.lua）
-o_number_select:
-  prefix: "o"        # 只对以该前缀开头的编码串生效
-  tag: xmjd6gbk      # 只在该 tag 的分段里生效
-  page_size: 0       # 0 = 自动读 menu/page_size（当前 5）
-  max_index: 9       # 第一页时 1~9 都能直接选（不必翻页）
-  debug: false        # 诊断用：写 %TEMP%\o_number_select.log；稳定后改 false
 
 pinyin_simp_lookup:
   tags: [pinyin_simp]
@@ -330,6 +304,10 @@ cx_pinyin_hint:
 
 dynamic_phrase:
   store_file: dynamic_phrases.txt
+
+repeat_history:
+  input: "a"
+  size: 6
 
 xmjd6_user:
   dictionary: ""
@@ -388,52 +366,6 @@ key_binder:
     # - {accept: Right, send: "3", when: has_menu} #→ 三选
 
 
-# ══════════════════════════════════════
-# 打字统计（lua/xmjd6/input_statistics.lua + lua/xmjd6/key_counter.lua）
-#
-# 面板指令（全部以 = 触发）：
-#   =tj 今日   =qb 全部   =yf 7天   =yy 30天   =yn 365天   =jq 本设备
-#   =wx 查某天：=wx20260801 / =wx202608 / =wx2026 / =wx20260101t20260201
-#   =wk 文字皮肤   =wk+字母 切换（a 键道修仙 / b 末世求生 / c 江湖侠客 /
-#                  d 秘境探险 / e 魔法学院 / f 卡牌收集；=wkd/=wkp 旧段位·进度条皮肤已删除）
-#
-# 下面这一整块都可以删掉，删掉就用脚本顶部的默认值。
-# 注意：文字皮肤是「=wk 指令写文件 lua/text_skin.txt」持久化的，不在这里配置，避免部署后被覆盖。
-# ══════════════════════════════════════
-input_stats:
-  db_name: stats                     # LevelDB 库名 → user_data_dir/stats.userdb/（部署后自动创建）
-  code_len_of_auto_commit: 4         # 只用于「打开顶功分布面板」；键道6 是变长顶功，此值不参与顶屏判定
-  average_gap_ms: 5000               # 会话间隔：两次上屏间隔超过它 = 上一个会话结束
-  peak_window_ms: 10000              # 峰速窗口：一段连续输入累计满这么长才算一个峰速样本
-                                     #   → 同时决定 UserDb 里的桶名 speed_peak_window_10s；
-                                     #     改这里会自动换桶名并清掉旧桶，不会新旧混算（范围 3000~60000）
-  peak_gap_ms: 5000                  # 峰速窗口切断间隙：停顿超过它窗口结算（不足 peak_window_ms 则作废）
-                                     #   建议与 average_gap_ms 保持一致——"连续输入"全模块只留一个定义
-  continuous_gap_ms: 1000            # 连续输入判定间隙
-  minimum_average_session_ms: 1000   # 短于此长度的会话不计入均速
-  minimum_average_total_ms: 15000    # 会话总时长不足此值，均速显示 --
-  max_speed_commit_length: 10        # 单次上屏超过这么多字不参与速度统计（排除粘贴）
-  speed_history_days: 0              # =qb「全部」的速度统计窗口（0 = 不限，用全部历史）
-                                     #   只决定「统计多少天」，不会删除任何记录（范围 0~3650）
-                                     #   =tj/=yf/=yy/=yn/=wx 各有自己的区间，不受此值影响
-  # ── 面板末行「<8 空格>— <方案名> ·  <前端设备> —<7 空格>」（2026-10-09 新增「前端设备」）──
-  #   整行 20 个半角空格；中隔符 = U+00B7「·」，**左 1 空格、右 2 空格**（刻意不对称）。
-  #   ⚠️ 半角留白只在候选窗里有效，复制到网页/QQ输入法会被裁首尾、折叠连续空格。
-  #   方案名   = custom 的 schema/name（如 🌟🐈），不需要在这里配。
-  #   前端设备 = 自动读 installation.yaml 的 distribution_name（小狼毫 / 元书 / 仓 …），
-  #              **只取软件名、不带 distribution_version**。
-  #              ⚠️ 手机端写的是英文代号（hamster / hamster3 / Trime …），会过
-  #              input_statistics.lua 里的 FRONTEND_ALIAS 映射表；未知代号原样显示。
-  #              只有想写死成别的名字时，才取消下面这行的注释。
-  # frontend_name: "小狼毫"
-  triggers:
-    today: "=tj"
-    total: "=qb"
-    week: "=yf"
-    month: "=yy"
-    year: "=yn"
-    local_total: "=jq"
-    history: "=wx"
 
 recognizer:
   #import_preset: default
@@ -441,13 +373,13 @@ recognizer:
     email: "^[A-Za-z][-_.0-9A-Za-z]*@.*$"
     uppercase: "[A-Z][-_+.'0-9A-Za-z]*$"
     url: "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$|^[a-z]+[.].+$"
+    expression: "^=.*$"  # 用户明确保留的 = 计算器/金额/日历入口；等号+回车输入原码
 
     # reverse_lookup: "[a-z]+`.*" # 这样的话必须前面有字母才可以反查
 
     pinyin_simp: "^u[a-z']*'?$"
     quanpinerfen: "^v[a-z']*'?$"
     help_panel: "^ojd[-=]*$"    # ojd：=? 功能帮助面板别名（尾部 -= 为页偏标记）
-    xmjd6gbk: "^o([a-ik-z][a-z]*|oj|j[a-ce-z][a-z]*|jd[a-z]+)$"    # O 模式五笔画（排除 ojd，否则被抢占）
     dje: "^dje$"    # 纪念日倒计时：输入 dje 直接触发
     # zhuanxiao: "^\\+.*$" # 不加这句后面不能跟数字
 #        xmjdWXYZ: "^'['/a-z][a-z0-9,./:?!']*'?$"

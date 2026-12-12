@@ -56,7 +56,7 @@
 -- 仅当输入串匹配 ^(=?|ojd)[-=]*$ 时接管按键，其余一律放行；
 -- 文档型条目（清单中无触发码）不接管，保持原生「上屏说明文字」行为。
 --
--- 挂载位置（xmjd6.schema.yaml / engine/processors）：key_counter 之后——
+-- 挂载位置（xmjd6.schema.yaml / engine/processors）：phrase_usage 之后——
 --   早于 direct_ascii / punctuator 等，保证方括号与空格数字最先到达。
 
 local kAccepted = 1
@@ -67,12 +67,9 @@ local M = {}
 -- ══════════ 清单数据（原 help_items.lua）══════════
 local ITEMS = {
     { "=? / ojd", "功能帮助：可用【】键翻页", "=?" },
-    { "=tj", "打字统计（今天）", "=tj" },
     { "dje rq xq ej nl", "倒计时 / 日期 / 时间 / 星期 / 农历", "dje" },
-    { "=qb =yf =yy =yn", "打字统计：全部 / 7天 / 30天 / 365天", "=qb" },
-    { "=wk", "更换文字皮肤=wk+a-h", "=wk" },
+    { "a", "again：最近6条上屏内容；选择后再次上屏，不占用 i、r 或分号", "a" },
     { "=1+1", "计算器：Lua 表达式、函数、链式调用", "=" },
-    { "=wx20260808", "打字统计： 指定日期", "=wx" },
     { "=123", "数字 / 金额大写读法", "=" },
     { "=10km>mi", "长度：mm/cm/m/km/in/ft/yd/mi", "=" },
     { "=1kg>lb", "重量：mg/g/kg/oz/lb", "=" },
@@ -82,16 +79,14 @@ local ITEMS = {
     { "=255>16 / =16:ff>10", "二至三十六进制转换", "=" },
     { "=5~3", "按位异或：候选含十进制、十六进制、二进制", "=" },
     { "=19910501", "日历查询：公历农历干支星期互转", "=" },
-    { "=join/3", "合并最近3段上屏内容，可选顿号、逗号、空格或换行", "=" },
     { "=rmb1234.56", "人民币金额大写；小数也可直接输入 =1234.56", "=" },
     { "=uuid", "UUID v4（小写 / 大写）", "=uuid" },
     { "=pw / =pw24", "随机密码：默认16位，可指定8~64位", "=pw" },
+    { "=ftabc", "花体英文：abc → 𝒂𝒃𝒄；反斜杠仍作标点", "=ft" },
     { "=memc", "释放已注册缓存并执行 GC", "=memc" },
     { "=1718160000", "Unix 时间戳转日期时间（10/13位）", "=1718160000" },
-    { "Ctrl+G", "加工当前候选；保留带修饰键的入口", nil },
     { "u + 全拼", "全拼反查键道编码；知道读音但不知字根怎么打时用 u+全拼，再翻页查看", nil },
     { "v + 两分", "两分 / 拆字反查：不知读音也不知字根、但知道怎么写时用 v，如 愆vyfxb、嘦vfkyz、姕vcknl", nil },
-    { "o + 编码", "GBK 全字集查询：不知读音也可用 o + 笔画（a 折、v 横、i 竖、u 撇、o 点/捺）", nil },
     { "=o / =oc / =ol / =os", "应用启动器：打开计算器 / 日历 / 系统设置", "=o" },
 }
 
@@ -220,15 +215,7 @@ end
 --   照常执行该行（用户 11:41 定稿）。close_panel 仅在此特例使用。
 
 -- 关闭面板（空格 + 第 1 页首行）：清空输入串让候选框收起，**不上屏**任何字符。
--- 为什么先手动 reset 计数：空格是 key_counter 的「提交类按键」，而 key_counter 挂在本
--- 处理器之前，已经为这次空格 bump 过一次计数；面板期间的按键本就不该算进码长 / 上屏
--- （ojd 路线的 o/j/d 还会被记成 3 个编码键）。不清掉就会漏进下一次真实上屏。
--- 状态表在 _G.__xmjd6_key_counter_state，所以拿哪一份副本都行。
 local function close_panel(env)
-    local kc = _G.__xmjd6_key_counter
-    if kc and type(kc.reset) == "function" then
-        pcall(function() kc.reset() end)
-    end
     pcall(function() env.engine.context:clear() end)
     return kAccepted
 end

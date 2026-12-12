@@ -47,13 +47,37 @@ def verify(files, universal=False):
                    ("phrase_usage.tsv", "new_phrase_pending", "candidate_order.txt",
                     "installation.yaml", "user.yaml", "mobile_punctuation.lua"))
     main = load(files["Rime/xmjd6.schema.yaml"].decode("utf-8"))
-    assert main["schema"]["version"] == "2026.12.10.3"
+    assert main["schema"]["version"] == "2026.12.12.4"
+    assert main["engine"]["filters"][-2:] == [
+        "lua_filter@*xmjd6/unique_candidates", "lua_filter@*xmjd6/manual_phrase"]
+    assert main["phonetic_fallback"]["enable_user_dict"] == "true"
+    assert main["engine"]["processors"][0] == "lua_processor@*xmjd6/manual_phrase"
+    assert "lua_filter@*xmjd6/manual_phrase" in main["engine"]["filters"]
     assert main["punctuator"]["import_preset"] == "xmjd6_punctuation"
     custom = load(files["Rime/xmjd6.custom.yaml"].decode("utf-8"))["patch"]
-    assert custom["schema/name"] == "🌟🐈·精简1"
+    assert custom["phonetic_fallback/enable_user_dict"] == "true"
+    assert custom["schema/name"] == "星宝键道"
+    assert "xmjd6gbk" not in main
+    assert "o_number_select" not in main
+    assert "xmjd6gbk" not in main["recognizer"]["patterns"]
     active = [item for chain in main["engine"].values() for item in chain]
     assert not any(term in item for item in active for term in
-                   ("eng_quick", "repeat_history", "sentence_buffer", "quick_symbol", "select_character"))
+                   ("eng_quick", "sentence_buffer", "quick_symbol", "select_character"))
+    assert active.count("lua_translator@*xmjd6/repeat_history") == 1
+    assert main["repeat_history"] == {"input": "a", "size": "6"}
+    assert main["recognizer"]["patterns"]["expression"] == "^=.*$"
+    assert "input_stats" not in main
+    assert "text_transform" not in main
+    assert not any(term in item for item in active for term in
+                   ("text_transform", "dict_search", "phrase_decorate"))
+    assert not any(key.startswith("text_transform/") for key in custom)
+    for name in ("text_transform.lua", "dict_search.lua", "phrase_decorate.lua"):
+        assert "Rime/lua/xmjd6/" + name not in files
+    assert not any("input_statistics" in item or "key_counter" in item for item in active)
+    assert "lua_processor@*xmjd6/app_launcher" in active
+    assert "lua_translator@*xmjd6/text_utils@zimu" in active
+    assert "Rime/lua/xmjd6/input_statistics.lua" not in files
+    assert "Rime/lua/xmjd6/key_counter.lua" not in files
     assert "eng_quick_mode" not in main["recognizer"]["patterns"]
     assert "lua_translator@*xmjd6/dynamic_phrase" in active
     assert active.count("lua_processor@*xmjd6/mobile_shift") == 1
@@ -63,7 +87,7 @@ def verify(files, universal=False):
     assert mode_key["action"] == {"shortcutCommand": "#中英切换"}
     shift_action = {"shortcutCommand": {"sendKeys": {"keys": "Control+Shift+F12"}}}
     assert mode_key["swipe"][0]["action"] == shift_action
-    assert mode_key["callout"][0]["action"] == shift_action
+    assert "callout" not in mode_key  # Mode-key long-press menu removed by request.
     bindings = main["key_binder"]["bindings"]
     assert not any(b.get("accept") in {"Tab", "F6", "Control+backslash", "Control+period", "minus", "equal", "$", "&", "%", "*", "#"} for b in bindings)
     assert {"when": "has_menu", "accept": "bracketleft", "send": "Page_Up"} in bindings
@@ -72,7 +96,7 @@ def verify(files, universal=False):
     processors = custom.get("engine/processors", main["engine"]["processors"])
     if universal:
         assert processors.count("lua_processor@*xmjd6/phrase_usage") == 1
-        assert main["phrase_usage"]["new_phrase_threshold"] == "3"
+        assert main["phrase_usage"] == {"file": "phrase_usage.tsv"}
         recorder = files["Rime/lua/xmjd6/phrase_usage.lua"]
         assert recorder == WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xmjd6/phrase_usage.lua").read_bytes()
         assert "Rime/weasel.custom.yaml" in files
@@ -155,7 +179,9 @@ def build(destination, shared, universal=False):
     for folder in ("lua", "opencc"):
         for path in (ROOT / folder).rglob("*"):
             if path.is_file() and path.suffix in {".lua", ".json", ".txt", ".ocd2"}:
-                if path.name not in {"phrase_usage.lua", "mobile_punctuation.lua", "eng_quick.lua", "repeat_history.lua"}:
+                if path.name not in {"phrase_usage.lua", "mobile_punctuation.lua", "eng_quick.lua",
+                                     "input_statistics.lua", "key_counter.lua",
+                                     "text_transform.lua", "dict_search.lua", "phrase_decorate.lua"}:
                     files["Rime/" + path.relative_to(ROOT).as_posix()] = path.read_bytes()
     for name in ("luna_pinyin.dict.yaml", "stroke.dict.yaml", "essay.txt"):
         files["Rime/" + name] = (shared / name).read_bytes()
@@ -183,17 +209,13 @@ def build(destination, shared, universal=False):
     schema = files["Rime/xmjd6.schema.yaml"].decode("utf-8")
     schema, changed = re.subn(r"^  import_preset: symbols$", "  import_preset: xmjd6_punctuation", schema, flags=re.M)
     assert changed == 1
-    schema, changed = re.subn(r'^  version: "1"$', '  version: "2026.12.10.3"', schema, flags=re.M)
-    assert changed == 1
     files["Rime/xmjd6.schema.yaml"] = schema.encode("utf-8")
-    # Make the loaded config identifiable in the frontend's schema menu.
-    custom = files["Rime/xmjd6.custom.yaml"].decode("utf-8")
-    custom, changed = re.subn(r"^  schema/name: .*", "  schema/name: 🌟🐈·精简1", custom, flags=re.M)
-    assert changed == 1
-    files["Rime/xmjd6.custom.yaml"] = custom.encode("utf-8")
+    # Preserve the source version and display name instead of restoring old names.
     instructions = "通用安装说明.md" if universal else "手机完整安装说明.md"
     files["INSTALL.md"] = (ROOT / instructions).read_bytes()
     files["AI交接说明-星猫键道当前规则.md"] = (ROOT / "AI交接说明-星猫键道当前规则.md").read_bytes()
+    files["星宝键道-功能说明.md"] = (ROOT / "星宝键道-功能说明.md").read_bytes()
+    files["词库保留停用清单.md"] = (ROOT / "词库保留停用清单.md").read_bytes()
     flat = {}
     for name, data in files.items():
         name = name.removeprefix("Rime/")

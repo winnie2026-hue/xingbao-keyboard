@@ -11,7 +11,7 @@ import zipfile
 import yaml
 
 
-def check(archive, universal=False):
+def check(archive, universal=False, full_dictionary=False):
     fixture = Path(tempfile.mkdtemp(prefix="xmjd6-native-probe-"))
     (fixture / "ISOLATED_TEST_ONLY").touch()
     schema = {
@@ -44,6 +44,23 @@ def check(archive, universal=False):
             (fixture / "probe_stale.schema.yaml").write_text(yaml.safe_dump(stale), encoding="utf-8")
         schema["punctuator"] = {"import_preset": preset}
         if not prefix:
+            if full_dictionary:
+                # Only this isolated fixture receives compiled dictionary output.
+                for name in z.namelist():
+                    if name.endswith(".dict.yaml"):
+                        (fixture / name).write_bytes(z.read(name))
+                dictionary_probe = {
+                    "schema": {"schema_id": "dictionary_probe", "name": "dictionary probe", "version": "1"},
+                    "engine": {
+                        "processors": ["speller", "selector", "express_editor"],
+                        "segmentors": ["abc_segmentor", "fallback_segmentor"],
+                        "translators": ["table_translator"],
+                    },
+                    "speller": {"alphabet": "abcdefghijklmnopqrstuvwxyz"},
+                    "translator": {"dictionary": "xmjd6.extended", "enable_user_dict": False},
+                }
+                (fixture / "dictionary_probe.schema.yaml").write_text(
+                    yaml.safe_dump(dictionary_probe), encoding="utf-8")
             # Compile the real main-schema and keyboard patch as well as the probe.
             for name in ("xmjd6.schema.yaml", "xmjd6.custom.yaml", "hamster.yaml",
                          "hamster.custom.yaml", "default.yaml", "default.custom.yaml"):
@@ -69,9 +86,54 @@ def check(archive, universal=False):
 end
 ''', encoding="utf-8")
             (fixture / "paging.schema.yaml").write_text(yaml.safe_dump(paging, allow_unicode=True), encoding="utf-8")
+            # Keep real processors/recognizer/speller, but omit large dictionaries
+            # and Windows recording. Exercise the real repeat and tool modules.
+            for name in z.namelist():
+                if name.startswith("lua/") and name.endswith(".lua"):
+                    target = fixture / name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(z.read(name))
+            (fixture / "anniversaries.txt").write_bytes(z.read("anniversaries.txt"))
+            (fixture / "lua/retained_tools_check.lua").write_bytes(Path(__file__).with_name("check_retained_tools.lua").read_bytes())
+            (fixture / "lua/feature_seed.lua").write_text('''return function(input, seg)
+  local words = {x = "\u4f60\u597d", y = "\u7b2c\u4e8c\u6761", r = "\u4eba", wkff = "\u8bef", aa = "\u5403", bb = "\u996d"}
+  if words[input] then yield(Candidate("table", seg.start, seg._end, words[input], "")) end
+  if input == "aabb" then yield(Candidate("table", seg.start, seg.start + 2, "\u5403", "")) end
+end
+''', encoding="utf-8")
+            features = {
+                "schema": {"schema_id": "features", "name": "features", "version": "1"},
+                "switches": schema["switches"],
+                "engine": {
+                    "processors": ["lua_processor@*xmjd6/manual_phrase", "lua_processor@*retained_tools_check", "lua_processor@*xmjd6/help_panel",
+                                   "ascii_composer", "recognizer", "key_binder", "speller",
+                                   "punctuator", "selector", "navigator", "express_editor"],
+                    "segmentors": actual["engine"]["segmentors"],
+                    "translators": [
+                        "lua_translator@*xmjd6/manual_phrase",
+                        "lua_translator@*feature_seed", "lua_translator@*xmjd6/dynamic_phrase",
+                        "lua_translator@*xmjd6/repeat_history", "lua_translator@*xmjd6/xmjd6_tools",
+                        "lua_translator@*xmjd6/app_launcher",
+                        "lua_translator@*xmjd6/number_tools", "lua_translator@*xmjd6/xmjd6_jisuanqi",
+                        "lua_translator@*xmjd6/xmjd6_shijian", "lua_translator@*xmjd6/text_utils@shuzi",
+                        "lua_translator@*xmjd6/text_utils@zimu",
+                        "punct_translator",
+                    ],
+                    "filters": ["lua_filter@*xmjd6/manual_phrase"],
+                },
+                "recognizer": actual["recognizer"], "speller": actual["speller"],
+                "menu": {"page_size": 5},
+                "key_binder": actual["key_binder"], "repeat_history": actual["repeat_history"],
+                "punctuator": {"import_preset": preset},
+                "pinyin_simp": actual["pinyin_simp"], "quanpinerfen": actual["quanpinerfen"],
+                "translator": {"dictionary": "manual_fixture", "enable_user_dict": False, "enable_completion": True},
+            }
+            (fixture / "manual_fixture.dict.yaml").write_text(
+                "---\nname: manual_fixture\nversion: '1'\nsort: original\n...\n人\\tr\n单\\tabcd\n时刻\\tekke\n".replace("\\t", "\t"), encoding="utf-8")
+            (fixture / "features.schema.yaml").write_text(yaml.safe_dump(features, allow_unicode=True), encoding="utf-8")
         if universal:
             lua_dir = fixture / "lua"
-            (lua_dir / "xmjd6").mkdir(parents=True)
+            (lua_dir / "xmjd6").mkdir(parents=True, exist_ok=True)
             (lua_dir / "xmjd6/phrase_usage.lua").write_bytes(z.read(prefix + "lua/xmjd6/phrase_usage.lua"))
             (lua_dir / "universal_recorder_check.lua").write_bytes(Path(__file__).with_name("check_universal_recorder.lua").read_bytes())
             schema["engine"]["processors"].insert(0, "lua_processor@*universal_recorder_check")
@@ -98,6 +160,8 @@ end
         str(Path(__file__).with_suffix(".ps1")), "-FixtureRoot", str(fixture),
     ], capture_output=True)
     print(result.stdout.decode("utf-8", errors="replace"))
+    if result.returncode == 0 and (fixture / "retained-tools-pass.txt").exists():
+        print((fixture / "retained-tools-pass.txt").read_text(encoding="utf-8"))
     if result.returncode:
         print(result.stderr.decode("utf-8", errors="replace"))
     else:
@@ -121,5 +185,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--universal", action="store_true", help="Also check platform-gated recorder in isolated native Lua")
+    parser.add_argument("--full-dictionary", action="store_true", help="Compile the full active static dictionary in the isolated fixture")
     args = parser.parse_args()
-    check(args.archive, universal=args.universal)
+    check(args.archive, universal=args.universal, full_dictionary=args.full_dictionary)

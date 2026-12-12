@@ -24,6 +24,8 @@ public static class NativePunctuationCheck {
   [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)] static extern void RimeFinalize();
   [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)] static extern void RimeDeployerInitialize(ref Traits t);
   [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)] static extern int RimeDeployConfigFile(string name, string version);
+  [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)] static extern int RimeDeploySchema(string path);
+  [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)] static extern int RimeSelectCandidate(UIntPtr s, UIntPtr index);
   [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)] static extern UIntPtr RimeCreateSession();
   [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)] static extern int RimeSelectSchema(UIntPtr s, string schema);
   [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)] static extern void RimeSetOption(UIntPtr s, string key, int value);
@@ -58,6 +60,17 @@ public static class NativePunctuationCheck {
     var t=new Traits {size=Marshal.SizeOf(typeof(Traits))-4, shared=root, user=root, app="rime.nativecheck", minLog=2, log=root};
     RimeSetup(ref t); RimeInitialize(ref t); RimeDeployerInitialize(ref t);
     try {
+      if(System.IO.File.Exists(System.IO.Path.Combine(root,"dictionary_probe.schema.yaml"))) {
+        if(RimeDeploySchema(System.IO.Path.Combine(root,"dictionary_probe.schema.yaml"))==0) throw new Exception("Full active dictionary compile failed");
+        var dictionarySession=RimeCreateSession();
+        if(RimeSelectSchema(dictionarySession,"dictionary_probe")==0) throw new Exception("Full dictionary select failed");
+        foreach(string[] item in new[]{new[]{"b","\u4E0D"},new[]{"r","\u4EBA"},new[]{"w","\u6211"}}) {
+          RimeClearComposition(dictionarySession);
+          string actual=TypeAscii(dictionarySession,item[0]+" ");
+          if(actual!=item[1]) throw new Exception("Single-character first candidate mismatch: "+item[0]+" => "+actual);
+        }
+        Console.WriteLine("PASS: full active static dictionary compiles; b/r/w retain the expected single-character first candidates");
+      }
       if(System.IO.File.Exists(System.IO.Path.Combine(root,"probe_stale.schema.yaml"))) {
         if(RimeDeployConfigFile("probe_stale.schema.yaml", "schema/version")==0) throw new Exception("Stale fixture compile failed");
         var stale=RimeCreateSession();
@@ -73,8 +86,12 @@ public static class NativePunctuationCheck {
       if(System.IO.File.Exists(System.IO.Path.Combine(root,"xmjd6.schema.yaml"))) {
         if(RimeDeployConfigFile("xmjd6.schema.yaml", "schema/version")==0) throw new Exception("Actual schema config compile failed");
         IntPtr actual; if(RimeConfigOpen("xmjd6.schema",out actual)==0) throw new Exception("Actual schema config open failed");
-        if(Utf8(RimeConfigGetCString(ref actual,"schema/version"))!="2026.12.10.3") throw new Exception("New schema version missing");
-        if(Utf8(RimeConfigGetCString(ref actual,"schema/name"))!="\uD83C\uDF1F\uD83D\uDC08\u00B7\u7CBE\u7B801") throw new Exception("Visible schema marker missing");
+        if(Utf8(RimeConfigGetCString(ref actual,"schema/version"))!="2026.12.12.4") throw new Exception("New schema version missing");
+        if(Utf8(RimeConfigGetCString(ref actual,"schema/name"))!="\u661F\u5B9D\u952E\u9053") throw new Exception("Visible schema marker missing");
+        if(Utf8(RimeConfigGetCString(ref actual,"xmjd6gbk/prefix"))!="<none>") throw new Exception("O lookup still enabled");
+        if(Utf8(RimeConfigGetCString(ref actual,"pinyin_simp/prefix"))!="u") throw new Exception("U lookup missing");
+        if(Utf8(RimeConfigGetCString(ref actual,"quanpinerfen/prefix"))!="v") throw new Exception("V lookup missing");
+        if(Utf8(RimeConfigGetCString(ref actual,"input_stats/db_name"))!="<none>") throw new Exception("Statistics config remains");
         if(Utf8(RimeConfigGetCString(ref actual,"punctuator/import_preset"))!="xmjd6_punctuation") throw new Exception("Dedicated preset missing");
         foreach(string[] item in new[]{new[]{"`","\u00B7"},new[]{";","\uFF1B"}}) {
           if(Utf8(RimeConfigGetCString(ref actual,"punctuator/half_shape/"+item[0]+"/commit"))!=item[1]) throw new Exception("Actual schema mapping failed: "+item[0]);
@@ -88,6 +105,127 @@ public static class NativePunctuationCheck {
         if(Utf8(RimeConfigGetCString(ref actual,"keyboards/@0/rows/@1/keys/@3/swipe/@0/action/symbol/char"))!="\u00F7") throw new Exception("D division gesture missing");
         RimeConfigClose(ref actual);
         Console.WriteLine("PASS: real packaged schema punctuation and keyboard/custom merge, vertical labels and D division");
+      }
+      if(System.IO.File.Exists(System.IO.Path.Combine(root,"features.schema.yaml"))) {
+        if(RimeDeploySchema(System.IO.Path.Combine(root,"features.schema.yaml"))==0) throw new Exception("Feature fixture compile failed");
+        var f=RimeCreateSession();
+        if(RimeSelectSchema(f,"features")==0) throw new Exception("Feature fixture select failed");
+        if(TypeAscii(f,"x ")!="\u4F60\u597D") throw new Exception("History seed failed");
+        if(TypeAscii(f,"y ")!="\u7B2C\u4E8C\u6761") throw new Exception("Second history seed failed");
+        if(TypeAscii(f,"a ")!="\u7B2C\u4E8C\u6761") throw new Exception("A repeat did not return newest history");
+        if(TypeAscii(f,"a")!="") throw new Exception("A unexpectedly committed without selection");
+        RimeProcessKey(f,0xff54,0);
+        RimeProcessKey(f,0x20,0);
+        if(TakeCommit(f)!="\u4F60\u597D") throw new Exception("History deduplication or second selection failed");
+        if(TypeAscii(f,"r ")!="\u4EBA") throw new Exception("R single character changed");
+        // Code first, including an unknown code and a code interpreted as a single.
+        if(TypeAscii(f,"wkff=aa bb ")!="") throw new Exception("Manual word entry leaked text before confirmation");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="\u5403\u996D") throw new Exception("Code-first save/commit failed");
+        if(TypeAscii(f,"wkff ")!="\u5403\u996D") throw new Exception("New word is not immediately usable");
+        if(TypeAscii(f,"pppp=aabb ")!="") throw new Exception("Partial selection leaked text");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="\u5403\u996D") throw new Exception("Partial single-character selection lost the remaining code");
+        TypeAscii(f,"tttt=aabb");
+        RimeSelectCandidate(f,(UIntPtr)0);
+        if(TakeCommit(f)!="") throw new Exception("Touch prefix selection leaked text");
+        if(RimeSelectCandidate(f,(UIntPtr)0)==0) throw new Exception("Remaining code did not survive touch prefix selection");
+        if(TakeCommit(f)!="") throw new Exception("Touch second piece leaked text");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="\u5403\u996D") throw new Exception("Consecutive native touch selections lost a piece");
+        if(TypeAscii(f,"zzzz=x")!="") throw new Exception("Unknown-code entry leaked text");
+        RimeSelectCandidate(f,(UIntPtr)0); // Native frontend touch-selection path.
+        if(TakeCommit(f)!="") throw new Exception("Touch-selected piece leaked before confirmation");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="\u4F60\u597D") throw new Exception("Touch selection was not collected/saved");
+        if(TypeAscii(f,"zzzz ")!="\u4F60\u597D") throw new Exception("Unknown-code word not saved");
+        if(TypeAscii(f,"qqqq=y")!="") throw new Exception("Cancel fixture leaked");
+        RimeProcessKey(f,0xff1b,0);
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="qqqq") throw new Exception("Esc failed to restore original code");
+        if(TypeAscii(f,"ekke=x")!="") throw new Exception("Same-code fixture leaked");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="\u4F60\u597D") throw new Exception("Shared word code was rejected");
+        if(TypeAscii(f,"abcd=x")!="") throw new Exception("Single-code fixture leaked");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="") throw new Exception("New word stole a single-character code");
+        RimeProcessKey(f,0xff1b,0); RimeClearComposition(f);
+        if(TypeAscii(f,"=jc cccc=x")!="") throw new Exception("Standalone add-entry leaked");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="\u4F60\u597D") throw new Exception("Standalone explicit code/word entry failed");
+        if(TypeAscii(f,"dddd=aa bb ")!="") throw new Exception("Mode-cancel fixture leaked");
+        RimeSetOption(f,"ascii_mode",1); RimeClearComposition(f);
+        if(TypeAscii(f,"=")!="=") throw new Exception("Manual add captured English equals");
+        RimeSetOption(f,"ascii_mode",0); RimeClearComposition(f);
+        string dynamicFile=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"dynamic_phrases.txt"),Encoding.UTF8);
+        foreach(string rejected in new[]{"qqqq","abcd","dddd"})
+          if(dynamicFile.Contains("\t"+rejected+"\n")) throw new Exception("Cancelled/rejected code saved: "+rejected);
+        if(!dynamicFile.Contains("\u5403\u996D\twkff")) throw new Exception("Explicit code missing from store");
+        string store=System.IO.Path.Combine(root,"dynamic_phrases.txt");
+        string recovery=store+".previous";
+        byte[] beforeFailure=System.IO.File.ReadAllBytes(store);
+        System.IO.File.WriteAllText(recovery,"isolated failure fixture");
+        TypeAscii(f,"eeee=x"); RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="") throw new Exception("Failed save still committed text");
+        if(Convert.ToBase64String(System.IO.File.ReadAllBytes(store))!=Convert.ToBase64String(beforeFailure)) throw new Exception("Failed save damaged original dictionary");
+        System.IO.File.Delete(recovery); // Only this marked temporary fixture.
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="\u4F60\u597D") throw new Exception("Retry after save failure lost the word");
+        TypeAscii(f,"iiii=x"); RimeProcessKey(f,0xff08,0); RimeProcessKey(f,0xff08,0);
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="iiii") throw new Exception("Phone backspace cancellation failed to restore original input");
+        string events=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"phrase_usage.tsv"),Encoding.UTF8);
+        if(!events.Contains("\u5403\u996D\twkff")) throw new Exception("Manual commit missing from Windows usage events");
+        Console.WriteLine("PASS: code-first explicit word entry, per-character selection, no-candidate and wrong-single codes, native touch selection, immediate lookup, Esc restoration, shared word codes, single-code protection, standalone entry, mode cancellation and English equals");
+
+        // Restore the history seeds so existing repeat checks remain independent.
+        TypeAscii(f,"x "); TypeAscii(f,"y ");
+        if(TypeAscii(f,";")!="\uFF1B") throw new Exception("Repeat captured semicolon");
+        RimeSetOption(f,"ascii_mode",1);
+        if(TypeAscii(f,"a")!="a") throw new Exception("Repeat captured English a");
+        RimeSetOption(f,"ascii_mode",0);
+        RimeClearComposition(f);
+        if(TypeAscii(f,"ab")!="") throw new Exception("A prefix committed early");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="ab") throw new Exception("A prefix still enters old sentence mode");
+        if(TypeAscii(f,"=2+2 ")!="2+2=4") throw new Exception("Calculator input route failed");
+        string amount=TypeAscii(f,"=rmb12 ");
+        if(amount!="\u58F9\u62FE\u8D30\u5143\u6574") throw new Exception("Amount conversion route failed: "+amount);
+        var converted=TypeAscii(f,"=1kg>lb ");
+        if(converted!="2.204622622 lb") throw new Exception("Unit conversion route failed: "+converted);
+        string uuid=TypeAscii(f,"=uuid ");
+        if(!System.Text.RegularExpressions.Regex.IsMatch(uuid,"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")) throw new Exception("UUID route failed");
+        string password=TypeAscii(f,"=pw ");
+        if(password.Length!=16) throw new Exception("Password route failed");
+        if(TypeAscii(f,"=mem ").IndexOf("Lua")<0) throw new Exception("Memory route failed");
+        string timestamp=TypeAscii(f,"=1718160000 ");
+        if(timestamp.IndexOf("2024")<0) throw new Exception("Timestamp route failed: "+timestamp);
+        if(TypeAscii(f,"=ftabc ")!="\U0001D482\U0001D483\U0001D484") throw new Exception("Fancy English route failed");
+        string backslash=TypeAscii(f,"\\");
+        if(backslash!="\u3001") throw new Exception("Fancy English captured backslash punctuation: "+backslash);
+        foreach(string removed in new[]{"=tj","=qb","=yf","=yy","=yn","=jq","=wx20260801","=wk","=wka","=wrap","=join/3"}) {
+          RimeClearComposition(f); TakeCommit(f);
+          if(TypeAscii(f,removed)!="") throw new Exception("Removed tool unexpectedly committed");
+          RimeProcessKey(f,0x20,0);
+          string value=TakeCommit(f);
+          if(value!=removed && value!=removed+" ") throw new Exception("Removed command still returns results: "+removed+" -> "+value);
+        }
+        foreach(string trigger in new[]{"rq","ej","eo","nl","nylk","xq","dje"}) {
+          RimeClearComposition(f); TakeCommit(f);
+          string value=TypeAscii(f,trigger+" ");
+          if(value=="" || value==trigger || value==trigger+" ") throw new Exception("Date tool route failed: "+trigger);
+        }
+        RimeClearComposition(f); TakeCommit(f);
+        if(TypeAscii(f,"=?]]]1 ").Length!=16) throw new Exception("Help menu page 4 password selection failed after deletion");
+        if(TypeAscii(f,"ojd]]1")!="") throw new Exception("Help menu selection unexpectedly committed");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="=") throw new Exception("OJD menu page 3 base-conversion selection failed");
+        if(TypeAscii(f,"?")!="\uFF1F" || TypeAscii(f,"|")!="\uFF5C") throw new Exception("Deleted tools captured punctuation");
+        RimeClearComposition(f); TakeCommit(f);
+        if(TypeAscii(f,"=")!="") throw new Exception("Equals cannot start tools");
+        RimeProcessKey(f,0xff0d,0);
+        if(TakeCommit(f)!="=") throw new Exception("Literal equals with Return failed");
+        Console.WriteLine("PASS: A repeat/newest/dedup/select, R preserved, English a/semicolon unaffected, no A sentence mode; calculator, money, units, UUID, password, memory, timestamp, fancy English; deleted statistics/wrap/join inert; both help entries page/select; literal punctuation; seven date/countdown routes; literal equals with Return");
       }
       if(RimeDeployConfigFile("probe.schema.yaml", "schema/version")==0) throw new Exception("Fixture compile failed");
       IntPtr c; if(RimeConfigOpen("probe.schema",out c)==0) throw new Exception("Config open failed");
