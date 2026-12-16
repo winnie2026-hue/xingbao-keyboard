@@ -1,6 +1,6 @@
 param(
-    [string]$Source = "xmjd6.cizu.dict.yaml",
-    [string]$Output = "xmjd6.cizu.非日常用语候选.yaml"
+    [string]$Source = "xingbao.cizu.dict.yaml",
+    [string]$Output = "xingbao.cizu.非日常用语候选.yaml"
 )
 
 $lines = Get-Content -Path $Source -Encoding UTF8

@@ -29,15 +29,24 @@ end
 def verify(files, universal=False):
     """Check actual archive contents, including dictionary and Lua dependencies."""
     archive_count = len(files)
+    expected_dictionaries = {
+        "english.dict.yaml", "liangfen.dict.yaml", "pinyin_simp.dict.yaml",
+        "xingbao.yingwen.dict.yaml", "xingbao.chaojizici.dict.yaml",
+        "xingbao.cizu.dict.yaml", "xingbao.cx.dict.yaml", "xingbao.danzi.dict.yaml",
+        "xingbao.extended.dict.yaml", "xingbao.fuhao.dict.yaml",
+        "xingbao.oemoji.dict.yaml", "xingbao.ostroke_common.dict.yaml",
+        "xingbao.user.dict.yaml", "xingbao.wxw.dict.yaml",
+    }
+    assert {Path(name).name for name in files if name.endswith(".dict.yaml")} == expected_dictionaries
     # Flat ZIP matches Hamster's direct-import contract and Windows copy install.
     assert not any(name.startswith("Rime/") for name in files)
-    for required in ("xmjd6.schema.yaml", "xmjd6.custom.yaml", "symbols.yaml", "xmjd6_punctuation.yaml",
-                     "hamster.yaml", "hamster.custom.yaml", "lua/xmjd6/direct_ascii.lua"):
+    for required in ("xingbao.schema.yaml", "xingbao.custom.yaml", "xingbao_punctuation.yaml",
+                     "hamster.yaml", "hamster.custom.yaml", "lua/xingbao/direct_ascii.lua"):
         assert required in files, required
     for path in ROOT.glob("*.dict.yaml"):
         assert files[path.name] == path.read_bytes(), path.name
     # Dependency checks below use a logical Rime namespace, not an archive folder.
-    files = {("Rime/" + name if name not in {"INSTALL.md", "AI交接说明-星猫键道当前规则.md"} else name): data
+    files = {("Rime/" + name if name not in {"INSTALL.md", "AI交接说明-星宝键道当前规则.md"} else name): data
              for name, data in files.items()}
     files["hamster.yaml"] = files["Rime/hamster.yaml"]
     assert all(not any(part in {"build", "sync", ".git", "__pycache__"}
@@ -46,24 +55,30 @@ def verify(files, universal=False):
     assert not any(term in name for name in files for term in
                    ("phrase_usage.tsv", "new_phrase_pending", "candidate_order.txt",
                     "installation.yaml", "user.yaml", "mobile_punctuation.lua"))
-    main = load(files["Rime/xmjd6.schema.yaml"].decode("utf-8"))
-    assert main["schema"]["version"] == "2026.12.12.4"
+    main = load(files["Rime/xingbao.schema.yaml"].decode("utf-8"))
+    assert main["schema"]["version"] == "2026.12.16.1"
+    assert "script_translator@phonetic_fallback" in main["engine"]["translators"]
+    assert main["phonetic_fallback"]["dictionary"] == "pinyin_simp"
+    assert main["phonetic_fallback"]["prism"] == "xingbao_luna"
+    assert main["phonetic_fallback"]["user_dict"] == "xingbao_fallback"
+    assert main["phonetic_fallback"]["enable_sentence"] == "true"
     assert main["engine"]["filters"][-2:] == [
-        "lua_filter@*xmjd6/unique_candidates", "lua_filter@*xmjd6/manual_phrase"]
-    assert main["phonetic_fallback"]["enable_user_dict"] == "true"
-    assert main["engine"]["processors"][0] == "lua_processor@*xmjd6/manual_phrase"
-    assert "lua_filter@*xmjd6/manual_phrase" in main["engine"]["filters"]
-    assert main["punctuator"]["import_preset"] == "xmjd6_punctuation"
-    custom = load(files["Rime/xmjd6.custom.yaml"].decode("utf-8"))["patch"]
-    assert custom["phonetic_fallback/enable_user_dict"] == "true"
+        "lua_filter@*xingbao/unique_candidates", "lua_filter@*xingbao/manual_phrase"]
+    assert main["translator"]["dictionary"] == "xingbao.extended"
+    assert "table_translator@phrase_learning" not in main["engine"]["translators"]
+    assert "phrase_learning" not in main
+    assert main["engine"]["processors"][0] == "lua_processor@*xingbao/manual_phrase"
+    assert "lua_filter@*xingbao/manual_phrase" in main["engine"]["filters"]
+    assert main["punctuator"]["import_preset"] == "xingbao_punctuation"
+    custom = load(files["Rime/xingbao.custom.yaml"].decode("utf-8"))["patch"]
     assert custom["schema/name"] == "星宝键道"
-    assert "xmjd6gbk" not in main
+    assert "xingbaogbk" not in main
     assert "o_number_select" not in main
-    assert "xmjd6gbk" not in main["recognizer"]["patterns"]
+    assert "xingbaogbk" not in main["recognizer"]["patterns"]
     active = [item for chain in main["engine"].values() for item in chain]
     assert not any(term in item for item in active for term in
                    ("eng_quick", "sentence_buffer", "quick_symbol", "select_character"))
-    assert active.count("lua_translator@*xmjd6/repeat_history") == 1
+    assert active.count("lua_translator@*xingbao/repeat_history") == 1
     assert main["repeat_history"] == {"input": "a", "size": "6"}
     assert main["recognizer"]["patterns"]["expression"] == "^=.*$"
     assert "input_stats" not in main
@@ -72,15 +87,16 @@ def verify(files, universal=False):
                    ("text_transform", "dict_search", "phrase_decorate"))
     assert not any(key.startswith("text_transform/") for key in custom)
     for name in ("text_transform.lua", "dict_search.lua", "phrase_decorate.lua"):
-        assert "Rime/lua/xmjd6/" + name not in files
+        assert "Rime/lua/xingbao/" + name not in files
     assert not any("input_statistics" in item or "key_counter" in item for item in active)
-    assert "lua_processor@*xmjd6/app_launcher" in active
-    assert "lua_translator@*xmjd6/text_utils@zimu" in active
-    assert "Rime/lua/xmjd6/input_statistics.lua" not in files
-    assert "Rime/lua/xmjd6/key_counter.lua" not in files
+    assert "lua_processor@*xingbao/app_launcher" in active
+    assert "lua_translator@*xingbao/text_utils@zimu" not in active
+    assert "help_panel" not in main["recognizer"]["patterns"]
+    assert "Rime/lua/xingbao/input_statistics.lua" not in files
+    assert "Rime/lua/xingbao/key_counter.lua" not in files
     assert "eng_quick_mode" not in main["recognizer"]["patterns"]
-    assert "lua_translator@*xmjd6/dynamic_phrase" in active
-    assert active.count("lua_processor@*xmjd6/mobile_shift") == 1
+    assert "lua_translator@*xingbao/dynamic_phrase" in active
+    assert active.count("lua_processor@*xingbao/mobile_shift") == 1
     keyboard_patch = load(files["Rime/hamster.custom.yaml"].decode("utf-8"))["patch"]["keyboard/+"]
     assert keyboard_patch["lockShiftState"] == "false"
     mode_key = load(files["hamster.yaml"].decode("utf-8"))["keyboards"][0]["rows"][2]["keys"][0]
@@ -92,18 +108,18 @@ def verify(files, universal=False):
     assert not any(b.get("accept") in {"Tab", "F6", "Control+backslash", "Control+period", "minus", "equal", "$", "&", "%", "*", "#"} for b in bindings)
     assert {"when": "has_menu", "accept": "bracketleft", "send": "Page_Up"} in bindings
     assert {"when": "has_menu", "accept": "bracketright", "send": "Page_Down"} in bindings
-    assert "xmjd6_luna" in main["schema"]["dependencies"]
+    assert "xingbao_luna" in main["schema"]["dependencies"]
     processors = custom.get("engine/processors", main["engine"]["processors"])
     if universal:
-        assert processors.count("lua_processor@*xmjd6/phrase_usage") == 1
+        assert processors.count("lua_processor@*xingbao/phrase_usage") == 1
         assert main["phrase_usage"] == {"file": "phrase_usage.tsv"}
-        recorder = files["Rime/lua/xmjd6/phrase_usage.lua"]
-        assert recorder == WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xmjd6/phrase_usage.lua").read_bytes()
+        recorder = files["Rime/lua/xingbao/phrase_usage.lua"]
+        assert recorder == WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xingbao/phrase_usage.lua").read_bytes()
         assert "Rime/weasel.custom.yaml" in files
     else:
         assert "phrase_usage" not in main
         assert not any("phrase_usage" in p for p in processors)
-        assert "Rime/lua/xmjd6/phrase_usage.lua" not in files
+        assert "Rime/lua/xingbao/phrase_usage.lua" not in files
     assert not any(k.startswith("punctuator/") for k in custom)
     assert files["hamster.yaml"] == files["Rime/hamster.yaml"]
     schemas = []
@@ -135,15 +151,15 @@ def verify(files, universal=False):
         elif name.startswith("Rime/lua/") and name.endswith(".lua"):
             code = data.decode("utf-8-sig")
             # Literal project requires; lfs is optional and supplied by the host.
-            for module in re.findall(r'(?:require\s*\(|pcall\s*\(\s*require\s*,)\s*[\'"]((?:xmjd6|eng)\.[^\'"]+)', code):
+            for module in re.findall(r'(?:require\s*\(|pcall\s*\(\s*require\s*,)\s*[\'"]((?:xingbao|eng)\.[^\'"]+)', code):
                 assert "Rime/lua/" + module.replace(".", "/") + ".lua" in files, (name, module)
     assert "Rime/" + main["grammar"]["language"] + ".gram" in files
     # lazy_simplifier reads precompiled emoji tables, not emoji.json/emoji.txt.
-    for rel in ("xmjd6_emoji_chars.lua", "xmjd6_emoji_phrases_index.lua",
-                "xmjd6_mars_chars.lua", "xmjd6_tofu_chars.lua"):
+    for rel in ("xingbao_emoji_chars.lua", "xingbao_emoji_phrases_index.lua",
+                "xingbao_mars_chars.lua", "xingbao_tofu_chars.lua"):
         assert "Rime/opencc/Data/" + rel in files
     for bucket in "0123456789abcdef":
-        assert f"Rime/opencc/Data/xmjd6_emoji_phrases_{bucket}.lua" in files
+        assert f"Rime/opencc/Data/xingbao_emoji_phrases_{bucket}.lua" in files
     for name, data in files.items():
         if name.startswith("Rime/opencc/") and name.endswith(".json") and not name.endswith("/emoji.json"):
             def check_references(node):
@@ -163,7 +179,7 @@ def verify(files, universal=False):
 def build(destination, shared, universal=False):
     files = {}
     # Reuse the tested punctuation builder instead of maintaining a second mapping.
-    with tempfile.TemporaryDirectory(prefix="xmjd6-phone-full-") as temp:
+    with tempfile.TemporaryDirectory(prefix="xingbao-phone-full-") as temp:
         update = Path(temp) / "punctuation.zip"
         build_punctuation(update)
         with zipfile.ZipFile(update) as archive:
@@ -172,8 +188,8 @@ def build(destination, shared, universal=False):
     for pattern in ("*.dict.yaml", "*.schema.yaml", "*.gram"):
         for path in ROOT.glob(pattern):
             files["Rime/" + path.name] = path.read_bytes()
-    for rel in ("default.yaml", "default.custom.yaml", "hamster.custom.yaml",
-                "dynamic_phrases.txt", "anniversaries.txt", "xmjd6.ico"):
+    for rel in ("default.yaml", "default.custom.yaml", "hamster.custom.yaml", "essay.txt",
+                "dynamic_phrases.txt", "anniversaries.txt", "xingbao.ico"):
         files["Rime/" + rel] = (ROOT / rel).read_bytes()
     files["Rime/hamster.yaml"] = files["hamster.yaml"]
     for folder in ("lua", "opencc"):
@@ -183,39 +199,34 @@ def build(destination, shared, universal=False):
                                      "input_statistics.lua", "key_counter.lua",
                                      "text_transform.lua", "dict_search.lua", "phrase_decorate.lua"}:
                     files["Rime/" + path.relative_to(ROOT).as_posix()] = path.read_bytes()
-    for name in ("luna_pinyin.dict.yaml", "stroke.dict.yaml", "essay.txt"):
-        files["Rime/" + name] = (shared / name).read_bytes()
-    schema = files["Rime/xmjd6.schema.yaml"].decode("utf-8")
-    schema, removed = re.subn(r"^.*- lua_processor@\*xmjd6/phrase_usage[^\n]*\n", "", schema, flags=re.M)
+    schema = files["Rime/xingbao.schema.yaml"].decode("utf-8")
+    schema, removed = re.subn(r"^.*- lua_processor@\*xingbao/phrase_usage[^\n]*\n", "", schema, flags=re.M)
     assert removed == 1
     schema, removed = re.subn(r"^phrase_usage:\n(?:  [^\n]*\n)+", "", schema, flags=re.M)
     assert removed == 1
-    schema = schema.replace("  - xmjd6.cx\n", "  - xmjd6.cx\n  - xmjd6_luna  # Build the double-pinyin fallback prism on fresh devices.\n", 1)
-    files["Rime/xmjd6.schema.yaml"] = schema.encode("utf-8")
-    custom = files["Rime/xmjd6.custom.yaml"].decode("utf-8")
+    files["Rime/xingbao.schema.yaml"] = schema.encode("utf-8")
+    custom = files["Rime/xingbao.custom.yaml"].decode("utf-8")
     custom = re.sub(r"^  # .*phrase_usage.*$", "  # Phone fallback uses no Windows three-commit recorder.", custom, flags=re.M)
-    files["Rime/xmjd6.custom.yaml"] = custom.encode("utf-8")
+    files["Rime/xingbao.custom.yaml"] = custom.encode("utf-8")
     if universal:
         # One shared schema/custom set. Each frontend reads its own UI file.
-        schema = (ROOT / "xmjd6.schema.yaml").read_text(encoding="utf-8")
-        schema = schema.replace("  - xmjd6.cx\n", "  - xmjd6.cx\n  - xmjd6_luna  # Build the fallback prism on fresh devices.\n", 1)
-        files["Rime/xmjd6.schema.yaml"] = schema.encode("utf-8")
-        files["Rime/xmjd6.custom.yaml"] = (ROOT / "xmjd6.custom.yaml").read_bytes()
+        files["Rime/xingbao.schema.yaml"] = (ROOT / "xingbao.schema.yaml").read_bytes()
+        files["Rime/xingbao.custom.yaml"] = (ROOT / "xingbao.custom.yaml").read_bytes()
         files["Rime/weasel.custom.yaml"] = (ROOT / "weasel.custom.yaml").read_bytes()
-        files["Rime/lua/xmjd6/phrase_usage.lua"] = (
-            WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xmjd6/phrase_usage.lua").read_bytes()
+        files["Rime/lua/xingbao/phrase_usage.lua"] = (
+            WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xingbao/phrase_usage.lua").read_bytes()
         )
     # Dedicated preset avoids relying on the frontend's shared symbols.yaml.
-    schema = files["Rime/xmjd6.schema.yaml"].decode("utf-8")
-    schema, changed = re.subn(r"^  import_preset: symbols$", "  import_preset: xmjd6_punctuation", schema, flags=re.M)
-    assert changed == 1
-    files["Rime/xmjd6.schema.yaml"] = schema.encode("utf-8")
+    schema = files["Rime/xingbao.schema.yaml"].decode("utf-8")
+    schema, changed = re.subn(r"^  import_preset: symbols$", "  import_preset: xingbao_punctuation", schema, flags=re.M)
+    assert changed == 1 or "  import_preset: xingbao_punctuation" in schema
+    files["Rime/xingbao.schema.yaml"] = schema.encode("utf-8")
     # Preserve the source version and display name instead of restoring old names.
     instructions = "通用安装说明.md" if universal else "手机完整安装说明.md"
     files["INSTALL.md"] = (ROOT / instructions).read_bytes()
-    files["AI交接说明-星猫键道当前规则.md"] = (ROOT / "AI交接说明-星猫键道当前规则.md").read_bytes()
+    files["AI交接说明-星宝键道当前规则.md"] = (ROOT / "AI交接说明-星宝键道当前规则.md").read_bytes()
     files["星宝键道-功能说明.md"] = (ROOT / "星宝键道-功能说明.md").read_bytes()
-    files["词库保留停用清单.md"] = (ROOT / "词库保留停用清单.md").read_bytes()
+    files["词库维护规则.md"] = (ROOT / "词库维护规则.md").read_bytes()
     flat = {}
     for name, data in files.items():
         name = name.removeprefix("Rime/")

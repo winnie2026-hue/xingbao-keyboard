@@ -1,6 +1,6 @@
 patch:
   schema_list:
-    - schema: xmjd6
+    - schema: xingbao
     - schema: english
 
 
@@ -26,7 +26,6 @@ patch:
   #    （写进 user.yaml，重启后还原）。
   switcher/save_options:
     - full_shape            # 半角/全角
-    - jffh                  # 简体/繁體
     - mars                  # 地球文/火星文
     - emoji_cn              # Emoji
   # ===== 方案选单显示方式 =====

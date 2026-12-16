@@ -1,0 +1,38 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 星宝键道主词库入口。
+# 这里只导入普通输入时应直接参与候选的词库；反查、表情和独立英文词库由各自组件调用。
+---
+name: xingbao.extended
+version: "2026.12.15.3"
+sort: original
+use_preset_vocabulary: false
+columns:
+  - text
+  - code
+  - stem
+  - weight
+encoder:
+  rules:
+    - length_equal: 2
+      formula: "AaAbBaBb"
+    - length_equal: 3
+      formula: "AaBaCaAc"
+    - length_in_range: [4, 99]
+      formula: "AaBaCaZa"
+import_tables:
+  # 自己维护的固定词：优先放在前面。
+  - xingbao.user
+  # 普通编码符号：先于单字，保证指定符号可作为同码首选。
+  - xingbao.fuhao
+  # 星宝键道基础单字与简码。
+  - xingbao.danzi
+  - xingbao.wxw
+  # 自己维护的常规词组。
+  - xingbao.cizu
+  # 扩展汉字、罕见字词。
+  - xingbao.chaojizici
+  # 键道编码的英文及中英混合快捷词。
+  - xingbao.yingwen
+...

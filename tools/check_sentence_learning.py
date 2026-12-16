@@ -55,18 +55,33 @@ DRIVER = r'''
     }
     throw new Exception("Missing correction candidate "+text+": "+String.Join(" / ",rows));
   }
+  static void AssertShortFallbackBlocked(UIntPtr s,string root,string code,string blocked,string required) {
+    RimeClearComposition(s); TypeAscii(s,code);
+    string[] rows=Candidates(s,root);
+    bool found=false;
+    foreach(string line in rows) {
+      string[] fields=line.Split('\t');
+      if(fields.Length!=4) continue;
+      if(fields[3]==blocked) throw new Exception("Short phonetic fallback leaked: "+code+" => "+blocked);
+      if(fields[3]==required) found=true;
+    }
+    if(!found) throw new Exception("Missing static completion: "+code+" => "+required+": "+String.Join(" / ",rows));
+  }
   public static void LearningRun(string root, string mode) {
     var t=new Traits {size=Marshal.SizeOf(typeof(Traits))-4, shared=root, user=root, app="rime.learningcheck", minLog=2, log=root};
     RimeSetup(ref t); RimeInitialize(ref t); RimeDeployerInitialize(ref t);
     try {
       if(mode=="train") {
-        foreach(string schema in new[]{"english","xmjd6.cx","xmjd6_luna","pinyin_simp","liangfen","xmjd6","learning_singles"}) {
+        foreach(string schema in new[]{"english","xingbao.cx","xingbao_luna","pinyin_simp","liangfen","xingbao","learning_singles"}) {
           if(RimeDeploySchema(System.IO.Path.Combine(root,schema+".schema.yaml"))==0) throw new Exception("Isolated compile failed: "+schema);
         }
       }
       var s=RimeCreateSession();
-      if(RimeSelectSchema(s,"xmjd6")==0) throw new Exception("Actual schema select failed");
+      if(RimeSelectSchema(s,"xingbao")==0) throw new Exception("Actual schema select failed");
       foreach(string opt in new[]{"ascii_mode","jffh","emoji_cn","mars","tofu"}) RimeSetOption(s,opt,0);
+      AssertShortFallbackBlocked(s,root,"xhxk","\u7231\u7CFB","\u7231\u60DC");
+      AssertShortFallbackBlocked(s,root,"helk","\u548C\u91CC","\u5408\u7406");
+      Console.WriteLine("PASS: one-to-four-character input uses static candidates only");
       string code="nkelenmejqekenmebw";
       string wanted="\u4F60\u8BF4\u4EC0\u4E48\u5C31\u662F\u4EC0\u4E48\u5457";
       string[] singles=new[]{"b","r","w","wl","nk","el","ek","bw"};
@@ -119,14 +134,17 @@ DRIVER = r'''
 
 
 def check(archive):
-    fixture = Path(tempfile.mkdtemp(prefix="xmjd6-sentence-learning-"))
+    fixture = Path(tempfile.mkdtemp(prefix="xingbao-sentence-learning-"))
     (fixture / "ISOLATED_TEST_ONLY").touch()
     with zipfile.ZipFile(archive) as z:
         z.extractall(fixture)
-    schema_path = fixture / "xmjd6.schema.yaml"
+    schema_path = fixture / "xingbao.schema.yaml"
     schema = yaml.safe_load(schema_path.read_text(encoding="utf-8"))
-    patch = yaml.safe_load((fixture / "xmjd6.custom.yaml").read_text(encoding="utf-8"))["patch"]
+    patch = yaml.safe_load((fixture / "xingbao.custom.yaml").read_text(encoding="utf-8"))["patch"]
+    assert "table_translator@phrase_learning" not in schema["engine"]["translators"]
+    assert "phrase_learning" not in schema
     assert schema["phonetic_fallback"]["enable_user_dict"] is True
+    assert schema["phonetic_fallback"]["user_dict"] == "xingbao_fallback"
     assert patch["phonetic_fallback/enable_user_dict"] is True
     original_dynamic = (fixture / "dynamic_phrases.txt").read_bytes()
     schema["engine"]["processors"].insert(0, "lua_processor@*learning_probe")

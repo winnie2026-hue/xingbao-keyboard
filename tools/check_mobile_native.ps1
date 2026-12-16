@@ -64,12 +64,17 @@ public static class NativePunctuationCheck {
         if(RimeDeploySchema(System.IO.Path.Combine(root,"dictionary_probe.schema.yaml"))==0) throw new Exception("Full active dictionary compile failed");
         var dictionarySession=RimeCreateSession();
         if(RimeSelectSchema(dictionarySession,"dictionary_probe")==0) throw new Exception("Full dictionary select failed");
-        foreach(string[] item in new[]{new[]{"b","\u4E0D"},new[]{"r","\u4EBA"},new[]{"w","\u6211"}}) {
+        foreach(string[] item in new[]{
+          new[]{"ph","\u03C0"},new[]{"b","\u4E0D"},new[]{"r","\u4EBA"},new[]{"w","\u6211"},
+          new[]{"yfytv","\u4E00\u623F\u4E00\u5385"},new[]{"ebde","\u7761\u5F97"},
+          new[]{"glj","\u5E72\u8FA3\u6912"},new[]{"xdxvv","\u96EA\u5730\u9774"},
+          new[]{"bbfu","\u516B\u516B\u6298"},new[]{"bbqu","\u516B\u516B\u6298"}
+        }) {
           RimeClearComposition(dictionarySession);
           string actual=TypeAscii(dictionarySession,item[0]+" ");
           if(actual!=item[1]) throw new Exception("Single-character first candidate mismatch: "+item[0]+" => "+actual);
         }
-        Console.WriteLine("PASS: full active static dictionary compiles; b/r/w retain the expected single-character first candidates");
+        Console.WriteLine("PASS: full active static dictionary compiles; symbol, fixed words, fly-key pair and b/r/w first candidates are correct");
       }
       if(System.IO.File.Exists(System.IO.Path.Combine(root,"probe_stale.schema.yaml"))) {
         if(RimeDeployConfigFile("probe_stale.schema.yaml", "schema/version")==0) throw new Exception("Stale fixture compile failed");
@@ -83,16 +88,16 @@ public static class NativePunctuationCheck {
         }
         Console.WriteLine("PASS: old same-name preset reproduces pending A/J punctuation; dedicated preset is tested with both conflicting lists present");
       }
-      if(System.IO.File.Exists(System.IO.Path.Combine(root,"xmjd6.schema.yaml"))) {
-        if(RimeDeployConfigFile("xmjd6.schema.yaml", "schema/version")==0) throw new Exception("Actual schema config compile failed");
-        IntPtr actual; if(RimeConfigOpen("xmjd6.schema",out actual)==0) throw new Exception("Actual schema config open failed");
-        if(Utf8(RimeConfigGetCString(ref actual,"schema/version"))!="2026.12.12.4") throw new Exception("New schema version missing");
+      if(System.IO.File.Exists(System.IO.Path.Combine(root,"xingbao.schema.yaml"))) {
+        if(RimeDeployConfigFile("xingbao.schema.yaml", "schema/version")==0) throw new Exception("Actual schema config compile failed");
+        IntPtr actual; if(RimeConfigOpen("xingbao.schema",out actual)==0) throw new Exception("Actual schema config open failed");
+        if(Utf8(RimeConfigGetCString(ref actual,"schema/version"))!="2026.12.16.1") throw new Exception("New schema version missing");
         if(Utf8(RimeConfigGetCString(ref actual,"schema/name"))!="\u661F\u5B9D\u952E\u9053") throw new Exception("Visible schema marker missing");
-        if(Utf8(RimeConfigGetCString(ref actual,"xmjd6gbk/prefix"))!="<none>") throw new Exception("O lookup still enabled");
+        if(Utf8(RimeConfigGetCString(ref actual,"xingbaogbk/prefix"))!="<none>") throw new Exception("O lookup still enabled");
         if(Utf8(RimeConfigGetCString(ref actual,"pinyin_simp/prefix"))!="u") throw new Exception("U lookup missing");
         if(Utf8(RimeConfigGetCString(ref actual,"quanpinerfen/prefix"))!="v") throw new Exception("V lookup missing");
         if(Utf8(RimeConfigGetCString(ref actual,"input_stats/db_name"))!="<none>") throw new Exception("Statistics config remains");
-        if(Utf8(RimeConfigGetCString(ref actual,"punctuator/import_preset"))!="xmjd6_punctuation") throw new Exception("Dedicated preset missing");
+        if(Utf8(RimeConfigGetCString(ref actual,"punctuator/import_preset"))!="xingbao_punctuation") throw new Exception("Dedicated preset missing");
         foreach(string[] item in new[]{new[]{"`","\u00B7"},new[]{";","\uFF1B"}}) {
           if(Utf8(RimeConfigGetCString(ref actual,"punctuator/half_shape/"+item[0]+"/commit"))!=item[1]) throw new Exception("Actual schema mapping failed: "+item[0]);
         }
@@ -193,6 +198,10 @@ public static class NativePunctuationCheck {
         if(amount!="\u58F9\u62FE\u8D30\u5143\u6574") throw new Exception("Amount conversion route failed: "+amount);
         var converted=TypeAscii(f,"=1kg>lb ");
         if(converted!="2.204622622 lb") throw new Exception("Unit conversion route failed: "+converted);
+        foreach(string[] sample in new[]{new[]{"=1kg>g ","1000 g"},new[]{"=1m>cm ","100 cm"},new[]{"=100c>f ","212 f"},new[]{"=1024mb>gb ","1 gb"}}) {
+          string value=TypeAscii(f,sample[0]);
+          if(value!=sample[1]) throw new Exception("Unit example failed: "+sample[0]+" -> "+value);
+        }
         string uuid=TypeAscii(f,"=uuid ");
         if(!System.Text.RegularExpressions.Regex.IsMatch(uuid,"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")) throw new Exception("UUID route failed");
         string password=TypeAscii(f,"=pw ");
@@ -200,10 +209,9 @@ public static class NativePunctuationCheck {
         if(TypeAscii(f,"=mem ").IndexOf("Lua")<0) throw new Exception("Memory route failed");
         string timestamp=TypeAscii(f,"=1718160000 ");
         if(timestamp.IndexOf("2024")<0) throw new Exception("Timestamp route failed: "+timestamp);
-        if(TypeAscii(f,"=ftabc ")!="\U0001D482\U0001D483\U0001D484") throw new Exception("Fancy English route failed");
         string backslash=TypeAscii(f,"\\");
-        if(backslash!="\u3001") throw new Exception("Fancy English captured backslash punctuation: "+backslash);
-        foreach(string removed in new[]{"=tj","=qb","=yf","=yy","=yn","=jq","=wx20260801","=wk","=wka","=wrap","=join/3"}) {
+        if(backslash!="\u3001") throw new Exception("Backslash punctuation changed: "+backslash);
+        foreach(string removed in new[]{"=tj","=qb","=yf","=yy","=yn","=jq","=wx20260801","=wk","=wka","=wrap","=join/3","=/","=ojd","=jsq","=ftabc"}) {
           RimeClearComposition(f); TakeCommit(f);
           if(TypeAscii(f,removed)!="") throw new Exception("Removed tool unexpectedly committed");
           RimeProcessKey(f,0x20,0);
@@ -217,15 +225,15 @@ public static class NativePunctuationCheck {
         }
         RimeClearComposition(f); TakeCommit(f);
         if(TypeAscii(f,"=?]]]1 ").Length!=16) throw new Exception("Help menu page 4 password selection failed after deletion");
-        if(TypeAscii(f,"ojd]]1")!="") throw new Exception("Help menu selection unexpectedly committed");
+        if(TypeAscii(f,"=?]]1")!="") throw new Exception("Help menu selection unexpectedly committed");
         RimeProcessKey(f,0xff0d,0);
-        if(TakeCommit(f)!="=") throw new Exception("OJD menu page 3 base-conversion selection failed");
+        if(TakeCommit(f)!="=") throw new Exception("Help menu page 3 base-conversion selection failed");
         if(TypeAscii(f,"?")!="\uFF1F" || TypeAscii(f,"|")!="\uFF5C") throw new Exception("Deleted tools captured punctuation");
         RimeClearComposition(f); TakeCommit(f);
         if(TypeAscii(f,"=")!="") throw new Exception("Equals cannot start tools");
         RimeProcessKey(f,0xff0d,0);
         if(TakeCommit(f)!="=") throw new Exception("Literal equals with Return failed");
-        Console.WriteLine("PASS: A repeat/newest/dedup/select, R preserved, English a/semicolon unaffected, no A sentence mode; calculator, money, units, UUID, password, memory, timestamp, fancy English; deleted statistics/wrap/join inert; both help entries page/select; literal punctuation; seven date/countdown routes; literal equals with Return");
+        Console.WriteLine("PASS: A repeat/newest/dedup/select, R preserved, English a/semicolon unaffected, no A sentence mode; calculator, money, units, UUID, password, memory, timestamp; deleted statistics/wrap/join/fancy/invalid commands inert; sole help entry pages/selects; literal punctuation; seven date/countdown routes; literal equals with Return");
       }
       if(RimeDeployConfigFile("probe.schema.yaml", "schema/version")==0) throw new Exception("Fixture compile failed");
       IntPtr c; if(RimeConfigOpen("probe.schema",out c)==0) throw new Exception("Config open failed");

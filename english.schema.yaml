@@ -14,9 +14,9 @@ schema:
       * 在輸入過程中可使用通配符查詞
       * 符號或空格直接連候選詞一齊上屏，數字則取決於數字選詞開關
       * 可以將單詞註釋展開成多行或疊起爲一行
-      * 中文輸入法使用"朙月拼音"，請自行更改
+      * 中文候選使用星寶鍵道靜態詞庫
   dependencies:
-    - xmjd6
+    - xingbao
 
 switches:
   - name: ascii_mode
@@ -55,7 +55,7 @@ engine:
   translators:
     - punct_translator
     - table_translator
-    - script_translator@xmjd6
+    - script_translator@xingbao
   filters:
     - simplifier
     - uniquifier
@@ -77,8 +77,8 @@ translator:                                 # 以下爲本輸入法方案配置
   wildcard: "`~"                            # 第一個符號匹配0到多個字符，第二個符號匹配0或1個
 
 
-xmjd6:
-  dictionary: xmjd6.extended
+xingbao:
+  dictionary: xingbao.extended
   enable_charset_filter: false
   enable_completion: true   #提示码开关，不需要候选词提示请改false
   enable_encoder: true

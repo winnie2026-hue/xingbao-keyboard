@@ -1,0 +1,22 @@
+# coding: utf-8
+# 星宝键道用户词库
+# 该文件以UTF-8编码保存
+---
+name: xingbao.user
+version: "Q1"
+sort: original
+...
+# 编码各字段以制表符（Tab）分隔
+# ==============================
+# Tab符（右滑T）或（长按G）点Tab
+# ==============================
+# 示例 （记得把注释符号 # 去掉）：
+# 词组	bmmso
+# 单字	bb
+# \n回车 |空格
+一房一厅	yfytv
+睡得	ebde
+干辣椒	glj
+雪地靴	xdxvv
+八八折	bbfu
+八八折	bbqu

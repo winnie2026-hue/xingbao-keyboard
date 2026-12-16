@@ -8,8 +8,8 @@ import json
 import re
 import zipfile
 
-FILES = ("xmjd6.cizu.dict.yaml", "xmjd6.chaojizici.dict.yaml",
-         "xmjd6.same_code_short_first.dict.yaml")
+FILES = ("xingbao.cizu.dict.yaml", "xingbao.chaojizici.dict.yaml",
+         "xingbao.same_code_short_first.dict.yaml")
 KEEP = {"", "核心词库", "核心四字", "水果", "常用"}
 PREFIX = "# [词库去杂停用] "
 
@@ -83,13 +83,13 @@ def main():
                               "remaining_word_rows": sum(len(p[0]) > 1 for p in entries(expected))},
                              ensure_ascii=False))
         # Import order must stay identical except the explicitly disabled fjcy table.
-        name = "xmjd6.extended.dict.yaml"
+        name = "xingbao.extended.dict.yaml"
         before = archive.read(args.scope + "/" + name).decode("utf-8-sig")
         after = (args.root / name).read_text(encoding="utf-8-sig")
-        imports = lambda s: re.findall(r"^  - (xmjd6\.[\w_]+)", s, re.M)
-        assert imports(after) == [item for item in imports(before) if item != "xmjd6.fjcy"]
+        imports = lambda s: re.findall(r"^  - (xingbao\.[\w_]+)", s, re.M)
+        assert imports(after) == [item for item in imports(before) if item != "xingbao.fjcy"]
         # fjcy contains no single characters, so disabling it cannot remove one.
-        assert not singles((args.root / "xmjd6.fjcy.dict.yaml").read_bytes())
+        assert not singles((args.root / "xingbao.fjcy.dict.yaml").read_bytes())
     print("PASS: exact pruned output, all single-character rows/order, import order, fjcy contains no singles")
 
 

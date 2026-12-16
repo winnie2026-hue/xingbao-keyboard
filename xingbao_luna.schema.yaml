@@ -1,0 +1,48 @@
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: xingbao_luna
+  name: 星宝长句拼写索引
+  version: "1"
+
+# 星宝双拼长句索引：复用已保留的拼音底表，不额外依赖 luna_pinyin 词库。
+translator:
+  dictionary: pinyin_simp
+  prism: xingbao_luna
+
+speller:
+  algebra:
+    - xform/^([aeo])/x$1/
+    - xform/^([jqxy])u$/$1v/
+    - xform/^sh/e/
+    - derive/^zh(ai|ao|e)$/f$1/
+    - xform/^zh(ai|an|ang|ao|e|ei|en|eng|u|un)$/q$1/
+    - xform/^zh/f/
+    - derive/^ch(ao|e)$/w$1/
+    - xform/^ch(ai|an|ang|ao|e|en|eng|u|un)$/j$1/
+    - xform/^ch/w/
+    - xform/^([bcdefghjklmnpqrstwxyz])/$1:/
+    - derive/:uang$/x/
+    - xform/:(ua|iu)$/q/
+    - xform/:(ei|un)$/w/
+    - xform/:(e|eh)$/e/
+    - xform/:eng$/r/
+    - xform/:(uan|van)$/t/
+    - xform/:(ong|iong)$/y/
+    - xform/:ang$/p/
+    - xform/:(a|ia)$/s/
+    - xform/:(ou|ie)$/d/
+    - xform/:an$/f/
+    - xform/:(uai|ing)$/g/
+    - xform/:(ai|ue|ve)$/h/
+    - xform/:(u|er)$/j/
+    - xform/:i$/k/
+    - xform/:(uo|v|o)$/l/
+    - xform/:(in|ui)$/b/
+    - xform/:en$/n/
+    - xform/:(ian|uang)$/m/
+    - xform/:iang$/x/
+    - xform/:iao$/c/
+    - xform/:ao$/z/
+    - erase/.*:.*/

@@ -14,7 +14,7 @@ def load(text):
 def build(destination):
     layout_text = (root / "hamster.yaml").read_text(encoding="utf-8")
     layout = load(layout_text)
-    assert [k["name"] for k in layout["keyboards"]] == ["xingmao", "123"]
+    assert [k["name"] for k in layout["keyboards"]] == ["xingbao", "123"]
     keyboard = load((root / "hamster.custom.yaml").read_text(encoding="utf-8"))["patch"]["keyboard/+"]
     assert keyboard["swipeLabelUpAndDownLayout"] == "true"
     assert keyboard["swipeLabelUpAndDownIrregularLayout"] == "false"
@@ -30,8 +30,8 @@ def build(destination):
     slots = [(k, "down") for k in "qwertyuiop"] + [
         (k, d) for k in "asdfghjklzxcvbn" for d in ("up", "down")
     ]
-    symbols = load((root / "symbols.yaml").read_text(encoding="utf-8"))
-    punctuation = symbols["punctuator"]["half_shape"]
+    preset = load((root / "xingbao_punctuation.yaml").read_text(encoding="utf-8"))
+    punctuation = preset["punctuator"]["half_shape"]
     punctuation.update({
         "?": {"commit": "？"}, "|": {"commit": "｜"},
         "{": {"commit": "「"}, "}": {"commit": "」"},
@@ -49,12 +49,12 @@ def build(destination):
         assert "?/" not in swipe["label"] and "??" not in swipe["label"]
         mapping = punctuation[char]
         assert isinstance(mapping, dict) and set(mapping) in ({"commit"}, {"pair"})
-    base = (root / "xmjd6.custom.yaml").read_text(encoding="utf-8")
+    base = (root / "xingbao.custom.yaml").read_text(encoding="utf-8")
     original_patch = load(base)["patch"]
     assert not any("engine/processors" in k or k.startswith("punctuator/") for k in original_patch)
     assert "mobile_punctuation" not in base
-    processors = load((root / "xmjd6.schema.yaml").read_text(encoding="utf-8"))["engine"]["processors"]
-    processors = [p for p in processors if p != "lua_processor@*xmjd6/phrase_usage"]
+    processors = load((root / "xingbao.schema.yaml").read_text(encoding="utf-8"))["engine"]["processors"]
+    processors = [p for p in processors if p != "lua_processor@*xingbao/phrase_usage"]
     assert not any("mobile_punctuation" in p or "phrase_usage" in p for p in processors)
     # Replace the previous phone override; retain all existing processors except the PC recorder.
     additions = {
@@ -62,8 +62,8 @@ def build(destination):
     }
     # Patch the preset itself. Adding maps over the phone's imported lists fails
     # in librime's legacy-preset MergeTree (incompatible node type: commit).
-    symbols["punctuator"]["full_shape"] = {**punctuation, " ": {"commit": "　"}}
-    symbols_text = yaml.safe_dump(symbols, allow_unicode=True, sort_keys=False)
+    preset["punctuator"]["full_shape"] = {**punctuation, " ": {"commit": "　"}}
+    preset_text = yaml.safe_dump(preset, allow_unicode=True, sort_keys=False)
     extra = yaml.safe_dump(additions, allow_unicode=True, sort_keys=False, indent=2)
     mobile_patch = base.rstrip() + "\n\n  # 手机原生标点；不加载额外标点处理器及电脑记录器。\n"
     mobile_patch += "".join("  " + line + "\n" for line in extra.splitlines())
@@ -73,9 +73,8 @@ def build(destination):
     assert parsed == original_patch
     contents = {
         "hamster.yaml": layout_text,
-        "Rime/xmjd6.custom.yaml": mobile_patch,
-        "Rime/symbols.yaml": symbols_text,
-        "Rime/xmjd6_punctuation.yaml": symbols_text,
+        "Rime/xingbao.custom.yaml": mobile_patch,
+        "Rime/xingbao_punctuation.yaml": preset_text,
         "INSTALL.md": (root / "手机固定标点说明.md").read_text(encoding="utf-8"),
     }
     destination.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 param(
-    [string]$Source = "xmjd6.cizu.dict.yaml",
-    [string]$Output = "xmjd6.cizu.超过四字的四码简码.yaml"
+    [string]$Source = "xingbao.cizu.dict.yaml",
+    [string]$Output = "xingbao.cizu.超过四字的四码简码.yaml"
 )
 
 $items = [System.Collections.Generic.List[object]]::new()

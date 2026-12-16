@@ -1,0 +1,250 @@
+"""Rebuild xingbao.cizu so shape suffixes appear only on real code conflicts."""
+
+from collections import defaultdict
+from pathlib import Path
+import argparse
+import re
+
+import openpyxl
+
+from import_hgcha_idioms import PINYIN_FIXES, plain_pinyin
+from suggest_common_phrases import ACTIVE_TABLES, ROOT, double_codes, entries, shape_index
+
+
+CIZU = ROOT / "xingbao.cizu.dict.yaml"
+SOURCE = ROOT / "词库来源"
+HAN_PHRASE = re.compile(r"[\u3400-\u9fff]{2,}")
+READING_FIXES = {
+    "改了": ("gai", "le"),
+    "吃瓜": ("chi", "gua"),
+    "笨死": ("ben", "si"),
+    "蠢货": ("chun", "huo"),
+    "蠢蛋": ("chun", "dan"),
+    "更新包": ("geng", "xin", "bao"),
+    "形码": ("xing", "ma"),
+}
+
+
+def current_words():
+    codes, order = defaultdict(list), []
+    for fields in entries(CIZU):
+        text, code = fields[:2]
+        if text not in codes:
+            order.append(text)
+        if code not in codes[text]:
+            codes[text].append(code)
+    return codes, order
+
+
+def reading_index():
+    """Return readings and pinyin_simp weights; spreadsheet readings win later."""
+    readings, weights = defaultdict(list), defaultdict(int)
+    for fields in entries(ROOT / "pinyin_simp.dict.yaml"):
+        if len(fields) < 2:
+            continue
+        text, syllables = fields[0], tuple(fields[1].split())
+        if len(syllables) != len(text):
+            continue
+        weight = int(fields[2]) if len(fields) > 2 and fields[2].isdigit() else 0
+        if syllables not in readings[text]:
+            readings[text].append(syllables)
+        weights[(text, syllables)] = max(weights[(text, syllables)], weight)
+
+    spreadsheet = defaultdict(list)
+    for path in sorted(SOURCE.glob("*.xlsx")):
+        sheet = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+        for values in sheet.iter_rows(min_row=2, values_only=True):
+            text = str(values[0] or "").strip()
+            if not HAN_PHRASE.fullmatch(text):
+                continue
+            source = PINYIN_FIXES.get(text, values[2] if len(values) > 2 else "")
+            syllables = tuple(plain_pinyin(source))
+            if len(syllables) == len(text) and syllables not in spreadsheet[text]:
+                spreadsheet[text].append(syllables)
+                if syllables not in readings[text]:
+                    readings[text].append(syllables)
+    for text, syllables in READING_FIXES.items():
+        if syllables not in readings[text]:
+            readings[text].insert(0, syllables)
+    return readings, spreadsheet, weights
+
+
+def code_parts(text, syllables, shapes):
+    sounds = [double_codes(syllable) for syllable in syllables]
+    if len(text) == 2:
+        bases = [a + b for a in sounds[0] for b in sounds[1]]
+    elif len(text) == 3:
+        bases = [a + b + c for a in dict.fromkeys(x[0] for x in sounds[0])
+                 for b in dict.fromkeys(x[0] for x in sounds[1])
+                 for c in dict.fromkeys(x[0] for x in sounds[2])]
+    else:
+        selected = sounds[:3] + sounds[-1:]
+        bases = [""]
+        for item in selected:
+            bases = [prefix + initial for prefix in bases
+                     for initial in dict.fromkeys(code[0] for code in item)]
+
+    suffixes = []
+    for sound0 in sounds[0]:
+        for sound1 in sounds[1]:
+            shape0 = shapes.get((text[0], sound0), shapes.get((text[0], None)))
+            shape1 = shapes.get((text[1], sound1), shapes.get((text[1], None)))
+            if shape0 and shape1 and shape0 + shape1 not in suffixes:
+                suffixes.append(shape0 + shape1)
+    return list(dict.fromkeys(bases)), suffixes
+
+
+def choose_readings(words, old_codes, readings, spreadsheet, weights, shapes):
+    chosen, missing = {}, []
+    for text in words:
+        options = spreadsheet.get(text) or readings.get(text, [])
+        if not options:
+            missing.append(text)
+            continue
+        scored = []
+        for syllables in options:
+            try:
+                bases, suffixes = code_parts(text, syllables, shapes)
+            except (KeyError, IndexError):
+                continue
+            generated = set(bases)
+            generated.update(base + suffix for base in bases for suffix in suffixes)
+            matches = sum(code in generated for code in old_codes[text])
+            scored.append((matches, weights[(text, syllables)], syllables, bases, suffixes))
+        if not scored:
+            missing.append(text)
+            continue
+        chosen[text] = max(scored, key=lambda item: (item[0], item[1]))
+    return chosen, missing
+
+
+def external_phrase_codes():
+    result = defaultdict(set)
+    for name in ACTIVE_TABLES:
+        if name == CIZU.name:
+            continue
+        for fields in entries(ROOT / name):
+            if len(fields) >= 2 and HAN_PHRASE.fullmatch(fields[0]):
+                result[fields[1]].add(fields[0])
+    return result
+
+
+def rebuild():
+    old_codes, words = current_words()
+    word_position = {text: index for index, text in enumerate(words)}
+    readings, spreadsheet, weights = reading_index()
+    shapes = shape_index()
+    chosen, missing = choose_readings(words, old_codes, readings, spreadsheet, weights, shapes)
+    if missing:
+        raise ValueError(f"missing readings for {len(missing)} words: {'、'.join(missing[:20])}")
+
+    claims = defaultdict(list)
+    for index, text in enumerate(words):
+        score, weight, syllables, bases, suffixes = chosen[text]
+        for base in bases:
+            if text not in claims[base]:
+                claims[base].append(text)
+
+    external = external_phrase_codes()
+    winners = {}
+    for base, texts in claims.items():
+        foreign = set(external[base]) - set(texts)
+        if not foreign and len(texts) > 1:
+            winners[base] = max(texts, key=lambda text: (
+                chosen[text][1], -word_position[text]))
+        elif not foreign:
+            winners[base] = texts[0]
+
+    final_codes, kept_specials, shape_rows = {}, 0, 0
+    generated_shape_codes = set()
+    unresolved = []
+    for text in words:
+        _, _, syllables, bases, suffixes = chosen[text]
+        all_generated = set()
+        for option in readings.get(text, []):
+            try:
+                option_bases, option_suffixes = code_parts(text, option, shapes)
+            except (KeyError, IndexError):
+                continue
+            all_generated.update(option_bases)
+            all_generated.update(base + suffix for base in option_bases for suffix in option_suffixes)
+        specials = [code for code in old_codes[text] if code not in all_generated]
+        kept_specials += len(specials)
+        resolved = list(specials)
+        for base in bases:
+            others = (set(claims[base]) | set(external[base])) - {text}
+            if not others or winners.get(base) == text:
+                resolved.append(base)
+            elif suffixes:
+                shaped = [base + suffix for suffix in suffixes]
+                resolved.extend(shaped)
+                shape_rows += len(shaped)
+                generated_shape_codes.update((text, code) for code in shaped)
+            else:
+                unresolved.append((text, base, sorted(others)))
+        final_codes[text] = list(dict.fromkeys(resolved))
+
+    if unresolved:
+        detail = "; ".join(f"{text}:{base}" for text, base, _ in unresolved[:20])
+        raise ValueError(f"{len(unresolved)} conflicting variants lack shape codes: {detail}")
+
+    final_collisions = defaultdict(set)
+    for text, codes in final_codes.items():
+        for code in codes:
+            final_collisions[code].add(text)
+    generated_shaped_values = {code for _, code in generated_shape_codes}
+    shaped_collisions = {code: texts for code, texts in final_collisions.items()
+                         if len(texts) > 1 and code in generated_shaped_values}
+
+    original = CIZU.read_text(encoding="utf-8-sig").splitlines()
+    output, emitted = [], set()
+    for line in original:
+        if not line or line.startswith("#") or "\t" not in line:
+            output.append(line)
+            continue
+        text = line.split("\t", 1)[0]
+        if text in emitted:
+            continue
+        emitted.add(text)
+        output.extend(f"{text}\t{code}" for code in final_codes[text])
+
+    stats = {
+        "words": len(words),
+        "old_rows": sum(map(len, old_codes.values())),
+        "new_rows": sum(map(len, final_codes.values())),
+        "special_rows": kept_specials,
+        "conflicting_base_codes": sum(1 for code, texts in claims.items()
+                                      if len(set(texts) | external[code]) > 1),
+        "shape_rows": shape_rows,
+        "remaining_shaped_collisions": len(shaped_collisions),
+    }
+    return "\n".join(output) + "\n", stats, shaped_collisions
+
+
+def main(write):
+    rendered, stats, shaped_collisions = rebuild()
+    sample_codes = defaultdict(set)
+    for line in rendered.splitlines():
+        if line and not line.startswith("#") and "\t" in line:
+            text, code = line.split("\t", 1)
+            sample_codes[text].add(code)
+    assert sample_codes["重新"] == {"wov", "wyxb"}
+    assert sample_codes["状况"] == {"fmkm", "fmkx", "fxkm", "fxkx"}
+    assert sample_codes["超过"] == {"wzgl", "jzgl"}
+    assert {fields[1] for fields in entries(ROOT / "xingbao.user.dict.yaml")
+            if fields[0] == "八八折"} == {"bbfu", "bbqu"}
+    if write:
+        CIZU.write_text(rendered, encoding="utf-8")
+        print("WROTE", CIZU)
+    print("STATS", stats)
+    for code, texts in list(shaped_collisions.items())[:20]:
+        print("SHAPED_COLLISION", code, "、".join(sorted(texts)), sep="\t")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    assert code_parts("重新", ("chong", "xin"), shape_index())[0] == ["wyxb"]
+    assert set(code_parts("八八折", ("ba", "ba", "zhe"), shape_index())[0]) == {"bbf", "bbq"}
+    main(args.write)

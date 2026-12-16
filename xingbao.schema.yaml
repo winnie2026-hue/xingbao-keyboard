@@ -1,0 +1,412 @@
+# Rime schema settings
+# encoding: utf-8
+# 方案维护者：Proud丶Cat、热热佬、仰望星空、一生浮生
+# 方案溯源：星空键道6.2 →  🐈星宝键道6.3
+# 教程链接：https://hu0w1jn4xq.feishu.cn/docx/ZgQ8deGPlozhWCxOyeucBvHJnPe?from=from_copylink
+# 星宝仓库：https://github.com/winnie2026-hue/xingbao-personal
+# 编码与词库基础上游：https://github.com/hugh7007/xmjd6-rere
+# 本方案特色：
+#  增加百万词语，优化打字体验。
+#  个人版“星宝键道”；O 前缀查字功能已停用，U/V 反查保留。
+#  V键开启二分反查功能<拼音拆分文字可打全字集>。遇到不会读的字也可以随时随地打出全字集。
+#  U键开启全拼反查功能拼音查全码，新增笔画提示>
+#  普通模式连续双拼；a 单键重复历史，a 长句/i 英文前缀及单引号手动命令停用。
+
+schema:
+  schema_id: xingbao
+  name: 星宝键道
+  version: "2026.12.16.1"
+  dependencies:
+  - xingbao.cx
+  - xingbao_luna  # Build the fallback prism on fresh devices.
+  - pinyin_simp
+  - liangfen
+
+
+# Layout config
+layout:
+  topup:
+    topup_this: "bcdefghjklmnpqrstwxyz"
+    topup_with: "avuio;"
+  algebra:
+    - derive/^[bcdefghjklmnpqrstwxyz;]([bcdefghjklmnpqrstwxyz;][avuio].*)$/`$1/
+    - derive/^([bcdefghjklmnpqrstwxyz;])[bcdefghjklmnpqrstwxyz;]([avuio].*)$/$1`$2/
+    - derive/^([bcdefghjklmnpqrstwxyz;`]{2})[avuio](.*)$/$1`$2/
+    - derive/^([bcdefghjklmnpqrstwxyz;`]{2}[avuio`]).(.*)$/$1`$2/
+    - derive/^([bcdefghjklmnpqrstwxyz;`]{2}[avuio`]{2}).(.*)$/$1`$2/
+    - derive/^([bcdefghjklmnpqrstwxyz;`]{2}[avuio`]{3}).(.*)$/$1`$2/
+    - derive/^([bcdefghjklmnpqrstwxyz;`]{2}[avuio`]{4}).(.*)$/$1`$2/
+    - derive/^([bcdefghjklmnpqrstwxyz;`]{2}[avuio`]{5}).$/$1`/
+    - derive/^[bcdefghjklmnpqrstwxyz;]{2}([avuio`]*)$/``$1/
+
+  patterns:
+    special: "^(?:[avuio])[a-z]{0,}"
+
+switches:
+  # states 是开关在方案选单（Ctrl+` / F4）里的显示名。
+  # 保持完整中文名，便于辨认；折叠行的长短由 switcher/fold_options 控制（见 default.custom.yaml）。
+  #
+  # ⚠️ 本列表的顺序 = 平铺模式下菜单里开关的显示顺序（fold_options: false 时逐条渲染）。
+  # ❗ 动过这里的顺序，就必须同步更新 xingbao.custom.yaml 里的 switches/@N/reset —— 
+  #    那里的 N 是 0 起始下标，顺序一变全部错位！
+  - name: ascii_mode
+    states: [ 中文, 西文 ]
+    reset: 0
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: jffh
+    states: [ 简体, 繁體 ]
+    reset: 0
+  - name: mars
+    states: [ 地球文, 火星文 ]
+    reset: 0
+  - name: tofu
+    # 故意不给 states：[显示用开关] 「不替换空字/替换显示」太长且不常用，
+    # 不写 states 后该项就不会出现在 Ctrl+` 折叠行里（librime 跳过无 states 的开关）。
+    # 功能不受影响：tofu 选项仍由 option_name: tofu 的 simplifier 正常读取，
+    # 仍可用「手机 & 键」以外的既有方式切换，只是不在折叠行显示状态文字。
+  - name: emoji_cn   #Emoji开关
+    states: [ 关闭emj, 开启emj ]
+    reset: 1
+  - name: wxw_hint # 逐码是否显示630
+    states: [ "关₆₃₀", "开₆₃₀" ]
+    reset: 1
+  - name: completion
+    states: [ 逐码关, 逐码开 ]
+    reset: 1
+  - name: embeded_cands
+    states: [ 内嵌正常, 输入框显示候选 ]
+    reset: 0
+  - name: eng_space
+    states: [ 英文不加空格, 英文自动加空格 ]
+    reset: 1
+
+
+  # - name: full_shape
+  #   states: [ 半角, 全角 ]
+  #提示词开关在下方，请根据注释查找
+
+engine:
+  processors:
+    - lua_processor@*xingbao/manual_phrase # 编码后按 = 自填词组；回车保存并上屏
+    - lua_processor@*xingbao/mobile_shift # 手机：仅英文切换持续大写/小写；Windows 不接管
+    - lua_processor@*xingbao/app_launcher # Windows：=oc 等启动指定应用；手机与英文模式不接管
+    - lua_processor@*xingbao/phrase_usage # 记录多字中文候选的实际上屏时间、文字和编码
+    - lua_processor@*xingbao/help_panel   # =? 帮助面板：空格执行高亮功能、数字 1~9 直选当页功能（仅 input 恰为 =? 时接管）
+    - lua_processor@*xingbao/direct_ascii        # 仅保留空码数字直接上屏；标点统一交给 punctuator
+    - ascii_composer
+    - recognizer
+    - key_binder    
+    - lua_processor@*xingbao/xingbao_topup_processor   #这个注释后不会顶功，使用流式请注释这两行
+    - lua_processor@*xingbao/auto_fallback   #空码自动上屏前面首选
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - affix_segmentor@pinyin_simp
+    - affix_segmentor@quanpinerfen
+
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - lua_translator@*xingbao/manual_phrase # 快捷加词预览
+    - lua_translator@*xingbao/repeated_char    # hhh/sss 起按输入长度生成等量“哈”/“啊”
+    - lua_translator@*xingbao/dynamic_phrase   # 读取正式动态词；旧单引号命令已禁用
+    - lua_translator@*xingbao/repeat_history   # 单独 a = again：显示最近上屏内容
+    - lua_translator@*xingbao/xingbao_tools      # = 工具集：=uuid / =pw密码 / =mem内存 / =时间戳
+    - lua_translator@*xingbao/app_launcher # Windows 的 =o 应用列表
+    - lua_translator@*xingbao/number_tools     # 金额、进制、单位转换
+    - lua_translator@*xingbao/xingbao_jisuanqi
+    - lua_translator@*xingbao/xingbao_shijian
+    - lua_translator@*xingbao/text_utils@shuzi   # =数字 转大小写汉字
+    - punct_translator
+    - table_translator                      # 静态词库兜底，保证单字保持原始顺序
+    - script_translator@phonetic_fallback  # 五字（10字母）起参与的纯双拼长句；由本地语言模型组句
+    - reverse_lookup_translator
+
+    - table_translator@xingbao_user
+    - script_translator@quanpinerfen
+    - script_translator@pinyin_simp
+  filters:
+    - simplifier
+    - reverse_lookup_filter@pinyin_simp_lookup
+    - reverse_lookup_filter@quanpinerfen_lookup
+    - lua_filter@*xingbao/cx_pinyin_hint # 反查/单字候选追加拼音提示，拼音只从源注释读取，不进入 prism
+    - lua_filter@*xingbao/lazy_simplifier@emoji_cn #按需加载的 emoji,降低常驻内存
+    - lua_filter@*xingbao/no_single_char_user_dict # 单字不使用学习库；屏蔽已知错误词
+    - lua_filter@*xingbao/for_hint
+    - simplifier@jffh
+    - lua_filter@*xingbao/lazy_simplifier@mars #按需加载的火星文
+    - lua_filter@*xingbao/lazy_simplifier@tofu # 雪松佬替换手机上显示不出来的字
+    
+    - lua_filter@*xingbao/xingbao_embeded_cands@embeded_cands #嵌入候选
+    - lua_filter@*xingbao/text_cleanup@split # 含空格候选按 ` 拆分正文与注释
+    - lua_filter@*xingbao/add_en_space # 英文上屏自动加空格
+    - lua_filter@*xingbao/jieqi_countdown # 节气候选追加倒计时
+    - uniquifier
+    - lua_filter@*xingbao/unique_candidates # 同文本同输入范围只保留首项，不重建候选
+    - lua_filter@*xingbao/manual_phrase # 仅加词期间暂存选字，回车前不向应用输出
+
+#导入符号
+punctuator:
+  import_preset: xingbao_punctuation
+speller:
+  auto_select: false
+  alphabet: "zyxwvutsrqponmlkjihgfedcba'"
+  initials: "abcdefghijklmnopqrstuvwxyz"
+  delimiter: " '"
+  algebra: 
+    - derive/[0-9]$//  #无数字
+
+translator:
+  dictionary: xingbao.extended
+  enable_charset_filter: false
+  enable_completion: true   #提示码开关，不需要候选词提示请改false
+  enable_encoder: true
+  enable_sentence: false    #要想使用流式请改为true
+  enable_user_dict: false
+  encode_commit_history: true
+  max_phrase_length: 100
+  initial_quality: 0
+   # preedit_format: # 键道6用的话把这个注释
+  #   - 'xform/^([a-z]*)$/\U$1\E/'
+  #   - "xlit|ABCDEFGHIJKLMNOPQRSTUVWXYZ|日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜符|"
+  comment_format:
+ # - "xlit|abcdefghijklmnopqrstuvwxyz~|日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜符～|"   # 逐码显示仓颉的
+#    - xform|~||
+    - xform/[0-9]//  #无数字
+    # - xform|.*||        #无字母提示 - xform|.*|| 隐藏~符号 - xform|~||   把前面的内容。替换为后面的内容。支持正则检索
+
+# 普通模式的低优先级纯双拼后备，不改变星宝精确候选的优先级。
+phonetic_fallback:
+  dictionary: pinyin_simp
+  prism: xingbao_luna
+  enable_sentence: true
+  enable_completion: false
+  enable_user_dict: true
+  user_dict: xingbao_fallback
+  encode_commit_history: true
+  disable_user_dict_for_patterns:
+    - "^[a-z]{1,2}$"
+  initial_quality: -1
+
+direct_ascii:
+  digits: true
+
+phrase_usage:
+  file: phrase_usage.tsv
+
+emoji_cn:
+  opencc_config: emoji.json
+  option_name: emoji_cn
+  comment_format:
+  #  - xform/.*//   #不会有透明的文字显示
+    - xform/.*/ /  #原始的后面会有长度显示
+  # tips: all  #不显示表情备注
+  # 以下为 lazy_simplifier 字段
+  dict_file: emoji.txt
+  mode: word
+  force_comment: " "
+  idle_timeout: 30
+
+jffh:
+  opencc_config: s2tw.json
+  option_name: jffh
+
+mars:
+  opencc_config: mars.json
+  option_name: mars
+  # 以下为 lazy_simplifier 字段
+  dict_file: mars.txt
+  mode: char
+  idle_timeout: 30
+
+tofu:
+  option_name: tofu
+  opencc_config: tofu.json
+  # 以下为 lazy_simplifier 字段
+  dict_file: tofu.txt
+  mode: char
+  idle_timeout: 30
+
+# 普通模式的连续双拼长句使用本地语法模型。
+grammar:
+  language: zh-hans-t-essay-bgw
+
+pinyin_simp_lookup:
+  tags: [pinyin_simp]
+  dictionary: xingbao.cx #反查其码
+  overwrite_comment: true
+
+pinyin_simp:
+  tag: pinyin_simp
+  dictionary: pinyin_simp
+  enable_sentence: true
+  enable_completion: true
+  enable_user_dict: false
+  preedit_format:
+    - xform/^u(.+)/$1/
+    - xform/([nl])v/$1ü/
+    - xform/([nl])ue/$1üe/
+    - xform/([jqxy])v/$1u/
+  prefix: "u"
+  tips: "〔全拼〕"
+
+#↓二分反查方案
+quanpinerfen_lookup:
+  tags: [quanpinerfen]
+  dictionary: xingbao.cx #反查其码
+  overwrite_comment: true
+
+quanpinerfen:
+  tag: quanpinerfen
+  dictionary: liangfen
+  enable_sentence: true
+  enable_completion: true
+  enable_user_dict: false
+  prefix: "v"
+  tips: "〔二分〕"
+
+reverse_lookup:
+  dictionary: xingbao.cx
+  enable_completion: true # 逐鍵顯示
+  initial_quality: 0.5
+  max_phrase_length: 10
+  comment_format:
+    - xform/^/〔/
+    - xform/$/〕/
+    - xform/ /, /
+
+cx_pinyin_hint:
+  enabled: true
+  reverse_only: true
+  only_single_char: true
+  dict_file: xingbao.cx.dict.yaml
+
+
+dynamic_phrase:
+  store_file: dynamic_phrases.txt
+
+repeat_history:
+  input: "a"
+  size: 6
+
+xingbao_user:
+  dictionary: ""
+  user_dict: xingbao_user
+  db_class: stabledb
+  enable_sentence: false
+  enable_completion: true
+  comment_format:
+    - xform/[0-9]//  #无数字
+#    - xform|~||
+  initial_quality: -1  #原始的 -1<关>/999999<开>修改这个会影响自造词是否会变成第一位
+
+# 嵌入候選的顯示配置
+# 默認顯示效果爲:
+# 宇[浩¹]iwl ~淍² ~泃³
+embeded_cands:
+  option_name: embeded_cands                               # 嵌入候選開關
+  index_indicators: [ ¹, ², ³, ⁴, ⁵, ⁶, ⁷, ⁸, ⁹, ⁰ ]       # 嵌入候選的序號顯示格式
+  first_format: "${Stash}[${候選}${Seq}]${Code}${Comment}" # 首選的渲染格式
+  next_format: "${Stash}${候選}${Seq}${Comment}"           # 非首選的渲染格式
+  separator: " "                                           # 候選之間的分隔符
+  stash_placeholder: "~" 
+  max_candidates: 50                                        # 0 表示不限
+
+for_hint:
+  max_hint_candidates: 50        # 0 表示不限
+  max_completion_candidates: 30  # completion 候选数量上限
+
+# punctuator:
+#   import_preset: default
+#   half_shape:
+#     '''' : [ '‘', '’' , '\', '﹨' ]
+
+key_binder:
+#  import_preset: default
+  bindings:
+    # 中文键帽为【】，键盘发送的原始按键是 []；仅候选存在时翻页。
+    - { when: has_menu, accept: bracketleft, send: Page_Up }
+    - { when: has_menu, accept: bracketright, send: Page_Down }
+    - {accept: KP_0, send: 0, when: composing}
+    - {accept: KP_1, send: 1, when: composing}
+    - {accept: KP_2, send: 2, when: composing}
+    - {accept: KP_3, send: 3, when: composing}
+    - {accept: KP_4, send: 4, when: composing}
+    - {accept: KP_5, send: 5, when: composing}
+    - {accept: KP_6, send: 6, when: composing}
+    - {accept: KP_7, send: 7, when: composing}
+    - {accept: KP_8, send: 8, when: composing}
+    - {accept: KP_9, send: 9, when: composing}
+    - {accept: KP_Subtract, send: -, when: composing}
+    - {accept: KP_Divide, send: /, when: composing}
+    - {accept: KP_Multiply, send: "*", when: has_menu}
+    - {accept: KP_Add, send: +, when: has_menu}
+    - {accept: KP_Decimal, send: ".", when: has_menu}
+    # - {accept: Left, send: "2", when: has_menu}  #← 次选, 手机上用的
+    # - {accept: Right, send: "3", when: has_menu} #→ 三选
+
+
+
+recognizer:
+  #import_preset: default
+  patterns:
+    email: "^[A-Za-z][-_.0-9A-Za-z]*@.*$"
+    uppercase: "[A-Z][-_+.'0-9A-Za-z]*$"
+    url: "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$|^[a-z]+[.].+$"
+    expression: "^=.*$"  # 用户明确保留的 = 计算器/金额/日历入口；等号+回车输入原码
+
+    # reverse_lookup: "[a-z]+`.*" # 这样的话必须前面有字母才可以反查
+
+    pinyin_simp: "^u[a-z']*'?$"
+    quanpinerfen: "^v[a-z']*'?$"
+    dje: "^dje$"    # 纪念日倒计时：输入 dje 直接触发
+    # zhuanxiao: "^\\+.*$" # 不加这句后面不能跟数字
+#        xmjdWXYZ: "^'['/a-z][a-z0-9,./:?!']*'?$"
+
+topup:
+  __include: "layout/topup"
+  min_length: 4
+  max_length: 10
+  auto_clear: true
+  min_length_danzi: 2
+  topup_command: true
+  # ── 追顶总开关：topup/enabled ────────────────────────────────────
+  # ★ 这里【故意不写 enabled 的默认值】！
+  #   默认值只能由 xingbao.custom.yaml 提供。若在此处写死 enabled: true，
+  #   则 custom 里把该行注释掉后会回落到这里的默认值 → 「注释关不掉追顶」。
+  # 语义（由 lua/xingbao/xingbao_topup_processor.lua 与 lua/xingbao/auto_fallback.lua 读取）：
+  #   显式 true     → 开启追顶：经典顶功 + 空码回退 全部生效
+  #   显式 false    → 关闭
+  #   注释掉 / 缺省 → 关闭（config:get_bool 拿不到 true）
+  # 其它仍然会强制关闭追顶的设置：
+  #   translator/enable_sentence: true（流式输入）——两个处理器都停。
+  # 追顶【强度】（仅在总开关为开时有效）：direct_ascii/empty_code_topup
+  #   true  = 任意字母键追加后无候选也回退上屏（如 lks+m 顶出「劳科所」）
+  #   false = 只顶「顶功键连续」场景（如 dia+o 顶出「当中」）
+  # 
+# menu:     #如果想要修改候选直接反注释这四行内容
+#   page_size: 6 #候选项数
+style:
+   horizontal: false #竖排为false  横true
+menu:
+  page_size: 5 # 候選項數量
+  # # alternative_select_labels: ["壹","贰","叁","肆","伍","陆","柒","捌","玖"]
+  # # alternative_select_labels: ["弌","弍","弎","亖","卌","丗","柒","捌","玖"]
+  # # alternative_select_labels: ["Ⅰ","Ⅱ","Ⅲ","Ⅳ","Ⅴ","Ⅵ","Ⅶ","Ⅷ","Ⅸ"]
+  # # alternative_select_labels: ["ⅰ","ⅱ","ⅲ","ⅳ","ⅴ","ⅵ","ⅶ","ⅷ","ⅸ"]
+  # # alternative_select_labels: ["①","②","③","④","⑤","⑥","⑦","⑧","⑨"]
+  # # alternative_select_labels: ["⓵","⓶","⓷","⓸","⓹","⓺","⓻","⓼","⓽"]
+  # # alternative_select_labels: ["١","٢","٣","٤","٥","٦","٧","٨","٩"]
+  # # alternative_select_labels: ["१","२","३","४","५","६","७","८","९"]
+  # alternative_select_labels: [ "〡 ", "〢 ", "〣 ", "〤 ", "〥 ", "〦", "〧", "〨", "〩" ]
+  # # alternative_select_labels: ["¥", "€", "$", "£", "¢", "₽", "₩"]
+  # # alternative_select_labels: ["♩", "♪", "♫", "♬", "♭", "♯"]
+  # # alternative_select_labels: ["♂", "♀", "⚣", "⚢", "⚤", "⚥", "☿️"]
+  # # alternative_select_labels: ["⚣", "⚢", "⚤", "⚥", "☿️", "⚯"]

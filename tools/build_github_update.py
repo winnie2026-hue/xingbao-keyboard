@@ -1,0 +1,40 @@
+"""Refresh a GitHub update ZIP from the previous package's curated file list."""
+
+from pathlib import Path
+import argparse
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parent.parent
+EXTRA = (
+    "AI交接说明-星宝键道当前规则.md",
+    "词库维护规则.md",
+    "tools/build_github_update.py",
+    "tools/import_country_flag_emoji.py",
+    "tools/rebuild_on_demand_shapes.py",
+    "词库来源/emojiall.xlsx",
+)
+
+
+def build(template, destination):
+    with zipfile.ZipFile(template) as old:
+        names = set(old.namelist()) | set(EXTRA)
+    missing = [name for name in names if not (ROOT / name).is_file()]
+    if missing:
+        raise FileNotFoundError("package source files are missing: " + ", ".join(sorted(missing)))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name in sorted(names):
+            archive.write(ROOT / name, name)
+    with zipfile.ZipFile(destination) as archive:
+        assert archive.testzip() is None
+        assert set(archive.namelist()) == names
+    print(f"{destination}\n{destination.stat().st_size:,} bytes\n{len(names)} files")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("template", type=Path)
+    parser.add_argument("destination", type=Path)
+    args = parser.parse_args()
+    build(args.template, args.destination)

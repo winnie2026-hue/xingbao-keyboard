@@ -1,8 +1,8 @@
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
-$source = Join-Path $root 'xmjd6.cizu.dict.yaml'
-$target = Join-Path $root 'xmjd6.jianpin.dict.yaml'
+$source = Join-Path $root 'xingbao.cizu.dict.yaml'
+$target = Join-Path $root 'xingbao.jianpin.dict.yaml'
 $entries = [System.Collections.Generic.List[string]]::new()
 
 foreach ($line in [System.IO.File]::ReadLines($source)) {
@@ -19,7 +19,7 @@ $header = @(
     '# Rime dictionary'
     '# encoding: utf-8'
     '---'
-    'name: xmjd6.jianpin'
+    'name: xingbao.jianpin'
     'version: "2026.12.09"'
     'sort: original'
     'use_preset_vocabulary: false'

@@ -3,7 +3,7 @@ local M = {}
 function M.init(env)
     local dir = rime_api.get_user_data_dir():gsub("[/\\]+$", "") .. "/"
     assert(io.open(dir .. "ISOLATED_TEST_ONLY", "r")):close()
-    local manual = require("xmjd6.manual_phrase")
+    local manual = require("xingbao.manual_phrase")
     local empty = {static = {query = function() end}}
     assert(manual._test.validate("吃饭", "wkff", empty) == nil)
     assert(manual._test.validate("刘晓眼", "lxyo", empty))
@@ -11,7 +11,7 @@ function M.init(env)
     assert(manual._test.validate("一二三四五", "ykeysjskwj", empty) == nil)
     assert(manual._test.validate("吃饭", "rq", empty))
     assert(manual._test.validate("吃饭", "uni", empty))
-    local core = require("xmjd6.dynamic_phrase").core
+    local core = require("xingbao.dynamic_phrase").core
     local path = dir .. "atomic_probe.txt"
     assert(core.save_entries({{text="原词", code="oldcode"}}, path))
     local function read(path)
@@ -34,8 +34,8 @@ function M.init(env)
     assert(phone_ok and phone_saved, "Non-Windows phrase saving was disabled")
     assert(core.add_phrase("手机词", "ejjkck", path))
     assert(#core.load_entries_uncached(path) == 2, "Duplicate creation added a duplicate row")
-    local launcher = require("xmjd6.app_launcher")
-    local help = require("xmjd6.help_panel")
+    local launcher = require("xingbao.app_launcher")
+    local help = require("xingbao.help_panel")
     local original_execute, original_popen = os.execute, io.popen
     local original_config, original_yield = package.config, yield
     local calls, cleared, english = {}, false, false
@@ -53,9 +53,15 @@ function M.init(env)
         package.config = "\\\n;\n?\n!\n-\n"
         assert(launcher.processor(key, fake_env) == 1)
         assert(#calls == 1 and calls[1]:find("calc.exe", 1, true) and cleared)
-        for _, code in ipairs({"c", "l", "s", "n", "t", "f"}) do
+        for _, code in ipairs({"c", "s", "n", "t", "f"}) do
             assert(launcher.command_for(launcher.lookup("=o" .. code), "windows"))
         end
+        assert(launcher.lookup("=ol") == nil, "Calendar route still exists")
+        local before = #calls
+        assert(not launcher.launch("=ol", "windows", os.execute) and #calls == before)
+        key.keycode = string.byte("l")
+        assert(launcher.processor(key, fake_env) == 2 and #calls == before)
+        key.keycode = string.byte("c")
         english = true
         assert(launcher.processor(key, fake_env) == 2 and #calls == 1)
         english = false
@@ -63,20 +69,39 @@ function M.init(env)
         assert(launcher.processor(key, fake_env) == 2 and #calls == 1)
         local items = {}
         yield = function(cand) items[#items + 1] = cand end
+        package.config = "\\\n;\n?\n!\n-\n"
+        launcher.translator("=o", {start=0, _end=2}, fake_env)
+        assert(#items == 5, "Unexpected launcher menu size")
+        for _, cand in ipairs(items) do assert(cand.text ~= "=ol", "Calendar still advertised") end
+        items = {}
+        package.config = "/\n;\n?\n!\n-\n"
         launcher.translator("=o", {start = 0, _end = 2}, fake_env)
         assert(#items == 0, "Phone advertised desktop-only commands")
         for _, item in ipairs(help.items) do
-            for _, trigger in ipairs({"=tj", "=qb", "=yf", "=yy", "=yn", "=jq", "=wx", "=wk", "=join", "=wrap", "Ctrl+G"}) do
+            for _, trigger in ipairs({"=tj", "=qb", "=yf", "=yy", "=yn", "=jq", "=wx", "=wk", "=join", "=wrap", "Ctrl+G", "=ol"}) do
                 assert(not item[1]:find(trigger, 1, true), "Deleted entry in help: " .. trigger)
             end
         end
-        assert(#help.items == 22, "Unexpected current help menu size")
+        assert(#help.items == 21, "Unexpected current help menu size")
+        assert(help.items[1][1] == "=?")
+        local tools = require("xingbao.xingbao_tools")
+        for _, alias in ipairs({"ojd", "=ojd", "=/", "=jsq", "=ftabc"}) do
+            local count = #items
+            tools(alias, {start=0, _end=#alias}, fake_env)
+            assert(#items == count, "Removed alias still produces tool candidates")
+            local plain = {engine={context={input=alias}}}
+            assert(help.func({keycode=0x5d, release=function() return false end}, plain) == 2,
+                "Help panel captured a removed alias")
+        end
+        local count = #items
+        require("xingbao.text_utils").func("=ftabc", {start=0, _end=6}, {name_space="zimu"})
+        assert(#items == count, "Fancy conversion still active")
     end)
     os.execute, io.popen = original_execute, original_popen
     package.config, yield = original_config, original_yield
     assert(ok, err)
     local file = assert(io.open(dir .. "retained-tools-pass.txt", "w"))
-    file:write("PASS: launcher whitelist and Windows/English/mobile guards; no real applications opened; statistics removed from help\n")
+    file:write("PASS: launcher whitelist and Windows/English/mobile guards; no real applications opened; statistics/fancy removed from help; invalid aliases do not open menus\n")
     file:close()
 end
 function M.func() return 2 end

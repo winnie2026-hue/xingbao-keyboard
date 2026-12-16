@@ -62,7 +62,7 @@ keyStyle:
     pressedButtonBackgroundColor: "0x60C107"
     buttonForegroundColor: "0xFFFFFF"
 keyboards:
-  - name: xingmao
+  - name: xingbao
     isPrimary: true
     rows:
       - keys:
@@ -1288,7 +1288,7 @@ keyboards:
                 direction: down
       - keys:
           - action:
-              keyboardType: xingmao
+              keyboardType: xingbao
             width:
               portrait:
                 percentage: 0.12

@@ -5,10 +5,10 @@ function M.init()
     local dir = rime_api.get_user_data_dir():gsub("[/\\]+$", "") .. "/"
     assert(io.open(dir .. "ISOLATED_TEST_ONLY", "r")):close()
     local original_config = package.config
-    local original_dynamic = package.loaded["xmjd6.dynamic_phrase"]
+    local original_dynamic = package.loaded["xingbao.dynamic_phrase"]
     local function reload(config)
         package.config = config
-        return assert(loadfile(dir .. "lua/xmjd6/phrase_usage.lua"))()
+        return assert(loadfile(dir .. "lua/xingbao/phrase_usage.lua"))()
     end
     local ok, err = pcall(function()
         -- Simulate iOS/Unix, missing and malformed host information. Any access
@@ -25,7 +25,7 @@ function M.init()
         local recorder = reload(original_config)
         assert(recorder._test, "Windows recorder was disabled")
         local additions = 0
-        package.loaded["xmjd6.dynamic_phrase"] = {
+        package.loaded["xingbao.dynamic_phrase"] = {
             load_entries_uncached = function() return {} end,
             save_entries = function(entries, path)
                 additions = additions + 1
@@ -84,7 +84,7 @@ function M.init()
         assert(disconnected, "Commit notifier was not disconnected")
     end)
     package.config = original_config
-    package.loaded["xmjd6.dynamic_phrase"] = original_dynamic
+    package.loaded["xingbao.dynamic_phrase"] = original_dynamic
     assert(ok, err)
     local success = assert(io.open(dir .. "universal-recorder-pass.txt", "w"))
     success:write("PASS: Windows recording only; six commits never create words or change legacy counters; non-Windows no-op; singles ignored")

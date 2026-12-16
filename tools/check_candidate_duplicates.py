@@ -12,7 +12,7 @@ import yaml
 
 from check_sentence_learning import PROBE
 
-FILTER = 'lua_filter@*xmjd6/unique_candidates'
+FILTER = 'lua_filter@*xingbao/unique_candidates'
 SELF_CHECK = r'''
   local a = {start=0, _end=2, text="same"}
   local b = {start=0, _end=2, text="other"}
@@ -22,7 +22,7 @@ SELF_CHECK = r'''
   local source = {a, b, {start=0, _end=2, text="same"}, short, tail, empty1, empty2}
   local output, original_yield = {}, yield
   yield = function(c) output[#output+1] = c end
-  local ok, err = pcall(require("xmjd6.unique_candidates"), {iter=function()
+  local ok, err = pcall(require("xingbao.unique_candidates"), {iter=function()
     local i=0
     return function() i=i+1; return source[i] end
   end})
@@ -41,50 +41,34 @@ DRIVER = r'''
     var t=new Traits {size=Marshal.SizeOf(typeof(Traits))-4, shared=root, user=root, app="rime.duplicatecheck", minLog=2, log=root};
     RimeSetup(ref t); RimeInitialize(ref t); RimeDeployerInitialize(ref t);
     try {
-      foreach(string schema in new[]{"english","xmjd6.cx","xmjd6_luna","pinyin_simp","liangfen","xmjd6"}) {
+      foreach(string schema in new[]{"english","xingbao.cx","xingbao_luna","pinyin_simp","liangfen","xingbao"}) {
         if(RimeDeploySchema(System.IO.Path.Combine(root,schema+".schema.yaml"))==0) throw new Exception("Isolated compile failed: "+schema);
       }
       var s=RimeCreateSession();
-      if(RimeSelectSchema(s,"xmjd6")==0) throw new Exception("Select failed");
+      if(RimeSelectSchema(s,"xingbao")==0) throw new Exception("Select failed");
       foreach(string opt in new[]{"ascii_mode","jffh","emoji_cn","mars","tofu"}) RimeSetOption(s,opt,0);
       foreach(int traditional in new[]{0,1}) {
         RimeSetOption(s,"jffh",traditional);
-        foreach(string code in new[]{"zmer","xzzu","ekke","jqhz","b","r","w","wl","nk","el","ek","bw","ebde","xeeu","wzml","hhh"}) {
+        foreach(string code in new[]{"zmer","xzzu","ekke","jqhz","b","r","w","wl","nk","el","ek","bw","ebde","xeeu","wzml","hhh","fnxk"}) {
           RimeClearComposition(s); TypeAscii(s,code);
           System.IO.File.WriteAllLines(System.IO.Path.Combine(root,mode+"-"+traditional+"-"+code+".tsv"),Rows(s,root),Encoding.UTF8);
         }
+        if(mode=="fixed" && traditional==0) {
+          foreach(string code in new[]{"bkjc","feek","qeek","xffm","xffx","wzgl","jzgl","thlf","jjf","jjq","jjbg","emljk"}) {
+            RimeClearComposition(s); TypeAscii(s,code);
+            System.IO.File.WriteAllLines(System.IO.Path.Combine(root,"common-"+code+".tsv"),Rows(s,root),Encoding.UTF8);
+          }
+          RimeSetOption(s,"emoji_cn",1);
+          RimeClearComposition(s); TypeAscii(s,"xhxb");
+          System.IO.File.WriteAllLines(System.IO.Path.Combine(root,"emoji-pink-heart.tsv"),Rows(s,root),Encoding.UTF8);
+          foreach(string code in new[]{"sc","sd","gb","js","cn","jp","zw"}) {
+            RimeClearComposition(s); TypeAscii(s,code);
+            System.IO.File.WriteAllLines(System.IO.Path.Combine(root,"emoji-flag-"+code+".tsv"),Rows(s,root),Encoding.UTF8);
+          }
+          RimeSetOption(s,"emoji_cn",0);
+        }
       }
       RimeSetOption(s,"jffh",0);
-      if(mode=="train") {
-        RimeClearComposition(s); TypeAscii(s,"jqhz");
-        string[] rows=Rows(s,root);
-        int target=-1;
-        for(int i=1;i<rows.Length;i++) {
-          string[] f=rows[i].Split('\t');
-          if(f.Length==4 && f[0]=="table" && f[1]=="0" && f[2]=="4" && f[3].Length>1) {target=i; break;}
-        }
-        if(target<0) throw new Exception("No alternate static phrase to train");
-        string wanted=rows[target].Split('\t')[3];
-        System.IO.File.WriteAllText(System.IO.Path.Combine(root,"trained-word.txt"),wanted,Encoding.UTF8);
-        for(int n=0;n<8;n++) {
-          RimeClearComposition(s); TypeAscii(s,"jqhz");
-          rows=Rows(s,root); target=-1;
-          for(int i=0;i<rows.Length;i++) if(rows[i].Split('\t')[3]==wanted) {target=i;break;}
-          if(target<0 || RimeSelectCandidate(s,(UIntPtr)target)==0) throw new Exception("Phrase selection failed");
-          if(TakeCommit(s)!=wanted) throw new Exception("Wrong phrase commit");
-        }
-      }
-      if(mode=="train" || mode=="restart") {
-        RimeClearComposition(s); TypeAscii(s,"jqhz");
-        string wanted=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"trained-word.txt"),Encoding.UTF8);
-        string[] rows=Rows(s,root);
-        string[] first=rows[0].Split('\t');
-        if(first[0]!="user_table" || first[3]!=wanted) throw new Exception("Phrase learning lost: "+String.Join(" / ",rows));
-        int count=0; foreach(string row in rows) if(row.Split('\t')[3]==wanted) count++;
-        if(count!=1) throw new Exception("Learned phrase duplicated");
-        System.IO.File.WriteAllLines(System.IO.Path.Combine(root,"learned-"+mode+".tsv"),rows,Encoding.UTF8);
-        Console.WriteLine("PASS: learned phrase is unique and first ("+mode+")");
-      }
     } finally { RimeFinalize(); }
   }
 }
@@ -109,11 +93,11 @@ def unique(items):
 
 
 def check(archive):
-    root = Path(tempfile.mkdtemp(prefix='xmjd6-duplicates-'))
+    root = Path(tempfile.mkdtemp(prefix='xingbao-duplicates-'))
     (root / 'ISOLATED_TEST_ONLY').touch()
     with zipfile.ZipFile(archive) as z:
         z.extractall(root)
-    schema_path = root / 'xmjd6.schema.yaml'
+    schema_path = root / 'xingbao.schema.yaml'
     schema = yaml.safe_load(schema_path.read_text(encoding='utf-8'))
     assert schema['engine']['filters'][-2] == FILTER
     schema['engine']['processors'].insert(0, 'lua_processor@*duplicate_probe')
@@ -127,7 +111,7 @@ def check(archive):
     script.write_text(prefix + DRIVER, encoding='utf-8-sig')
     dynamic = (root / 'dynamic_phrases.txt').read_bytes()
     print(f'Isolated fixture: {root}', flush=True)
-    for mode in ('baseline', 'fixed', 'train', 'restart'):
+    for mode in ('baseline', 'fixed'):
         if mode == 'baseline':
             schema['engine']['filters'].remove(FILTER)
         elif mode == 'fixed':
@@ -150,21 +134,43 @@ def check(archive):
         # Native uniquifier may lazily wrap an equivalent table as "uniquified".
         # Compare the visible text and consumed input span, not that wrapper type.
         assert [r[1:] for r in actual] == [r[1:] for r in expected], (suffix, expected[:8], actual[:8])
-        # Learning must not change single-character ordering after deduplication.
-        before = [r[3] for r in expected if len(r[3]) == 1]
-        for mode in ('train', 'restart'):
-            after = [r[3] for r in rows(root / (mode + '-' + suffix)) if len(r[3]) == 1]
-            assert after == before, (mode, suffix, before, after)
     for flag in (0, 1):
-        for code in ('zmer', 'xzzu'):
-            before = rows(root / f'baseline-{flag}-{code}.tsv')
-            after = rows(root / f'fixed-{flag}-{code}.tsv')
-            key = before[0][1:]
-            assert sum(r[1:] == key for r in before) == 2, (flag, code, before[:4])
-            assert sum(r[1:] == key for r in after) == 1, (flag, code, after[:4])
+        fnxk = rows(root / f'fixed-{flag}-fnxk.tsv')
+        assert all(r[3] != '分系' for r in fnxk), (flag, fnxk[:8])
+        full_span = [r for r in fnxk if r[1:3] == ['0', '4']]
+        assert full_span and full_span[0][3] == '分析', (flag, full_span[:8])
+    for code, text in {
+        'bkjc': '比较', 'feek': '这是', 'qeek': '这是',
+        'xffm': '安装', 'xffx': '安装',
+        'wzgl': '超过', 'jzgl': '超过',
+        'thlf': '天花乱坠', 'jjf': '佼佼者', 'jjq': '佼佼者',
+        'jjbg': '居家办公',
+    }.items():
+        result = rows(root / f'common-{code}.tsv')
+        exact = [r for r in result if r[1:3] == ['0', str(len(code))]]
+        assert exact and exact[0][3] == text, (code, exact[:8])
+    emoji = rows(root / 'common-emljk.tsv')
+    exact = [r for r in emoji if r[1:3] == ['0', '5']]
+    assert exact and exact[0][3].strip() == 'Emoji', exact[:8]
+    pink_heart = rows(root / 'emoji-pink-heart.tsv')
+    assert any(r[1:3] == ['0', '4'] and r[3] == '🩷' for r in pink_heart), pink_heart[:12]
+    for code, country, flag in (
+        ('sc', 'AC', '🇦🇨'), ('sd', 'AD', '🇦🇩'), ('gb', 'GB', '🇬🇧'),
+        ('js', 'US', '🇺🇸'), ('cn', 'CN', '🇨🇳'), ('jp', 'JP', '🇯🇵'),
+        ('zw', 'ZW', '🇿🇼'),
+    ):
+        result = rows(root / f'emoji-flag-{code}.tsv')
+        exact = [r for r in result if r[1:3] == ['0', str(len(code))]]
+        assert any(r[3].strip() == country for r in exact), (code, exact[:12])
+        assert any(r[3] == flag for r in exact), (code, exact[:12])
     assert (root / 'dynamic_phrases.txt').read_bytes() == dynamic
-    print('PASS: 32 candidate lists equal their original stable deduplication; simplified/traditional duplicates removed')
-    print('PASS: single-character order survives phrase learning and process restart; manual word file unchanged')
+    print('PASS: candidate lists equal their original stable deduplication; simplified/traditional duplicates removed')
+    print('PASS: fnxk blocks the erroneous phrase and keeps 分析 as the first full-span candidate')
+    print('PASS: common-word ordinary, fly-key and uang-pair codes compile to their intended phrases')
+    print('PASS: emljk produces Emoji through the ordinary static dictionary')
+    print('PASS: xhxb with Emoji enabled includes the pink heart U+1FA77')
+    print('PASS: AC/AD/GB/US/CN/JP/ZW ordinary candidates append their flag Emoji')
+    print('PASS: static candidate order is unchanged; manual word file is unchanged')
 
 
 if __name__ == '__main__':

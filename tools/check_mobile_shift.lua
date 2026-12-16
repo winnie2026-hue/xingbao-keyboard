@@ -6,13 +6,13 @@ function M.init(env)
     local config = package.config
     local ok, err = pcall(function()
         assert(config:sub(1, 1) == "\\", "Run this check on Windows")
-        local windows = assert(loadfile(dir .. "lua/xmjd6/mobile_shift.lua"))()
+        local windows = assert(loadfile(dir .. "lua/xingbao/mobile_shift.lua"))()
         local forbidden = setmetatable({}, {__index = function() error("Windows accessed phone state") end})
         windows.init(forbidden)
         assert(windows.func(nil, forbidden) == 2)
         windows.fini(forbidden)
         package.config = "/\n;\n?\n!\n-\n"
-        env.phone_shift = assert(loadfile(dir .. "lua/xmjd6/mobile_shift.lua"))()
+        env.phone_shift = assert(loadfile(dir .. "lua/xingbao/mobile_shift.lua"))()
         env.phone_shift.init(env)
     end)
     package.config = config

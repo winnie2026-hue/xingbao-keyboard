@@ -6,8 +6,8 @@ local function english()
 	local IDLE_TIMEOUT = 15  -- 秒,空闲超时后卸载 ReverseDb,降低常驻内存
 	local MAX_MATCH_CANDS = 500  -- 单次收集的匹配候选上限,防止短前缀时瞬时内存峰值
 
-	-- 接入统一清理(注册表在 xmjd6 目录;若 eng 目录被单独分发则静默跳过)
-	local has_cleaner, mem_cleaner = pcall(require, "xmjd6.mem_cleaner")
+	-- 接入统一清理(注册表在 xingbao 目录;若 eng 目录被单独分发则静默跳过)
+	local has_cleaner, mem_cleaner = pcall(require, "xingbao.mem_cleaner")
 	if has_cleaner then
 		mem_cleaner.register(function()
 			english_rvdb_cache = nil
