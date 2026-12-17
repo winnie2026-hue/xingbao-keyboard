@@ -1,0 +1,160 @@
+-- fx.lua — 汇率显示与换算（离线，读 fx_rates.tsv）
+--
+-- 数据由 tools/update_fx_rates.py 抓取后写到用户目录的 fx_rates.tsv；
+-- 输入法本身不联网，读文件时每次重新打开，改完文件立即生效，不需要重新部署。
+--
+-- 用法：
+--   =fx            列出主要货币对人民币的汇率（带更新日期）
+--   =fx100         100 元人民币换多少外币
+--   =fx100usd      100 美元换多少人民币及其他主要货币
+--   =fx100usd>cny  只换指定目标货币
+local M = {}
+
+local RATES_FILE = "fx_rates.tsv"
+-- 文件缺失时的提示不要反复刷屏：仅当输入恰好是 =fx 时给一条说明。
+local ORDER = {"USD", "EUR", "JPY", "GBP", "HKD", "AUD", "CAD", "SGD", "KRW", "THB", "TWD", "MYR"}
+local NAMES = {
+    CNY = "人民币", USD = "美元", EUR = "欧元", JPY = "日元", GBP = "英镑",
+    HKD = "港币", AUD = "澳元", CAD = "加元", SGD = "新元", KRW = "韩元",
+    THB = "泰铢", TWD = "新台币", MYR = "马币",
+}
+
+local function user_dir()
+    local ok, dir = pcall(function() return rime_api.get_user_data_dir() end)
+    if not ok or type(dir) ~= "string" or dir == "" then return "." end
+    return (dir:gsub("[/\\]+$", ""))
+end
+
+-- fx_rates.tsv：代码<TAB>中文名<TAB>1 单位合多少人民币<TAB>更新日期
+local function load(path)
+    local rates, names, date = {}, {}, nil
+    local file = io.open(path, "r")
+    if not file then return nil end
+    for line in file:lines() do
+        if line ~= "" and not line:match("^%s*#") then
+            local code, name, rate, day = line:match("^(%u%u%u)\t([^\t]*)\t([%d%.]+)\t?(%S*)$")
+            if code then
+                local value = tonumber(rate)
+                if value and value > 0 then
+                    rates[code] = value
+                    if name and name ~= "" then
+                        names[code] = name
+                    elseif NAMES[code] then
+                        names[code] = NAMES[code]
+                    end
+                    if day and day ~= "" and not date then date = day end
+                end
+            end
+        end
+    end
+    file:close()
+    if next(rates) == nil then return nil end
+    return rates, names, date
+end
+
+local function group(int)
+    local out = int:reverse():gsub("(%d%d%d)", "%1,"):reverse()
+    out = out:gsub("^,", ""):gsub("^-,", "-")
+    return out
+end
+
+local function fmt(value, decimals)
+    if not value then return nil end
+    local text = string.format("%." .. tostring(decimals or 2) .. "f", value)
+    local int, frac = text:match("^(%-?%d+)%.(%d+)$")
+    if not int then return text end
+    return group(int) .. "." .. frac
+end
+
+local function fmt_rate(value)
+    if value >= 1 then return fmt(value, 4) end
+    return (string.format("%.6g", value))
+end
+
+local function convert(amount, from, to, rates)
+    local a, b = rates[from], rates[to]
+    if not a or not b then return nil end
+    return amount * a / b, a / b
+end
+
+local function make(seg, text, comment, quality)
+    local cand = Candidate("fx", seg.start, seg._end, text, comment or "")
+    cand.quality = quality or 100000
+    return cand
+end
+
+local function list_rates(input, seg, rates, names, date, path)
+    yield(make(seg, "汇率 " .. (date or ""), "输入 =fx100usd 换算；数据 " .. RATES_FILE, 99999))
+    local index = 0
+    for _, code in ipairs(ORDER) do
+        if rates[code] then
+            index = index + 1
+            yield(make(seg, code .. " " .. fmt_rate(rates[code]),
+                "1 " .. (names[code] or code) .. " = " .. fmt_rate(rates[code]) .. " 元 · " .. (date or ""),
+                100000 - index))
+        end
+    end
+end
+
+local function convert_pair(amount, from, to, seg, rates, names, date)
+    local value, rate = convert(amount, from, to, rates)
+    if not value then return end
+    yield(make(seg, fmt(value, 2) .. " " .. to,
+        fmt(amount, 2) .. " " .. (names[from] or from) .. " → " .. (names[to] or to) ..
+        " · 1 " .. from .. " = " .. fmt_rate(rate) .. " " .. to .. " · " .. (date or ""), 100000))
+end
+
+local function hint_missing(seg, path)
+    yield(make(seg, "还没有汇率数据", "运行 tools/update_fx_rates.py 生成 " .. RATES_FILE, 100000))
+end
+
+local function convert_one(amount, from, seg, rates, names, date)
+    local shown = 0
+    for _, code in ipairs({"CNY", "USD", "EUR", "JPY", "GBP", "HKD"}) do
+        if shown < 5 and code ~= from and rates[code] then
+            convert_pair(amount, from, code, seg, rates, names, date)
+            shown = shown + 1
+        end
+    end
+end
+
+function M.translator(input, seg, env)
+    if not input:match("^=fx") then return end
+
+    local path = M.override_path or (user_dir() .. "/" .. RATES_FILE)
+    local rates, names, date = load(path)
+    if not rates then
+        if input == "=fx" then hint_missing(seg, path) end
+        return
+    end
+
+    -- =fx100usd>cny：指定目标货币
+    local amount_text, from_code, to_code = input:match("^=fx([%d%.]+)(%a*)>(%a*)$")
+    if amount_text then
+        local amount = tonumber(amount_text)
+        local from = string.upper(from_code ~= "" and from_code or "CNY")
+        local target = string.upper(to_code)
+        if amount and target ~= "" and rates[from] and rates[target] then
+            convert_pair(amount, from, target, seg, rates, names, date)
+            return
+        end
+        if amount then convert_one(amount, from, seg, rates, names, date) end
+        return
+    end
+
+    -- =fx100 / =fx100usd：默认按人民币或指定货币换算成主要货币
+    local plain_text, plain_code = input:match("^=fx([%d%.]+)(%a*)$")
+    if plain_text then
+        local amount = tonumber(plain_text)
+        local from = string.upper(plain_code ~= "" and plain_code or "CNY")
+        if not amount or not rates[from] then return end
+        convert_one(amount, from, seg, rates, names, date)
+        return
+    end
+
+    if input == "=fx" then list_rates(input, seg, rates, names, date, path) end
+end
+
+M._test = {load = load, convert = convert, fmt = fmt}
+M.func = M.translator
+return M

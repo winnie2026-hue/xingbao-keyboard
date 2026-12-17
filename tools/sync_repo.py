@@ -18,19 +18,20 @@ SRC = Path(__file__).resolve().parent.parent
 ADD_ROOT = [
     "给下一位AI的接手提示词.txt",
     "AI交接总览-星宝键道与所有聊天窗口.md",
+    "fx_rates.tsv",
 ]
 
 ADD_TOOLS = [
     "build_mobile_full.py", "build_mobile_punctuation.py",
     "build_yuanshu_first_install.py", "build_yuanshu_skin_tests.py",
     "import_country_flag_emoji.py", "prune_emoji_text_outputs.py",
-    "promote_pending.py", "suggest_common_phrases.py",
+    "promote_pending.py", "suggest_common_phrases.py", "update_fx_rates.py",
     "check_phrase_features.py", "check_phrase_features.ps1",
     "rebuild_on_demand_shapes.py", "rename_yuanshu_docs.py", "fix_yuanshu_wording.py",
     "sync_repo.py",
 ]
 
-ADD_LUA = ["lua/xingbao/country_names.lua"]
+ADD_LUA = ["lua/xingbao/country_names.lua", "lua/xingbao/fx.lua"]
 
 ADD_SOURCES = [
     "词库来源/emojiall.xlsx",

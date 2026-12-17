@@ -69,7 +69,7 @@ def verify(files, universal=False):
                     "candidate_order.txt",
                     "installation.yaml", "user.yaml", "mobile_punctuation.lua"))
     main = load(files["Rime/xingbao.schema.yaml"].decode("utf-8"))
-    assert main["schema"]["version"] == "2026.12.17.2"
+    assert main["schema"]["version"] == "2026.12.17.3"
     assert "script_translator@phonetic_fallback" in main["engine"]["translators"]
     assert main["phonetic_fallback"]["dictionary"] == "pinyin_simp"
     assert main["phonetic_fallback"]["prism"] == "xingbao_luna"
@@ -222,7 +222,7 @@ def build(destination, shared, universal=False):
         for path in ROOT.glob(pattern):
             files["Rime/" + path.name] = path.read_bytes()
     for rel in ("default.yaml", "default.custom.yaml", "hamster.custom.yaml", "essay.txt",
-                "dynamic_phrases.txt", "anniversaries.txt", "xingbao.ico"):
+                "dynamic_phrases.txt", "anniversaries.txt", "fx_rates.tsv", "xingbao.ico"):
         files["Rime/" + rel] = (ROOT / rel).read_bytes()
     files["Rime/hamster.yaml"] = files["hamster.yaml"]
     for folder in ("lua", "opencc"):
@@ -233,9 +233,9 @@ def build(destination, shared, universal=False):
                                      "text_transform.lua", "dict_search.lua", "phrase_decorate.lua"}:
                     files["Rime/" + path.relative_to(ROOT).as_posix()] = path.read_bytes()
     schema = files["Rime/xingbao.schema.yaml"].decode("utf-8")
-    schema, removed = re.subn(r"^.*- lua_processor@\*xingbao/phrase_usage[^\n]*\n", "", schema, flags=re.M)
+    schema, removed = re.subn(r"^.*- lua_processor@\*xingbao/phrase_usage[^\r\n]*\r?\n", "", schema, flags=re.M)
     assert removed == 1
-    schema, removed = re.subn(r"^phrase_usage:\n(?:  [^\n]*\n)+", "", schema, flags=re.M)
+    schema, removed = re.subn(r"^phrase_usage:\r?\n(?:  [^\r\n]*\r?\n)+", "", schema, flags=re.M)
     assert removed == 1
     files["Rime/xingbao.schema.yaml"] = schema.encode("utf-8")
     custom = files["Rime/xingbao.custom.yaml"].decode("utf-8")

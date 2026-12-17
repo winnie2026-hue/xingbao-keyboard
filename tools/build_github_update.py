@@ -13,9 +13,12 @@ EXTRA = (
     "tools/import_country_flag_emoji.py",
     "tools/prune_emoji_text_outputs.py",
     "tools/rebuild_on_demand_shapes.py",
+    "tools/update_fx_rates.py",
+    "fx_rates.tsv",
     "tools/promote_pending.py",
     "tools/suggest_common_phrases.py",
     "lua/xingbao/country_names.lua",
+    "lua/xingbao/fx.lua",
     "词库来源/emojiall.xlsx",
 )
 

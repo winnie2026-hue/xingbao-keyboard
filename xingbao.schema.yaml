@@ -15,7 +15,7 @@
 schema:
   schema_id: xingbao
   name: 星宝键道
-  version: "2026.12.17.2"
+  version: "2026.12.17.3"
   dependencies:
   - xingbao.cx
   - xingbao_luna  # Build the fallback prism on fresh devices.
@@ -120,6 +120,7 @@ engine:
     - lua_translator@*xingbao/xingbao_tools      # = 工具集：=uuid / =pw密码 / =mem内存 / =时间戳
     - lua_translator@*xingbao/app_launcher # Windows 的 =o 应用列表
     - lua_translator@*xingbao/number_tools     # 金额、进制、单位转换
+    - lua_translator@*xingbao/fx           # =fx 汇率显示与换算（离线读 fx_rates.tsv）
     - lua_translator@*xingbao/xingbao_jisuanqi
     - lua_translator@*xingbao/xingbao_shijian
     - lua_translator@*xingbao/text_utils@shuzi   # =数字 转大小写汉字

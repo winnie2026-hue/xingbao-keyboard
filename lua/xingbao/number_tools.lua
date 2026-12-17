@@ -291,6 +291,43 @@ function M.convert_unit(value, from_unit, to_unit)
     return nil
 end
 
+local FAMILY_TARGETS = {
+    length = {"m", "cm", "mm", "in", "ft", "km", "yd", "mi"},
+    mass = {"kg", "g", "lb", "oz", "mg"},
+    data = {"mb", "gb", "kb", "tb"},
+}
+local TEMPERATURE_TARGETS = {"c", "f", "k"}
+
+-- 只给了来源单位时的候选：同族常见单位依次换算。
+function M.convert_family(value, from_unit, limit)
+    local out = {}
+    value = tonumber(value)
+    if not value or type(from_unit) ~= "string" then return out end
+    from_unit = string.lower(from_unit)
+    limit = limit or 4
+
+    local targets
+    if temperature_to_celsius(value, from_unit) ~= nil then
+        targets = TEMPERATURE_TARGETS
+    else
+        for _, order in pairs(FAMILY_TARGETS) do
+            for _, item in ipairs(order) do
+                if item == from_unit then targets = order break end
+            end
+            if targets then break end
+        end
+    end
+    if not targets then return out end
+
+    for _, target in ipairs(targets) do
+        if target ~= from_unit and #out < limit then
+            local result = M.convert_unit(value, from_unit, target)
+            if result then out[#out + 1] = {unit = target, text = result} end
+        end
+    end
+    return out
+end
+
 local function make_candidate(seg, text, comment, quality)
     local cand = Candidate("number_tools", seg.start, seg._end, text, comment or "")
     cand.quality = quality or 100000
@@ -352,6 +389,17 @@ function M.translator(input, seg, env)
         if result then
             yield(make_candidate(seg, result .. " " .. string.lower(to_unit),
                 string.lower(from_unit) .. " → " .. string.lower(to_unit), 100000))
+        end
+        return
+    end
+
+    -- 只给数值与来源单位（=1kg）时，直接列出同族常见单位，避免"打完没反应"。
+    local plain_value, plain_unit = input:match("^=([+-]?%d+%.?%d*)([A-Za-z]+)$")
+    if plain_value then
+        local conversions = M.convert_family(tonumber(plain_value), plain_unit, 4)
+        for index, item in ipairs(conversions) do
+            yield(make_candidate(seg, item.text .. " " .. item.unit,
+                string.lower(plain_unit) .. " → " .. item.unit, 100000 - index))
         end
     end
 end
