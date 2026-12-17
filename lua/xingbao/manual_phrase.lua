@@ -5,7 +5,9 @@ local M = {}
 local prop, marker, del_marker = "manual_phrase_", "=jc/", "=sc/"
 local blocked = { ["刘晓眼"]=true, ["劉曉眼"]=true, ["劉曉"]=true, ["怪新"]=true,
     ["牛上脑"]=true, ["瞻玩"]=true, ["研院"]=true, ["到私人"]=true }
-local reserved = {rq=true, eo=true, ej=true, xq=true, nl=true, nylk=true, dje=true}
+-- 2026-12-17：rq/eo/ej/xq/nl/nylk/dje/jnr 这类“直接输入就触发”的功能码不再拦截加词。
+-- 它们不带 `=` 前缀，和 `=fx` 这类命令不是一类；加词后功能候选不会被吞掉，
+-- 只是排在自己加的词后面（真实引擎验证：dje 下“测试词”第1位，其后仍是倒计时各条目）。
 local function get(ctx, name) return ctx:get_property(prop .. name) or "" end
 local function set(ctx, name, value) ctx:set_property(prop .. name, tostring(value or "")) end
 local function length(text)
@@ -50,7 +52,7 @@ local function validate(text, code, env)
     if not n or n < 2 then return "请选出至少两个汉字，再回车保存" end
     if blocked[text] then return "此词已被永久禁止" end
     if not code:match("^[a-z]+$") or #code < 2 then return "编码须为至少两个小写字母" end
-    if code:match("^[auv]") or reserved[code] or code:match("^hhh+$") or code:match("^sss+$") then
+    if code:match("^[auv]") or code:match("^hhh+$") or code:match("^sss+$") then
         return "该编码已有功能入口，请取消后换编码"
     end
     if n >= 5 and #code ~= n * 2 then return "五字及以上须用完整双拼，共" .. (n * 2) .. "码" end

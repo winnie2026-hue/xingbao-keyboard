@@ -69,7 +69,7 @@ def verify(files, universal=False):
                     "candidate_order.txt",
                     "installation.yaml", "user.yaml", "mobile_punctuation.lua"))
     main = load(files["Rime/xingbao.schema.yaml"].decode("utf-8"))
-    assert main["schema"]["version"] == "2026.12.17.3"
+    assert main["schema"]["version"] == "2026.12.17.4"
     assert "script_translator@phonetic_fallback" in main["engine"]["translators"]
     assert main["phonetic_fallback"]["dictionary"] == "pinyin_simp"
     assert main["phonetic_fallback"]["prism"] == "xingbao_luna"

@@ -15,7 +15,7 @@
 schema:
   schema_id: xingbao
   name: 星宝键道
-  version: "2026.12.17.3"
+  version: "2026.12.17.4"
   dependencies:
   - xingbao.cx
   - xingbao_luna  # Build the fallback prism on fresh devices.

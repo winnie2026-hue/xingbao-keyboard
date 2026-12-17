@@ -1468,13 +1468,54 @@ local function nl_shengri2(y, m, d)
 end
 -- 农历倒计时结束
 
--- 自定义纪念日（sjx/ 触发）：从 anniversaries.txt 读取，user_dir 优先、shared_dir 回退。
--- 三种行格式（# 开头为注释）：
---   名称<Tab>公历<Tab>MMDD    按公历每年循环
---   名称<Tab>农历<Tab>MMDD    按农历每年循环
---   名称<Tab>节气             名称须为二十四节气名，日期每年天文推算
+-- 自定义日子（dje 倒计时 / jnr 纪念日）：从 anniversaries.txt 读取，user_dir 优先、shared_dir 回退。
+-- 兼容两种分隔写法（# 开头为注释）：
+--   名称<Tab>公历<Tab>MMDD      按公历每年循环      —— 也可写成“名称 公历MMDD”（键道原教程示例写法）
+--   名称<Tab>农历<Tab>MMDD      按农历每年循环
+--   名称<Tab>节气               名称须为二十四节气名，日期每年天文推算
+--   名称<Tab>纪念<Tab>YYYYMMDD  起始日；dje 不看这类，jnr 只看这类
 -- 缓存在本模块沙箱内，impl 被 sentinel 卸载时一并释放。
 local anniversaries = nil
+
+local function trim_space(s)
+    return (s:gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+-- 单行解析：返回条目表或 nil，支持 Tab 与空格两种写法
+local function parse_anniversary(line)
+    -- 先认“公历1031 / 农历0101”这种类型与月日粘在一起的写法（键道原教程示例）。
+    -- 注意 Lua 模式按字节匹配，不能写 [公历] 这类字符类，用后缀比较代替。
+    local n2, last = line:match("^(.-)%s+([^\t%s]+)%s*$")
+    if n2 and last and #last > 4 then
+        local typ, md = last:sub(1, #last - 4), last:sub(-4)
+        if (typ == "公历" or typ == "农历") and md:match("^%d%d%d%d$") then
+            n2 = trim_space(n2)
+            if n2 ~= "" then
+                return { name = n2, lunar = (typ == "农历"), md = md }
+            end
+        end
+    end
+    local name, typ, arg = line:match("^(.-)%s+([^\t%s]+)%s+(%d+)%s*$")
+    if not name then
+        -- 只有两列：名称 节气
+        local n2, t2 = line:match("^(.-)%s+([^\t%s]+)%s*$")
+        if n2 and t2 == "节气" then
+            n2 = trim_space(n2)
+            if n2 ~= "" then return { name = n2, jieqi = true } end
+        end
+        return nil
+    end
+    name, typ, arg = trim_space(name), trim_space(typ), trim_space(arg)
+    if name == "" then return nil end
+    if typ == "公历" and #arg == 4 then
+        return { name = name, lunar = false, md = arg }
+    elseif typ == "农历" and #arg == 4 then
+        return { name = name, lunar = true, md = arg }
+    elseif typ == "纪念" and #arg == 8 then
+        return { name = name, memorial = true, start = arg }
+    end
+    return nil
+end
 
 local function load_anniversaries()
     if anniversaries then return anniversaries end
@@ -1491,17 +1532,8 @@ local function load_anniversaries()
             for raw_line in f:lines() do
                 local line = raw_line:gsub("\r$", "") -- 容忍 CRLF
                 if line ~= "" and line:sub(1, 1) ~= "#" then
-                    local name, typ, md = line:match("^([^\t]+)\t([^\t]+)\t(%d%d%d%d)%s*$")
-                    if name and typ and md then
-                        anniversaries[#anniversaries + 1] =
-                            { name = name, lunar = (typ == "农历"), md = md }
-                    else
-                        local jq_name = line:match("^([^\t]+)\t节气%s*$")
-                        if jq_name then
-                            anniversaries[#anniversaries + 1] =
-                                { name = jq_name, jieqi = true }
-                        end
-                    end
+                    local item = parse_anniversary(line)
+                    if item then anniversaries[#anniversaries + 1] = item end
                 end
             end
             f:close()
@@ -1680,31 +1712,45 @@ local function translator(input, seg)
             end
         end -- if tonumber
     elseif (input == "dje") then
+        -- 首条与原版一致的标题候选，方便一眼确认这是倒计时入口
+        yield(Candidate("dje", seg.start, seg._end, "倒计时", "距离下一个日子还有几天"))
         local list = load_anniversaries()
         if #list > 0 then
-            -- 计算每条的剩余天数，按"最近要过的"升序输出
+            -- 计算每条的剩余天数，按"最近要过的"升序输出；纪念日行归 jnr，不在这里出现
             local items = {}
             for i, item in ipairs(list) do
-                -- pcall 包住每条：单条日期写错不影响其余条目
-                local ok, days, jq_date = pcall(function()
-                    if item.jieqi then
-                        return next_jieqi_days(item.name)
-                    elseif item.lunar then
-                        return nl_shengri2(os.date("%Y"), item.md:sub(1, 2), item.md:sub(3, 4))
+                if not item.memorial then
+                    -- pcall 包住每条：单条日期写错不影响其余条目
+                    local ok, days, jq_date = pcall(function()
+                        if item.jieqi then
+                            return next_jieqi_days(item.name)
+                        end
+                        -- 公历／农历都按“下一次”算：今年的日子已过就顺延到明年
+                        local y = os.date("%Y")
+                        local function calc(yy)
+                            if item.lunar then
+                                return nl_shengri2(yy, item.md:sub(1, 2), item.md:sub(3, 4))
+                            end
+                            return diffDate2(os.date("%Y%m%d"), yy .. item.md)
+                        end
+                        local d = calc(y)
+                        if type(d) == "number" and d < 0 then
+                            d = calc(tostring(tonumber(y) + 1))
+                        end
+                        return d
+                    end)
+                    if ok and type(days) == "number" and days >= 0 then
+                        local text = (days == 0) and ("今天是" .. item.name)
+                            or ("距离" .. item.name .. "还有" .. days .. "天")
+                        local tip
+                        if item.jieqi then
+                            tip = "〔节气" .. (jq_date and ("·" .. jq_date) or "") .. "〕"
+                        else
+                            tip = (item.lunar and "〔农历" or "〔公历")
+                                .. item.md:sub(1, 2) .. "·" .. item.md:sub(3, 4) .. "〕"
+                        end
+                        items[#items + 1] = { days = days, text = text, tip = tip, idx = i }
                     end
-                    return diffDate2(os.date("%Y%m%d"), os.date("%Y") .. item.md)
-                end)
-                if ok and type(days) == "number" and days >= 0 then
-                    local text = (days == 0) and ("今天是" .. item.name)
-                        or ("距离" .. item.name .. "还有" .. days .. "天")
-                    local tip
-                    if item.jieqi then
-                        tip = "〔节气" .. (jq_date and ("·" .. jq_date) or "") .. "〕"
-                    else
-                        tip = (item.lunar and "〔农历" or "〔公历")
-                            .. item.md:sub(1, 2) .. "·" .. item.md:sub(3, 4) .. "〕"
-                    end
-                    items[#items + 1] = { days = days, text = text, tip = tip, idx = i }
                 end
             end
             table.sort(items, function(a, b)
@@ -1723,6 +1769,52 @@ local function translator(input, seg)
             yield(Candidate("dje", seg.start, seg._end, qrj, ""))
             local qx = "距离下次七夕节还有" .. nl_shengri2("2021", "07", "07") .. "天"
             yield(Candidate("dje", seg.start, seg._end, qx, ""))
+        end
+    elseif (input == "jnr") then
+        -- 纪念日：侧重“已经多少天 / 第几周年”，只读 anniversaries.txt 里的“纪念”行
+        yield(Candidate("jnr", seg.start, seg._end, "纪念日", "从某天起已经过了多久"))
+        local list = load_anniversaries()
+        local today = os.date("%Y%m%d")
+        local today_md = os.date("%m%d")
+        local items = {}
+        for i, item in ipairs(list) do
+            if item.memorial then
+                local ok, days, years, is_anniv = pcall(function()
+                    local d = diffDate2(item.start, today)
+                    local sy, sm, sd = tonumber(item.start:sub(1, 4)), item.start:sub(5, 6), item.start:sub(7, 8)
+                    local ty = tonumber(os.date("%Y"))
+                    local y = ty - sy
+                    -- 今年生日还没到就减一年
+                    if os.date("%m%d") < sm .. sd then y = y - 1 end
+                    return d, y, (sm .. sd == today_md)
+                end)
+                if ok and type(days) == "number" and days >= 0 then
+                    local text, tip
+                    local shown = item.start:sub(1, 4) .. "-" .. item.start:sub(5, 6) .. "-" .. item.start:sub(7, 8)
+                    if is_anniv and years and years >= 1 then
+                        text = "今天是" .. item.name .. years .. "周年"
+                    elseif days == 0 then
+                        text = "今天是" .. item.name .. "第1天"
+                    else
+                        text = item.name .. "已经" .. days .. "天"
+                    end
+                    local span = (years and years >= 1) and (years .. "周年") or "不满1年"
+                    tip = "〔" .. shown .. " 起·" .. span .. "·共" .. days .. "天〕"
+                    items[#items + 1] = { days = days, text = text, tip = tip, idx = i }
+                end
+            end
+        end
+        if #items > 0 then
+            table.sort(items, function(a, b)
+                if a.days ~= b.days then return a.days > b.days end
+                return a.idx < b.idx
+            end)
+            for _, it in ipairs(items) do
+                yield(Candidate("jnr", seg.start, seg._end, it.text, it.tip))
+            end
+        else
+            yield(Candidate("jnr", seg.start, seg._end,
+                "还没有纪念日：在 anniversaries.txt 加一行 名称<Tab>纪念<Tab>20200520", ""))
         end
     end -- if
 end -- function
