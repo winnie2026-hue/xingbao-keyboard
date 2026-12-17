@@ -3,11 +3,14 @@
 -- 数据由 tools/update_fx_rates.py 抓取后写到用户目录的 fx_rates.tsv；
 -- 输入法本身不联网，读文件时每次重新打开，改完文件立即生效，不需要重新部署。
 --
--- 用法：
---   =fx            列出主要货币对人民币的汇率（带更新日期）
---   =fx100         100 元人民币换多少外币
---   =fx100usd      100 美元换多少人民币及其他主要货币
---   =fx100usd>cny  只换指定目标货币
+-- 用法（hlr 是三码直触，不用等号；=fx 老写法仍然可用）：
+--   hlr            列出主要货币对人民币的汇率（带更新日期）
+--   hlr100         100 元人民币换多少外币
+--   hlr100usd      100 美元换多少人民币及其他主要货币
+--   hlr100usd>cny  只换指定目标货币
+--
+-- 为什么码是 hlr：两码 fx / hl 都被单字占用（装、庄 / 或），直触会挤掉常用字，
+-- 三码 hlr 在全部词库里都是空码。
 local M = {}
 
 local RATES_FILE = "fx_rates.tsv"
@@ -84,7 +87,7 @@ local function make(seg, text, comment, quality)
 end
 
 local function list_rates(input, seg, rates, names, date, path)
-    yield(make(seg, "汇率 " .. (date or ""), "输入 =fx100usd 换算；数据 " .. RATES_FILE, 99999))
+    yield(make(seg, "汇率 " .. (date or ""), "换算式：=hlr100usd（也可用 =fx100usd）；数据 " .. RATES_FILE, 99999))
     local index = 0
     for _, code in ipairs(ORDER) do
         if rates[code] then
@@ -119,17 +122,20 @@ local function convert_one(amount, from, seg, rates, names, date)
 end
 
 function M.translator(input, seg, env)
-    if not input:match("^=fx") then return end
+    local rest = input:match("^hlr(.*)$")
+    if not rest then rest = input:match("^=hlr(.*)$") end
+    if not rest then rest = input:match("^=fx(.*)$") end
+    if not rest then return end
 
     local path = M.override_path or (user_dir() .. "/" .. RATES_FILE)
     local rates, names, date = load(path)
     if not rates then
-        if input == "=fx" then hint_missing(seg, path) end
+        if rest == "" then hint_missing(seg, path) end
         return
     end
 
-    -- =fx100usd>cny：指定目标货币
-    local amount_text, from_code, to_code = input:match("^=fx([%d%.]+)(%a*)>(%a*)$")
+    -- hlr100usd>cny：指定目标货币
+    local amount_text, from_code, to_code = rest:match("^([%d%.]+)(%a*)>(%a*)$")
     if amount_text then
         local amount = tonumber(amount_text)
         local from = string.upper(from_code ~= "" and from_code or "CNY")
@@ -142,8 +148,8 @@ function M.translator(input, seg, env)
         return
     end
 
-    -- =fx100 / =fx100usd：默认按人民币或指定货币换算成主要货币
-    local plain_text, plain_code = input:match("^=fx([%d%.]+)(%a*)$")
+    -- hlr100 / hlr100usd：默认按人民币或指定货币换算成主要货币
+    local plain_text, plain_code = rest:match("^([%d%.]+)(%a*)$")
     if plain_text then
         local amount = tonumber(plain_text)
         local from = string.upper(plain_code ~= "" and plain_code or "CNY")
@@ -152,7 +158,7 @@ function M.translator(input, seg, env)
         return
     end
 
-    if input == "=fx" then list_rates(input, seg, rates, names, date, path) end
+    if rest == "" then list_rates(input, seg, rates, names, date, path) end
 end
 
 M._test = {load = load, convert = convert, fmt = fmt}
