@@ -14,11 +14,7 @@ Codex 项目：输入法
 当前已知事实：
 
 - 主方案 ID 是 `xingbao`，显示名是“星宝键道”。旧名称 `xmjd6`、 “星猫键道”只代表历史资料或旧数据库，不代表当前主方案。
-<<<<<<< HEAD
 - `xingbao.schema.yaml` 当前版本为 `2026.12.17.8`。
-=======
-- `xingbao.schema.yaml` 当前版本为 `2026.12.17.6`。
->>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 - `default.custom.yaml` 当前开放方案包括 `xingbao` 和 `english`。
 - 手机键盘规则已按元书格式整理：Shift 单击临时大写、Shift 双击持续大写、再次点击退出持续大写；Shift 上滑中英切换、下滑符号键盘；Q～P 上滑为 1～0；M 上／下滑移动光标。
 - 26 个字母键已去掉固定小写 `label`，由元书根据原生 Shift 状态动态显示大小写。
@@ -32,11 +28,7 @@ Codex 项目：输入法
 
 | 文件 | 职责 |
 |---|---|
-<<<<<<< HEAD
 | `xingbao.schema.yaml` | 主方案定义、输入流程、组件和依赖；当前版本 `2026.12.17.8` |
-=======
-| `xingbao.schema.yaml` | 主方案定义、输入流程、组件和依赖；当前版本 `2026.12.17.6` |
->>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 | `xingbao.custom.yaml` | 星宝方案覆盖配置、名称、图标、开关默认值 |
 | `default.yaml` / `default.custom.yaml` | Rime 全局配置和可选方案列表；当前开放 `xingbao`、`english` |
 | `hamster.yaml` | 元书手机键盘布局及滑动动作 |

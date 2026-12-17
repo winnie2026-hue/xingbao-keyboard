@@ -3,7 +3,6 @@
 -- 数据由 tools/update_fx_rates.py 抓取后写到用户目录的 fx_rates.tsv；
 -- 输入法本身不联网，读文件时每次重新打开，改完文件立即生效，不需要重新部署。
 --
-<<<<<<< HEAD
 -- 用法（入口是 =hl，等号 + 汇率两个字的首字母）：
 --   =hl            列出主要货币对人民币的汇率（带更新日期）
 --   =hl100         100 元人民币换多少外币
@@ -17,20 +16,6 @@ local M = {}
 
 local RATES_FILE = "fx_rates.tsv"
 -- 文件缺失时的提示不要反复刷屏：仅当输入恰好是 =hl 时给一条说明。
-=======
--- 用法（hlr 是三码直触，不用等号；=fx 老写法仍然可用）：
---   hlr            列出主要货币对人民币的汇率（带更新日期）
---   hlr100         100 元人民币换多少外币
---   hlr100usd      100 美元换多少人民币及其他主要货币
---   hlr100usd>cny  只换指定目标货币
---
--- 为什么码是 hlr：两码 fx / hl 都被单字占用（装、庄 / 或），直触会挤掉常用字，
--- 三码 hlr 在全部词库里都是空码。
-local M = {}
-
-local RATES_FILE = "fx_rates.tsv"
--- 文件缺失时的提示不要反复刷屏：仅当输入恰好是 =fx 时给一条说明。
->>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 local ORDER = {"USD", "EUR", "JPY", "GBP", "HKD", "AUD", "CAD", "SGD", "KRW", "THB", "TWD", "MYR"}
 local NAMES = {
     CNY = "人民币", USD = "美元", EUR = "欧元", JPY = "日元", GBP = "英镑",
@@ -102,7 +87,6 @@ local function make(seg, text, comment, quality)
     return cand
 end
 
-<<<<<<< HEAD
 -- 数据是几天前的：只用来给第一条候选加个"新鲜度"，不参与计算。
 -- 用中午 12 点对齐，避开夏令时和跨零点把一天算成 0 或 2 天。
 local function days_since(day)
@@ -130,10 +114,6 @@ end
 local function list_rates(input, seg, rates, names, date, path)
     yield(make(seg, "汇率 " .. (date or ""),
         "换算式：=hl100usd；数据 " .. RATES_FILE .. freshness(date), 99999))
-=======
-local function list_rates(input, seg, rates, names, date, path)
-    yield(make(seg, "汇率 " .. (date or ""), "换算式：=hlr100usd（也可用 =fx100usd）；数据 " .. RATES_FILE, 99999))
->>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
     local index = 0
     for _, code in ipairs(ORDER) do
         if rates[code] then
@@ -168,13 +148,7 @@ local function convert_one(amount, from, seg, rates, names, date)
 end
 
 function M.translator(input, seg, env)
-<<<<<<< HEAD
     local rest = input:match("^=hl(.*)$")
-=======
-    local rest = input:match("^hlr(.*)$")
-    if not rest then rest = input:match("^=hlr(.*)$") end
-    if not rest then rest = input:match("^=fx(.*)$") end
->>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
     if not rest then return end
 
     local path = M.override_path or (user_dir() .. "/" .. RATES_FILE)
