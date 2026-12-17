@@ -26,6 +26,18 @@ end
 '''
 
 
+def recorder_body() -> str:
+    """Recorder source with every leading Windows guard removed."""
+    data = (ROOT / "lua/xingbao/phrase_usage.lua").read_text(encoding="utf-8")
+    while data.startswith(WINDOWS_RECORDER_GUARD):
+        data = data[len(WINDOWS_RECORDER_GUARD):]
+    return data
+
+
+def guarded_recorder() -> bytes:
+    return (WINDOWS_RECORDER_GUARD + recorder_body()).encode("utf-8")
+
+
 def verify(files, universal=False):
     """Check actual archive contents, including dictionary and Lua dependencies."""
     archive_count = len(files)
@@ -53,10 +65,11 @@ def verify(files, universal=False):
                        or "userdb" in part or ".bak" in part
                        for part in Path(name).parts) for name in files)
     assert not any(term in name for name in files for term in
-                   ("phrase_usage.tsv", "new_phrase_pending", "candidate_order.txt",
+                   ("phrase_usage.tsv", "new_phrase_pending", "phrase_promotion_log.txt",
+                    "candidate_order.txt",
                     "installation.yaml", "user.yaml", "mobile_punctuation.lua"))
     main = load(files["Rime/xingbao.schema.yaml"].decode("utf-8"))
-    assert main["schema"]["version"] == "2026.12.16.1"
+    assert main["schema"]["version"] == "2026.12.17.11"
     assert "script_translator@phonetic_fallback" in main["engine"]["translators"]
     assert main["phonetic_fallback"]["dictionary"] == "pinyin_simp"
     assert main["phonetic_fallback"]["prism"] == "xingbao_luna"
@@ -81,6 +94,7 @@ def verify(files, universal=False):
     assert active.count("lua_translator@*xingbao/repeat_history") == 1
     assert main["repeat_history"] == {"input": "a", "size": "6"}
     assert main["recognizer"]["patterns"]["expression"] == "^=.*$"
+    assert main["recognizer"]["patterns"]["uppercase"] == "[A-Z][-_+.'0-9A-Za-z]*$"
     assert "input_stats" not in main
     assert "text_transform" not in main
     assert not any(term in item for item in active for term in
@@ -96,13 +110,23 @@ def verify(files, universal=False):
     assert "Rime/lua/xingbao/key_counter.lua" not in files
     assert "eng_quick_mode" not in main["recognizer"]["patterns"]
     assert "lua_translator@*xingbao/dynamic_phrase" in active
-    assert active.count("lua_processor@*xingbao/mobile_shift") == 1
+    assert not any("mobile_shift" in item for item in active)
+    assert "Rime/lua/xingbao/mobile_shift.lua" not in files
     keyboard_patch = load(files["Rime/hamster.custom.yaml"].decode("utf-8"))["patch"]["keyboard/+"]
-    assert keyboard_patch["lockShiftState"] == "false"
+    assert keyboard_patch["lockShiftState"] == "true"
     mode_key = load(files["hamster.yaml"].decode("utf-8"))["keyboards"][0]["rows"][2]["keys"][0]
     assert mode_key["action"] == {"shortcutCommand": "#中英切换"}
-    shift_action = {"shortcutCommand": {"sendKeys": {"keys": "Control+Shift+F12"}}}
-    assert mode_key["swipe"][0]["action"] == shift_action
+    assert mode_key["swipe"][0]["action"] == "shift"
+    assert mode_key["swipe"][0]["processByRIME"] == "false"
+    letter_keys = [
+        key for row in load(files["hamster.yaml"].decode("utf-8"))["keyboards"][0]["rows"]
+        for key in row["keys"]
+        if isinstance(key.get("action"), dict)
+        and isinstance(key["action"].get("character", {}).get("char"), str)
+        and key["action"].get("character", {}).get("char") in "abcdefghijklmnopqrstuvwxyz"
+    ]
+    assert len(letter_keys) == 26
+    assert all("label" not in key for key in letter_keys)
     assert "callout" not in mode_key  # Mode-key long-press menu removed by request.
     bindings = main["key_binder"]["bindings"]
     assert not any(b.get("accept") in {"Tab", "F6", "Control+backslash", "Control+period", "minus", "equal", "$", "&", "%", "*", "#"} for b in bindings)
@@ -113,8 +137,12 @@ def verify(files, universal=False):
     if universal:
         assert processors.count("lua_processor@*xingbao/phrase_usage") == 1
         assert main["phrase_usage"] == {"file": "phrase_usage.tsv"}
-        recorder = files["Rime/lua/xingbao/phrase_usage.lua"]
-        assert recorder == WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xingbao/phrase_usage.lua").read_bytes()
+        recorder = files["Rime/lua/xingbao/phrase_usage.lua"].decode("utf-8")
+        assert recorder.startswith(WINDOWS_RECORDER_GUARD)
+        # Exactly one Windows guard: the source copy and the packaged copy must not stack.
+        assert recorder.count("Lua's native path separator") == 1
+        assert recorder.count("PENDING_THRESHOLD = 3") == 1
+        assert recorder.endswith(recorder_body())
         assert "Rime/weasel.custom.yaml" in files
     else:
         assert "phrase_usage" not in main
@@ -153,7 +181,12 @@ def verify(files, universal=False):
             # Literal project requires; lfs is optional and supplied by the host.
             for module in re.findall(r'(?:require\s*\(|pcall\s*\(\s*require\s*,)\s*[\'"]((?:xingbao|eng)\.[^\'"]+)', code):
                 assert "Rime/lua/" + module.replace(".", "/") + ".lua" in files, (name, module)
-    assert "Rime/" + main["grammar"]["language"] + ".gram" in files
+    # octagram 只读翻译器命名空间下的 grammar；顶层 grammar 是无效配置。
+    assert "grammar" not in main
+    grammar_language = main["phonetic_fallback"]["grammar"]["language"]
+    assert grammar_language == "wanxiang-lts-zh-hans"
+    assert "Rime/" + grammar_language + ".gram" in files
+    assert not any(name.endswith(".gram") and grammar_language not in name for name in files)
     # lazy_simplifier reads precompiled emoji tables, not emoji.json/emoji.txt.
     for rel in ("xingbao_emoji_chars.lua", "xingbao_emoji_phrases_index.lua",
                 "xingbao_mars_chars.lua", "xingbao_tofu_chars.lua"):
@@ -189,20 +222,20 @@ def build(destination, shared, universal=False):
         for path in ROOT.glob(pattern):
             files["Rime/" + path.name] = path.read_bytes()
     for rel in ("default.yaml", "default.custom.yaml", "hamster.custom.yaml", "essay.txt",
-                "dynamic_phrases.txt", "anniversaries.txt", "xingbao.ico"):
+                "dynamic_phrases.txt", "anniversaries.txt", "fx_rates.tsv", "xingbao.ico"):
         files["Rime/" + rel] = (ROOT / rel).read_bytes()
     files["Rime/hamster.yaml"] = files["hamster.yaml"]
-    for folder in ("lua", "opencc"):
+    for folder in ("lua", "opencc", "cidian"):
         for path in (ROOT / folder).rglob("*"):
-            if path.is_file() and path.suffix in {".lua", ".json", ".txt", ".ocd2"}:
+            if path.is_file() and path.suffix in {".lua", ".json", ".txt", ".ocd2", ".tsv"}:
                 if path.name not in {"phrase_usage.lua", "mobile_punctuation.lua", "eng_quick.lua",
                                      "input_statistics.lua", "key_counter.lua",
                                      "text_transform.lua", "dict_search.lua", "phrase_decorate.lua"}:
                     files["Rime/" + path.relative_to(ROOT).as_posix()] = path.read_bytes()
     schema = files["Rime/xingbao.schema.yaml"].decode("utf-8")
-    schema, removed = re.subn(r"^.*- lua_processor@\*xingbao/phrase_usage[^\n]*\n", "", schema, flags=re.M)
+    schema, removed = re.subn(r"^.*- lua_processor@\*xingbao/phrase_usage[^\r\n]*\r?\n", "", schema, flags=re.M)
     assert removed == 1
-    schema, removed = re.subn(r"^phrase_usage:\n(?:  [^\n]*\n)+", "", schema, flags=re.M)
+    schema, removed = re.subn(r"^phrase_usage:\r?\n(?:  [^\r\n]*\r?\n)+", "", schema, flags=re.M)
     assert removed == 1
     files["Rime/xingbao.schema.yaml"] = schema.encode("utf-8")
     custom = files["Rime/xingbao.custom.yaml"].decode("utf-8")
@@ -213,9 +246,7 @@ def build(destination, shared, universal=False):
         files["Rime/xingbao.schema.yaml"] = (ROOT / "xingbao.schema.yaml").read_bytes()
         files["Rime/xingbao.custom.yaml"] = (ROOT / "xingbao.custom.yaml").read_bytes()
         files["Rime/weasel.custom.yaml"] = (ROOT / "weasel.custom.yaml").read_bytes()
-        files["Rime/lua/xingbao/phrase_usage.lua"] = (
-            WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xingbao/phrase_usage.lua").read_bytes()
-        )
+        files["Rime/lua/xingbao/phrase_usage.lua"] = guarded_recorder()
     # Dedicated preset avoids relying on the frontend's shared symbols.yaml.
     schema = files["Rime/xingbao.schema.yaml"].decode("utf-8")
     schema, changed = re.subn(r"^  import_preset: symbols$", "  import_preset: xingbao_punctuation", schema, flags=re.M)

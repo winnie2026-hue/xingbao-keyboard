@@ -291,22 +291,47 @@ function M.convert_unit(value, from_unit, to_unit)
     return nil
 end
 
+local FAMILY_TARGETS = {
+    length = {"m", "cm", "mm", "in", "ft", "km", "yd", "mi"},
+    mass = {"kg", "g", "lb", "oz", "mg"},
+    data = {"mb", "gb", "kb", "tb"},
+}
+local TEMPERATURE_TARGETS = {"c", "f", "k"}
+
+-- 只给了来源单位时的候选：同族常见单位依次换算。
+function M.convert_family(value, from_unit, limit)
+    local out = {}
+    value = tonumber(value)
+    if not value or type(from_unit) ~= "string" then return out end
+    from_unit = string.lower(from_unit)
+    limit = limit or 4
+
+    local targets
+    if temperature_to_celsius(value, from_unit) ~= nil then
+        targets = TEMPERATURE_TARGETS
+    else
+        for _, order in pairs(FAMILY_TARGETS) do
+            for _, item in ipairs(order) do
+                if item == from_unit then targets = order break end
+            end
+            if targets then break end
+        end
+    end
+    if not targets then return out end
+
+    for _, target in ipairs(targets) do
+        if target ~= from_unit and #out < limit then
+            local result = M.convert_unit(value, from_unit, target)
+            if result then out[#out + 1] = {unit = target, text = result} end
+        end
+    end
+    return out
+end
+
 local function make_candidate(seg, text, comment, quality)
     local cand = Candidate("number_tools", seg.start, seg._end, text, comment or "")
     cand.quality = quality or 100000
     return cand
-end
-
-local function prefixed_base(value, base)
-    local sign = ""
-    if value:sub(1, 1) == "-" then
-        sign = "-"
-        value = value:sub(2)
-    end
-    if base == 2 then return sign .. "0b" .. value end
-    if base == 8 then return sign .. "0o" .. value end
-    if base == 16 then return sign .. "0x" .. value end
-    return nil
 end
 
 function M.translator(input, seg, env)
@@ -323,35 +348,23 @@ function M.translator(input, seg, env)
         return
     end
 
-    local from_base, base_value, to_base = input:match("^=(%d+):([+-]?[%w]+)>(%d+)$")
-    if from_base then
-        local result = M.convert_base(base_value, tonumber(from_base), tonumber(to_base))
-        if result then
-            yield(make_candidate(seg, result, "进制转换", 100000))
-            local prefixed = prefixed_base(result, tonumber(to_base))
-            if prefixed then yield(make_candidate(seg, prefixed, "带前缀", 99999)) end
-        end
-        return
-    end
-
-    local decimal_value, decimal_target = input:match("^=([+-]?%d+)>(%d+)$")
-    if decimal_value then
-        local target = tonumber(decimal_target)
-        local result = M.convert_base(decimal_value, 10, target)
-        if result then
-            yield(make_candidate(seg, result, "十进制转" .. tostring(target) .. "进制", 100000))
-            local prefixed = prefixed_base(result, target)
-            if prefixed then yield(make_candidate(seg, prefixed, "带前缀", 99999)) end
-        end
-        return
-    end
-
     local numeric_value, from_unit, to_unit = input:match("^=([+-]?%d+%.?%d*)([A-Za-z]+)>([A-Za-z]+)$")
     if numeric_value then
         local result = M.convert_unit(tonumber(numeric_value), from_unit, to_unit)
         if result then
             yield(make_candidate(seg, result .. " " .. string.lower(to_unit),
                 string.lower(from_unit) .. " → " .. string.lower(to_unit), 100000))
+        end
+        return
+    end
+
+    -- 只给数值与来源单位（=1kg）时，直接列出同族常见单位，避免"打完没反应"。
+    local plain_value, plain_unit = input:match("^=([+-]?%d+%.?%d*)([A-Za-z]+)$")
+    if plain_value then
+        local conversions = M.convert_family(tonumber(plain_value), plain_unit, 4)
+        for index, item in ipairs(conversions) do
+            yield(make_candidate(seg, item.text .. " " .. item.unit,
+                string.lower(plain_unit) .. " → " .. item.unit, 100000 - index))
         end
     end
 end

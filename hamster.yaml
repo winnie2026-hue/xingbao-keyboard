@@ -1,66 +1,6 @@
-colorSchemas:
-  - schemaName: wexin
-    name: wexin
-    author: re
-    back_color: "0x02FFFFFF"
-    button_back_color: "0x4CFFFFFF"
-    button_pressed_back_color: "0x19FFFFFF"
-    button_bubble_back_color: "0xD0D0D0"
-    button_foreground_color: "0xFFFFFF"
-    button_pressed_foreground_color: "0xFFFFFF"
-    button_swipe_foreground_color: "0x99F5EBEB"
-    button_swipe_pressed_foreground_color: "0x99F5EBEB"
-    corner_radius: 6
-    border_color: "0x01000000"
-    border_size: 1
-    text_color: "0x000000"
-    lower_edge_color: "0x000000"
-    shadow_color: "0x000000"
-    shadow_size: 0
-    hilited_candidate_back_color: "0xFFFDFE"
-    hilited_candidate_text_color: "0x60C107"
-    hilited_candidate_label_color: "0x000000"
-    hilited_comment_text_color: "0x000000"
-    candidate_text_color: "0x000000"
-    comment_text_color: "0x000000"
-    label_color: "0x000000"
-    hilited_callout_back_color: "0xFFFFFF"
-    hilited_callout_foreground_color: "0x000000"
-    action_callout_back_color: "0xD0D0D0"
-  - schemaName: wexin_dark
-    name: wexin_dark
-    author: attiv
-    back_color: "0x02FFFFFF"
-    button_back_color: "0x4CFFFFFF"
-    button_pressed_back_color: "0x19FFFFFF"
-    button_bubble_back_color: "0xD0D0D0"
-    button_foreground_color: "0xFFFFFF"
-    button_pressed_foreground_color: "0xFFFFFF"
-    button_swipe_foreground_color: "0x99F5EBEB"
-    button_swipe_pressed_foreground_color: "0x99F5EBEB"
-    corner_radius: 5
-    border_color: "0x01000000"
-    border_size: 1
-    text_color: "0xFFFFFF"
-    lower_edge_color: "0x000000"
-    shadow_color: "0x000000"
-    shadow_size: 0
-    hilited_candidate_back_color: "0x6B6868"
-    hilited_candidate_text_color: "0x60C107"
-    hilited_candidate_label_color: "0x60C107"
-    hilited_comment_text_color: "0x60C107"
-    candidate_text_color: "0xFFFFFF"
-    comment_text_color: "0xFFFFFF"
-    label_color: "0xFFFFFF"
-    hilited_callout_back_color: "0xFFFFFF"
-    hilited_callout_foreground_color: "0x000000"
-    action_callout_back_color: "0xD0D0D0"
-keyStyle:
-  微信: &a1
-    name: 微信
-    buttonBackgroundColor: "0x60C107"
-    pressedButtonBackgroundColor: "0x60C107"
-    buttonForegroundColor: "0xFFFFFF"
+# 星宝键道 · 元书 3 键盘布局（只管键位，外观全部交给元书皮肤）
+# 旧仓输入法的 colorSchemas（wexin / wexin_dark）与微信键帽 keyStyle 已删除，
+# 需要找回见 build/_backup_cang_skin_20261217/。
 keyboards:
   - name: xingbao
     isPrimary: true
@@ -71,7 +11,6 @@ keyboards:
                 char: q
             width:
               percentage: 0.1
-            label: q
             swipe:
               - action:
                   character:
@@ -91,7 +30,6 @@ keyboards:
                 char: w
             width:
               percentage: 0.1
-            label: w
             swipe:
               - action:
                   character:
@@ -117,7 +55,6 @@ keyboards:
                 char: e
             width:
               percentage: 0.1
-            label: e
             swipe:
               - action:
                   character:
@@ -154,7 +91,6 @@ keyboards:
                 char: r
             width:
               percentage: 0.1
-            label: r
             swipe:
               - action:
                   character:
@@ -174,7 +110,6 @@ keyboards:
                 char: t
             width:
               percentage: 0.1
-            label: t
             swipe:
               - action:
                   character:
@@ -210,7 +145,6 @@ keyboards:
                 char: y
             width:
               percentage: 0.1
-            label: y
             swipe:
               - action:
                   character:
@@ -230,7 +164,6 @@ keyboards:
                 char: u
             width:
               percentage: 0.1
-            label: u
             swipe:
               - action:
                   character:
@@ -250,7 +183,6 @@ keyboards:
                 char: i
             width:
               percentage: 0.1
-            label: i
             swipe:
               - action:
                   character:
@@ -270,7 +202,6 @@ keyboards:
                 char: o
             width:
               percentage: 0.1
-            label: o
             swipe:
               - action:
                   character:
@@ -306,7 +237,6 @@ keyboards:
                 char: p
             width:
               percentage: 0.1
-            label: p
             swipe:
               - action:
                   character:
@@ -333,7 +263,6 @@ keyboards:
                 char: a
             width:
               percentage: 0.1
-            label: a
             swipe:
               - action: { character: { char: "`" } }
                 label: "\u00b7"
@@ -370,7 +299,6 @@ keyboards:
                 char: s
             width:
               percentage: 0.1
-            label: s
             swipe:
               - action: { character: { char: "+" } }
                 label: "+"
@@ -387,7 +315,6 @@ keyboards:
                 char: d
             width:
               percentage: 0.1
-            label: d
             swipe:
               - action: { symbol: { char: "\u00f7" } }
                 label: "\u00f7"
@@ -411,7 +338,6 @@ keyboards:
                 char: f
             width:
               percentage: 0.1
-            label: f
             swipe:
               - action: { character: { char: "[" } }
                 label: "\u3010"
@@ -428,7 +354,6 @@ keyboards:
                 char: g
             width:
               percentage: 0.1
-            label: g
             swipe:
               - action: { character: { char: "<" } }
                 label: "\u300a"
@@ -445,7 +370,6 @@ keyboards:
                 char: h
             width:
               percentage: 0.1
-            label: h
             swipe:
               - action: { character: { char: "{" } }
                 label: "\u300c"
@@ -471,7 +395,6 @@ keyboards:
                 char: j
             width:
               percentage: 0.1
-            label: j
             swipe:
               - action: { character: { char: "/" } }
                 label: "\u3001"
@@ -493,7 +416,6 @@ keyboards:
                 char: k
             width:
               percentage: 0.1
-            label: k
             swipe:
               - action: { character: { char: ";" } }
                 label: "\uff1b"
@@ -510,7 +432,6 @@ keyboards:
                 char: l
             width:
               percentage: 0.1
-            label: l
             swipe:
               - action: { character: { char: "\"" } }
                 label: "\""
@@ -529,7 +450,7 @@ keyboards:
             label:
               text: ""
       - keys:
-          # 单击中英切换；上滑仅英文切换持续大写/小写；取消长按菜单。
+          # 单击中英切换；上滑使用元书原生持续 Shift，使输出与键帽同步大小写。
           - action:
               shortcutCommand: "#中英切换"
             width:
@@ -540,13 +461,10 @@ keyboards:
             label:
               text: 中/英
             swipe:
-              - action:
-                  shortcutCommand:
-                    sendKeys:
-                      keys: "Control+Shift+F12"
+              - action: shift
                 label: ⇧
                 display: false
-                processByRIME: true
+                processByRIME: false
                 direction: up
               - action:
                   keyboardType: classifySymbolic
@@ -567,7 +485,6 @@ keyboards:
                 char: z
             width:
               percentage: 0.1
-            label: z
             swipe:
               - action: { character: { char: "_" } }
                 label: "\u2014\u2014"
@@ -593,7 +510,6 @@ keyboards:
                 char: x
             width:
               percentage: 0.1
-            label: x
             swipe:
               - action: { character: { char: "?" } }
                 label: "\uff1f"
@@ -622,7 +538,6 @@ keyboards:
                 char: c
             width:
               percentage: 0.1
-            label: c
             swipe:
               - action: { character: { char: "," } }
                 label: "\uff0c"
@@ -653,7 +568,6 @@ keyboards:
                 char: v
             width:
               percentage: 0.1
-            label: v
             swipe:
               - action: { character: { char: "." } }
                 label: "\u3002"
@@ -674,7 +588,6 @@ keyboards:
                 char: b
             width:
               percentage: 0.1
-            label: b
             swipe:
               - action: { character: { char: "'" } }
                 label: "'"
@@ -712,7 +625,6 @@ keyboards:
                 char: n
             width:
               percentage: 0.1
-            label: n
             swipe:
               - action: { character: { char: "^" } }
                 label: "\u2026\u2026"
@@ -729,7 +641,6 @@ keyboards:
                 char: m
             width:
               percentage: 0.1
-            label: m
             swipe:
               - action:
                   shortcutCommand: "#左移"
@@ -890,8 +801,6 @@ keyboards:
       bottom: 2.5
       top: 2.5
       right: 2
-    keyStyle:
-      微信: *a1
   - name: "123"
     isPrimary: false
     rows:

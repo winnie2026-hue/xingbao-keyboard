@@ -9,12 +9,19 @@ import openpyxl
 
 from import_hgcha_idioms import PINYIN_FIXES, plain_pinyin
 from suggest_common_phrases import ACTIVE_TABLES, ROOT, double_codes, entries, shape_index
+from import_country_flag_emoji import country_readings, han_text, load_rows
 
 
 CIZU = ROOT / "xingbao.cizu.dict.yaml"
 SOURCE = ROOT / "词库来源"
+COUNTRY_SOURCE = SOURCE / "emojiall.xlsx"
 HAN_PHRASE = re.compile(r"[\u3400-\u9fff]{2,}")
 READING_FIXES = {
+    "你真好": ("ni", "zhen", "hao"),
+    "不支持": ("bu", "zhi", "chi"),
+    "上滑": ("shang", "hua"),
+    "太难受了": ("tai", "nan", "shou", "le"),
+    "习惯了": ("xi", "guan", "le"),
     "改了": ("gai", "le"),
     "吃瓜": ("chi", "gua"),
     "笨死": ("ben", "si"),
@@ -22,6 +29,10 @@ READING_FIXES = {
     "蠢蛋": ("chun", "dan"),
     "更新包": ("geng", "xin", "bao"),
     "形码": ("xing", "ma"),
+    "吃相": ("chi", "xiang"),
+    "鸿蒙": ("hong", "meng"),
+    "煮饭了": ("zhu", "fan", "le"),
+    "不煮饭了": ("bu", "zhu", "fan", "le"),
 }
 
 
@@ -66,10 +77,17 @@ def reading_index():
     for text, syllables in READING_FIXES.items():
         if syllables not in readings[text]:
             readings[text].insert(0, syllables)
+    if COUNTRY_SOURCE.is_file():
+        rows = load_rows(COUNTRY_SOURCE)
+        for text, syllables in country_readings(rows).items():
+            spreadsheet[text] = [syllables]
+            if syllables not in readings[text]:
+                readings[text].insert(0, syllables)
     return readings, spreadsheet, weights
 
 
 def code_parts(text, syllables, shapes):
+    text = han_text(text)
     sounds = [double_codes(syllable) for syllable in syllables]
     if len(text) == 2:
         bases = [a + b for a in sounds[0] for b in sounds[1]]
@@ -89,8 +107,15 @@ def code_parts(text, syllables, shapes):
         for sound1 in sounds[1]:
             shape0 = shapes.get((text[0], sound0), shapes.get((text[0], None)))
             shape1 = shapes.get((text[1], sound1), shapes.get((text[1], None)))
-            if shape0 and shape1 and shape0 + shape1 not in suffixes:
-                suffixes.append(shape0 + shape1)
+            # 形码最小化：先只加第一字首笔，仍冲突才加第二字首笔。
+            options = []
+            if shape0:
+                options.append(shape0)
+                if shape1:
+                    options.append(shape0 + shape1)
+            for suffix in options:
+                if suffix not in suffixes:
+                    suffixes.append(suffix)
     return list(dict.fromkeys(bases)), suffixes
 
 
@@ -158,6 +183,11 @@ def rebuild():
     final_codes, kept_specials, shape_rows = {}, 0, 0
     generated_shape_codes = set()
     unresolved = []
+    forced = []
+    taken = set(external.keys())
+    for base in winners:
+        taken.add(base)
+    pending = []
     for text in words:
         _, _, syllables, bases, suffixes = chosen[text]
         all_generated = set()
@@ -171,18 +201,43 @@ def rebuild():
         specials = [code for code in old_codes[text] if code not in all_generated]
         kept_specials += len(specials)
         resolved = list(specials)
+        for code in specials:
+            taken.add(code)
         for base in bases:
-            others = (set(claims[base]) | set(external[base])) - {text}
-            if not others or winners.get(base) == text:
+            if winners.get(base) == text:
                 resolved.append(base)
-            elif suffixes:
-                shaped = [base + suffix for suffix in suffixes]
-                resolved.extend(shaped)
-                shape_rows += len(shaped)
-                generated_shape_codes.update((text, code) for code in shaped)
             else:
-                unresolved.append((text, base, sorted(others)))
-        final_codes[text] = list(dict.fromkeys(resolved))
+                pending.append((text, base))
+        final_codes[text] = resolved
+    # 形码最小化：按使用频率从高到低分配，一位形码够用就不取两位。
+    pending.sort(key=lambda item: (-chosen[item[0]][1], word_position[item[0]]))
+    for text, base in pending:
+        _, _, _, bases, suffixes = chosen[text]
+        others = (set(claims[base]) | set(external.get(base, []))) - {text}
+        resolved_code = None
+        if not others:
+            resolved_code = base
+        else:
+            for suffix in suffixes:
+                candidate = base + suffix
+                if candidate not in taken:
+                    resolved_code = candidate
+                    break
+        if resolved_code is None and suffixes:
+            # 两位形码也被占：仍写最长的形码，交给 SHAPED_COLLISION 报告，不阻断整表重建。
+            resolved_code = base + suffixes[-1]
+            forced.append((text, resolved_code))
+        if resolved_code is None:
+            unresolved.append((text, base, sorted(others)))
+            continue
+        if resolved_code != base:
+            shape_rows += 1
+            generated_shape_codes.add((text, resolved_code))
+        if resolved_code not in final_codes[text]:
+            final_codes[text].append(resolved_code)
+        taken.add(resolved_code)
+    for text in final_codes:
+        final_codes[text] = list(dict.fromkeys(final_codes[text]))
 
     if unresolved:
         detail = "; ".join(f"{text}:{base}" for text, base, _ in unresolved[:20])
@@ -217,6 +272,7 @@ def rebuild():
                                       if len(set(texts) | external[code]) > 1),
         "shape_rows": shape_rows,
         "remaining_shaped_collisions": len(shaped_collisions),
+        "forced_long_shape": len(forced),
     }
     return "\n".join(output) + "\n", stats, shaped_collisions
 
@@ -247,4 +303,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     assert code_parts("重新", ("chong", "xin"), shape_index())[0] == ["wyxb"]
     assert set(code_parts("八八折", ("ba", "ba", "zhe"), shape_index())[0]) == {"bbf", "bbq"}
+    assert code_parts("刚果（金）", ("gang", "guo", "jin"), shape_index())[0] == ["ggj"]
     main(args.write)

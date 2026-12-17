@@ -126,17 +126,6 @@ end
             (lua_dir / "xingbao/phrase_usage.lua").write_bytes(z.read(prefix + "lua/xingbao/phrase_usage.lua"))
             (lua_dir / "universal_recorder_check.lua").write_bytes(Path(__file__).with_name("check_universal_recorder.lua").read_bytes())
             schema["engine"]["processors"].insert(0, "lua_processor@*universal_recorder_check")
-        if prefix + "lua/xingbao/mobile_shift.lua" in z.namelist():
-            lua_dir = fixture / "lua"
-            (lua_dir / "xingbao").mkdir(parents=True, exist_ok=True)
-            (lua_dir / "xingbao/mobile_shift.lua").write_bytes(z.read(prefix + "lua/xingbao/mobile_shift.lua"))
-            (lua_dir / "mobile_shift_check.lua").write_bytes(Path(__file__).with_name("check_mobile_shift.lua").read_bytes())
-            shift_probe = {
-                **schema,
-                "schema": {"schema_id": "shift_probe", "name": "shift probe", "version": "1"},
-                "engine": {**schema["engine"], "processors": ["lua_processor@*mobile_shift_check", "ascii_composer", "punctuator", "express_editor"]},
-            }
-            (fixture / "shift_probe.schema.yaml").write_text(yaml.safe_dump(shift_probe), encoding="utf-8")
     # Exercise the actual phone preset and patch using native punctuation only.
     # Dictionaries and custom Lua are unrelated to this config-merging regression.
     patch["patch"]["engine/processors"] = schema["engine"]["processors"]
@@ -164,7 +153,7 @@ end
                 assert compiled["punctuator"][shape] == source["punctuator"][shape]
             print("PASS: complete punctuation maps survive the real schema/custom compile unchanged")
             keyboard = yaml.safe_load((fixture / "build/hamster.yaml").read_text(encoding="utf-8"))
-            assert keyboard["keyboard"]["lockShiftState"] is False
+            assert keyboard["keyboard"]["lockShiftState"] is True
         if universal:
             print((fixture / "universal-recorder-pass.txt").read_text(encoding="utf-8"))
     raise SystemExit(result.returncode)

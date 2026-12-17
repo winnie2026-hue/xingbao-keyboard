@@ -14,6 +14,8 @@ local phonetic_candidate_types = {
     user_phrase = true,
 }
 
+local country_names = require("xingbao.country_names")
+
 local blocked_phrases = {
     ["刘晓眼"] = true,
     ["劉曉眼"] = true,
@@ -81,6 +83,7 @@ local function filter(input, env)
         local text_length = chinese_length(cand.text)
         local long_table_phrase = table_candidate_types[cand.type]
             and text_length and text_length > 4
+            and not country_names[cand.text]
         -- One to four characters belong to Xingbao's static tables.  Only a
         -- five-character (10-letter) full-double-pinyin input may use the
         -- sentence translator and its personal learning database.

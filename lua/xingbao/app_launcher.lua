@@ -63,9 +63,28 @@ M.apps = {
             windows = 'cmd /c start "" explorer.exe',
         },
     },
+    -- =od：直接打开 anniversaries.txt，倒计时／纪念日想加条目就自己改文件。
+    d = {
+        code = "d",
+        name = "纪念日文件 anniversaries.txt",
+        comment = "open anniversaries.txt",
+        commands = {
+            macos = 'open "%FILE%"',
+            windows = 'cmd /c start "" "%FILE%"',
+        },
+    },
 }
 
-M.order = { "c", "s", "n", "t", "f" }
+M.order = { "c", "s", "n", "t", "f", "d" }
+
+-- anniversaries.txt 在 Rime 用户目录下（与 dje / jnr 读取的是同一个文件）。
+function M.anniversaries_path()
+    local ok, dir = pcall(function() return rime_api.get_user_data_dir() end)
+    if not ok or type(dir) ~= "string" or dir == "" then
+        return "anniversaries.txt"
+    end
+    return (dir:gsub("[/\\]+$", "")) .. "/anniversaries.txt"
+end
 
 function M.detect_platform()
     local config = package.config or ""
@@ -109,7 +128,11 @@ function M.command_for(app, platform)
         platform = "windows"
     end
 
-    return app.commands[platform]
+    local command = app.commands[platform]
+    if command then
+        command = command:gsub("%%FILE%%", M.anniversaries_path())
+    end
+    return command
 end
 
 function M.launch(input, platform, execute_fn)

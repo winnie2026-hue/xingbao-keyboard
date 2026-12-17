@@ -23,3 +23,6 @@ Thumbs.db
 __pycache__/
 *.py[cod]
 *.zip
+
+# 语法模型 366 MB，随安装包分发，不进源码仓库
+*.gram

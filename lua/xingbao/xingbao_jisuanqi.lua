@@ -519,6 +519,10 @@ local function calculator_translator(input, seg)
   -- candidates and the legacy money formatter cannot format booleans.
   if input:match("^=[+-]?%d+>%d+$") then return end
 
+  -- 按位运算（`=5~3` → 6）用户明确说用不上，整类不再出候选；
+  -- `~=`（不等于）也一并挡掉，避免与「按位异或」混淆。
+  if input:find("~", 1, true) then return end
+
   if string.sub(input,-2,2)=="//" then 
     input = string.sub(input,-1,-2).."("
 

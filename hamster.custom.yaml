@@ -47,7 +47,7 @@ patch:
     # chinese: 中文26键
     # chineseNineGrid: 中文九宫格
     # 自定义键盘填写自定义键盘配置中的 name 的值。如: `useKeyboardType: 大千注音`
-    # 使用 hamster.yaml 中的星宝布局：单击中英；长按/上滑仅英文切换持续大写/小写。
+    # 使用 hamster.yaml 中的星宝布局：单击中英；上滑切换持续大小写并同步键帽显示。
     useKeyboardType: xingbao
     # 关闭划动文本显示
     disableSwipeLabel: false
@@ -101,8 +101,8 @@ patch:
       - /
       - "@"
       - ":"
-    # 禁用仓原生 Shift 锁定；模式键的英文持续大写由 mobile_shift 独立处理。
-    lockShiftState: false
+    # 锁定元书原生 Shift：持续大写时字母输出和26个键帽同步显示为大写。
+    lockShiftState: true
     # 启动内嵌模式
     enableEmbeddedInputMode: true
     # 单手键盘宽度
@@ -174,8 +174,6 @@ patch:
     #      # 字体名称可以用于引用系统已安装的字体，可通过以下网站查询字体名称
     #      # https://github.com/lionhylra/iOS-UIFont-Names
     #      - name: ""
-    # colorSchemas:
-    #   __include: hamster_color_schemas:/colorSchemas
     # style:
     #   fontFace:
     #     - url: "汉仪正圆-55W.ttf"
