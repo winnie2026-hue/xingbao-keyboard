@@ -25,7 +25,6 @@ EXTRA = (
 REMOVED = {
     "lua/xingbao/mobile_shift.lua",
     "tools/check_mobile_shift.lua",
-<<<<<<< HEAD
     "lua/xingbao/quick_day.lua",
     # 2026-12-17 清理：这些 lua 没有挂进任何方案，也没有被 require
     "lua/xingbao/backtick_handler.lua",
@@ -34,28 +33,23 @@ REMOVED = {
     "lua/xingbao/eng_quick.lua",
     "lua/xingbao/input_statistics.lua",
     "lua/xingbao/key_counter.lua",
-    "lua/xingbao/mem_cleaner.lua",
+    # mem_cleaner 不能删：lua/eng/english.lua 通过 pcall(require, "xingbao.mem_cleaner") 用它
     "lua/xingbao/o_number_select.lua",
     "lua/xingbao/quick_symbol.lua",
     "lua/xingbao/sentence_buffer.lua",
     "lua/xingbao/single_char_first.lua",
     "lua/xingbao/xingbao_select_character.lua",
-=======
->>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 }
 
 
 def build(template, destination):
     with zipfile.ZipFile(template) as old:
         names = (set(old.namelist()) | set(EXTRA)) - REMOVED
-<<<<<<< HEAD
     # 离线查词的分桶词典整目录随包走：桶数量会随词表变化，旧的先清干净再整体重建
     names = {name for name in names if not name.startswith("cidian/")}
     if (ROOT / "cidian").is_dir():
         names |= {path.relative_to(ROOT).as_posix()
                   for path in (ROOT / "cidian").rglob("*.tsv")}
-=======
->>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
     missing = [name for name in names if not (ROOT / name).is_file()]
     if missing:
         raise FileNotFoundError("package source files are missing: " + ", ".join(sorted(missing)))
