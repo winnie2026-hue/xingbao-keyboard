@@ -9,12 +9,19 @@ import openpyxl
 
 from import_hgcha_idioms import PINYIN_FIXES, plain_pinyin
 from suggest_common_phrases import ACTIVE_TABLES, ROOT, double_codes, entries, shape_index
+from import_country_flag_emoji import country_readings, han_text, load_rows
 
 
 CIZU = ROOT / "xingbao.cizu.dict.yaml"
 SOURCE = ROOT / "词库来源"
+COUNTRY_SOURCE = SOURCE / "emojiall.xlsx"
 HAN_PHRASE = re.compile(r"[\u3400-\u9fff]{2,}")
 READING_FIXES = {
+    "你真好": ("ni", "zhen", "hao"),
+    "不支持": ("bu", "zhi", "chi"),
+    "上滑": ("shang", "hua"),
+    "太难受了": ("tai", "nan", "shou", "le"),
+    "习惯了": ("xi", "guan", "le"),
     "改了": ("gai", "le"),
     "吃瓜": ("chi", "gua"),
     "笨死": ("ben", "si"),
@@ -66,10 +73,17 @@ def reading_index():
     for text, syllables in READING_FIXES.items():
         if syllables not in readings[text]:
             readings[text].insert(0, syllables)
+    if COUNTRY_SOURCE.is_file():
+        rows = load_rows(COUNTRY_SOURCE)
+        for text, syllables in country_readings(rows).items():
+            spreadsheet[text] = [syllables]
+            if syllables not in readings[text]:
+                readings[text].insert(0, syllables)
     return readings, spreadsheet, weights
 
 
 def code_parts(text, syllables, shapes):
+    text = han_text(text)
     sounds = [double_codes(syllable) for syllable in syllables]
     if len(text) == 2:
         bases = [a + b for a in sounds[0] for b in sounds[1]]
@@ -247,4 +261,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     assert code_parts("重新", ("chong", "xin"), shape_index())[0] == ["wyxb"]
     assert set(code_parts("八八折", ("ba", "ba", "zhe"), shape_index())[0]) == {"bbf", "bbq"}
+    assert code_parts("刚果（金）", ("gang", "guo", "jin"), shape_index())[0] == ["ggj"]
     main(args.write)

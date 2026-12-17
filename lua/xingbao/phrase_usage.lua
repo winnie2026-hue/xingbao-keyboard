@@ -10,6 +10,30 @@ if not (package and type(package.config) == "string"
     }
 end
 
+-- Universal package: run the existing recorder only on Windows.
+-- Lua's native path separator is backslash on Windows and slash on iOS.
+-- Unknown hosts stay disabled; no notifier, files, or learning counters.
+if not (package and type(package.config) == "string"
+        and package.config:sub(1, 1) == "\\") then
+    return {
+        init = function() end,
+        func = function() return 2 end,
+        fini = function() end,
+    }
+end
+
+-- Universal package: run the existing recorder only on Windows.
+-- Lua's native path separator is backslash on Windows and slash on iOS.
+-- Unknown hosts stay disabled; no notifier, files, or learning counters.
+if not (package and type(package.config) == "string"
+        and package.config:sub(1, 1) == "\\") then
+    return {
+        init = function() end,
+        func = function() return 2 end,
+        fini = function() end,
+    }
+end
+
 -- Windows usage events only. Never count or automatically create phrases.
 local M = {}
 local function is_multi_cjk(text)

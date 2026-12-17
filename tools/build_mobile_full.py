@@ -56,7 +56,7 @@ def verify(files, universal=False):
                    ("phrase_usage.tsv", "new_phrase_pending", "candidate_order.txt",
                     "installation.yaml", "user.yaml", "mobile_punctuation.lua"))
     main = load(files["Rime/xingbao.schema.yaml"].decode("utf-8"))
-    assert main["schema"]["version"] == "2026.12.16.1"
+    assert main["schema"]["version"] == "2026.12.17.1"
     assert "script_translator@phonetic_fallback" in main["engine"]["translators"]
     assert main["phonetic_fallback"]["dictionary"] == "pinyin_simp"
     assert main["phonetic_fallback"]["prism"] == "xingbao_luna"
@@ -81,6 +81,7 @@ def verify(files, universal=False):
     assert active.count("lua_translator@*xingbao/repeat_history") == 1
     assert main["repeat_history"] == {"input": "a", "size": "6"}
     assert main["recognizer"]["patterns"]["expression"] == "^=.*$"
+    assert main["recognizer"]["patterns"]["uppercase"] == "[A-Z][-_+.'0-9A-Za-z]*$"
     assert "input_stats" not in main
     assert "text_transform" not in main
     assert not any(term in item for item in active for term in
@@ -96,13 +97,23 @@ def verify(files, universal=False):
     assert "Rime/lua/xingbao/key_counter.lua" not in files
     assert "eng_quick_mode" not in main["recognizer"]["patterns"]
     assert "lua_translator@*xingbao/dynamic_phrase" in active
-    assert active.count("lua_processor@*xingbao/mobile_shift") == 1
+    assert not any("mobile_shift" in item for item in active)
+    assert "Rime/lua/xingbao/mobile_shift.lua" not in files
     keyboard_patch = load(files["Rime/hamster.custom.yaml"].decode("utf-8"))["patch"]["keyboard/+"]
-    assert keyboard_patch["lockShiftState"] == "false"
+    assert keyboard_patch["lockShiftState"] == "true"
     mode_key = load(files["hamster.yaml"].decode("utf-8"))["keyboards"][0]["rows"][2]["keys"][0]
     assert mode_key["action"] == {"shortcutCommand": "#中英切换"}
-    shift_action = {"shortcutCommand": {"sendKeys": {"keys": "Control+Shift+F12"}}}
-    assert mode_key["swipe"][0]["action"] == shift_action
+    assert mode_key["swipe"][0]["action"] == "shift"
+    assert mode_key["swipe"][0]["processByRIME"] == "false"
+    letter_keys = [
+        key for row in load(files["hamster.yaml"].decode("utf-8"))["keyboards"][0]["rows"]
+        for key in row["keys"]
+        if isinstance(key.get("action"), dict)
+        and isinstance(key["action"].get("character", {}).get("char"), str)
+        and key["action"].get("character", {}).get("char") in "abcdefghijklmnopqrstuvwxyz"
+    ]
+    assert len(letter_keys) == 26
+    assert all("label" not in key for key in letter_keys)
     assert "callout" not in mode_key  # Mode-key long-press menu removed by request.
     bindings = main["key_binder"]["bindings"]
     assert not any(b.get("accept") in {"Tab", "F6", "Control+backslash", "Control+period", "minus", "equal", "$", "&", "%", "*", "#"} for b in bindings)
@@ -153,7 +164,12 @@ def verify(files, universal=False):
             # Literal project requires; lfs is optional and supplied by the host.
             for module in re.findall(r'(?:require\s*\(|pcall\s*\(\s*require\s*,)\s*[\'"]((?:xingbao|eng)\.[^\'"]+)', code):
                 assert "Rime/lua/" + module.replace(".", "/") + ".lua" in files, (name, module)
-    assert "Rime/" + main["grammar"]["language"] + ".gram" in files
+    # octagram 只读翻译器命名空间下的 grammar；顶层 grammar 是无效配置。
+    assert "grammar" not in main
+    grammar_language = main["phonetic_fallback"]["grammar"]["language"]
+    assert grammar_language == "wanxiang-lts-zh-hans"
+    assert "Rime/" + grammar_language + ".gram" in files
+    assert not any(name.endswith(".gram") and grammar_language not in name for name in files)
     # lazy_simplifier reads precompiled emoji tables, not emoji.json/emoji.txt.
     for rel in ("xingbao_emoji_chars.lua", "xingbao_emoji_phrases_index.lua",
                 "xingbao_mars_chars.lua", "xingbao_tofu_chars.lua"):

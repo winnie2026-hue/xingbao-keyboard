@@ -3,7 +3,7 @@
 # 方案维护者：Proud丶Cat、热热佬、仰望星空、一生浮生
 # 方案溯源：星空键道6.2 →  🐈星宝键道6.3
 # 教程链接：https://hu0w1jn4xq.feishu.cn/docx/ZgQ8deGPlozhWCxOyeucBvHJnPe?from=from_copylink
-# 星宝仓库：https://github.com/winnie2026-hue/xingbao-personal
+# 星宝仓库：https://github.com/winnie2026-hue/xingbao-keyboard
 # 编码与词库基础上游：https://github.com/hugh7007/xmjd6-rere
 # 本方案特色：
 #  增加百万词语，优化打字体验。
@@ -15,7 +15,7 @@
 schema:
   schema_id: xingbao
   name: 星宝键道
-  version: "2026.12.16.1"
+  version: "2026.12.17.1"
   dependencies:
   - xingbao.cx
   - xingbao_luna  # Build the fallback prism on fresh devices.
@@ -89,7 +89,6 @@ switches:
 engine:
   processors:
     - lua_processor@*xingbao/manual_phrase # 编码后按 = 自填词组；回车保存并上屏
-    - lua_processor@*xingbao/mobile_shift # 手机：仅英文切换持续大写/小写；Windows 不接管
     - lua_processor@*xingbao/app_launcher # Windows：=oc 等启动指定应用；手机与英文模式不接管
     - lua_processor@*xingbao/phrase_usage # 记录多字中文候选的实际上屏时间、文字和编码
     - lua_processor@*xingbao/help_panel   # =? 帮助面板：空格执行高亮功能、数字 1~9 直选当页功能（仅 input 恰为 =? 时接管）
@@ -194,6 +193,16 @@ phonetic_fallback:
   disable_user_dict_for_patterns:
     - "^[a-z]{1,2}$"
   initial_quality: -1
+  # 五字以上纯双拼长句的本地语法模型（octagram）。
+  # grammar 必须写在翻译器段落内部，octagram 只读翻译器命名空间下的 grammar；放顶层不生效。
+  grammar:
+    language: wanxiang-lts-zh-hans
+    collocation_max_length: 5
+    collocation_min_length: 2
+    collocation_penalty: -12
+    non_collocation_penalty: -12
+    weak_collocation_penalty: -24
+    rear_penalty: -18
 
 direct_ascii:
   digits: true
@@ -234,9 +243,7 @@ tofu:
   mode: char
   idle_timeout: 30
 
-# 普通模式的连续双拼长句使用本地语法模型。
-grammar:
-  language: zh-hans-t-essay-bgw
+# 长句语法模型配置已移入 phonetic_fallback 段落内部；顶层 grammar 不会被 octagram 读取。
 
 pinyin_simp_lookup:
   tags: [pinyin_simp]

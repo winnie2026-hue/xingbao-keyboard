@@ -91,7 +91,7 @@ public static class NativePunctuationCheck {
       if(System.IO.File.Exists(System.IO.Path.Combine(root,"xingbao.schema.yaml"))) {
         if(RimeDeployConfigFile("xingbao.schema.yaml", "schema/version")==0) throw new Exception("Actual schema config compile failed");
         IntPtr actual; if(RimeConfigOpen("xingbao.schema",out actual)==0) throw new Exception("Actual schema config open failed");
-        if(Utf8(RimeConfigGetCString(ref actual,"schema/version"))!="2026.12.16.1") throw new Exception("New schema version missing");
+        if(Utf8(RimeConfigGetCString(ref actual,"schema/version"))!="2026.12.16.2") throw new Exception("New schema version missing");
         if(Utf8(RimeConfigGetCString(ref actual,"schema/name"))!="\u661F\u5B9D\u952E\u9053") throw new Exception("Visible schema marker missing");
         if(Utf8(RimeConfigGetCString(ref actual,"xingbaogbk/prefix"))!="<none>") throw new Exception("O lookup still enabled");
         if(Utf8(RimeConfigGetCString(ref actual,"pinyin_simp/prefix"))!="u") throw new Exception("U lookup missing");

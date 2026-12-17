@@ -65,6 +65,14 @@ DRIVER = r'''
             RimeClearComposition(s); TypeAscii(s,code);
             System.IO.File.WriteAllLines(System.IO.Path.Combine(root,"emoji-flag-"+code+".tsv"),Rows(s,root),Encoding.UTF8);
           }
+          foreach(string code in new[]{"fygl","mwgl","rkbn","fgxq","ggj","tlsd"}) {
+            RimeClearComposition(s); TypeAscii(s,code);
+            System.IO.File.WriteAllLines(System.IO.Path.Combine(root,"emoji-country-name-"+code+".tsv"),Rows(s,root),Encoding.UTF8);
+          }
+          foreach(string code in new[]{"jmdzi","gav","zg"}) {
+            RimeClearComposition(s); TypeAscii(s,code);
+            System.IO.File.WriteAllLines(System.IO.Path.Combine(root,"emoji-no-text-"+code+".tsv"),Rows(s,root),Encoding.UTF8);
+          }
           RimeSetOption(s,"emoji_cn",0);
         }
       }
@@ -163,6 +171,24 @@ def check(archive):
         exact = [r for r in result if r[1:3] == ['0', str(len(code))]]
         assert any(r[3].strip() == country for r in exact), (code, exact[:12])
         assert any(r[3] == flag for r in exact), (code, exact[:12])
+    for code, name, combined, bare_code, bare_flag in (
+        ('fygl', '中国', 'CN🇨🇳', 'CN', '🇨🇳'),
+        ('mwgl', '美国', 'US🇺🇸', 'US', '🇺🇸'),
+        ('rkbn', '日本', 'JP🇯🇵', 'JP', '🇯🇵'),
+        ('fgxq', '中国香港特别行政区', 'HK🇭🇰', 'HK', '🇭🇰'),
+        ('ggj', '刚果（金）', 'CD🇨🇩', 'CD', '🇨🇩'),
+        ('tlsd', '特里斯坦-达库尼亚群岛', 'TA🇹🇦', 'TA', '🇹🇦'),
+    ):
+        result = rows(root / f'emoji-country-name-{code}.tsv')
+        exact = [r for r in result if r[1:3] == ['0', str(len(code))]]
+        texts = [r[3] for r in exact]
+        assert name in texts and combined in texts, (code, exact[:12])
+        assert bare_code not in texts and bare_flag not in texts, (code, exact[:12])
+        assert texts.count(combined) == 1, (code, exact[:12])
+    forbidden_text = ('开天门', '工资', '五笔:')
+    for code, forbidden in zip(('jmdzi', 'gav', 'zg'), forbidden_text):
+        result = rows(root / f'emoji-no-text-{code}.tsv')
+        assert all(forbidden not in r[3] for r in result), (code, result[:12])
     assert (root / 'dynamic_phrases.txt').read_bytes() == dynamic
     print('PASS: candidate lists equal their original stable deduplication; simplified/traditional duplicates removed')
     print('PASS: fnxk blocks the erroneous phrase and keeps 分析 as the first full-span candidate')
@@ -170,6 +196,8 @@ def check(archive):
     print('PASS: emljk produces Emoji through the ordinary static dictionary')
     print('PASS: xhxb with Emoji enabled includes the pink heart U+1FA77')
     print('PASS: AC/AD/GB/US/CN/JP/ZW ordinary candidates append their flag Emoji')
+    print('PASS: country-name inputs keep the name and append one combined code+flag candidate')
+    print('PASS: jmdzi/gav/zg no longer append Chinese prose from the Emoji data')
     print('PASS: static candidate order is unchanged; manual word file is unchanged')
 
 

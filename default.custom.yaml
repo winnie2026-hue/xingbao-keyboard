@@ -1,38 +1,31 @@
+customization:
+  distribution_code_name: Weasel
+  distribution_version: 0.17.4
+  generator: "Rime::SwitcherSettings"
+  modified_time: "Thu Dec 17 09:16:56 2026"
+  rime_version: 1.13.1
 patch:
-  schema_list:
-    - schema: xingbao
-    - schema: english
-
-
-  menu:
-    page_size: 6
-  ascii_composer/switch_key:
+  "ascii_composer/switch_key":
     Caps_Lock: inline_ascii
-    Shift_L: commit_code
-    Shift_R: commit_code
     Control_L: noop
     Control_R: noop
-  "switcher/hotkeys":  # 這個列表裏每項定義一個快捷鍵，使哪個都中
+    Shift_L: commit_code
+    Shift_R: commit_code
+  menu:
+    page_size: 6
+  schema_list:
+    - {schema: xingbao}
+    - {schema: english}
+    - {schema: xingbao.cx}
+    - {schema: xingbao_luna}
+  "switcher/abbreviate_options": false
+  "switcher/fold_options": true
+  "switcher/hotkeys":
     - F4
-    - Control+grave
-    # - Alt+grave
-    - Control+Shift+grave
-  
-  # ===== 方案选单里显示的开关 =====
-  # 用整体覆盖（不加 "/+"）而不是追加，才能完整替换默认列表。
-  # 若写成 "switcher/save_options/+"，会追加到 default.yaml 列表末尾。
-  #
-  # ❗ save_options 不决定菜单排列顺序，它决定「哪些开关的状态要持久化保存」
-  #    （写进 user.yaml，重启后还原）。
-  switcher/save_options:
-    - full_shape            # 半角/全角
-    - mars                  # 地球文/火星文
-    - emoji_cn              # Emoji
-  # ===== 方案选单显示方式 =====
-  # fold_options: true  → 全部开关压成一行纯文本（折叠），显示在方案名之后
-  # fold_options: false → 开关逐条平铺
-  #
-  # 注意：折叠这一行里的内容与顺序由引擎按内部顺序拼接，YAML 无法控制顺序。
-  switcher/fold_options: true
-  switcher/abbreviate_options: false      # 是否缩写开关名（false = 显示完整中文名）
-  switcher/option_list_separator: " · "   # 折叠行里开关之间的分隔符
+    - "Control+grave"
+    - "Control+Shift+grave"
+  "switcher/option_list_separator": " · "
+  "switcher/save_options":
+    - full_shape
+    - mars
+    - emoji_cn

@@ -11,14 +11,21 @@ EXTRA = (
     "词库维护规则.md",
     "tools/build_github_update.py",
     "tools/import_country_flag_emoji.py",
+    "tools/prune_emoji_text_outputs.py",
     "tools/rebuild_on_demand_shapes.py",
+    "lua/xingbao/country_names.lua",
     "词库来源/emojiall.xlsx",
 )
+
+REMOVED = {
+    "lua/xingbao/mobile_shift.lua",
+    "tools/check_mobile_shift.lua",
+}
 
 
 def build(template, destination):
     with zipfile.ZipFile(template) as old:
-        names = set(old.namelist()) | set(EXTRA)
+        names = (set(old.namelist()) | set(EXTRA)) - REMOVED
     missing = [name for name in names if not (ROOT / name).is_file()]
     if missing:
         raise FileNotFoundError("package source files are missing: " + ", ".join(sorted(missing)))

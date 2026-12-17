@@ -1,9 +1,0 @@
-# coding: utf-8
-# 键道6用户词库
-# 该文件以UTF-8编码保存
----
-name: xmjd6.user
-version: "2026.12.12-empty"
-sort: original
-...
-# 2026-12-12：按用户要求清空全部人工词，保留有效词典头。
