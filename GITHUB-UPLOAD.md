@@ -67,8 +67,20 @@ git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" -c http.proxy=http://127
 
    更新包的模板必须是更新包，拿安装包当模板会打出 300 MB 以上的错包。
 
-2. 仓库网页 → **Releases → Draft a new release**，标签例如 `xingbao-2026.12.17.11`，标题写版本与主题，说明引用 `CHANGELOG.md` 第一节。
-3. 附件上传**多端通用安装包**后发布。源码更新包不必传到仓库，它是给已有设备做增量替换用的。
+2. 建 release 并传附件，也由 AI 走 API 完成，不需要开网页：
+
+   ```
+   POST https://api.github.com/repos/winnie2026-hue/xingbao-keyboard/releases
+        {"tag_name":"v<版本>","target_commitish":"main","name":"<标题>","body":"<说明>"}
+   POST https://uploads.github.com/repos/.../releases/<id>/assets?name=<文件名>
+        Authorization: token <tools\.github_token>  Content-Type: application/zip
+   ```
+
+   332 MB 的包用 `curl.exe --proxy http://127.0.0.1:12000 --data-binary @<文件>` 流式上传，约 5 分钟；这种长任务要放到独立进程里跑（`Start-Process cmd /c`），否则对话一中断上传就被掐掉。
+
+3. **附件名只能用 ASCII**。实测 PATCH 成中文名 `星宝键道-多端通用安装包-20261217.11.zip`，GitHub 会把它改成 `-.-20261217.11.zip`——非 ASCII 段被逐个替换成 `-`。所以统一命名成 `xingbao-<版本>-full.zip`，中文说明写在 release 正文里。
+
+4. 源码更新包不必传到仓库，它是给已有设备做增量替换用的。
 
 这一步只发布文件，不会替任何设备部署输入法。
 
