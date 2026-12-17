@@ -28,7 +28,7 @@ ADD_TOOLS = [
     "promote_pending.py", "suggest_common_phrases.py", "update_fx_rates.py",
     "check_phrase_features.py", "check_phrase_features.ps1",
     "rebuild_on_demand_shapes.py", "rename_yuanshu_docs.py", "fix_yuanshu_wording.py",
-    "sync_repo.py",
+    "sync_repo.py", "push_github.py", "推送GitHub.bat",
 ]
 
 ADD_LUA = ["lua/xingbao/country_names.lua", "lua/xingbao/fx.lua"]
