@@ -27,8 +27,9 @@ REMOVED = {
     "tools/check_mobile_shift.lua",
     "lua/xingbao/quick_day.lua",
     # 2026-12-17 清理：这些 lua 没有挂进任何方案，也没有被 require
+    # 注意 mem_cleaner / candidate_order 不能删：分别被 lua/eng/english.lua 和
+    # auto_fallback、dynamic_phrase、xingbao_topup_processor 通过 pcall(require) 引用
     "lua/xingbao/backtick_handler.lua",
-    "lua/xingbao/candidate_order.lua",
     "lua/xingbao/candidate_order_processor.lua",
     "lua/xingbao/eng_quick.lua",
     "lua/xingbao/input_statistics.lua",
