@@ -21,22 +21,17 @@
 - **万象语法模型 `wanxiang-lts-zh-hans.gram` 有 366 MB**，超过 GitHub 单文件 100 MB 限制，已在 `.gitignore` 里排除。需要它请下载 Releases 里的安装包。
 - **`cidian/` 是 618 个分桶 tsv**，由 `english.dict.yaml` 转换而来，约 4 MB，直接进仓库，这样 clone 下来就能查词。
 
-## 推送：双击就行
+## 推送：一条指令
 
-双击 `tools\推送GitHub.bat`，或命令行 `python tools\push_github.py`。三步一次做完：
+维护者只说一句「更新 GitHub」，由 AI 执行 `python tools\push_github.py`，三步一次做完：
 
 1. 用 `sync_repo.py` 把 `D:\Rime` 的源码对齐到工作副本；
 2. `git add -A` 后提交，说明默认是「更新源码 年月日 时分」；
 3. 推送 `main` 到远端。
 
-脚本自己读系统代理并传给 git，凭据走 Windows 凭据管理器——GitHub Desktop 登录过就能用，不需要另配 token。日志里会打印它实际用了哪个代理、哪种凭据、推完的提交号。
+脚本自己读系统代理并传给 git，凭据走 Windows 凭据管理器（GitHub Desktop 登录过即可用），不需要另配 token，也不需要打开任何图形界面。日志会打印实际用了哪个代理、哪种凭据、推完的提交号。
 
-参数：
-
-```
-python tools\push_github.py -m "说明这次改了什么"   指定提交说明
-python tools\push_github.py --dry-run              只看会做什么，不提交不推送
-```
+参数（AI 用）：`-m "说明"` 指定提交说明，`--dry-run` 只看不动。
 
 换电脑时把克隆目录放到 `~/Documents/GitHub/xmjd6-personal` 就能直接用；放在别处则设环境变量 `XINGBAO_REPO` 指向它。
 
@@ -58,7 +53,7 @@ git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" -c http.proxy=http://127
 | `credential helper 'manager' told us to quit`，或弹窗被取消 | 凭据过期，git 要交互登录 | 打开 GitHub Desktop 点一次 `Push origin`，凭据会写回系统；或把 PAT 写进 `tools\.github_token` |
 | `non-fast-forward` | 远端有别的设备推来的新提交 | `git -C ... pull --rebase origin main` 再推 |
 
-`tools\.github_token` 已在 `.gitignore` 里，只放本机、绝不进仓库。
+`tools\.github_token` 已在 `.gitignore` 里，只放本机、绝不进仓库。没有这个文件就完全依赖凭据管理器。
 
 ## 安装包放 Releases
 
