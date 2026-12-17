@@ -1,48 +1,85 @@
-# 更新现有 GitHub 仓库
+# 更新 GitHub 仓库
 
-目标仓库：[winnie2026-hue/xmjd6-personal](https://github.com/winnie2026-hue/xmjd6-personal)。这次更新现有仓库，不需要重新建库或再建 Fork。仓库保持原来的私有设置即可。
+仓库：[winnie2026-hue/xingbao-keyboard](https://github.com/winnie2026-hue/xingbao-keyboard)（私有）。
 
-## 这个更新包是什么
+三个位置要分清：
 
-“星宝键道-GitHub更新包-20261212-更新版.zip”是整理好的仓库源码，解压后最外层直接看到 README.md、方案文件和 lua、opencc、tools 等目录。它没有 .git，也不是手机可直接导入的完整安装包。
+| 位置 | 作用 |
+|---|---|
+| `D:\Rime` | 维护目录，同时就是小狼毫用户目录；本身不是 git 仓库 |
+| `C:\Users\13787\Documents\GitHub\xmjd6-personal` | 仓库工作副本（目录名是历史遗留，远端仓库名是 `xingbao-keyboard`） |
+| GitHub 上的仓库 | 源码与词典数据；安装包放 Releases |
 
-当前动态词3条：爱谁谁＝xeeu、我怎么了＝wzml、试课＝ekkeo，人工词仍为空；同步现用的定向删词规则。此前清空8条记录为历史，本次不再清空。已有设备须保留或合并各自新增的个人词。
+## 仓库里放什么
 
-最新布局修订仅删除中/英键的“大小写”长按菜单，保留单击中英和上滑仅英文持续大小写。主方案为2026.12.12.3，已开启双拼长句学习；单字静态排序及三次自动加词关闭保留。以下词库去杂说明为本包继续保留的已确认改动。
+放：`*.schema.yaml`、`*.custom.yaml`、`*.dict.yaml`、`lua/`、`opencc/`、`tools/`、`cidian/`、`词库来源/`、文档、`fx_rates.tsv`。
 
-版本2026.12.12.2：保留单字原顺序、630、一简、核心词组和个人词；停用附加及娱乐、行业等扩展。详情见《词库保留停用清单.md》。fjcy原文件还在，但导入已停用；其他停用行保留注释以便恢复。本机备份不包含在源码包。
+不放：`build/`、`sync/`、`发布/`、`weasel-0.17.4/`、`*.userdb`、`installation.yaml`、`user.yaml`、`phrase_usage.tsv`、`new_phrase_pending.tsv`、`candidate_order.txt`。
 
-已包括当前持续大小写功能及本轮菜单精简源码、新首页、个人改动摘要、来源与致谢、更新日志及安装说明。删除=wrap/Ctrl+G文本加工、=join、?模糊查询及竖线辫子；上游统计继续不加载，Windows逐词记录保留，三次自动入库取消。没有包含用户数据库、使用日志、设备标识、build、sync 或旧安装包；人工词和正式保存的 dynamic_phrases.txt 保留。
+两项特殊处理：
 
-## 用 GitHub Desktop 更新
+- **万象语法模型 `wanxiang-lts-zh-hans.gram` 有 366 MB**，超过 GitHub 单文件 100 MB 限制，已在 `.gitignore` 里排除。需要它请下载 Releases 里的安装包。
+- **`cidian/` 是 618 个分桶 tsv**，由 `english.dict.yaml` 转换而来，约 4 MB，直接进仓库，这样 clone 下来就能查词。
 
-1. 打开 GitHub Desktop，在左上角 **Current repository** 选择 `xmjd6-personal`。如果另一台电脑还没下载这个仓库，先通过 **File → Clone repository** 克隆自己的现有仓库。
-2. 若有 **Fetch origin**，先点击检查远端；如果出现 **Pull origin**，先拉取已有更新。有自己的未提交修改时先保存，不要直接覆盖重叠文件。
-3. 点击 **Repository → Show in Explorer**，打开这个仓库在电脑上的文件夹。
-4. 解压 GitHub 更新包，将解压后的**内容**复制到上一步打开的仓库文件夹，合并文件夹并替换本次同名文件。然后只在该仓库的 `lua/xmjd6` 内删除本版移除的三个旧脚本：`text_transform.lua`、`dict_search.lua`、`phrase_decorate.lua`（不存在就跳过）。ZIP缺失文件不会自动删掉工作副本旧文件。不要额外套一层目录，不要删除其他Lua、仓库原有的 `.git` 或自己的其他文件。
-5. 回到 GitHub Desktop，在 **Changes** 查看改动。应该能看到 README、更新日志、主方案及工具相关文件；不应看到个人用户数据库、上屏记录或编译缓存。
-6. 左下角 **Summary** 填：`开启双拼长句纠错学习，保护单字原顺序`。
-7. 点击 **Commit to …**，按钮尾部是当前分支名称；再点击上方 **Push origin**。
-8. 点击 **Repository → View on GitHub**，确认首页显示“星宝键道 · xmjd6-personal”，并能打开来源和更新日志。
+## 同步与推送
 
-方案里有约 41 MB 的语法模型文件，超过 GitHub 网页单文件上传的 25 MB 限制，因此整套源码优先用 Desktop 推送。不要只把 ZIP 当成仓库唯一文件上传，否则首页不会显示包内 README。
+1. 把维护目录的当前状态对齐到工作副本：
 
-本地这份维护目录本身不是已关联远端的 Git 工作副本。准备文件不等于已经提交或推送成功，以上步骤需要在 Desktop 实际克隆的仓库目录完成。
+   ```
+   python tools\sync_repo.py
+   ```
 
-## 把可安装的 ZIP 放到 Releases
+   脚本把 `D:\Rime` 同步到工作副本。它只覆盖同名文件、不删除工作副本里的旧文件，要删文件得自己动手。
 
-源码推送后，可以另外发布现有完整包，让另一台设备下载。不要将源码更新包作为输入法安装包。
+2. 看改了什么：
 
-1. 打开自己的仓库网页，进入 **Releases → Draft a new release**。
-2. 选择或创建一个发布标签，例如 `xingbao-2026.12.12.3`；目标分支选刚才更新的分支。
-3. 标题填 `星宝键道 · 2026.12.12.3 双拼长句学习`，说明参考 [CHANGELOG.md](CHANGELOG.md) 的第一节。
-4. 附件上传 **星宝键道-多端通用安装包-20261212-更新版.zip**，再点击 **Publish release**。
+   ```
+   git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" status
+   ```
 
-这一步只是发布安装文件，不会替任何设备部署输入法。私有仓库的访问者仍需登录获准访问的 GitHub 账号；给别人一个链接并不会自动授予权限。
+3. 提交：
+
+   ```
+   git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" commit -am "说明这次改了什么"
+   ```
+
+4. 推送。**必须带代理**，本机系统代理是 `127.0.0.1:12000`：
+
+   ```
+   git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" -c http.proxy=http://127.0.0.1:12000 -c https.proxy=http://127.0.0.1:12000 push origin main
+   ```
+
+   不带代理会报 `Could not resolve host: github.com`。
+
+## 推送失败怎么办
+
+| 报错 | 原因 | 处理 |
+|---|---|---|
+| `Could not resolve host: github.com` | 直连没代理 | 加 `-c http.proxy=http://127.0.0.1:12000` |
+| `credential helper 'manager' told us to quit`，或弹窗被取消 | 凭据过期，git 要交互登录 | 打开 GitHub Desktop（已登录），点一次 `Push origin`，它会把凭据写回 Windows 凭据管理器，命令行随即恢复 |
+| `non-fast-forward` | 远端有别的设备推来的新提交 | 先 `git -C ... pull --rebase origin main` 再推 |
+
+GitHub Desktop 只作备用推送通道，日常用命令行。
+
+## 安装包放 Releases
+
+1. 在 `D:\Rime` 打两个包：
+
+   ```
+   python tools\build_mobile_full.py "发布\星宝键道-多端通用安装包-<版本>.zip" --shared "D:\Rime\weasel-0.17.4\data" --universal
+   python tools\build_github_update.py "<上一个更新包作模板>" "发布\星宝键道-GitHub更新包-<版本>.zip"
+   ```
+
+   更新包的模板必须是更新包，拿安装包当模板会打出 300 MB 以上的错包。
+
+2. 仓库网页 → **Releases → Draft a new release**，标签例如 `xingbao-2026.12.17.11`，标题写版本与主题，说明引用 `CHANGELOG.md` 第一节。
+3. 附件上传**多端通用安装包**后发布。源码更新包不必传到仓库，它是给已有设备做增量替换用的。
+
+这一步只发布文件，不会替任何设备部署输入法。
 
 ## 维护约定
 
-- 编码与功能修改记录在 [AI 交接说明](AI交接说明-星猫键道当前规则.md)，面向使用者的变化写入 [CHANGELOG.md](CHANGELOG.md)。
-- `.gitignore` 排除生成数据、Python 缓存及安装 ZIP；安装 ZIP 作为 Releases 附件维护。
-- 不要把运行中的 Rime 用户目录整体上传。本更新包是经过挑选的维护源码。
-- 来源与署名见 [SOURCES.md](SOURCES.md)；保持各文件原有作者说明。
+- 功能与编码的改动过程写进 [AI 交接说明](AI交接说明-星宝键道当前规则.md)，面向使用者的变化写进 [CHANGELOG.md](CHANGELOG.md)。
+- 版本号三处同步：`xingbao.schema.yaml` 的 `version`、`README.md` 顶部、`tools/build_mobile_full.py` 里的断言。
+- 来源与署名见 [SOURCES.md](SOURCES.md)，保持各文件原有作者说明。
+- 不要把运行中的用户目录整体上传，`phrase_usage.tsv`、`*.userdb` 属于本机数据。
