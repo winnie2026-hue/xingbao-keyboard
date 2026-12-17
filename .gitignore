@@ -26,3 +26,6 @@ __pycache__/
 
 # 语法模型 366 MB，随安装包分发，不进源码仓库
 *.gram
+
+# 推送凭据，只存本机
+/tools/.github_token
