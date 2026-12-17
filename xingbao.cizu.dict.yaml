@@ -24,6 +24,10 @@ sort: original
 橱窗	jjwm
 橱窗	jjwx
 你真好	nqh
+<<<<<<< HEAD
+=======
+不支持	bfwv
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 不支持	bfw
 双击	emjk
 双击	exjk
@@ -31,18 +35,28 @@ sort: original
 上滑	ephq
 太难受了	tnsl
 太难受了	tnel
+<<<<<<< HEAD
 习惯了	xgla
+=======
+习惯了	xglao
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 安装包	xfb
 压缩包	ysb
 不煮饭了	bqfl
 煮饭	qjffv
+<<<<<<< HEAD
 煮饭	qjff
+=======
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 煮饭了	qfl
 万象	wfxx
 吃相	wkxx
 鸿蒙	hymr
+<<<<<<< HEAD
 倒计时	dje
 自定义	zdy
+=======
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 #region 高频通用词（pinyin_simp 词频不低于2000，2026-12-16）
 哈哈	hshs
 企业	qkye
@@ -690,7 +704,11 @@ sort: original
 高中	gzfy
 主席	qjxk
 害怕	hhps
+<<<<<<< HEAD
 却是	qhekv
+=======
+却是	qhekvo
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 但我	dfwl
 各地	gedk
 律师	lleku
@@ -1862,7 +1880,11 @@ sort: original
 星星	xgxg
 理财	lkch
 频繁	pbff
+<<<<<<< HEAD
 支出	fkjju
+=======
+支出	fkjjua
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 躺在	tpzh
 这项	fexx
 这项	qexx
@@ -2022,7 +2044,11 @@ sort: original
 盗版	dzbf
 请假	qgjs
 截图	jdtj
+<<<<<<< HEAD
 智力	fklku
+=======
+智力	fklkua
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 此前	ckqm
 说出	eljj
 放下	fpxs
@@ -2692,7 +2718,11 @@ sort: original
 假慈悲	jcb
 老黄牛	lhn
 故纸堆	gfd
+<<<<<<< HEAD
 杯中物	bfwv
+=======
+杯中物	bfwvi
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 长舌妇	jef
 敲边鼓	qbg
 糊涂虫	htw
@@ -2751,7 +2781,11 @@ sort: original
 透心凉	txl
 热心肠	rxj
 灌米汤	gmt
+<<<<<<< HEAD
 探玄珠	txqi
+=======
+探玄珠	txqio
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 使绊子	ebz
 和事老	hel
 拖后腿	tht
@@ -3159,7 +3193,11 @@ sort: original
 异口同声	ykte
 人弃我取	rqwq
 画饼充饥	hbwj
+<<<<<<< HEAD
 因祸得福	yhdfi
+=======
+因祸得福	yhdfio
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 饥不择食	jbze
 背水一战	beyq
 唯命是从	wmec
@@ -5513,7 +5551,11 @@ sort: original
 故事	gjek
 声势	erekv
 防御	fpyl
+<<<<<<< HEAD
 波澜	bllfa
+=======
+波澜	bllfaa
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 口齿	kdwk
 美人	mwrn
 意识	ykek
@@ -7078,7 +7120,11 @@ sort: original
 默契	mlqk
 马甲	msjs
 儿子	xjzk
+<<<<<<< HEAD
 血迹	xhjku
+=======
+血迹	xhjkuo
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 胸怀	xyhg
 身段	endt
 桂花	gbhqv
@@ -11412,7 +11458,11 @@ sort: original
 只不过	fbg
 十二分	exf
 看起来	kql
+<<<<<<< HEAD
 暗地里	xdlo
+=======
+暗地里	xdlov
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 一下子	yxz
 时不时	ebeo
 尽可能	jkn
@@ -13188,16 +13238,26 @@ sort: original
 丈二	qpxj
 一卷	ykjt
 三肘	sffd
+<<<<<<< HEAD
 一大堆	yddv
 一百个	ybgv
+=======
+一大堆	yddvv
+一百个	ybgvv
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 #region 分类词库（国家，来源：emojiall.xlsx，2026-12-16）
 阿森松岛	xssd
 安道尔	xdx
 阿拉伯联合酋长国	xlbg
 阿富汗	xfh
 安提瓜和巴布达	xtgd
+<<<<<<< HEAD
 安圭拉	xglo
 阿尔巴尼亚	xxbya
+=======
+安圭拉	xglov
+阿尔巴尼亚	xxbyau
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 亚美尼亚	ymny
 安哥拉	xgl
 南极洲	njf
@@ -13232,7 +13292,11 @@ sort: original
 加拿大	jnd
 科科斯（基林）群岛	kksd
 刚果（金）	ggj
+<<<<<<< HEAD
 中非共和国	ffggi
+=======
+中非共和国	ffggii
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 刚果（布）	ggb
 瑞士	rbek
 科特迪瓦	ktdw
@@ -13245,7 +13309,11 @@ sort: original
 克利珀顿岛	klpd
 哥斯达黎加	gsdj
 古巴	gjbs
+<<<<<<< HEAD
 佛得角	fdji
+=======
+佛得角	fdjiu
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 库拉索	kls
 圣诞岛	edd
 塞浦路斯	spls
@@ -13267,7 +13335,11 @@ sort: original
 埃塞俄比亚	xsxy
 欧盟	xdmr
 芬兰	fnlf
+<<<<<<< HEAD
 斐济	fwjki
+=======
+斐济	fwjkia
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 福克兰群岛	fkld
 密克罗尼西亚	mkly
 法罗群岛	flqd
@@ -13292,18 +13364,30 @@ sort: original
 几内亚比绍	jnye
 圭亚那	gyn
 中国香港特别行政区	fgxq
+<<<<<<< HEAD
 赫德岛和麦克唐纳群岛	hdddv
+=======
+赫德岛和麦克唐纳群岛	hdddvu
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 洪都拉斯	hdls
 克罗地亚	kldy
 海地	hhdk
 匈牙利	xyl
 加纳利群岛	jnld
 印度尼西亚	ydny
+<<<<<<< HEAD
 爱尔兰	xxlu
 以色列	ysl
 马恩岛	mxd
 印度	ybdj
 英属印度洋领地	yeydi
+=======
+爱尔兰	xxluu
+以色列	ysl
+马恩岛	mxd
+印度	ybdj
+英属印度洋领地	yeydia
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 伊拉克	ylk
 伊朗	yklp
 冰岛	bgdz
@@ -13317,13 +13401,21 @@ sort: original
 柬埔寨	jpf
 柬埔寨	jpq
 基里巴斯	jlbs
+<<<<<<< HEAD
 科摩罗	kmlu
+=======
+科摩罗	kmluo
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 圣基茨和尼维斯	ejcs
 朝鲜	wzxm
 朝鲜	jzxm
 韩国	hfgl
 科威特	kwt
+<<<<<<< HEAD
 开曼群岛	kmqdv
+=======
+开曼群岛	kmqdvo
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 哈萨克斯坦	hskt
 老挝	lzwl
 黎巴嫩	lbn
@@ -13334,7 +13426,11 @@ sort: original
 莱索托	lst
 立陶宛	ltw
 卢森堡	lsb
+<<<<<<< HEAD
 拉脱维亚	ltwyi
+=======
+拉脱维亚	ltwyiu
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 利比亚	lby
 摩洛哥	mlg
 摩纳哥	mng
@@ -13344,10 +13440,17 @@ sort: original
 马达加斯加	mdjj
 马绍尔群岛	mexd
 北马其顿	bmqd
+<<<<<<< HEAD
 马里	mslka
 缅甸	mmdm
 蒙古	mrgj
 中国澳门特别行政区	fgxqi
+=======
+马里	mslkai
+缅甸	mmdm
+蒙古	mrgj
+中国澳门特别行政区	fgxqii
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 北马里亚纳群岛	bmld
 马提尼克	mtnk
 毛里塔尼亚	mlty
@@ -13358,7 +13461,11 @@ sort: original
 马拉维	mlw
 墨西哥	mxg
 马来西亚	mlxy
+<<<<<<< HEAD
 莫桑比克	msbki
+=======
+莫桑比克	msbkia
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 纳米比亚	nmby
 新喀里多尼亚	xkly
 尼日尔	nrx
@@ -13377,7 +13484,11 @@ sort: original
 法属波利尼西亚	feby
 巴布亚新几内亚	bbyy
 菲律宾	flb
+<<<<<<< HEAD
 巴基斯坦	bjsta
+=======
+巴基斯坦	bjstav
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 波兰	bllf
 圣皮埃尔和密克隆群岛	epxd
 皮特凯恩群岛	ptkd
@@ -13410,14 +13521,22 @@ sort: original
 南苏丹	nsd
 圣多美和普林西比	edmb
 萨尔瓦多	sxwd
+<<<<<<< HEAD
 荷属圣马丁	heedi
+=======
+荷属圣马丁	heedia
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 叙利亚	xly
 斯威士兰	swel
 特里斯坦-达库尼亚群岛	tlsd
 特克斯和凯科斯群岛	tksd
 乍得	fsde
 法属南部领地	fend
+<<<<<<< HEAD
 多哥	dlgeu
+=======
+多哥	dlgeuv
+>>>>>>> e3dac1795b550824e16b3a4fa774de63b5682c7a
 泰国	thgl
 塔吉克斯坦	tjkt
 托克劳	tkl
