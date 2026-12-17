@@ -29,11 +29,11 @@
 2. `git add -A` 后提交，说明默认是「更新源码 年月日 时分」；
 3. 推送 `main` 到远端。
 
-脚本自己读系统代理并传给 git，凭据走 Windows 凭据管理器（GitHub Desktop 登录过即可用），不需要另配 token，也不需要打开任何图形界面。日志会打印实际用了哪个代理、哪种凭据、推完的提交号。
+脚本自己读系统代理并传给 git；凭据优先用 `tools\.github_token`（从本机系统凭据取出的 OAuth token，已 gitignore，不进仓库），没有它才退回 Windows 凭据管理器。两条路都不弹窗，不需要打开任何界面。日志会打印实际用了哪个代理、哪种凭据、推完的提交号。
 
 参数（AI 用）：`-m "说明"` 指定提交说明，`--dry-run` 只看不动。
 
-换电脑时把克隆目录放到 `~/Documents/GitHub/xmjd6-personal` 就能直接用；放在别处则设环境变量 `XINGBAO_REPO` 指向它。
+换电脑时把克隆目录放到 `~/Documents/GitHub/xmjd6-personal` 就能直接用；放在别处则设环境变量 `XINGBAO_REPO` 指向它。新机器上先把 `tools\.github_token` 拷过去（或让它走凭据管理器）。
 
 ## 手工推送（脚本失灵时）
 
@@ -50,10 +50,11 @@ git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" -c http.proxy=http://127
 | 报错 | 原因 | 处理 |
 |---|---|---|
 | `Could not resolve host: github.com` | 直连没代理 | 确认系统代理开着；或手工命令里加 `-c http.proxy=...` |
-| `credential helper 'manager' told us to quit`，或弹窗被取消 | 凭据过期，git 要交互登录 | 打开 GitHub Desktop 点一次 `Push origin`，凭据会写回系统；或把 PAT 写进 `tools\.github_token` |
+| `credential helper 'manager' told us to quit`，或弹窗被取消 | 凭据过期，git 要交互登录 | 一般不会出现：脚本优先用 `tools\.github_token`，绕开凭据管理器 |
 | `non-fast-forward` | 远端有别的设备推来的新提交 | `git -C ... pull --rebase origin main` 再推 |
+| `Bad credentials` / `401` | token 被撤销或过期 | 从 GitHub Desktop 重新登录，再把新 token 取出来写回 `tools\.github_token` |
 
-`tools\.github_token` 已在 `.gitignore` 里，只放本机、绝不进仓库。没有这个文件就完全依赖凭据管理器。
+`tools\.github_token` 是 GitHub Desktop 登录产生的 OAuth token，只放本机、绝不进仓库；它对仓库有 push 权限。
 
 ## 安装包放 Releases
 
