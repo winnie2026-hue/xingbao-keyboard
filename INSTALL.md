@@ -1,6 +1,6 @@
 # 星宝键道安装与更新
 
-当前方案版本 **2026.12.17.1**。Windows 小狼毫、iOS／iPadOS 元书共用同一份星宝键道通用安装包。这是方案配置包，不包含输入法软件本身。
+当前方案版本 **2026.12.17.2**。Windows 小狼毫、iOS／iPadOS 元书共用同一份星宝键道通用安装包。这是方案配置包，不包含输入法软件本身。
 
 请从[仓库 Releases](https://github.com/winnie2026-hue/xingbao-keyboard/releases)查找完整安装附件，或使用维护者提供的完整包。Code → Download ZIP 下载的是源码，需要构建后才能作为完整包安装。
 

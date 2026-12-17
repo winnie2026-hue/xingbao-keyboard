@@ -24,6 +24,8 @@ ADD_TOOLS = [
     "build_mobile_full.py", "build_mobile_punctuation.py",
     "build_yuanshu_first_install.py", "build_yuanshu_skin_tests.py",
     "import_country_flag_emoji.py", "prune_emoji_text_outputs.py",
+    "promote_pending.py", "suggest_common_phrases.py",
+    "check_phrase_features.py", "check_phrase_features.ps1",
     "rebuild_on_demand_shapes.py", "rename_yuanshu_docs.py", "fix_yuanshu_wording.py",
     "sync_repo.py",
 ]
@@ -37,6 +39,7 @@ ADD_SOURCES = [
 SKIP_NAMES = {
     "installation.yaml", "user.yaml", "candidate_order.txt",
     "new_phrase_pending.tsv", "phrase_usage.tsv", "dynamic_phrases.txt",
+    "phrase_promotion_log.txt",
 }
 
 SKIP_SUFFIX = (".gram", ".userdb", ".bak")

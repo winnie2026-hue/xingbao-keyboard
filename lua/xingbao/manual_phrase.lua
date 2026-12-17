@@ -1,6 +1,8 @@
 -- Code first: wkff = [choose 吃饭] Return. No automatic collection.
+-- 2026-12-17 功能二：正常输入态、有字母编码、该编码下有动态词时按 - 进入删除态，
+--   只列该编码下的动态词，回车删除、Esc/退格取消；静态词一律不可删。
 local M = {}
-local prop, marker = "manual_phrase_", "=jc/"
+local prop, marker, del_marker = "manual_phrase_", "=jc/", "=sc/"
 local blocked = { ["刘晓眼"]=true, ["劉曉眼"]=true, ["劉曉"]=true, ["怪新"]=true,
     ["牛上脑"]=true, ["瞻玩"]=true, ["研院"]=true, ["到私人"]=true }
 local reserved = {rq=true, eo=true, ej=true, xq=true, nl=true, nylk=true, dje=true}
@@ -16,7 +18,8 @@ local function length(text)
     return n
 end
 local function clear(ctx)
-    for _, name in ipairs({"stage", "code", "text", "input", "caret", "index", "error", "pending", "touch"}) do set(ctx, name, "") end
+    for _, name in ipairs({"stage", "code", "text", "input", "caret", "index", "error",
+                           "pending", "touch", "notice"}) do set(ctx, name, "") end
 end
 local function restore(ctx)
     local input, caret, index = get(ctx, "input"), tonumber(get(ctx, "caret")), tonumber(get(ctx, "index"))
@@ -85,6 +88,159 @@ local function begin(ctx, code)
     set(ctx, "error", "")
     ctx.input = marker
 end
+
+-- ════════════════════════════════════════════════════════════════════
+-- 删除态（stage = "del"，marker = "=sc/"）
+--   只在「正常输入态 + 有字母编码 + 该编码下确实有动态词」时由 - 进入。
+--   候选正文为空、显示文字放 comment：任何误触都不会把词送进应用。
+-- ════════════════════════════════════════════════════════════════════
+local function dynamic_core()
+    local ok, mod = pcall(require, "xingbao.dynamic_phrase")
+    if ok and mod and mod.core then return mod.core end
+    return nil
+end
+local function begin_delete(ctx, code)
+    set(ctx, "input", ctx.input)
+    set(ctx, "caret", ctx.caret_pos)
+    local seg = ctx.composition:back()
+    set(ctx, "index", seg and seg.selected_index or 0)
+    set(ctx, "stage", "del")
+    set(ctx, "code", code)
+    set(ctx, "text", "")
+    set(ctx, "error", "")
+    set(ctx, "notice", "")
+    ctx.input = del_marker
+end
+local function pending_path_of(env)
+    local dir = tostring(env.path or ""):match("^(.*)[/\\][^/\\]*$")
+    if not dir then return nil end
+    return dir .. "/new_phrase_pending.tsv"
+end
+-- 删掉动态词时同步剔除待加清单，免得刚删又被自动升级进静态库。
+local function remove_pending(text, code, env)
+    local path = pending_path_of(env)
+    if not path then return false end
+    local file = io.open(path, "r")
+    if not file then return false end
+    local kept, changed = {}, false
+    for line in file:lines() do
+        local t, c = line:match("^(.-)\t(.-)\t")
+        if t == text and c == code then changed = true else kept[#kept + 1] = line end
+    end
+    file:close()
+    if not changed then return false end
+    local out = io.open(path, "w")
+    if not out then return false end
+    for _, line in ipairs(kept) do out:write(line, "\n") end
+    out:close()
+    return true
+end
+-- 静态库里还有同名词时，必须说清「只删了动态词」，否则用户以为没删掉。
+local function static_has(text, code, env)
+    if not env.static then return false end
+    local ok, found = pcall(function()
+        local seg = Segment(0, #code)
+        seg.tags = Set({"abc"})
+        local translation = env.static:query(code, seg)
+        if not translation then return false end
+        for cand in translation:iter() do
+            if cand.type == "completion" then break end
+            if cand.text == text then return true end
+        end
+        return false
+    end)
+    return ok and found == true
+end
+local function item_count(seg)
+    local n = 0
+    for i = 0, 49 do
+        local cand = seg:get_candidate_at(i)
+        if not cand then break end
+        if cand.type == "manual_phrase_delete_item" then n = n + 1 end
+    end
+    return n
+end
+local function move_selection(ctx, delta)
+    local seg = ctx.composition:back()
+    if not seg then return 1 end
+    local n = item_count(seg)
+    if n == 0 then return 1 end
+    local current = seg.selected_index or 0
+    if current >= n then current = -1 end
+    local target = (current + delta) % n
+    seg.selected_index = target
+    ctx:refresh_non_confirmed_composition()
+    return 1
+end
+local function select_in_page(ctx, position)
+    local seg = ctx.composition:back()
+    if not seg then return 1 end
+    local base = math.floor((seg.selected_index or 0) / 5) * 5
+    local index = base + position - 1
+    local cand = seg:get_candidate_at(index)
+    if cand and cand.type == "manual_phrase_delete_item" then
+        seg.selected_index = index
+        ctx:refresh_non_confirmed_composition()
+    end
+    return 1
+end
+local function delete_selected(ctx, env)
+    local cand = ctx:get_selected_candidate()
+    if not cand or cand.type ~= "manual_phrase_delete_item" then
+        set(ctx, "notice", "先用空格或数字选中要删的动态词，再回车")
+        ctx:refresh_non_confirmed_composition()
+        return 1
+    end
+    local text, code = cand.comment:match("^(.-)\t(.-)\t")
+    if not text or text == "" or not code or code == "" then return 1 end
+    local core = dynamic_core()
+    local ok, message, removed = false, "动态词库不可用", 0
+    if core then ok, message, removed = pcall(core.delete_phrase, text, code, env.path) end
+    remove_pending(text, code, env)
+    local notice
+    if not ok then
+        notice = "删除失败：" .. tostring(message)
+    elseif (tonumber(removed) or 0) == 0 then
+        notice = "未找到该动态词：" .. text
+    else
+        notice = "已删除动态词：" .. text
+        if static_has(text, code, env) then
+            notice = notice .. "（仅删除动态词，静态库仍有同名词）"
+        end
+    end
+    set(ctx, "notice", notice)
+    set(ctx, "error", "")
+    local remaining = 0
+    if core then
+        local ok_lookup, entries = pcall(core.lookup, code, env.path)
+        if ok_lookup and entries then remaining = #entries end
+    end
+    if remaining == 0 then
+        notice = notice .. "；该编码已无动态词，Esc 回到编码"
+        set(ctx, "notice", notice)
+    end
+    ctx.input = del_marker
+    ctx:refresh_non_confirmed_composition()
+    return 1
+end
+local function delete_key(key, ctx, env)
+    local k = key.keycode
+    if k == 0xff1b then restore(ctx); ctx:refresh_non_confirmed_composition(); return 1 end
+    if k == 0xffe1 or k == 0xffe2 then return 2 end
+    if key:ctrl() or key:alt() or key:super() then return 1 end
+    if k == 0xff0d then return delete_selected(ctx, env) end
+    if k == 0xff08 then restore(ctx); ctx:refresh_non_confirmed_composition(); return 1 end
+    -- 空格与 1–5 只移动高亮，绝不提交。
+    if k == 0x20 then return move_selection(ctx, 1) end
+    if k >= 0x31 and k <= 0x35 then return select_in_page(ctx, k - 0x30) end
+    -- 方向键与方括号翻页照常交给 Rime。
+    if (k >= 0xff50 and k <= 0xff57) or k == 0x5b or k == 0x5d or k == 0x27 then return 2 end
+    -- 其他键：退出删除态、还原原编码，不把这一键吃掉下一半。
+    restore(ctx)
+    ctx:refresh_non_confirmed_composition()
+    return 1
+end
+
 function M.init(env)
     local ctx = env.engine.context
     local ok, translator = pcall(function()
@@ -132,6 +288,10 @@ function M.processor(key, env)
     if key:release() then return 2 end
     local stage, input = get(ctx, "stage"), ctx.input or ""
     if ctx:get_option("ascii_mode") then return 2 end
+    if stage == "del" then
+        if input == "" then restore(ctx); return 1 end
+        return delete_key(key, ctx, env)
+    end
     if stage ~= "" then
         if input == "" then
             local rest = get(ctx, "pending")
@@ -228,10 +388,47 @@ function M.processor(key, env)
         begin(ctx, input:gsub("[ ']", ""))
         return 1
     end
+    -- - 删除动态词：该编码下没有动态词就不拦，照常出标点（- 仍是「、」）。
+    if key.keycode == 0x2d and input:match("^[a-z][a-z ']*$") then
+        local code = input:gsub("[ ']", "")
+        local core = dynamic_core()
+        local ok, entries = false, nil
+        if core then ok, entries = pcall(core.lookup, code, env.path) end
+        if ok and entries and #entries > 0 then
+            begin_delete(ctx, code)
+            ctx:refresh_non_confirmed_composition()
+            return 1
+        end
+        return 2
+    end
     return 2
 end
 function M.translator(input, seg, env)
     local ctx = env.engine.context
+    if input:sub(1, #del_marker) == del_marker and get(ctx, "stage") == "del" then
+        local code = get(ctx, "code")
+        local core = dynamic_core()
+        local entries = {}
+        if core then
+            local ok, list = pcall(core.lookup, code, env.path)
+            if ok and list then entries = list end
+        end
+        local i = 0
+        for _, entry in ipairs(entries) do
+            i = i + 1
+            local cand = Candidate("manual_phrase_delete_item", seg.start, seg._end, "",
+                entry.text .. "\t" .. entry.code .. "\t动态词·回车删除")
+            cand.quality = 100000000 - i
+            yield(cand)
+        end
+        local notice = get(ctx, "notice")
+        if notice ~= "" then
+            local status = Candidate("manual_phrase_delete_status", seg.start, seg._end, "", notice)
+            status.quality = 100000000 - #entries - 5
+            yield(status)
+        end
+        return
+    end
     if input == "=jc" and get(ctx, "stage") == "" then
         yield(Candidate("manual_phrase_help", seg.start, seg._end, "", "空格开始：先填编码，按 = 后输入词组，回车保存"))
     elseif input:sub(1, #marker) == marker and get(ctx, "stage") ~= "" then
@@ -246,8 +443,18 @@ function M.translator(input, seg, env)
 end
 function M.filter(translation, env)
     local ctx = env.engine.context
+    local stage = get(ctx, "stage")
+    if stage == "del" then
+        -- 删除态只放行删除项与提示行，挡掉工具类噪声候选。
+        for cand in translation:iter() do
+            if cand.type == "manual_phrase_delete_item" or cand.type == "manual_phrase_delete_status" then
+                yield(cand)
+            end
+        end
+        return
+    end
     for cand in translation:iter() do
-        if get(ctx, "stage") ~= "word" or cand.type == "manual_phrase_preview" then yield(cand)
+        if stage ~= "word" or cand.type == "manual_phrase_preview" then yield(cand)
         elseif length(cand.text) and length(cand.text) > 0 then
             -- Let a frontend tap finish this empty composition even for a prefix
             -- candidate. The original end offset preserves the unselected suffix.
@@ -263,5 +470,5 @@ function M.func(a, b, c)
     if a and a.keycode then return M.processor(a, b) end
     return M.filter(a, b)
 end
-M._test = {validate = validate, conflicts = conflicts}
+M._test = {validate = validate, conflicts = conflicts, static_has = static_has}
 return M

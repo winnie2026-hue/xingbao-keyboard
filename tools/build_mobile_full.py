@@ -26,6 +26,18 @@ end
 '''
 
 
+def recorder_body() -> str:
+    """Recorder source with every leading Windows guard removed."""
+    data = (ROOT / "lua/xingbao/phrase_usage.lua").read_text(encoding="utf-8")
+    while data.startswith(WINDOWS_RECORDER_GUARD):
+        data = data[len(WINDOWS_RECORDER_GUARD):]
+    return data
+
+
+def guarded_recorder() -> bytes:
+    return (WINDOWS_RECORDER_GUARD + recorder_body()).encode("utf-8")
+
+
 def verify(files, universal=False):
     """Check actual archive contents, including dictionary and Lua dependencies."""
     archive_count = len(files)
@@ -53,10 +65,11 @@ def verify(files, universal=False):
                        or "userdb" in part or ".bak" in part
                        for part in Path(name).parts) for name in files)
     assert not any(term in name for name in files for term in
-                   ("phrase_usage.tsv", "new_phrase_pending", "candidate_order.txt",
+                   ("phrase_usage.tsv", "new_phrase_pending", "phrase_promotion_log.txt",
+                    "candidate_order.txt",
                     "installation.yaml", "user.yaml", "mobile_punctuation.lua"))
     main = load(files["Rime/xingbao.schema.yaml"].decode("utf-8"))
-    assert main["schema"]["version"] == "2026.12.17.1"
+    assert main["schema"]["version"] == "2026.12.17.2"
     assert "script_translator@phonetic_fallback" in main["engine"]["translators"]
     assert main["phonetic_fallback"]["dictionary"] == "pinyin_simp"
     assert main["phonetic_fallback"]["prism"] == "xingbao_luna"
@@ -124,8 +137,12 @@ def verify(files, universal=False):
     if universal:
         assert processors.count("lua_processor@*xingbao/phrase_usage") == 1
         assert main["phrase_usage"] == {"file": "phrase_usage.tsv"}
-        recorder = files["Rime/lua/xingbao/phrase_usage.lua"]
-        assert recorder == WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xingbao/phrase_usage.lua").read_bytes()
+        recorder = files["Rime/lua/xingbao/phrase_usage.lua"].decode("utf-8")
+        assert recorder.startswith(WINDOWS_RECORDER_GUARD)
+        # Exactly one Windows guard: the source copy and the packaged copy must not stack.
+        assert recorder.count("Lua's native path separator") == 1
+        assert recorder.count("PENDING_THRESHOLD = 3") == 1
+        assert recorder.endswith(recorder_body())
         assert "Rime/weasel.custom.yaml" in files
     else:
         assert "phrase_usage" not in main
@@ -229,9 +246,7 @@ def build(destination, shared, universal=False):
         files["Rime/xingbao.schema.yaml"] = (ROOT / "xingbao.schema.yaml").read_bytes()
         files["Rime/xingbao.custom.yaml"] = (ROOT / "xingbao.custom.yaml").read_bytes()
         files["Rime/weasel.custom.yaml"] = (ROOT / "weasel.custom.yaml").read_bytes()
-        files["Rime/lua/xingbao/phrase_usage.lua"] = (
-            WINDOWS_RECORDER_GUARD.encode("utf-8") + (ROOT / "lua/xingbao/phrase_usage.lua").read_bytes()
-        )
+        files["Rime/lua/xingbao/phrase_usage.lua"] = guarded_recorder()
     # Dedicated preset avoids relying on the frontend's shared symbols.yaml.
     schema = files["Rime/xingbao.schema.yaml"].decode("utf-8")
     schema, changed = re.subn(r"^  import_preset: symbols$", "  import_preset: xingbao_punctuation", schema, flags=re.M)
