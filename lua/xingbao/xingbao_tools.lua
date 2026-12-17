@@ -4,7 +4,6 @@
 --                 供前端原生分页（手机滑动 / 桌面 Page 键 / ↑↓ 到边界）真正翻页；
 --                 桌面 ] 下一页、[ 上一页，由 help_panel.lua 改写输入串把起始页前移；
 --                 空格执行高亮功能、数字直选当页功能，均见 help_panel.lua。
---   =uuid         生成 UUID v4（小写/大写候选）
 --   =pw / =pw20   生成随机密码（默认 16 位，可指定 8~64 位，候选含符号/纯字母数字两种）
 --   =mem          查看当前 Lua 堆内存与已注册缓存数（配合 iOS 内存调试）
 --   =memc         立即释放所有已注册缓存并 GC，显示清理前后内存对比
@@ -20,17 +19,6 @@ local HELP_ITEMS = help_panel.items
 math.randomseed(os.time())
 
 local unpack_fn = table.unpack or unpack
-
-local function uuid4()
-    local b = {}
-    for i = 1, 16 do b[i] = math.random(0, 255) end
-    -- 不用位运算符以兼容 Lua 5.1：(x & 0x0f)|0x40 == x%16+64，(x & 0x3f)|0x80 == x%64+128
-    b[7] = b[7] % 16 + 64   -- version 4
-    b[9] = b[9] % 64 + 128  -- RFC 4122 variant
-    return string.format(
-        "%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-        unpack_fn(b))
-end
 
 -- 密码字符集去掉易混淆的 0 O 1 l I
 local PW_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"
@@ -102,13 +90,6 @@ local function tools(input, seg, env)
             end
             yield(Candidate("tools", seg.start, seg._end, item[1], comment))
         end
-        return
-    end
-
-    if input == "=uuid" then
-        local u = uuid4()
-        yield(Candidate("tools", seg.start, seg._end, u, "UUID"))
-        yield(Candidate("tools", seg.start, seg._end, u:upper(), "UUID大写"))
         return
     end
 
