@@ -1,0 +1,3961 @@
+{
+ "aButton": {
+  "action": {
+   "character": "a"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "aButtonLabel"
+  ],
+  "hintStyle": "aButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "A"
+   },
+   "foregroundStyle": [
+    "aButtonLabelUppercased"
+   ]
+  }
+ },
+ "aButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "aButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "aButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "A"
+ },
+ "aButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "a"
+ },
+ "aButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "A"
+ },
+ "accentKeyBackground": {
+  "buttonStyleType": "geometry",
+  "cornerRadius": 9,
+  "highlightColor": "#69372B",
+  "highlightLowerEdgeColor": "#733B2D",
+  "insets": {
+   "bottom": 5,
+   "left": 6,
+   "right": 6,
+   "top": 5
+  },
+  "normalColor": "#7D4133",
+  "normalLowerEdgeColor": "#733B2D"
+ },
+ "asciiModeButton": {
+  "action": {
+   "shortcut": "#中英切换"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "asciiModeButtonLabel"
+  ],
+  "preediting": {
+   "action": {
+    "shortcut": "#次选上屏"
+   },
+   "foregroundStyle": "asciiModeButtonSecondCandidateLabel"
+  },
+  "size": {
+   "width": "3.9/32"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "states": [
+   {
+    "foregroundStyle": "asciiModeButtonEnglishLabel",
+    "when": {
+     "rimeOption": "ascii_mode"
+    }
+   }
+  ]
+ },
+ "asciiModeButtonEnglishLabel": {
+  "assetImageName": "englishState2",
+  "buttonStyleType": "assetImage",
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C"
+ },
+ "asciiModeButtonLabel": {
+  "assetImageName": "chineseState2",
+  "buttonStyleType": "assetImage",
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C"
+ },
+ "asciiModeButtonSecondCandidateLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "次"
+ },
+ "bButton": {
+  "action": {
+   "character": "b"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "bButtonLabel"
+  ],
+  "hintStyle": "bButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "B"
+   },
+   "foregroundStyle": [
+    "bButtonLabelUppercased"
+   ]
+  }
+ },
+ "bButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "bButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "bButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "B"
+ },
+ "bButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "b"
+ },
+ "bButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "B"
+ },
+ "backspaceButton": {
+  "action": "backspace",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "accentKeyBackground",
+  "foregroundStyle": [
+   "backspaceButtonLabel"
+  ],
+  "repeatAction": "backspace",
+  "size": {
+   "width": "1.7/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  }
+ },
+ "backspaceButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#FFFFFF",
+  "highlightSystemImageName": "delete.left.fill",
+  "normalColor": "#F6EDDF",
+  "systemImageName": "delete.left"
+ },
+ "backspaceRightButton": {
+  "action": "backspace",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "accentKeyBackground",
+  "foregroundStyle": [
+   "backspaceRightButtonLabel"
+  ],
+  "repeatAction": "backspace",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "1.5/16"
+   }
+  }
+ },
+ "backspaceRightButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#FFFFFF",
+  "highlightSystemImageName": "delete.left.fill",
+  "normalColor": "#F6EDDF",
+  "systemImageName": "delete.left"
+ },
+ "bracketLeftButton": {
+  "action": {
+   "character": "【"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "bracketLeftButtonLabel",
+   "bracketLeftButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "swipeUpAction": {
+   "character": "「"
+  },
+  "uppercased": {
+   "action": {
+    "character": "「"
+   }
+  }
+ },
+ "bracketLeftButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "【"
+ },
+ "bracketLeftButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "「"
+ },
+ "bracketRightButton": {
+  "action": {
+   "character": "】"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "bracketRightButtonLabel",
+   "bracketRightButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "swipeUpAction": {
+   "character": "」"
+  },
+  "uppercased": {
+   "action": {
+    "character": "」"
+   }
+  }
+ },
+ "bracketRightButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "】"
+ },
+ "bracketRightButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "」"
+ },
+ "cButton": {
+  "action": {
+   "character": "c"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "cButtonLabel"
+  ],
+  "hintStyle": "cButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "C"
+   },
+   "foregroundStyle": [
+    "cButtonLabelUppercased"
+   ]
+  }
+ },
+ "cButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "cButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "cButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "C"
+ },
+ "cButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "c"
+ },
+ "cButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "C"
+ },
+ "candidateFilterPanelStyle": {
+  "heading": {
+   "textColor": "#8A6A56"
+  },
+  "pressed": {
+   "backgroundColor": "#CEB69B",
+   "textColor": "#3E241C"
+  },
+  "selected": {
+   "backgroundColor": "#7D4133",
+   "textColor": "#F6EDDF"
+  },
+  "textColor": "#3E241C"
+ },
+ "candidatePanelBackground": {
+  "buttonStyleType": "geometry",
+  "colorEndPoint": {
+   "x": 0.5,
+   "y": 0.09302325581395349
+  },
+  "colorLocation": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1
+  ],
+  "colorStartPoint": {
+   "x": 0.5,
+   "y": 0
+  },
+  "normalColor": [
+   "#D9C6A903",
+   "#D9C6A928",
+   "#D9C6A980",
+   "#D9C6A9D7",
+   "#D9C6A9FF"
+  ]
+ },
+ "candidatesBackspaceButton": {
+  "action": "backspace",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "candidatesBackspaceButtonLabel"
+  ]
+ },
+ "candidatesBackspaceButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 19,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "systemImageName": "delete.left"
+ },
+ "candidatesCollapseButton": {
+  "action": {
+   "shortcut": "#candidatesBarStateToggle"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "candidatesCollapseButtonLabel"
+  ]
+ },
+ "candidatesCollapseButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 19,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "systemImageName": "return"
+ },
+ "candidatesExpandButton": {
+  "action": {
+   "shortcut": "#candidateFilterPanelToggle"
+  },
+  "foregroundStyle": "candidatesExpandButtonIcon",
+  "size": {
+   "width": 44
+  }
+ },
+ "candidatesExpandButtonIcon": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#7D4133",
+  "normalColor": "#8A6A56",
+  "systemImageName": "chevron.forward"
+ },
+ "candidatesPageDownButton": {
+  "action": {
+   "shortcut": "#verticalCandidatesPageDown"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "candidatesPageDownButtonLabel"
+  ]
+ },
+ "candidatesPageDownButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 19,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "systemImageName": "chevron.down"
+ },
+ "candidatesPageUpButton": {
+  "action": {
+   "shortcut": "#verticalCandidatesPageUp"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "candidatesPageUpButtonLabel"
+  ]
+ },
+ "candidatesPageUpButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 19,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "systemImageName": "chevron.up"
+ },
+ "commaButton": {
+  "action": {
+   "character": "，"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "commaButtonLabel",
+   "commaButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "swipeUpAction": {
+   "character": "《"
+  },
+  "uppercased": {
+   "action": {
+    "character": "《"
+   }
+  }
+ },
+ "commaButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "insets": {
+   "bottom": 5.445,
+   "left": 4.965,
+   "right": -4.965,
+   "top": -5.445
+  },
+  "normalColor": "#3E241C",
+  "text": "，"
+ },
+ "commaButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "《"
+ },
+ "dButton": {
+  "action": {
+   "character": "d"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "dButtonLabel"
+  ],
+  "hintStyle": "dButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "D"
+   },
+   "foregroundStyle": [
+    "dButtonLabelUppercased"
+   ]
+  }
+ },
+ "dButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "dButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "dButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "D"
+ },
+ "dButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "d"
+ },
+ "dButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "D"
+ },
+ "dismissButton": {
+  "action": "dismissKeyboard",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "dismissButtonLabel"
+  ],
+  "size": {
+   "width": "1.65/16"
+  },
+  "split": {
+   "size": {
+    "width": "1.5/16"
+   }
+  }
+ },
+ "dismissButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "systemImageName": "keyboard.chevron.compact.down"
+ },
+ "eButton": {
+  "action": {
+   "character": "e"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "eButtonLabel"
+  ],
+  "hintStyle": "eButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "E"
+   },
+   "foregroundStyle": [
+    "eButtonLabelUppercased"
+   ]
+  }
+ },
+ "eButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "eButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "eButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "E"
+ },
+ "eButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "e"
+ },
+ "eButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "E"
+ },
+ "eightButton": {
+  "action": {
+   "character": "8"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "eightButtonLabel",
+   "eightButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "*"
+  },
+  "uppercased": {
+   "action": {
+    "character": "*"
+   }
+  }
+ },
+ "eightButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "8"
+ },
+ "eightButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "*"
+ },
+ "enterButton": {
+  "action": "enter",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "primaryKeyBackground",
+  "foregroundStyle": [
+   "enterButtonLabel"
+  ],
+  "size": {
+   "width": "3.9/32"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "states": [
+   {
+    "backgroundStyle": "primaryDisabledKeyBackground",
+    "disabled": true,
+    "foregroundStyle": "enterButtonDisabledLabel",
+    "when": {
+     "returnKeyEnabled": false
+    }
+   }
+  ],
+  "swipeUpAction": {
+   "symbol": "\r\n"
+  }
+ },
+ "enterButtonDisabledLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#A48973",
+  "normalColor": "#A48973",
+  "text": "$returnKeyType"
+ },
+ "enterButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "text": "$returnKeyType"
+ },
+ "enterRightButton": {
+  "action": "enter",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "primaryKeyBackground",
+  "foregroundStyle": [
+   "enterRightButtonLabel"
+  ],
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "1.9/16"
+   }
+  },
+  "states": [
+   {
+    "backgroundStyle": "primaryDisabledKeyBackground",
+    "disabled": true,
+    "foregroundStyle": "enterRightButtonDisabledLabel",
+    "when": {
+     "returnKeyEnabled": false
+    }
+   }
+  ],
+  "swipeUpAction": {
+   "symbol": "\r\n"
+  }
+ },
+ "enterRightButtonDisabledLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#A48973",
+  "normalColor": "#A48973",
+  "text": "$returnKeyType"
+ },
+ "enterRightButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "text": "$returnKeyType"
+ },
+ "equalButton": {
+  "action": {
+   "character": "="
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "equalButtonLabel",
+   "equalButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "+"
+  },
+  "uppercased": {
+   "action": {
+    "character": "+"
+   }
+  }
+ },
+ "equalButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "="
+ },
+ "equalButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "+"
+ },
+ "fButton": {
+  "action": {
+   "character": "f"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "fButtonLabel"
+  ],
+  "hintStyle": "fButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "F"
+   },
+   "foregroundStyle": [
+    "fButtonLabelUppercased"
+   ]
+  }
+ },
+ "fButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "fButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "fButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "F"
+ },
+ "fButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "f"
+ },
+ "fButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "F"
+ },
+ "firstRow": {
+  "size": {
+   "height": 62
+  },
+  "split": {
+   "size": {
+    "height": 0
+   }
+  }
+ },
+ "fiveButton": {
+  "action": {
+   "character": "5"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "fiveButtonLabel",
+   "fiveButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "%"
+  },
+  "uppercased": {
+   "action": {
+    "character": "%"
+   }
+  }
+ },
+ "fiveButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "5"
+ },
+ "fiveButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "%"
+ },
+ "fourButton": {
+  "action": {
+   "character": "4"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "fourButtonLabel",
+   "fourButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "$"
+  },
+  "uppercased": {
+   "action": {
+    "character": "$"
+   }
+  }
+ },
+ "fourButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "4"
+ },
+ "fourButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "$"
+ },
+ "functionKeyBackground": {
+  "buttonStyleType": "geometry",
+  "cornerRadius": 9,
+  "highlightColor": "#CEB49C",
+  "highlightLowerEdgeColor": "#B99F89",
+  "insets": {
+   "bottom": 5,
+   "left": 6,
+   "right": 6,
+   "top": 5
+  },
+  "normalColor": "#E2D1B6",
+  "normalLowerEdgeColor": "#B99F89"
+ },
+ "gButton": {
+  "action": {
+   "character": "g"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "gButtonLabel"
+  ],
+  "hintStyle": "gButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "G"
+   },
+   "foregroundStyle": [
+    "gButtonLabelUppercased"
+   ]
+  }
+ },
+ "gButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "gButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "gButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "G"
+ },
+ "gButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "g"
+ },
+ "gButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "G"
+ },
+ "gSplitButton": {
+  "action": {
+   "character": "g"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "gSplitButtonLabel"
+  ],
+  "hintStyle": "gSplitButtonHint",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "G"
+   },
+   "foregroundStyle": [
+    "gSplitButtonLabelUppercased"
+   ]
+  }
+ },
+ "gSplitButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "gSplitButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "gSplitButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "G"
+ },
+ "gSplitButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "g"
+ },
+ "gSplitButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "G"
+ },
+ "globeButton": {
+  "action": "nextKeyboard",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "globeButtonLabel"
+  ],
+  "size": {
+   "width": "1.65/16"
+  },
+  "split": {
+   "size": {
+    "width": "1.5/16"
+   }
+  }
+ },
+ "globeButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "systemImageName": "globe"
+ },
+ "graveButton": {
+  "action": {
+   "character": "`"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "graveButtonLabel",
+   "graveButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "~"
+  },
+  "uppercased": {
+   "action": {
+    "character": "~"
+   }
+  }
+ },
+ "graveButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "`"
+ },
+ "graveButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "~"
+ },
+ "hButton": {
+  "action": {
+   "character": "h"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "hButtonLabel"
+  ],
+  "hintStyle": "hButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "H"
+   },
+   "foregroundStyle": [
+    "hButtonLabelUppercased"
+   ]
+  }
+ },
+ "hButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "hButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "hButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "H"
+ },
+ "hButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "h"
+ },
+ "hButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "H"
+ },
+ "hintBackground": {
+  "borderSize": 0.5,
+  "buttonStyleType": "geometry",
+  "cornerRadius": 12,
+  "highlightBorderColor": "#AE9982",
+  "highlightShadowColor": "#00000038",
+  "normalBorderColor": "#AE9982",
+  "normalColor": "#F6EDDF",
+  "normalShadowColor": "#00000038",
+  "shadowOffset": {
+   "x": 0,
+   "y": 3
+  },
+  "shadowRadius": 4
+ },
+ "horizontalCandidateStyle": {
+  "backgroundCornerRadius": 6,
+  "commentColor": "#8A6A56",
+  "commentFontSize": 13,
+  "highlightBackgroundColor": "#CEB69B",
+  "indexColor": "#A68A73",
+  "indexFontSize": 12,
+  "insets": {},
+  "preferredBackgroundColor": "#7D4133",
+  "preferredCommentColor": "#D2B9AB",
+  "preferredIndexColor": "#C0A092",
+  "preferredTextColor": "#F6EDDF",
+  "textColor": "#3E241C",
+  "textFontSize": 17
+ },
+ "horizontalCandidates": {
+  "candidateStyle": "horizontalCandidateStyle",
+  "type": "horizontalCandidates"
+ },
+ "horizontalCandidatesLayout": [
+  {
+   "HStack": {
+    "subviews": [
+     {
+      "Cell": "horizontalCandidates"
+     },
+     {
+      "Cell": "candidatesExpandButton"
+     }
+    ]
+   }
+  }
+ ],
+ "horizontalCandidatesStyle": {
+  "backgroundStyle": "toolbarBackground",
+  "insets": {
+   "bottom": 0,
+   "left": 200,
+   "right": 200,
+   "top": 0
+  }
+ },
+ "hyphenButton": {
+  "action": {
+   "character": "-"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "hyphenButtonLabel",
+   "hyphenButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "_"
+  },
+  "uppercased": {
+   "action": {
+    "character": "_"
+   }
+  }
+ },
+ "hyphenButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "-"
+ },
+ "hyphenButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "_"
+ },
+ "iButton": {
+  "action": {
+   "character": "i"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "iButtonLabel"
+  ],
+  "hintStyle": "iButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "I"
+   },
+   "foregroundStyle": [
+    "iButtonLabelUppercased"
+   ]
+  }
+ },
+ "iButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "iButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "iButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "I"
+ },
+ "iButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "i"
+ },
+ "iButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "I"
+ },
+ "ideographicCommaButton": {
+  "action": {
+   "character": "、"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "ideographicCommaButtonLabel",
+   "ideographicCommaButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "swipeUpAction": {
+   "character": "|"
+  },
+  "uppercased": {
+   "action": {
+    "character": "|"
+   }
+  }
+ },
+ "ideographicCommaButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "、"
+ },
+ "ideographicCommaButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "|"
+ },
+ "jButton": {
+  "action": {
+   "character": "j"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "jButtonLabel"
+  ],
+  "hintStyle": "jButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "J"
+   },
+   "foregroundStyle": [
+    "jButtonLabelUppercased"
+   ]
+  }
+ },
+ "jButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "jButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "jButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "J"
+ },
+ "jButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "j"
+ },
+ "jButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "J"
+ },
+ "kButton": {
+  "action": {
+   "character": "k"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "kButtonLabel"
+  ],
+  "hintStyle": "kButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "K"
+   },
+   "foregroundStyle": [
+    "kButtonLabelUppercased"
+   ]
+  }
+ },
+ "kButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "kButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "kButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "K"
+ },
+ "kButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "k"
+ },
+ "kButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "K"
+ },
+ "keyPressScale": {
+  "animationType": "scale",
+  "isAutoReverse": false,
+  "pressDuration": 40,
+  "releaseDuration": 90,
+  "scale": 0.95
+ },
+ "keyboardBackground": {
+  "buttonStyleType": "geometry",
+  "normalColor": "#D9C6A9"
+ },
+ "keyboardHeight": 390,
+ "keyboardLayout": [
+  {
+   "HStack": {
+    "style": "firstRow",
+    "subviews": [
+     {
+      "Cell": "graveButton"
+     },
+     {
+      "Cell": "oneButton"
+     },
+     {
+      "Cell": "twoButton"
+     },
+     {
+      "Cell": "threeButton"
+     },
+     {
+      "Cell": "fourButton"
+     },
+     {
+      "Cell": "fiveButton"
+     },
+     {
+      "Cell": "sixButton"
+     },
+     {
+      "Cell": "sevenButton"
+     },
+     {
+      "Cell": "eightButton"
+     },
+     {
+      "Cell": "nineButton"
+     },
+     {
+      "Cell": "zeroButton"
+     },
+     {
+      "Cell": "hyphenButton"
+     },
+     {
+      "Cell": "equalButton"
+     },
+     {
+      "Cell": "backspaceButton"
+     }
+    ]
+   }
+  },
+  {
+   "HStack": {
+    "subviews": [
+     {
+      "Cell": "tabButton"
+     },
+     {
+      "Cell": "qButton"
+     },
+     {
+      "Cell": "wButton"
+     },
+     {
+      "Cell": "eButton"
+     },
+     {
+      "Cell": "rButton"
+     },
+     {
+      "Cell": "tButton"
+     },
+     {
+      "Cell": "splitGapTopButton"
+     },
+     {
+      "Cell": "yButton"
+     },
+     {
+      "Cell": "uButton"
+     },
+     {
+      "Cell": "iButton"
+     },
+     {
+      "Cell": "oButton"
+     },
+     {
+      "Cell": "pButton"
+     },
+     {
+      "Cell": "bracketLeftButton"
+     },
+     {
+      "Cell": "bracketRightButton"
+     },
+     {
+      "Cell": "ideographicCommaButton"
+     },
+     {
+      "Cell": "splitPadTopButton"
+     }
+    ]
+   }
+  },
+  {
+   "HStack": {
+    "subviews": [
+     {
+      "Cell": "asciiModeButton"
+     },
+     {
+      "Cell": "splitPadHomeLeftButton"
+     },
+     {
+      "Cell": "aButton"
+     },
+     {
+      "Cell": "sButton"
+     },
+     {
+      "Cell": "dButton"
+     },
+     {
+      "Cell": "fButton"
+     },
+     {
+      "Cell": "gButton"
+     },
+     {
+      "Cell": "splitGapHomeButton"
+     },
+     {
+      "Cell": "gSplitButton"
+     },
+     {
+      "Cell": "hButton"
+     },
+     {
+      "Cell": "jButton"
+     },
+     {
+      "Cell": "kButton"
+     },
+     {
+      "Cell": "lButton"
+     },
+     {
+      "Cell": "semicolonButton"
+     },
+     {
+      "Cell": "quoteButton"
+     },
+     {
+      "Cell": "enterButton"
+     },
+     {
+      "Cell": "splitPadHomeRightButton"
+     }
+    ]
+   }
+  },
+  {
+   "HStack": {
+    "subviews": [
+     {
+      "Cell": "splitPadBottomLeftButton"
+     },
+     {
+      "Cell": "leftShiftButton"
+     },
+     {
+      "Cell": "zButton"
+     },
+     {
+      "Cell": "xButton"
+     },
+     {
+      "Cell": "cButton"
+     },
+     {
+      "Cell": "vButton"
+     },
+     {
+      "Cell": "splitGapBottomButton"
+     },
+     {
+      "Cell": "vSplitButton"
+     },
+     {
+      "Cell": "bButton"
+     },
+     {
+      "Cell": "nButton"
+     },
+     {
+      "Cell": "mButton"
+     },
+     {
+      "Cell": "commaButton"
+     },
+     {
+      "Cell": "periodButton"
+     },
+     {
+      "Cell": "slashButton"
+     },
+     {
+      "Cell": "backspaceRightButton"
+     },
+     {
+      "Cell": "rightShiftButton"
+     },
+     {
+      "Cell": "splitPadBottomRightButton"
+     }
+    ]
+   }
+  },
+  {
+   "HStack": {
+    "subviews": [
+     {
+      "Cell": "globeButton"
+     },
+     {
+      "Cell": "numericButton"
+     },
+     {
+      "Cell": "spaceButton"
+     },
+     {
+      "Cell": "splitGapSpaceButton"
+     },
+     {
+      "Cell": "spaceRightButton"
+     },
+     {
+      "Cell": "enterRightButton"
+     },
+     {
+      "Cell": "numericRightButton"
+     },
+     {
+      "Cell": "dismissButton"
+     }
+    ]
+   }
+  }
+ ],
+ "keyboardStyle": {
+  "backgroundStyle": "keyboardBackground",
+  "insets": {
+   "left": 6,
+   "right": 6
+  }
+ },
+ "lButton": {
+  "action": {
+   "character": "l"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "lButtonLabel"
+  ],
+  "hintStyle": "lButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "L"
+   },
+   "foregroundStyle": [
+    "lButtonLabelUppercased"
+   ]
+  }
+ },
+ "lButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "lButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "lButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "L"
+ },
+ "lButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "l"
+ },
+ "lButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "L"
+ },
+ "leftShiftButton": {
+  "action": "shift",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "accentKeyBackground",
+  "capsLocked": {
+   "foregroundStyle": [
+    "leftShiftButtonLabelCapsLocked"
+   ]
+  },
+  "foregroundStyle": [
+   "leftShiftButtonLabel"
+  ],
+  "preediting": {
+   "action": {
+    "shortcut": "#重输"
+   },
+   "foregroundStyle": "leftShiftButtonEscLabel"
+  },
+  "size": {
+   "width": "2.5/16"
+  },
+  "split": {
+   "size": {
+    "width": "1.5/16"
+   }
+  },
+  "swipeDownAction": {
+   "sendKeys": "Tab"
+  },
+  "swipeUpAction": {
+   "sendKeys": "Tab"
+  },
+  "uppercased": {
+   "foregroundStyle": [
+    "leftShiftButtonLabelUppercased"
+   ]
+  }
+ },
+ "leftShiftButtonEscLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "text": "Esc"
+ },
+ "leftShiftButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "systemImageName": "shift"
+ },
+ "leftShiftButtonLabelCapsLocked": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "systemImageName": "capslock.fill"
+ },
+ "leftShiftButtonLabelUppercased": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "systemImageName": "shift.fill"
+ },
+ "letterKeyBackground": {
+  "buttonStyleType": "geometry",
+  "cornerRadius": 9,
+  "highlightColor": "#E3D1C3",
+  "highlightLowerEdgeColor": "#C7B3A6",
+  "insets": {
+   "bottom": 5,
+   "left": 6,
+   "right": 6,
+   "top": 5
+  },
+  "normalColor": "#F6EDDF",
+  "normalLowerEdgeColor": "#C7B3A6"
+ },
+ "mButton": {
+  "action": {
+   "character": "m"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "mButtonLabel"
+  ],
+  "hintStyle": "mButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "M"
+   },
+   "foregroundStyle": [
+    "mButtonLabelUppercased"
+   ]
+  }
+ },
+ "mButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "mButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "mButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "M"
+ },
+ "mButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "m"
+ },
+ "mButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "M"
+ },
+ "nButton": {
+  "action": {
+   "character": "n"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "nButtonLabel"
+  ],
+  "hintStyle": "nButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "N"
+   },
+   "foregroundStyle": [
+    "nButtonLabelUppercased"
+   ]
+  }
+ },
+ "nButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "nButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "nButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "N"
+ },
+ "nButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "n"
+ },
+ "nButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "N"
+ },
+ "nineButton": {
+  "action": {
+   "character": "9"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "nineButtonLabel",
+   "nineButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "("
+  },
+  "uppercased": {
+   "action": {
+    "character": "("
+   }
+  }
+ },
+ "nineButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "9"
+ },
+ "nineButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "("
+ },
+ "numericButton": {
+  "action": {
+   "keyboardType": "numberPad"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "numericButtonLabel"
+  ],
+  "size": {
+   "width": "1.65/16"
+  },
+  "split": {
+   "size": {
+    "width": "1.9/16"
+   }
+  }
+ },
+ "numericButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "123"
+ },
+ "numericRightButton": {
+  "action": {
+   "keyboardType": "numeric"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "numericRightButtonLabel"
+  ],
+  "size": {
+   "width": "1.65/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  }
+ },
+ "numericRightButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "123"
+ },
+ "oButton": {
+  "action": {
+   "character": "o"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "oButtonLabel"
+  ],
+  "hintStyle": "oButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "O"
+   },
+   "foregroundStyle": [
+    "oButtonLabelUppercased"
+   ]
+  }
+ },
+ "oButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "oButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "oButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "O"
+ },
+ "oButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "o"
+ },
+ "oButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "O"
+ },
+ "oneButton": {
+  "action": {
+   "character": "1"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "oneButtonLabel",
+   "oneButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "!"
+  },
+  "uppercased": {
+   "action": {
+    "character": "!"
+   }
+  }
+ },
+ "oneButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "1"
+ },
+ "oneButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "!"
+ },
+ "pButton": {
+  "action": {
+   "character": "p"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "pButtonLabel"
+  ],
+  "hintStyle": "pButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "P"
+   },
+   "foregroundStyle": [
+    "pButtonLabelUppercased"
+   ]
+  }
+ },
+ "pButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "pButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "pButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "P"
+ },
+ "pButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "p"
+ },
+ "pButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "P"
+ },
+ "periodButton": {
+  "action": {
+   "character": "。"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "periodButtonLabel",
+   "periodButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "swipeUpAction": {
+   "character": "》"
+  },
+  "uppercased": {
+   "action": {
+    "character": "》"
+   }
+  }
+ },
+ "periodButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "insets": {
+   "bottom": 4.4399999999999995,
+   "left": 4.125,
+   "right": -4.125,
+   "top": -4.4399999999999995
+  },
+  "normalColor": "#3E241C",
+  "text": "。"
+ },
+ "periodButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "》"
+ },
+ "preeditBackground": {
+  "buttonStyleType": "geometry",
+  "normalColor": "#D9C6A903"
+ },
+ "preeditHeight": 25,
+ "preeditStyle": {
+  "backgroundStyle": "preeditBackground",
+  "foregroundStyle": "preeditText",
+  "insets": {
+   "bottom": 0,
+   "left": 200,
+   "right": 200,
+   "top": 0
+  }
+ },
+ "preeditText": {
+  "buttonStyleType": "text",
+  "fontSize": 17,
+  "textColor": "#8A6A56"
+ },
+ "primaryDisabledKeyBackground": {
+  "buttonStyleType": "geometry",
+  "cornerRadius": 9,
+  "highlightColor": "#E2D1B6",
+  "highlightLowerEdgeColor": "#B99F89",
+  "insets": {
+   "bottom": 5,
+   "left": 6,
+   "right": 6,
+   "top": 5
+  },
+  "normalColor": "#E2D1B6",
+  "normalLowerEdgeColor": "#B99F89"
+ },
+ "primaryKeyBackground": {
+  "buttonStyleType": "geometry",
+  "cornerRadius": 9,
+  "highlightColor": "#5A2E23",
+  "highlightLowerEdgeColor": "#683428",
+  "insets": {
+   "bottom": 5,
+   "left": 6,
+   "right": 6,
+   "top": 5
+  },
+  "normalColor": "#6E382B",
+  "normalLowerEdgeColor": "#683428"
+ },
+ "qButton": {
+  "action": {
+   "character": "q"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "qButtonLabel"
+  ],
+  "hintStyle": "qButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "Q"
+   },
+   "foregroundStyle": [
+    "qButtonLabelUppercased"
+   ]
+  }
+ },
+ "qButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "qButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "qButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "Q"
+ },
+ "qButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "q"
+ },
+ "qButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "Q"
+ },
+ "quoteButton": {
+  "action": {
+   "character": "‘"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "quoteButtonLabel",
+   "quoteButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "swipeUpAction": {
+   "character": "“"
+  },
+  "uppercased": {
+   "action": {
+    "character": "“"
+   }
+  }
+ },
+ "quoteButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "‘"
+ },
+ "quoteButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "“"
+ },
+ "rButton": {
+  "action": {
+   "character": "r"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "rButtonLabel"
+  ],
+  "hintStyle": "rButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "R"
+   },
+   "foregroundStyle": [
+    "rButtonLabelUppercased"
+   ]
+  }
+ },
+ "rButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "rButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "rButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "R"
+ },
+ "rButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "r"
+ },
+ "rButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "R"
+ },
+ "rightShiftButton": {
+  "action": "shift",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "accentKeyBackground",
+  "capsLocked": {
+   "foregroundStyle": [
+    "rightShiftButtonLabelCapsLocked"
+   ]
+  },
+  "foregroundStyle": [
+   "rightShiftButtonLabel"
+  ],
+  "preediting": {
+   "action": {
+    "shortcut": "#重输"
+   },
+   "foregroundStyle": "rightShiftButtonEscLabel"
+  },
+  "size": {
+   "width": "2.5/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "swipeDownAction": {
+   "sendKeys": "Tab"
+  },
+  "swipeUpAction": {
+   "sendKeys": "Tab"
+  },
+  "uppercased": {
+   "foregroundStyle": [
+    "rightShiftButtonLabelUppercased"
+   ]
+  }
+ },
+ "rightShiftButtonEscLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "text": "Esc"
+ },
+ "rightShiftButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "systemImageName": "shift"
+ },
+ "rightShiftButtonLabelCapsLocked": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "systemImageName": "capslock.fill"
+ },
+ "rightShiftButtonLabelUppercased": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#FFFFFF",
+  "normalColor": "#F6EDDF",
+  "systemImageName": "shift.fill"
+ },
+ "sButton": {
+  "action": {
+   "character": "s"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "sButtonLabel"
+  ],
+  "hintStyle": "sButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "S"
+   },
+   "foregroundStyle": [
+    "sButtonLabelUppercased"
+   ]
+  }
+ },
+ "sButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "sButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "sButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "S"
+ },
+ "sButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "s"
+ },
+ "sButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "S"
+ },
+ "semicolonButton": {
+  "action": {
+   "character": "；"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "semicolonButtonLabel",
+   "semicolonButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "swipeUpAction": {
+   "character": "："
+  },
+  "uppercased": {
+   "action": {
+    "character": "："
+   }
+  }
+ },
+ "semicolonButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "；"
+ },
+ "semicolonButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "："
+ },
+ "sevenButton": {
+  "action": {
+   "character": "7"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "sevenButtonLabel",
+   "sevenButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "&"
+  },
+  "uppercased": {
+   "action": {
+    "character": "&"
+   }
+  }
+ },
+ "sevenButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "7"
+ },
+ "sevenButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "&"
+ },
+ "sixButton": {
+  "action": {
+   "character": "6"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "sixButtonLabel",
+   "sixButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "^"
+  },
+  "uppercased": {
+   "action": {
+    "character": "^"
+   }
+  }
+ },
+ "sixButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "6"
+ },
+ "sixButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "^"
+ },
+ "slashButton": {
+  "action": {
+   "character": "/"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "slashButtonLabel",
+   "slashButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": 0
+   }
+  },
+  "swipeUpAction": {
+   "character": "？"
+  },
+  "uppercased": {
+   "action": {
+    "character": "？"
+   }
+  }
+ },
+ "slashButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "/"
+ },
+ "slashButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "？"
+ },
+ "spaceButton": {
+  "action": "space",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "spaceKeyBackground",
+  "foregroundStyle": [
+   "spaceButtonLabel"
+  ],
+  "preediting": {
+   "foregroundStyle": "spaceButtonCommitLabel"
+  },
+  "split": {
+   "size": {
+    "width": "2.5/16"
+   }
+  },
+  "swipeUpAction": {
+   "shortcut": "#次选上屏"
+  }
+ },
+ "spaceButtonCommitLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#3E241C",
+  "normalColor": "#8A6A56",
+  "text": "选定"
+ },
+ "spaceButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 14,
+  "highlightColor": "#3E241C",
+  "normalColor": "#8A6A56",
+  "text": "$rimeSchemaName"
+ },
+ "spaceKeyBackground": {
+  "buttonStyleType": "geometry",
+  "cornerRadius": 9,
+  "highlightColor": "#E3D1C3",
+  "highlightLowerEdgeColor": "#C7B3A6",
+  "insets": {
+   "bottom": 5,
+   "left": 6,
+   "right": 6,
+   "top": 5
+  },
+  "normalColor": "#F3E9DA",
+  "normalLowerEdgeColor": "#C7B3A6"
+ },
+ "spaceRightButton": {
+  "action": "space",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "spaceKeyBackground",
+  "foregroundStyle": [
+   "spaceRightButtonLabel"
+  ],
+  "preediting": {
+   "foregroundStyle": "spaceRightButtonCommitLabel"
+  },
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "2.5/16"
+   }
+  },
+  "swipeUpAction": {
+   "shortcut": "#次选上屏"
+  }
+ },
+ "spaceRightButtonCommitLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 15,
+  "highlightColor": "#3E241C",
+  "normalColor": "#8A6A56",
+  "text": "选定"
+ },
+ "spaceRightButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 14,
+  "highlightColor": "#3E241C",
+  "normalColor": "#8A6A56",
+  "text": "$rimeSchemaName"
+ },
+ "splitBlankBackgroundStyle": {
+  "buttonStyleType": "geometry",
+  "normalColor": "#00000000"
+ },
+ "splitGapBottomButton": {
+  "backgroundStyle": "splitBlankBackgroundStyle",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "3.2/16"
+   }
+  }
+ },
+ "splitGapHomeButton": {
+  "backgroundStyle": "splitBlankBackgroundStyle",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "3.2/16"
+   }
+  }
+ },
+ "splitGapSpaceButton": {
+  "backgroundStyle": "splitBlankBackgroundStyle",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "4.2/16"
+   }
+  }
+ },
+ "splitGapTopButton": {
+  "backgroundStyle": "splitBlankBackgroundStyle",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "4.2/16"
+   }
+  }
+ },
+ "splitPadBottomLeftButton": {
+  "backgroundStyle": "splitBlankBackgroundStyle",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "0.9/16"
+   }
+  }
+ },
+ "splitPadBottomRightButton": {
+  "backgroundStyle": "splitBlankBackgroundStyle",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "0.9/16"
+   }
+  }
+ },
+ "splitPadHomeLeftButton": {
+  "backgroundStyle": "splitBlankBackgroundStyle",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "1.4/16"
+   }
+  }
+ },
+ "splitPadHomeRightButton": {
+  "backgroundStyle": "splitBlankBackgroundStyle",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "1.4/16"
+   }
+  }
+ },
+ "splitPadTopButton": {
+  "backgroundStyle": "splitBlankBackgroundStyle",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "0.9/16"
+   }
+  }
+ },
+ "tButton": {
+  "action": {
+   "character": "t"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "tButtonLabel"
+  ],
+  "hintStyle": "tButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "T"
+   },
+   "foregroundStyle": [
+    "tButtonLabelUppercased"
+   ]
+  }
+ },
+ "tButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "tButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "tButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "T"
+ },
+ "tButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "t"
+ },
+ "tButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "T"
+ },
+ "tabButton": {
+  "action": "tab",
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "functionKeyBackground",
+  "foregroundStyle": [
+   "tabButtonLabel"
+  ],
+  "size": {
+   "width": "1.7/16"
+  },
+  "split": {
+   "size": {
+    "width": "0.9/16"
+   }
+  },
+  "swipeUpAction": {
+   "shortcut": "#toggleSplitState"
+  }
+ },
+ "tabButtonLabel": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "systemImageName": "arrow.right.to.line"
+ },
+ "threeButton": {
+  "action": {
+   "character": "3"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "threeButtonLabel",
+   "threeButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "#"
+  },
+  "uppercased": {
+   "action": {
+    "character": "#"
+   }
+  }
+ },
+ "threeButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "3"
+ },
+ "threeButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "#"
+ },
+ "toolbarBackground": {
+  "buttonStyleType": "geometry",
+  "colorEndPoint": {
+   "x": 0.5,
+   "y": 1
+  },
+  "colorLocation": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1
+  ],
+  "colorStartPoint": {
+   "x": 0.5,
+   "y": 0
+  },
+  "normalColor": [
+   "#D9C6A903",
+   "#D9C6A928",
+   "#D9C6A980",
+   "#D9C6A9D7",
+   "#D9C6A9FF"
+  ]
+ },
+ "toolbarDismissButton": {
+  "action": "dismissKeyboard",
+  "foregroundStyle": "toolbarDismissButtonIcon",
+  "size": {
+   "width": 44
+  }
+ },
+ "toolbarDismissButtonIcon": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#7D4133",
+  "normalColor": "#8A6A56",
+  "systemImageName": "chevron.down"
+ },
+ "toolbarHeight": 40,
+ "toolbarLayout": [
+  {
+   "HStack": {
+    "subviews": [
+     {
+      "Cell": "toolbarMenuButton"
+     },
+     {
+      "Cell": "toolbarSplitToggleButton"
+     },
+     {
+      "Cell": "toolbarSpacer"
+     },
+     {
+      "Cell": "toolbarDismissButton"
+     }
+    ]
+   }
+  }
+ ],
+ "toolbarMenuButton": {
+  "action": {
+   "shortcut": "#keyboardMenu"
+  },
+  "foregroundStyle": "toolbarMenuButtonIcon",
+  "size": {
+   "width": 44
+  }
+ },
+ "toolbarMenuButtonIcon": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#7D4133",
+  "normalColor": "#8A6A56",
+  "systemImageName": "square.grid.2x2.fill"
+ },
+ "toolbarSpacer": {},
+ "toolbarSplitToggleButton": {
+  "action": {
+   "shortcut": "#toggleSplitState"
+  },
+  "foregroundStyle": "toolbarSplitToggleButtonOffIcon",
+  "size": {
+   "width": 44
+  },
+  "split": {
+   "foregroundStyle": "toolbarSplitToggleButtonOnIcon"
+  }
+ },
+ "toolbarSplitToggleButtonOffIcon": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#7D4133",
+  "normalColor": "#8A6A56",
+  "systemImageName": "rectangle.portrait.arrowtriangle.2.outward"
+ },
+ "toolbarSplitToggleButtonOnIcon": {
+  "buttonStyleType": "systemImage",
+  "fontSize": 20,
+  "highlightColor": "#7D4133",
+  "normalColor": "#8A6A56",
+  "systemImageName": "rectangle.portrait.arrowtriangle.2.inward"
+ },
+ "toolbarStyle": {
+  "backgroundStyle": "toolbarBackground"
+ },
+ "twoButton": {
+  "action": {
+   "character": "2"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "twoButtonLabel",
+   "twoButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": "@"
+  },
+  "uppercased": {
+   "action": {
+    "character": "@"
+   }
+  }
+ },
+ "twoButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "2"
+ },
+ "twoButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "@"
+ },
+ "uButton": {
+  "action": {
+   "character": "u"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "uButtonLabel"
+  ],
+  "hintStyle": "uButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "U"
+   },
+   "foregroundStyle": [
+    "uButtonLabelUppercased"
+   ]
+  }
+ },
+ "uButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "uButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "uButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "U"
+ },
+ "uButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "u"
+ },
+ "uButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "U"
+ },
+ "vButton": {
+  "action": {
+   "character": "v"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "vButtonLabel"
+  ],
+  "hintStyle": "vButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "V"
+   },
+   "foregroundStyle": [
+    "vButtonLabelUppercased"
+   ]
+  }
+ },
+ "vButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "vButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "vButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "V"
+ },
+ "vButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "v"
+ },
+ "vButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "V"
+ },
+ "vSplitButton": {
+  "action": {
+   "character": "v"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "vSplitButtonLabel"
+  ],
+  "hintStyle": "vSplitButtonHint",
+  "size": {
+   "width": 0
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "V"
+   },
+   "foregroundStyle": [
+    "vSplitButtonLabelUppercased"
+   ]
+  }
+ },
+ "vSplitButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "vSplitButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "vSplitButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "V"
+ },
+ "vSplitButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "v"
+ },
+ "vSplitButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "V"
+ },
+ "verticalCandidateStyle": {
+  "backgroundCornerRadius": 6,
+  "commentColor": "#8A6A56",
+  "commentFontSize": 13,
+  "highlightBackgroundColor": "#CEB69B",
+  "indexColor": "#A68A73",
+  "indexFontSize": 12,
+  "insets": {},
+  "preferredBackgroundColor": "#7D4133",
+  "preferredCommentColor": "#D2B9AB",
+  "preferredIndexColor": "#C0A092",
+  "preferredTextColor": "#F6EDDF",
+  "textColor": "#3E241C",
+  "textFontSize": 17
+ },
+ "verticalCandidates": {
+  "candidateStyle": "verticalCandidateStyle",
+  "insets": {
+   "bottom": 6,
+   "left": 6,
+   "right": 6,
+   "top": 6
+  },
+  "maxColumns": 6,
+  "maxRows": 5,
+  "separatorColor": "#BAA68D",
+  "type": "verticalCandidates"
+ },
+ "verticalCandidatesBottomRow": {
+  "size": {
+   "height": 45
+  }
+ },
+ "verticalCandidatesLayout": [
+  {
+   "HStack": {
+    "subviews": [
+     {
+      "Cell": "verticalCandidates"
+     }
+    ]
+   }
+  },
+  {
+   "HStack": {
+    "style": "verticalCandidatesBottomRow",
+    "subviews": [
+     {
+      "Cell": "candidatesPageUpButton"
+     },
+     {
+      "Cell": "candidatesPageDownButton"
+     },
+     {
+      "Cell": "candidatesCollapseButton"
+     },
+     {
+      "Cell": "candidatesBackspaceButton"
+     }
+    ]
+   }
+  }
+ ],
+ "verticalCandidatesStyle": {
+  "backgroundStyle": "candidatePanelBackground",
+  "insets": {
+   "bottom": 0,
+   "left": 200,
+   "right": 200,
+   "top": 0
+  }
+ },
+ "wButton": {
+  "action": {
+   "character": "w"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "wButtonLabel"
+  ],
+  "hintStyle": "wButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "W"
+   },
+   "foregroundStyle": [
+    "wButtonLabelUppercased"
+   ]
+  }
+ },
+ "wButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "wButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "wButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "W"
+ },
+ "wButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "w"
+ },
+ "wButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "W"
+ },
+ "xButton": {
+  "action": {
+   "character": "x"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "xButtonLabel"
+  ],
+  "hintStyle": "xButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "X"
+   },
+   "foregroundStyle": [
+    "xButtonLabelUppercased"
+   ]
+  }
+ },
+ "xButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "xButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "xButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "X"
+ },
+ "xButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "x"
+ },
+ "xButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "X"
+ },
+ "yButton": {
+  "action": {
+   "character": "y"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "yButtonLabel"
+  ],
+  "hintStyle": "yButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "Y"
+   },
+   "foregroundStyle": [
+    "yButtonLabelUppercased"
+   ]
+  }
+ },
+ "yButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "yButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "yButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "Y"
+ },
+ "yButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "y"
+ },
+ "yButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "Y"
+ },
+ "zButton": {
+  "action": {
+   "character": "z"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "zButtonLabel"
+  ],
+  "hintStyle": "zButtonHint",
+  "size": {
+   "width": "1.1/16"
+  },
+  "split": {
+   "size": {
+    "width": "1/16"
+   }
+  },
+  "uppercased": {
+   "action": {
+    "character": "Z"
+   },
+   "foregroundStyle": [
+    "zButtonLabelUppercased"
+   ]
+  }
+ },
+ "zButtonHint": {
+  "backgroundStyle": "hintBackground",
+  "foregroundStyle": "zButtonHintLabel",
+  "size": {
+   "height": 50,
+   "width": 50
+  }
+ },
+ "zButtonHintLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 26,
+  "normalColor": "#3E241C",
+  "text": "Z"
+ },
+ "zButtonLabel": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "z"
+ },
+ "zButtonLabelUppercased": {
+  "buttonStyleType": "text",
+  "fontSize": 22.5,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "Z"
+ },
+ "zeroButton": {
+  "action": {
+   "character": "0"
+  },
+  "animation": [
+   "keyPressScale"
+  ],
+  "backgroundStyle": "letterKeyBackground",
+  "foregroundStyle": [
+   "zeroButtonLabel",
+   "zeroButtonSecondaryLabel"
+  ],
+  "size": {
+   "width": "1.1/16"
+  },
+  "swipeUpAction": {
+   "character": ")"
+  },
+  "uppercased": {
+   "action": {
+    "character": ")"
+   }
+  }
+ },
+ "zeroButtonLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.68
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": "0"
+ },
+ "zeroButtonSecondaryLabel": {
+  "buttonStyleType": "text",
+  "center": {
+   "y": 0.32
+  },
+  "fontSize": 15,
+  "highlightColor": "#301C16",
+  "normalColor": "#3E241C",
+  "text": ")"
+ }
+}

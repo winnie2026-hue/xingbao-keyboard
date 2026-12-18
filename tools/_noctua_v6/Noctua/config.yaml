@@ -1,0 +1,27 @@
+author: "Morse"
+name: "Noctua"
+numberPad:
+  pad:
+    floating: "numberPadPortrait"
+    landscape: "iPadNumberPadLandscape"
+    portrait: "iPadNumberPadPortrait"
+  phone:
+    landscape: "numberPadLandscape"
+    portrait: "numberPadPortrait"
+numeric:
+  pad:
+    floating: "numericPortrait"
+    landscape: "iPadNumericLandscape"
+    portrait: "iPadNumericPortrait"
+  phone:
+    landscape: "numericLandscape"
+    portrait: "numericPortrait"
+pinyin:
+  pad:
+    floating: "pinyinPortrait"
+    landscape: "iPadPinyinLandscape"
+    portrait: "iPadPinyinPortrait"
+  phone:
+    landscape: "pinyinLandscape"
+    portrait: "pinyinPortrait"
+schemaVersion: 2
