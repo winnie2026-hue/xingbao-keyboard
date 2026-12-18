@@ -787,3 +787,10 @@
 - 中文模式逐个测试普通标点，应直接输出对应中文/常用标点，不得弹出功能候选；斜线和反斜杠都应输出顿号。中文等号是工具入口，单独输入等号用 = 后回车。
 - 切换英文模式后测试同一组键：应输出键帽对应的半角 ASCII 字符。
 
+
+## 2026-12-18 · `=o` 打开方式与日子表改名
+
+- `=o` 系列（`=oc/=os/=on/=ot/=of/=od/=op`）不再在 lua 里执行命令。`app_launcher.lua` 的 `M.launch` 只调 `M.enqueue`，把命令追加到用户目录的 `_open_queue.txt`；`tools/open_queue.vbs` 常驻轮询，用 `%ComSpec% /c <行>` 拉起（窗口样式 1，样式 0 会让目标程序以隐藏方式启动而不出现）。
+- 不要在 `=o` 回归里改回 `os.execute`／`io.popen` 执行外部程序：`system()` 同步等子进程，`rundll32` 在 WeaselServer 上下文里可能不退出，一挂就是全输入法锁死。已经用日志和挂起进程实测确认过一次。
+- 日子表文件名 `anniversaries.txt` → `days.txt`。`shijian_impl.lua` 的 `load_anniversaries` 依次尝试 `days.txt`、`anniversaries.txt`；`app_launcher.lua` 用 `M.days_path()`（`M.anniversaries_path` 保留为别名）判断哪个在。改文件名时两处都要跟上。
+- 自启：`WeaselServer` 在 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`；`open_queue.vbs` 用启动文件夹快捷方式 `RimeOpenQueue.lnk`。注册表方式在这台机器上写入即被删，不要再试。

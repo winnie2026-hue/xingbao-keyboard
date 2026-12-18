@@ -19,6 +19,7 @@ ADD_ROOT = [
     "给下一位AI的接手提示词.txt",
     "AI交接总览-星宝键道与所有聊天窗口.md",
     "fx_rates.tsv",
+    "days.txt",
 ]
 
 ADD_TOOLS = [
@@ -28,7 +29,7 @@ ADD_TOOLS = [
     "promote_pending.py", "suggest_common_phrases.py", "update_fx_rates.py",
     "check_phrase_features.py", "check_phrase_features.ps1",
     "rebuild_on_demand_shapes.py", "rename_yuanshu_docs.py", "fix_yuanshu_wording.py",
-    "sync_repo.py", "push_github.py",
+    "sync_repo.py", "push_github.py", "open_queue.vbs",
 ]
 
 ADD_LUA = ["lua/xingbao/country_names.lua", "lua/xingbao/fx.lua"]
@@ -57,6 +58,7 @@ def legacy(path: str) -> bool:
         # 统一随安装包（Releases 附件）分发。
         return True
     if path in {"symbols.yaml", "手机英文切换说明.md",
+                "anniversaries.txt",
                 "AI交接说明-星猫键道当前规则.md",
                 "lua/xingbao/mobile_shift.lua",
                 "tools/check_mobile_shift.lua",

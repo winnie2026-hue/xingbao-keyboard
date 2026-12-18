@@ -1494,7 +1494,7 @@ local function nl_shengri2(y, m, d)
 end
 -- 农历倒计时结束
 
--- 自定义日子（dje 倒计时 / jnr 纪念日）：从 anniversaries.txt 读取，user_dir 优先、shared_dir 回退。
+-- 自定义日子（dje 倒计时 / jnr 纪念日）：从 days.txt 读取，user_dir 优先、shared_dir 回退。
 -- 兼容两种分隔写法（# 开头为注释）：
 --   名称<Tab>公历<Tab>MMDD      按公历每年循环      —— 也可写成“名称 公历MMDD”（键道原教程示例写法）
 --   名称<Tab>农历<Tab>MMDD      按农历每年循环
@@ -1552,8 +1552,13 @@ local function load_anniversaries()
         local shared = rime_api.get_shared_data_dir()
         if shared and shared ~= "" then dirs[#dirs + 1] = shared end
     end
+    -- 现在的文件名是 days.txt；旧设备/旧包里还叫 anniversaries.txt，按顺序回退。
     for _, dir in ipairs(dirs) do
-        local f = io.open(dir .. "/anniversaries.txt", "r")
+        local f
+        for _, name in ipairs({ "days.txt", "anniversaries.txt" }) do
+            f = io.open(dir .. "/" .. name, "r")
+            if f then break end
+        end
         if f then
             for raw_line in f:lines() do
                 local line = raw_line:gsub("\r$", "") -- 容忍 CRLF
@@ -1775,7 +1780,7 @@ local function translator(input, seg)
                 yield(Candidate("dje", seg.start, seg._end, it.text, it.tip))
             end
         else
-            -- 未配置 anniversaries.txt 时保留内置示例
+            -- 未配置 days.txt 时保留内置示例
             local today = os.date("%Y%m%d")
             local sr = "距离下次生日还有" .. diffDate2(today, "20001031") .. "天"
             yield(Candidate("dje", seg.start, seg._end, sr, ""))
@@ -1785,7 +1790,7 @@ local function translator(input, seg)
             yield(Candidate("dje", seg.start, seg._end, qx, ""))
         end
     elseif (input == "jnr") then
-        -- 纪念日：侧重“已经多少天 / 第几周年”，只读 anniversaries.txt 里的“纪念”行
+        -- 纪念日：侧重“已经多少天 / 第几周年”，只读 days.txt 里的“纪念”行
         yield(Candidate("jnr", seg.start, seg._end, "纪念日", "从某天起已经过了多久"))
         local list = load_anniversaries()
         local today = os.date("%Y%m%d")
@@ -1828,7 +1833,7 @@ local function translator(input, seg)
             end
         else
             yield(Candidate("jnr", seg.start, seg._end,
-                "还没有纪念日：在 anniversaries.txt 加一行 名称<Tab>纪念<Tab>20200520", ""))
+                "还没有纪念日：在 days.txt 加一行 名称<Tab>纪念<Tab>20200520", ""))
         end
     end -- if
 end -- function

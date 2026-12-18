@@ -17,6 +17,7 @@ SOURCE = ROOT / "词库来源"
 COUNTRY_SOURCE = SOURCE / "emojiall.xlsx"
 HAN_PHRASE = re.compile(r"[\u3400-\u9fff]{2,}")
 READING_FIXES = {
+    "快㨗键": ("kuai", "jie", "jian"),
     "你真好": ("ni", "zhen", "hao"),
     "不支持": ("bu", "zhi", "chi"),
     "上滑": ("shang", "hua"),
@@ -154,12 +155,37 @@ def external_phrase_codes():
     return result
 
 
+def char_readings():
+    """单字读音兜底：整词在词频表和 xlsx 里都查不到时，按字拼。"""
+    result = {}
+    for fields in entries(ROOT / "pinyin_simp.dict.yaml"):
+        if len(fields) < 2 or len(fields[0]) != 1:
+            continue
+        weight = int(fields[2]) if len(fields) > 2 and fields[2].isdigit() else 0
+        current = result.get(fields[0])
+        if current is None or weight > current[1]:
+            result[fields[0]] = (fields[1].split()[0], weight)
+    return result
+
+
 def rebuild():
     old_codes, words = current_words()
     word_position = {text: index for index, text in enumerate(words)}
     readings, spreadsheet, weights = reading_index()
     shapes = shape_index()
     chosen, missing = choose_readings(words, old_codes, readings, spreadsheet, weights, shapes)
+    if missing:
+        # 新导入的词（搜狗 A 级、动态词固化）大多不在 pinyin_simp 的多字条目里，
+        # 按单字读音拼出候选读音再判一次，避免整表重建被卡住。
+        chars = char_readings()
+        for text in list(missing):
+            if any(ch not in chars for ch in text):
+                continue
+            syllables = tuple(chars[ch][0] for ch in text)
+            if len(syllables) == len(text) and syllables not in readings[text]:
+                readings[text].append(syllables)
+        chosen_retry, missing = choose_readings(missing, old_codes, readings, spreadsheet, weights, shapes)
+        chosen.update(chosen_retry)
     if missing:
         raise ValueError(f"missing readings for {len(missing)} words: {'、'.join(missing[:20])}")
 

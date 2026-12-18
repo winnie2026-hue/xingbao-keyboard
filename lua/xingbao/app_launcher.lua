@@ -7,8 +7,16 @@
 --   =on  Notes / Notepad
 --   =ot  Terminal / Command Prompt
 --   =of  Finder / Explorer
+--   =od  days.txt
+--   =op  dynamic_phrases.txt
 --
--- The app opens immediately when an exact code is typed.
+-- The app opens as soon as an exact code is typed.
+--
+-- Windows never runs the command here.  Typing a code only appends one line to
+-- _open_queue.txt in the Rime user dir; the resident tools/open_queue.vbs picks
+-- it up and launches the process (auto-started via HKCU Run "RimeOpenQueue").
+-- Calling os.execute in WeaselServer blocks the whole IME when the child does
+-- not exit, which is why the command is handed off instead of run inline.
 
 local M = {}
 
@@ -24,7 +32,7 @@ M.apps = {
         comment = "open calculator",
         commands = {
             macos = "open -a Calculator",
-            windows = 'cmd /c start "" calc.exe',
+            windows = 'start "" calc.exe',
         },
     },
     s = {
@@ -33,7 +41,7 @@ M.apps = {
         comment = "open system settings",
         commands = {
             macos = 'open "x-apple.systempreferences:"',
-            windows = 'cmd /c start "" ms-settings:',
+            windows = 'start "" ms-settings:',
         },
     },
     n = {
@@ -42,7 +50,7 @@ M.apps = {
         comment = "open notes",
         commands = {
             macos = "open -a Notes",
-            windows = 'cmd /c start "" notepad.exe',
+            windows = 'start "" notepad.exe',
         },
     },
     t = {
@@ -51,7 +59,7 @@ M.apps = {
         comment = "open terminal",
         commands = {
             macos = "open -a Terminal",
-            windows = 'cmd /c start "" cmd.exe',
+            windows = 'start "" cmd.exe',
         },
     },
     f = {
@@ -60,30 +68,85 @@ M.apps = {
         comment = "open file manager",
         commands = {
             macos = "open ~",
-            windows = 'cmd /c start "" explorer.exe',
+            windows = 'start "" explorer.exe',
         },
     },
-    -- =od：直接打开 anniversaries.txt，倒计时／纪念日想加条目就自己改文件。
+    -- =od：打开自己的日子表 days.txt。
+    -- 命令不在这里执行，只追加到队列文件，由常驻的 open_queue.vbs 拉起进程。
+    -- 原因：os.execute 会同步等待子进程，子进程在 WeaselServer 里不退出时输入法就被锁死。
     d = {
         code = "d",
-        name = "纪念日文件 anniversaries.txt",
-        comment = "open anniversaries.txt",
+        name = "日子表 days.txt",
+        comment = "open days.txt",
         commands = {
             macos = 'open "%FILE%"',
-            windows = 'cmd /c start "" "%FILE%"',
+            windows = 'start "" "%FILE%"',
+        },
+    },
+    -- =op：打开动态词库。单引号加词命令早已停用，加词只剩手工改这个文件
+    -- （或等上屏满 3 次自动登记到 new_phrase_pending.tsv）。
+    p = {
+        code = "p",
+        name = "动态词库 dynamic_phrases.txt",
+        comment = "open dynamic_phrases.txt",
+        commands = {
+            macos = 'open "%PHRASE%"',
+            windows = 'start "" "%PHRASE%"',
         },
     },
 }
 
-M.order = { "c", "s", "n", "t", "f", "d" }
+M.order = { "c", "s", "n", "t", "f", "d", "p" }
 
--- anniversaries.txt 在 Rime 用户目录下（与 dje / jnr 读取的是同一个文件）。
-function M.anniversaries_path()
+function M.user_dir()
     local ok, dir = pcall(function() return rime_api.get_user_data_dir() end)
     if not ok or type(dir) ~= "string" or dir == "" then
-        return "anniversaries.txt"
+        return "."
     end
-    return (dir:gsub("[/\\]+$", "")) .. "/anniversaries.txt"
+    return (dir:gsub("[/\\]+$", ""))
+end
+
+-- 自己的日子表在 Rime 用户目录下（与 dje / jnr 读取的是同一个文件）。
+-- 现名 days.txt；旧设备/旧包还叫 anniversaries.txt，谁在就用谁。
+function M.days_path()
+    local dir = M.user_dir()
+    local candidates = { dir .. "/days.txt", dir .. "/anniversaries.txt" }
+    for _, path in ipairs(candidates) do
+        local ok, f = pcall(io.open, path, "r")
+        if ok and f then
+            f:close()
+            return path
+        end
+    end
+    return candidates[1]
+end
+
+-- 兼容旧调用名
+M.anniversaries_path = M.days_path
+
+-- 动态词库文件名与 schema 里 dynamic_phrase/store_file 一致。
+function M.dynamic_phrase_path()
+    return M.user_dir() .. "/dynamic_phrases.txt"
+end
+
+-- 待打开队列：lua 只往这里追加一行命令，绝不自己拉起进程。
+function M.open_queue_path()
+    return M.user_dir() .. "/_open_queue.txt"
+end
+
+function M.enqueue(command)
+    if type(command) ~= "string" or command == "" then
+        return false
+    end
+    local ok, f = pcall(io.open, M.open_queue_path(), "a")
+    if not ok or not f then
+        return false
+    end
+    local wok = pcall(function()
+        f:write(command .. "\n")
+        f:close()
+    end)
+    return wok
 end
 
 function M.detect_platform()
@@ -130,7 +193,8 @@ function M.command_for(app, platform)
 
     local command = app.commands[platform]
     if command then
-        command = command:gsub("%%FILE%%", M.anniversaries_path())
+        command = command:gsub("%%FILE%%", M.days_path())
+        command = command:gsub("%%PHRASE%%", M.dynamic_phrase_path())
     end
     return command
 end
@@ -147,7 +211,7 @@ function M.launch(input, platform, execute_fn)
         return false, app, nil, "unsupported_platform"
     end
 
-    execute_fn = execute_fn or os.execute
+    execute_fn = execute_fn or M.enqueue
     local ok = pcall(execute_fn, command)
     if not ok then
         return false, app, command, "execute_failed"
