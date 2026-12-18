@@ -4629,7 +4629,7 @@
   "hintStyle": "xButtonHint",
   "hintSymbolsGridStyle": "xButtonGrid",
   "swipeUpAction": {
-   "symbol": "*"
+   "character": "*"
   },
   "uppercased": {
    "action": {
@@ -4646,7 +4646,7 @@
      "rimeOption": "ascii_mode"
     },
     "swipeUpAction": {
-     "symbol": "*"
+     "character": "*"
     },
     "foregroundStyle": [
      "xButtonLabel",

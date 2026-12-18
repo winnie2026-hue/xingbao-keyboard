@@ -550,7 +550,7 @@ local function calculator_translator(input, seg)
   expe = expe:gsub("×", "*"):gsub("✕", "*"):gsub("✖", "*"):gsub("＊", "*")
   expe = expe:gsub("÷", "/"):gsub("／", "/"):gsub("∕", "/")
   expe = expe:gsub("−", "-"):gsub("–", "-"):gsub("—", "-")
-  expe = expe:gsub("％", "%%")
+  expe = expe:gsub("％", function() return "%" end)
   -- 计算器式百分号：15% = 0.15，200*10% = 20。
   expe = expe:gsub("(%d+%.?%d*)%%%s*$", "(%1/100)")
   expe = expe:gsub("(%d+%.?%d*)%%%s*([%+%-%*/%^%)])", "(%1/100)%2")
