@@ -1544,7 +1544,9 @@ local function parse_anniversary(line)
 end
 
 local function load_anniversaries()
-    if anniversaries then return anniversaries end
+    -- 不缓存结果：文件只有几 KB，每次重读才能让改完 days.txt 立刻生效。
+    -- 以前这里 `if anniversaries then return end` 会一直用进程内第一次读到的版本，
+    -- 表现就是「文件里加了条目，dje 里看不到」。
     anniversaries = {}
     local dirs = {}
     if rime_api and rime_api.get_user_data_dir then
@@ -1560,11 +1562,33 @@ local function load_anniversaries()
             if f then break end
         end
         if f then
+            -- 分节：`# ===== 会放假的节日 =====` 这类标题决定后面几行归哪一组。
+            -- 含「节日」→ festival（jr），含「节气」→ jieqi（jq），
+            -- 含「纪念」→ memorial（jnr），其余标题归 custom（dje）。
+            -- 没有分节标题的老文件 section 为 nil，dje 照旧全部显示。
+            local section = nil
             for raw_line in f:lines() do
                 local line = raw_line:gsub("\r$", "") -- 容忍 CRLF
-                if line ~= "" and line:sub(1, 1) ~= "#" then
-                    local item = parse_anniversary(line)
-                    if item then anniversaries[#anniversaries + 1] = item end
+                if line ~= "" then
+                    if line:sub(1, 1) == "#" then
+                        if line:find("=====", 1, true) then
+                            if line:find("节日", 1, true) then
+                                section = "festival"
+                            elseif line:find("节气", 1, true) then
+                                section = "jieqi"
+                            elseif line:find("纪念", 1, true) then
+                                section = "memorial"
+                            else
+                                section = "custom"
+                            end
+                        end
+                    else
+                        local item = parse_anniversary(line)
+                        if item then
+                            item.section = section
+                            anniversaries[#anniversaries + 1] = item
+                        end
+                    end
                 end
             end
             f:close()
@@ -1601,6 +1625,52 @@ local function next_jieqi_days(name)
         end
     end
     return nil
+end
+
+-- 把 days.txt 的条目算成「还有几天」，按天数升序返回 { days, text, tip, idx }。
+-- pick(item) 决定这一条归哪个入口（dje 自定义 / jr 节日 / jq 节气）。
+-- 单条日期写错只丢自己，不影响其它条目（pcall 包住每条）。
+local function collect_countdown(list, pick)
+    local items = {}
+    for i, item in ipairs(list) do
+        if pick(item) then
+            local ok, days, jq_date = pcall(function()
+                if item.jieqi then
+                    return next_jieqi_days(item.name)
+                end
+                -- 公历／农历都按「下一次」算：今年的日子已过就顺延到明年
+                local y = os.date("%Y")
+                local function calc(yy)
+                    if item.lunar then
+                        return nl_shengri2(yy, item.md:sub(1, 2), item.md:sub(3, 4))
+                    end
+                    return diffDate2(os.date("%Y%m%d"), yy .. item.md)
+                end
+                local d = calc(y)
+                if type(d) == "number" and d < 0 then
+                    d = calc(tostring(tonumber(y) + 1))
+                end
+                return d
+            end)
+            if ok and type(days) == "number" and days >= 0 then
+                local text = (days == 0) and ("今天是" .. item.name)
+                    or ("距离" .. item.name .. "还有" .. days .. "天")
+                local tip
+                if item.jieqi then
+                    tip = "〔节气" .. (jq_date and ("·" .. jq_date) or "") .. "〕"
+                else
+                    tip = (item.lunar and "〔农历" or "〔公历")
+                        .. item.md:sub(1, 2) .. "·" .. item.md:sub(3, 4) .. "〕"
+                end
+                items[#items + 1] = { days = days, text = text, tip = tip, idx = i }
+            end
+        end
+    end
+    table.sort(items, function(a, b)
+        if a.days ~= b.days then return a.days < b.days end
+        return a.idx < b.idx -- 同天数按文件行序，保证排序稳定
+    end)
+    return items
 end
 
 -- 古代时刻：一个时辰 = 2 小时 = 8 刻，每刻 15 分钟。
@@ -1731,63 +1801,53 @@ local function translator(input, seg)
             end
         end -- if tonumber
     elseif (input == "dje") then
-        -- 首条与原版一致的标题候选，方便一眼确认这是倒计时入口
-        yield(Candidate("dje", seg.start, seg._end, "倒计时", "距离下一个日子还有几天"))
+        -- 倒计时入口：只显示 days.txt 里「自定义」段的条目（生日这类）。
+        -- 节日走 jr，节气走 jq，三类各管一边，候选窗不再混在一起。
+        yield(Candidate("dje", seg.start, seg._end, "倒计时", "距离自己设的日子还有几天"))
         local list = load_anniversaries()
-        if #list > 0 then
-            -- 计算每条的剩余天数，按"最近要过的"升序输出；纪念日行归 jnr，不在这里出现
-            local items = {}
-            for i, item in ipairs(list) do
-                if not item.memorial then
-                    -- pcall 包住每条：单条日期写错不影响其余条目
-                    local ok, days, jq_date = pcall(function()
-                        if item.jieqi then
-                            return next_jieqi_days(item.name)
-                        end
-                        -- 公历／农历都按“下一次”算：今年的日子已过就顺延到明年
-                        local y = os.date("%Y")
-                        local function calc(yy)
-                            if item.lunar then
-                                return nl_shengri2(yy, item.md:sub(1, 2), item.md:sub(3, 4))
-                            end
-                            return diffDate2(os.date("%Y%m%d"), yy .. item.md)
-                        end
-                        local d = calc(y)
-                        if type(d) == "number" and d < 0 then
-                            d = calc(tostring(tonumber(y) + 1))
-                        end
-                        return d
-                    end)
-                    if ok and type(days) == "number" and days >= 0 then
-                        local text = (days == 0) and ("今天是" .. item.name)
-                            or ("距离" .. item.name .. "还有" .. days .. "天")
-                        local tip
-                        if item.jieqi then
-                            tip = "〔节气" .. (jq_date and ("·" .. jq_date) or "") .. "〕"
-                        else
-                            tip = (item.lunar and "〔农历" or "〔公历")
-                                .. item.md:sub(1, 2) .. "·" .. item.md:sub(3, 4) .. "〕"
-                        end
-                        items[#items + 1] = { days = days, text = text, tip = tip, idx = i }
-                    end
-                end
-            end
-            table.sort(items, function(a, b)
-                if a.days ~= b.days then return a.days < b.days end
-                return a.idx < b.idx -- 同天数按文件行序，保证排序稳定
-            end)
+        local items = collect_countdown(list, function(item)
+            return (not item.memorial) and (item.section == nil or item.section == "custom")
+        end)
+        if #items > 0 then
             for _, it in ipairs(items) do
                 yield(Candidate("dje", seg.start, seg._end, it.text, it.tip))
             end
         else
-            -- 未配置 days.txt 时保留内置示例
             local today = os.date("%Y%m%d")
             local sr = "距离下次生日还有" .. diffDate2(today, "20001031") .. "天"
-            yield(Candidate("dje", seg.start, seg._end, sr, ""))
+            yield(Candidate("dje", seg.start, seg._end, sr, "示例：在 days.txt 的「自定义」段加一行 生日 公历1031"))
             local qrj = "距离下次情人节还有" .. diffDate2(today, "20210214") .. "天"
             yield(Candidate("dje", seg.start, seg._end, qrj, ""))
-            local qx = "距离下次七夕节还有" .. nl_shengri2("2021", "07", "07") .. "天"
-            yield(Candidate("dje", seg.start, seg._end, qx, ""))
+        end
+    elseif (input == "jr") then
+        -- 节日倒计时：只显示「节日」段（会放假的那几个）
+        yield(Candidate("jr", seg.start, seg._end, "节日倒计时", "会放假的节日还有几天"))
+        local list = load_anniversaries()
+        local items = collect_countdown(list, function(item)
+            return (not item.memorial) and item.section == "festival"
+        end)
+        if #items > 0 then
+            for _, it in ipairs(items) do
+                yield(Candidate("jr", seg.start, seg._end, it.text, it.tip))
+            end
+        else
+            yield(Candidate("jr", seg.start, seg._end,
+                "还没有节日：在 days.txt 的「节日」段加一行 春节<Tab>农历<Tab>0101", ""))
+        end
+    elseif (input == "jq") then
+        -- 节气倒计时：只显示「节气」段
+        yield(Candidate("jq", seg.start, seg._end, "节气倒计时", "下一个节气还有几天"))
+        local list = load_anniversaries()
+        local items = collect_countdown(list, function(item)
+            return (not item.memorial) and item.section == "jieqi"
+        end)
+        if #items > 0 then
+            for _, it in ipairs(items) do
+                yield(Candidate("jq", seg.start, seg._end, it.text, it.tip))
+            end
+        else
+            yield(Candidate("jq", seg.start, seg._end,
+                "还没有节气：在 days.txt 的「节气」段加一行 立春<Tab>节气", ""))
         end
     elseif (input == "jnr") then
         -- 纪念日：侧重“已经多少天 / 第几周年”，只读 days.txt 里的“纪念”行

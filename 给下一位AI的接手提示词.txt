@@ -6,7 +6,7 @@
 3. `词库维护规则.md`
 4. 与当前请求直接相关的方案、词库和脚本文件。
 
-项目根目录：`C:\Users\Administrator\AppData\Roaming\Rime`
+项目根目录：`C:\Users\<用户名>\AppData\Roaming\Rime`
 主方案：`xingbao`，显示名“星宝键道”，当前版本 `2026.12.17.1`。
 
 工作原则：

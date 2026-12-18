@@ -40,10 +40,10 @@
 ```
 git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" add -A
 git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" -c i18n.commitEncoding=utf-8 commit -m "说明"
-git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" -c http.proxy=http://127.0.0.1:12000 -c https.proxy=http://127.0.0.1:12000 push origin main
+git -C "C:\Users\13787\Documents\GitHub\xmjd6-personal" -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890 push origin main
 ```
 
-**必须带代理**，不带会报 `Could not resolve host: github.com`。走代理前先确认 `127.0.0.1:12000` 在监听。
+**必须带代理**，不带会报 `Could not resolve host: github.com`。走代理前先确认 `127.0.0.1:7890` 在监听。
 
 ## 推送失败怎么办
 

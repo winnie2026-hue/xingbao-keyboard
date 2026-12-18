@@ -16,7 +16,9 @@ local TRIGGERS = {
     xq = true,       -- 星期
     nl = true,       -- 农历
     nylk = true,     -- 农历（同 nl）
-    dje = true,       -- 生日/节日倒计时
+    dje = true,       -- 自定义倒计时（生日这类）
+    jr = true,        -- 节日倒计时（会放假的节日）
+    jq = true,        -- 节气倒计时
     jnr = true,       -- 纪念日：已经多少天 / 第几周年
 }
 

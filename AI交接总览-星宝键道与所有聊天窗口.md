@@ -1,7 +1,7 @@
 # 星宝键道／输入法项目 AI 总交接总览
 
 更新时间：2026-12-16  
-项目目录：`C:\Users\Administrator\AppData\Roaming\Rime`  
+项目目录：`C:\Users\<用户名>\AppData\Roaming\Rime`  
 Codex 项目：输入法  
 项目 ID：`bb00f05d-d3cf-4d10-b247-c960663e1807`
 

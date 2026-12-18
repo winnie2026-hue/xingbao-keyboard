@@ -7,6 +7,13 @@
 - 本地新增的当前源文件：按白名单补入。
 - 仓库里已停用的历史文件（xmjd6／xkjd6 系列、旧仓皮肤与 mobile_shift 模块）：删除。
 - 不入库：用户数据库、日志、动态词、installation.yaml、366 MB 万象模型（超过 GitHub 单文件 100 MB 限制）。
+
+隐私铁律（仓库 = 初始方案，个人改动只留本地）：
+- dynamic_phrases.txt：直接删除，绝不入库。
+- xingbao.user.dict.yaml：仓库版只留注释模板，不被本地覆盖。
+- days.txt：上传前脱敏——「自定义」段里的有效行全部注释掉，只保留写法示例；
+  公共节日、节气照常保留（不含个人信息）。
+- xingbao.cizu.dict.yaml：个人词不得写进核心词库，本机能删就删，词改放动态词库。
 """
 
 from pathlib import Path
@@ -42,9 +49,39 @@ SKIP_NAMES = {
     "installation.yaml", "user.yaml", "candidate_order.txt",
     "new_phrase_pending.tsv", "phrase_usage.tsv", "dynamic_phrases.txt",
     "phrase_promotion_log.txt",
+    # 隐私：个人词表只留本地；days.txt 由 anonymize_days() 单独写脱敏版
+    "xingbao.user.dict.yaml", "days.txt",
 }
 
 SKIP_SUFFIX = (".gram", ".userdb", ".bak")
+
+
+def anonymize_days(text: str) -> str:
+    """days.txt 脱敏：把「自定义」段整段换成示例，绝不带出真实日期。
+
+    公共节日、节气不含个人信息，原样保留。
+    """
+    out = []
+    skip = False
+    for line in text.splitlines():
+        if line.startswith("#") and "=====" in line:
+            if "自定义" in line:
+                out.append(line)
+                if "dje" in line:
+                    out.append("# 格式：名称<Tab>公历或农历<Tab>月日(MMDD)，也可用空格")
+                    out.append("# 示例：生日🎂\t公历\t0101")
+                    out.append("")
+                else:
+                    out.append("# 格式：名称<Tab>纪念<Tab>YYYYMMDD")
+                    out.append("# 示例：在一起\t纪念\t20200520")
+                skip = True
+                continue
+            skip = False
+        if skip:
+            continue
+        out.append(line)
+    return "\n".join(out).rstrip("\n") + "\n"
+
 
 
 def legacy(path: str) -> bool:
@@ -58,7 +95,7 @@ def legacy(path: str) -> bool:
         # 统一随安装包（Releases 附件）分发。
         return True
     if path in {"symbols.yaml", "手机英文切换说明.md",
-                "anniversaries.txt",
+                "anniversaries.txt", "dynamic_phrases.txt",
                 "AI交接说明-星猫键道当前规则.md",
                 "lua/xingbao/mobile_shift.lua",
                 "tools/check_mobile_shift.lua",
@@ -108,6 +145,26 @@ def main() -> None:
         if source.is_file() and source.read_bytes() != path.read_bytes():
             shutil.copy2(source, path)
             copied += 1
+
+    # days.txt：用本机版本生成脱敏版写入仓库（自定义段整段注释）
+    local_days = SRC / "days.txt"
+    if local_days.is_file():
+        text = local_days.read_text(encoding="utf-8")
+        clean = anonymize_days(text)
+        target = repo / "days.txt"
+        if not target.is_file() or target.read_text(encoding="utf-8") != clean:
+            target.write_text(clean, encoding="utf-8", newline="\n")
+            copied += 1
+
+    # xingbao.user.dict.yaml：仓库版只留注释模板，把有效词行去掉
+    user_dict = repo / "xingbao.user.dict.yaml"
+    if user_dict.is_file():
+        raw = user_dict.read_text(encoding="utf-8")
+        kept = [l for l in raw.splitlines()
+                if not l.strip() or l.startswith("#")]
+        cleaned = "\n".join(kept).rstrip("\n") + "\n"
+        if cleaned != raw:
+            user_dict.write_text(cleaned, encoding="utf-8", newline="\n")
 
     print(f"覆盖 {copied} 个文件，补入 {added} 个文件，删除 {deleted} 个历史文件")
 
