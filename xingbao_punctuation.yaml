@@ -45,8 +45,6 @@ punctuator:
       commit: ……
     '&': &id020
       commit: '&'
-    '*': &id021
-      commit: '*'
     (: &id022
       commit: （
     ): &id023
@@ -57,8 +55,12 @@ punctuator:
       commit: ——
     +: &id026
       commit: +
+    '*': &id033
+      commit: '*'
+    ×: &id034
+      commit: ×
     /: &id027
-      commit: 、
+      commit: /
     '=': &id028
       commit: '='
     '[': &id029
@@ -92,12 +94,13 @@ punctuator:
     $: *id018
     ^: *id019
     '&': *id020
-    '*': *id021
     (: *id022
     ): *id023
     '-': *id024
     _: *id025
     +: *id026
+    '*': *id033
+    ×: *id034
     /: *id027
     '=': *id028
     '[': *id029

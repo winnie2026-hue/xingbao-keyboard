@@ -39,7 +39,8 @@ ADD_TOOLS = [
     "sync_repo.py", "push_github.py", "open_queue.vbs",
 ]
 
-ADD_LUA = ["lua/xingbao/country_names.lua", "lua/xingbao/fx.lua"]
+ADD_LUA = ["lua/xingbao/country_names.lua", "lua/xingbao/fx.lua",
+           "lua/xingbao/xingbao_math_star.lua"]
 
 ADD_SOURCES = [
     "词库来源/emojiall.xlsx",

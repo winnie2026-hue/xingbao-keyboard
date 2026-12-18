@@ -546,6 +546,23 @@ local function calculator_translator(input, seg)
   if not expfin then return end
   
   local expe = exp
+  -- 運算符歸一化：符號鍵常插入 × ÷ − 這類排版符號，Lua 只認 * / -
+  expe = expe:gsub("×", "*"):gsub("✕", "*"):gsub("✖", "*"):gsub("＊", "*")
+  expe = expe:gsub("÷", "/"):gsub("／", "/"):gsub("∕", "/")
+  expe = expe:gsub("−", "-"):gsub("–", "-"):gsub("—", "-")
+  expe = expe:gsub("％", "%%")
+  -- 计算器式百分号：15% = 0.15，200*10% = 20。
+  expe = expe:gsub("(%d+%.?%d*)%%%s*$", "(%1/100)")
+  expe = expe:gsub("(%d+%.?%d*)%%%s*([%+%-%*/%^%)])", "(%1/100)%2")
+  -- 去掉 emoji 變體選擇符（✖️ 之類）
+  expe = expe:gsub("\239\184\143", "")
+  -- 數字或括號之间的字母 x / X 視作乘號，如 2x3、2 X (1+2)、(1+2)x3
+  expe = expe:gsub("(%d)%s*[xX]%s*(%d)", "%1*%2")
+  expe = expe:gsub("(%d)%s*[xX]%s*%(", "%1*(")
+  expe = expe:gsub("(%d)%s*[xX]%s*%)", "%1*)")
+  expe = expe:gsub("%)%s*[xX]%s*(%d)", ")*%1")
+  expe = expe:gsub("%)%s*[xX]%s*%(", ")*(")
+  expe = expe:gsub("%)%s*[xX]%s*%)", ")*)")
   -- 鏈式調用語法糖
   expe = expe:gsub("%$", " chain ")
   -- lambda語法糖

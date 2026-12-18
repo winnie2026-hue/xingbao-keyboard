@@ -222,7 +222,7 @@ def build(destination, shared, universal=False):
         for path in ROOT.glob(pattern):
             files["Rime/" + path.name] = path.read_bytes()
     for rel in ("default.yaml", "default.custom.yaml", "hamster.custom.yaml", "essay.txt",
-                "dynamic_phrases.txt", "anniversaries.txt", "fx_rates.tsv", "xingbao.ico"):
+                "dynamic_phrases.txt", "days.txt", "fx_rates.tsv", "xingbao.ico"):
         files["Rime/" + rel] = (ROOT / rel).read_bytes()
     files["Rime/hamster.yaml"] = files["hamster.yaml"]
     for folder in ("lua", "opencc", "cidian"):

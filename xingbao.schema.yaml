@@ -93,6 +93,7 @@ engine:
     - lua_processor@*xingbao/phrase_usage # 记录多字中文候选的实际上屏时间、文字和编码
     - lua_processor@*xingbao/help_panel   # =? 帮助面板：空格执行高亮功能、数字 1~9 直选当页功能（仅 input 恰为 =? 时接管）
     - lua_processor@*xingbao/direct_ascii        # 仅保留空码数字直接上屏；标点统一交给 punctuator
+    - lua_processor@*xingbao/xingbao_math_star   # 算式模式下把 + - / * % 送进组合；其余放行
     - ascii_composer
     - recognizer
     - key_binder    
@@ -138,7 +139,7 @@ engine:
     - reverse_lookup_filter@pinyin_simp_lookup
     - reverse_lookup_filter@quanpinerfen_lookup
     - lua_filter@*xingbao/cx_pinyin_hint # 反查/单字候选追加拼音提示，拼音只从源注释读取，不进入 prism
-    - lua_filter@*xingbao/lazy_simplifier@emoji_cn #按需加载的 emoji,降低常驻内存
+    # - lua_filter@*xingbao/lazy_simplifier@emoji_cn # 已停用：emoji 自动替换层删除，改由 xingbao.biaoqing 词库按名称打
     - lua_filter@*xingbao/no_single_char_user_dict # 单字不使用学习库；屏蔽已知错误词
     - lua_filter@*xingbao/for_hint
     - simplifier@jffh
@@ -213,18 +214,13 @@ direct_ascii:
 phrase_usage:
   file: phrase_usage.tsv
 
-emoji_cn:
-  opencc_config: emoji.json
-  option_name: emoji_cn
-  comment_format:
-  #  - xform/.*//   #不会有透明的文字显示
-    - xform/.*/ /  #原始的后面会有长度显示
-  # tips: all  #不显示表情备注
-  # 以下为 lazy_simplifier 字段
-  dict_file: emoji.txt
-  mode: word
-  force_comment: " "
-  idle_timeout: 30
+# emoji_cn 段已移除：自动转 emoji 层不再维护，表情改由 xingbao.biaoqing 词库按名称上屏
+# emoji_cn:
+#   opencc_config: emoji.json
+#   option_name: emoji_cn
+#   dict_file: emoji.txt
+#   mode: word
+#   idle_timeout: 30
 
 jffh:
   opencc_config: s2tw.json
@@ -356,7 +352,8 @@ key_binder:
     - {accept: KP_9, send: 9, when: composing}
     - {accept: KP_Subtract, send: -, when: composing}
     - {accept: KP_Divide, send: /, when: composing}
-    - {accept: KP_Multiply, send: "*", when: has_menu}
+    - {accept: KP_Multiply, send: "*", when: composing}
+    - {accept: KP_Percent, send: "%", when: composing}
     - {accept: KP_Add, send: +, when: has_menu}
     - {accept: KP_Decimal, send: ".", when: has_menu}
     # - {accept: Left, send: "2", when: has_menu}  #← 次选, 手机上用的

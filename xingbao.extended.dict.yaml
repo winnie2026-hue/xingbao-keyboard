@@ -24,13 +24,14 @@ encoder:
 import_tables:
   # 自己维护的固定词：优先放在前面。
   - xingbao.user
-  # 普通编码符号：先于单字，保证指定符号可作为同码首选。
-  - xingbao.fuhao
   # 星宝键道基础单字与简码。
   - xingbao.danzi
   - xingbao.wxw
   # 自己维护的常规词组。
   - xingbao.cizu
+  # 普通编码符号与表情：排在所有文字之后，同码时永远是文字在前。
+  - xingbao.fuhao
+  - xingbao.biaoqing
   # 扩展汉字、罕见字词。
   - xingbao.chaojizici
   # 键道编码的英文及中英混合快捷词。

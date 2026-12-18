@@ -34,6 +34,10 @@ READING_FIXES = {
     "鸿蒙": ("hong", "meng"),
     "煮饭了": ("zhu", "fan", "le"),
     "不煮饭了": ("bu", "zhu", "fan", "le"),
+    "嗯呢": ("en", "ne"),
+    "嗯哼": ("en", "heng"),
+    "嗯嗯嗯": ("en", "en", "en"),
+    "嗯好的": ("en", "hao", "de"),
 }
 
 
@@ -168,6 +172,23 @@ def char_readings():
     return result
 
 
+DAILY_REGIONS = ("口语功能词", "日常高频短语", "日常语气与应答", "聊天高频短词", "五笔词库补拼音码")
+
+
+def daily_region_words():
+    """收口语/日常类 region 里的词，这些词必须保留基础码。"""
+    result, inside = set(), False
+    for line in CIZU.read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("#region"):
+            inside = any(key in line for key in DAILY_REGIONS)
+            continue
+        if line.startswith("#") or "\t" not in line:
+            continue
+        if inside:
+            result.add(line.split("\t", 1)[0])
+    return result
+
+
 def rebuild():
     old_codes, words = current_words()
     word_position = {text: index for index, text in enumerate(words)}
@@ -264,6 +285,18 @@ def rebuild():
         taken.add(resolved_code)
     for text in final_codes:
         final_codes[text] = list(dict.fromkeys(final_codes[text]))
+
+    # 口语类词强制保留基础码：形码只是加一条长码，不能把短码让给别人，
+    # 否则「在吗」会被「在马」挤成 zhmsv，打四键根本看不到。
+    daily = daily_region_words()
+    forced_base = 0
+    for text in list(final_codes):
+        if text not in daily:
+            continue
+        for base in chosen[text][3]:
+            if base not in final_codes[text]:
+                final_codes[text].append(base)
+                forced_base += 1
 
     if unresolved:
         detail = "; ".join(f"{text}:{base}" for text, base, _ in unresolved[:20])

@@ -49,7 +49,7 @@ patch:
   #   @4 tofu         @5 emoji_cn     @6 wxw_hint  @7 completion
   #   @8 embeded_cands                @9 eng_space
   # 1=默认开启，0=默认关闭。
-  switches/@5/reset: 1                # Emoji
+  switches/@5/reset: 0                # Emoji（默认关：改用 biaoqing 词库按名称打）
   switches/@6/reset: 1                # 630 简码提示
   switches/@7/reset: 1                # 逐码候选
   switches/@8/reset: 0                # 输入框内嵌候选；0=关，1=开
