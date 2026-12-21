@@ -7,6 +7,13 @@
 
 > 星宝键道不是一款单独的输入法软件。使用前，需要先安装小狼毫或元书，再导入星宝键道方案。
 
+## 下载星宝键道
+
+- **首次安装（Windows 小狼毫、iPhone／iPad 元书）：** [直接下载完整安装包 2026.12.17.11](https://github.com/winnie2026-hue/xingbao-keyboard/releases/download/v2026.12.17.11/xingbao-2026.12.17.11-full.zip)（约 332 MB，含词库和长句模型）。
+- **已安装：** [下载 2026.12.18 更新包](https://github.com/winnie2026-hue/xingbao-keyboard/releases/download/2026.12.18/xingbao-update-2026.12.18.zip)。请先备份个人词库，并阅读[本次更新说明](https://github.com/winnie2026-hue/xingbao-keyboard/releases/tag/2026.12.18)。更新包不含完整词库，不能单独用于首次安装。
+
+> **不要用 Code → Download ZIP 安装。** 它下载的是仓库源码，不是完整安装包。
+
 ## 它有什么特点
 
 | 特点 | 实际体验 |
@@ -152,7 +159,7 @@ Windows 还提供计算器、设置、记事本、命令提示符、文件管理
 
 ## 安装
 
-请在 [Releases](../../releases) 下载文件名以“**星宝键道-多端通用安装包**”开头的完整 ZIP。GitHub 的 **Code → Download ZIP 是源码包，不能直接代替完整安装包**。
+首次安装请使用页首的[完整安装包下载入口](#下载星宝键道)。
 
 ### Windows
 
