@@ -89,6 +89,7 @@ switches:
 engine:
   processors:
     - lua_processor@*xingbao/manual_phrase # 编码后按 = 自填词组；回车保存并上屏
+    - lua_processor@*xingbao/repeat_history # Windows 长按 a：重复最近一次完整上屏内容
     - lua_processor@*xingbao/app_launcher # Windows：=oc 等启动指定应用；手机与英文模式不接管
     - lua_processor@*xingbao/phrase_usage # 记录多字中文候选的实际上屏时间、文字和编码
     - lua_processor@*xingbao/help_panel   # =? 帮助面板：空格执行高亮功能、数字 1~9 直选当页功能（仅 input 恰为 =? 时接管）
