@@ -6,25 +6,6 @@
 一行	yi hang
 嘚	de
 嘚瑟	de se
-0	ling
-1	yi
-2	er
-3	san
-4	si
-5	wu
-6	liu
-7	qi
-8	ba
-9	jiu
-1号线	yi hao xian
-2号线	er hao xian
-3号线	san hao xian
-4号线	si hao xian
-5号线	wu hao xian
-6号线	liu hao xian
-7号线	qi hao xian
-8号线	ba hao xian
-9号线	jiu hao xian
 溚	da
 煤溚	mei ta
 水溚	shui ta
