@@ -5017,7 +5017,7 @@ sort: original
 养精蓄锐	yjxr
 有的放矢	ydfe
 豁达大度	hddd
-有口皆碑	ykjb
+衣襟	ykjb
 经天纬地	jtwd
 独具一格	djyg
 大风大浪	dfdl
@@ -5202,7 +5202,7 @@ sort: original
 主人	qjrn
 出身	jjen
 须眉	xlmw
-口子	kdzk
+扣子	kdzk
 中人	fyrn
 事业	ekye
 乡里	xxlk
@@ -6065,7 +6065,7 @@ sort: original
 机会	jkhb
 两头	lxtd
 六合	lqhe
-一带	ykdh
+衣袋	ykdh
 中医	fyyk
 田野	tmye
 逆风	nkfr
@@ -6257,7 +6257,7 @@ sort: original
 豪门	hzmn
 云霞	ywxs
 下士	xsek
-一代	ykdh
+一带	ykdh
 师资	ekzk
 外事	whek
 龙虎	lyhj
@@ -10818,7 +10818,7 @@ sort: original
 暂时	zfek
 高调	gzdc
 上列	epld
-奸险	jmxm
+肩线	jmxm
 接连	jdlm
 确定	qhdg
 凹陷	xzxm
@@ -13080,7 +13080,7 @@ sort: original
 千米	qmmk
 一本	ykbn
 一记	ykjkvo
-一脚	ykjc
+衣角	ykjco
 一份	ykfn
 一人	ykrn
 一班	ykbf
@@ -13101,7 +13101,7 @@ sort: original
 一宗	ykzy
 一匹	ykpk
 一盏	ykqf
-一领	yklg
+衣领	yklg
 一合	ykhe
 一封	ykfr
 一束	ykej
@@ -19896,7 +19896,7 @@ sort: original
 一盒	ykhe
 一串	ykwt
 一粒	yklk
-一袋	ykdh
+一代	ykdh
 一箱	ykxxv
 一桶	ykty
 一片片	ypp
@@ -21732,7 +21732,7 @@ sort: original
 停水	tgeb
 报修	bzxq
 换锁	htsl
-门禁	mnjb
+门襟	mnjb
 玄关	xtgt
 冰箱坏	bxho
 墙皮	qxpk
@@ -23969,7 +23969,7 @@ sort: original
 两百多	lbd
 三百多	sbd
 一毛	ykmz
-一角	ykjc
+一脚	ykjc
 五毛	wjmz
 一块两块	yklk
 一毛两毛	ymlm
@@ -25660,7 +25660,7 @@ sort: original
 一小部分	yxbf
 一沓	ykts
 一摞	ykll
-一叠	ykdd
+衣兜	ykdd
 #region 2026-12-21 附件词库总表-语气词口头禅
 嘛呢	msne
 哎呀妈呀	xymy
@@ -36275,7 +36275,7 @@ sort: original
 瞎编	xsbm
 乱讲	ltjx
 瞎聊	xslc
-瞎掰	xsbh
+下摆	xsbh
 瞎闹	xsnz
 胡来一通	hlyt
 纯属瞎编	jexb
@@ -36932,7 +36932,7 @@ sort: original
 义捐	ykjt
 善款	efkt
 公益组织	gyzf
-义教	ykjc
+一角	ykjc
 公益项目	gyxm
 义务劳动	ywld
 志愿者日	fyfr
@@ -37438,3 +37438,42 @@ sort: original
 不在外面	bzwm
 我不说了	wbel
 你不说了	nbel
+#region 2026-12-21 衣服部件族
+一领	yklg
+袖子	xqzk
+袖套	xqtz
+领口	lgkd
+领子	lgzk
+袖口	xqkd
+袖长	xqjp
+袖管	xqgt
+义教	ykjc
+衣摆	ykbh
+有口皆碑	ykjb
+一袋	ykdh
+一叠	ykdd
+兜帽	ddmz
+瞎掰	xsbh
+开襟	khjb
+翻领	fflg
+圆领	ytlg
+立领	lklg
+领带	lgdh
+领结	lgjd
+口子	kdzk
+门禁	mnjb
+里衬	lkjn
+内衬	nwjn
+衬里	jnlk
+奸险	jmxm
+垫肩	dmjm
+缝线	frxm
+面料	mmlc
+里布	lkbj
+罗纹	llwn
+包边	bzbm
+开衩	khws
+裙摆	qwbh
+裙腰	qwyz
+裙长	qwjp
+披风	pkfr
