@@ -85,7 +85,7 @@ local ITEMS = {
     { "=hl", "汇率：主要货币对人民币，带数据日期；带金额换算写 =hl100usd", "=hl" },
     { "u + 全拼", "全拼反查键道编码；知道读音但不知字根怎么打时用 u+全拼，再翻页查看", nil },
     { "v + 两分", "两分 / 拆字反查：不知读音也不知字根、但知道怎么写时用 v，如 愆vyfxb、嘦vfkyz、姕vcknl", nil },
-    { "=o", "Windows应用：=oc 计算器、=os 系统设置、=on 记事本、=ot 命令行、=of 文件管理器、=od 日子表 days.txt、=op 动态词库、=ow 词频排行榜", "=o" },
+    { "=o", "Windows应用：=oc 计算器、=os 系统设置、=on 记事本、=ot 命令行、=of 文件管理器、=od 日子表 days.txt、=op 动态词库、=ow 词频排行榜、=or 单字反查", "=o" },
 }
 
 -- 对外暴露：xingbao_tools.lua（translator）与 smoke_help_panel.lua 都从这里取清单。

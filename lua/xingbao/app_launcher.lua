@@ -10,6 +10,7 @@
 --   =od  days.txt
 --   =op  dynamic_phrases.txt
 --   =ow  phrase frequency ranking
+--   =or  original KeyTao6 character lookup
 --
 -- The app opens as soon as an exact code is typed.
 --
@@ -95,6 +96,13 @@ M.apps = {
             windows = 'start "" "%PHRASE%"',
         },
     },
+    -- =or: open the unmodified offline KeyTao6 character lookup as a separate app window.
+    r = {
+        code = "r",
+        name = "键道6 单字反查",
+        comment = "open character lookup",
+        commands = { windows = "%REVERSE%" },
+    },
     -- =ow：打开本机词频排行榜，不改动原始记录。
     w = {
         code = "w",
@@ -106,7 +114,7 @@ M.apps = {
     },
 }
 
-M.order = { "c", "s", "n", "t", "f", "d", "p", "w" }
+M.order = { "c", "s", "n", "t", "f", "d", "p", "w", "r" }
 
 function M.user_dir()
     local ok, dir = pcall(function() return rime_api.get_user_data_dir() end)
@@ -248,6 +256,25 @@ function M.lookup(input)
     return M.apps[code]
 end
 
+-- Do not launch browser processes from the IME; hand a fixed local path to the queue.
+function M.reverse_command()
+    local path = M.user_dir():gsub("\\", "/") .. "/tools/keytao6-reverse.html"
+    local file = io.open(path, "rb")
+    if not file then return nil end
+    file:close()
+    for _, root in ipairs({os.getenv("ProgramFiles(x86)") or "", os.getenv("ProgramFiles") or ""}) do
+        if root ~= "" then
+            local edge = root .. "\\Microsoft\\Edge\\Application\\msedge.exe"
+            local probe = io.open(edge, "rb")
+            if probe then
+                probe:close()
+                return 'start "" "' .. edge .. '" --app="file:///' .. path .. '" --window-size=960,800'
+            end
+        end
+    end
+    return nil
+end
+
 function M.command_for(app, platform)
     if not app or not app.commands then
         return nil
@@ -259,6 +286,7 @@ function M.command_for(app, platform)
         platform = "windows"
     end
 
+    if app.code == "r" and platform == "windows" then return M.reverse_command() end
     local command = app.commands[platform]
     if command then
         command = command:gsub("%%FILE%%", M.days_path())

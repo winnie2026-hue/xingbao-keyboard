@@ -16,6 +16,8 @@ on:
       - '通用安装说明.md'
       - '手机完整安装说明.md'
       - 'tools/build_mobile_full.py'
+      - 'tools/keytao6-reverse.html'
+      - 'tools/open_queue.vbs'
       - 'tools/build_mobile_punctuation.py'
       - '.github/workflows/release-full.yml'
   workflow_dispatch:
@@ -106,6 +108,8 @@ jobs:
               archive.write(skin, 'xingbao.cskin')
           with zipfile.ZipFile(package) as archive:
               assert archive.read('xingbao.cskin') == skin.read_bytes()
+              assert archive.read('tools/keytao6-reverse.html') == Path('tools/keytao6-reverse.html').read_bytes()
+              assert archive.read('tools/open_queue.vbs') == Path('tools/open_queue.vbs').read_bytes()
               assert archive.testzip() is None
               names = set(archive.namelist())
               assert {'xingbao.schema.yaml', 'xingbao.extended.dict.yaml', 'wanxiang-lts-zh-hans.gram'} <= names

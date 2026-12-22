@@ -58,6 +58,9 @@ def verify(files, universal=False):
         assert required in files, required
     for path in ROOT.glob("*.dict.yaml"):
         assert files[path.name] == path.read_bytes(), path.name
+    if universal:
+        for rel in ("tools/keytao6-reverse.html", "tools/open_queue.vbs"):
+            assert files[rel] == (ROOT / rel).read_bytes(), rel
     # Dependency checks below use a logical Rime namespace, not an archive folder.
     files = {("Rime/" + name if name not in {"INSTALL.md", "AI交接说明-星宝键道当前规则.md"} else name): data
              for name, data in files.items()}
@@ -248,6 +251,9 @@ def build(destination, shared, universal=False):
         files["Rime/xingbao.custom.yaml"] = (ROOT / "xingbao.custom.yaml").read_bytes()
         files["Rime/weasel.custom.yaml"] = (ROOT / "weasel.custom.yaml").read_bytes()
         files["Rime/lua/xingbao/phrase_usage.lua"] = guarded_recorder()
+        # Only these two desktop helper files: never include the full tools directory.
+        for rel in ("tools/keytao6-reverse.html", "tools/open_queue.vbs"):
+            files["Rime/" + rel] = (ROOT / rel).read_bytes()
     # Dedicated preset avoids relying on the frontend's shared symbols.yaml.
     schema = files["Rime/xingbao.schema.yaml"].decode("utf-8")
     schema, changed = re.subn(r"^  import_preset: symbols$", "  import_preset: xingbao_punctuation", schema, flags=re.M)
