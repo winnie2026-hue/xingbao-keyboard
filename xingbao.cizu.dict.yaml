@@ -12471,7 +12471,7 @@ sort: original
 下来了	xll
 吻喇喇	wllo
 古剌剌	gll
-支兀另	fwl
+发完了	fwl
 花琅琅	hlli
 疏剌剌	ell
 扑簌簌	pssi
@@ -13771,7 +13771,7 @@ sort: original
 镂空书夹	lkej
 镂空笔筒	lkbt
 集邮簿	jybi
-验钞机	ywj
+源文件	ywj
 验钞机	yjj
 小狗	xcgd
 小猫	xcmz
@@ -15295,7 +15295,7 @@ sort: original
 攻略	gylh
 护照	hjfz
 护照	hjqz
-免税店	med
+没收到	med
 纪念品	jnp
 特产	tejf
 导游	dzyd
@@ -15543,7 +15543,7 @@ sort: original
 房贷	fpdh
 月供	yhgy
 产权	jfqt
-房产证	fjq
+发出去	fjq
 过户	glhj
 契税	qkeb
 网签	wpqm
@@ -15896,7 +15896,7 @@ sort: original
 车上	weep
 车上	jeep
 液晶	yejg
-重要性	fyx
+发邮箱	fyx
 带宽	dhkt
 替换	tkht
 姿势	zkek
@@ -18908,7 +18908,7 @@ sort: original
 等一下	dyxu
 等一下	dyx
 马上到	meda
-马上到	med
+免税店	med
 就来	jqlh
 安排上	xpe
 安排一下	xpyx
@@ -19095,7 +19095,7 @@ sort: original
 先撤	xmwe
 先撤	xmje
 先睡	xmeb
-我睡了	wel
+传上来	wel
 睡了	eble
 还没睡	hme
 我醒了	wxl
@@ -21693,7 +21693,7 @@ sort: original
 叠衣服	dyfa
 熨衣服	yyfa
 洗床单	xwd
-晒被单	ebd
+收不到	ebda
 收拾房间	eefj
 收拾一下	eeyx
 整理衣柜	qlyg
@@ -27314,7 +27314,7 @@ sort: original
 手术室	eeeu
 病房	bgfp
 电子病历	dzbl
-分级诊疗	fjql
+发出去了	fjql
 家庭医生	jtye
 远程会诊	yjhq
 保全	bzqt
@@ -27543,7 +27543,7 @@ sort: original
 掀桌子	xfz
 暴走	bzzd
 炸毛	fsmz
-炸了	fsle
+发了	fsle
 心态爆炸	xtbf
 敲黑板	qhb
 举手	jled
@@ -32425,7 +32425,7 @@ sort: original
 来不及啊	lbjx
 来不及吧	lbjb
 来不及呀	lbjy
-发我啊	fwx
+发微信	fwx
 发我吧	fwba
 发我呀	fwya
 发过来啊	fglx
@@ -34553,7 +34553,7 @@ sort: original
 回私信	hsxi
 回私信啊	hsxx
 回私信吧	hsxb
-发个图	fgt
+发给她	fgt
 发个图啊	fgtx
 发个图吧	fgtb
 上链接啊	eljx
@@ -37540,7 +37540,7 @@ sort: original
 #region 2026-12-21 麻将术语族
 大面积	dmj
 红肿	hyfy
-中发白	ffb
+纸质版	ffb
 砰湃	prph
 吃牌	wkph
 杠牌	gpph
@@ -37662,3 +37662,33 @@ sort: original
 发小儿	fxx
 消气了	xql
 别内疚	bnj
+#region 2026-12-21 发了与文件传输族
+炸了	fsle
+发了没	flm
+发了嘛	flm
+房产证	fjq
+分级诊疗	fjql
+发过去了	fgql
+发给他	fgt
+发个图	fgt
+发到群了	fdql
+发到群里	fdql
+晒被单	ebd
+马上到	med
+已收到	yed
+支兀另	fwl
+重发	wyfs
+音频文件	ypwj
+视频文件	epwj
+图片文件	tpwj
+文档文件	wdwj
+电子文档	dzwd
+扫描件	smj
+验钞机	ywj
+原件	ytjm
+中发白	ffb
+发我邮箱	fwyx
+重要性	fyx
+发我啊	fwx
+我睡了	wel
+下载下来	xzxl
