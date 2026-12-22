@@ -2030,7 +2030,7 @@ sort: original
 放下	fpxs
 有利	ydlk
 多人	dlrn
-新华网	xhw
+小货车	xhw
 代替	dhtk
 十七大	eqd
 可以看到	kykd
@@ -3825,7 +3825,7 @@ sort: original
 多愁善感	dweg
 以退为进	ytwj
 舍本逐末	ebqm
-大模大样	dmdy
+电动	dmdy
 后继有人	hjyr
 鹤发童颜	hfty
 不远万里	bywl
@@ -13154,7 +13154,7 @@ sort: original
 南极洲	njf
 阿根廷	xgt
 美属萨摩亚	mesy
-奥地利	xdl
+小电驴	xdl
 澳大利亚	xdly
 阿鲁巴	xlb
 奥兰群岛	xlqd
@@ -14846,7 +14846,7 @@ sort: original
 候车	hdwe
 候车	hdje
 换乘	htjr
-末班车	mbw
+面包车	mbw
 末班车	mbj
 首班车	ebwa
 打车	dswe
@@ -23673,7 +23673,7 @@ sort: original
 盛平站	epq
 龙园	lyyt
 龙园站	lyq
-新塘围	xtw
+小推车	xtw
 新塘围站	xtwq
 龙东	lydy
 龙东站	ldqv
@@ -27050,7 +27050,7 @@ sort: original
 海底捞	hdlo
 西贝	xkbw
 肯德基	kdji
-汉堡王	hbw
+滑板车	hbw
 必胜客	bek
 塔斯汀	tst
 华莱士	hleu
@@ -27127,7 +27127,7 @@ sort: original
 卫健委	wjwa
 外交部	wjbu
 大众点评	dfdp
-同程	tyjr
+同城	tyjr
 爱彼迎	xbyu
 贝壳找房	bkff
 链家	lmjs
@@ -30768,8 +30768,8 @@ sort: original
 阔以	klyk
 遭不住	zbq
 莫得	mlde
+奥地利	xdl
 晓得咯	xdl
-晓得啦	xdl
 咋个办	zgb
 咋个说	zge
 搞哪样	gny
@@ -35125,7 +35125,7 @@ sort: original
 转售渠道	feqd
 转售合同	feht
 #region 2026-12-21 声量力度族
-小点力	xdl
+晓得啦	xdl
 大力点	dldb
 声音小点	eyxd
 声音大点	eydd
@@ -35419,7 +35419,7 @@ sort: original
 拉丁舞	ldwv
 古典舞	gdw
 中国舞	fgwi
-大排查	dpw
+电瓶车	dpw
 踢踏舞	ttwv
 广场舞	gjwo
 交谊舞	jywo
@@ -37115,7 +37115,7 @@ sort: original
 #region 2026-12-21 排查检查族
 排查	phws
 全面排查	qmpw
-肚皮舞	dpw
+大排查	dpw
 排查隐患	pwyh
 隐患排查	yhpw
 安全排查	xqpw
@@ -37852,3 +37852,31 @@ sort: original
 抱窝	bzwl
 挪窝	nlwl
 搭窝	dswl
+#region 2026-12-21 电车货运族
+小点力	xdl
+电车	dmwe
+新能源	xny
+大模大样	dmdy
+新塘围	xtw
+滑板	hqbf
+汉堡王	hbw
+板车	bfwe
+搬货	bfhl
+同程	tyjr
+肚皮舞	dpw
+三轮车	slw
+单车	dfwe
+代步车	dbw
+平衡车	phw
+手推车	etw
+搬运	bfyw
+装卸	fmxd
+拉货	lshl
+货运	hlyw
+货车	hlwe
+新华网	xhw
+末班车	mbw
+叉车	wswe
+代驾	dhjs
+助力车	qlw
+独轮车	dlw
