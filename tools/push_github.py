@@ -119,6 +119,26 @@ def main():
     print("系统代理：%s" % (proxy or "未启用"))
     print("推送凭据：%s" % ("Token（tools/.github_token）" if token else "Windows 凭据管理器"))
 
+    # 用户的所有设备使用远端 main 唯一版本。先验证远端头是本地 HEAD 的祖先，
+    # 再对齐源码；若其他设备先提交，停止而不是让旧源码覆盖最新词库。
+    base = [git, "-C", str(repo)]
+    if proxy:
+        base += ["-c", "http.proxy=%s" % proxy, "-c", "https.proxy=%s" % proxy]
+    target = "https://%s@github.com/winnie2026-hue/xingbao-keyboard.git" % token if token else "origin"
+    remote_head = None
+    if not args.dry_run:
+        result = run(base + ["ls-remote", target, "refs/heads/main"], check=False)
+        if result.returncode or not result.stdout.strip():
+            raise SystemExit("无法核对最新远端 main，已停止同步；请恢复连接。")
+        remote_head = result.stdout.split()[0]
+        if not re.fullmatch(r"[0-9a-f]{40}", remote_head):
+            raise SystemExit("远端 main 提交无法识别，已停止。")
+        if run(base + ["merge-base", "--is-ancestor", remote_head, "HEAD"], check=False).returncode:
+            raise SystemExit("远端 main 已更新或本机历史不完整；请先安全合并最新提交，核对本机加词，再推送。")
+        checker = repo / "tools" / "check_candidate_rules.py"
+        if not checker.is_file():
+            raise SystemExit("本机仓库缺少统一候选预检工具；请先同步 GitHub 最新版本。")
+
     # 1. 源码对齐工作副本
     sync = ROOT / "tools" / "sync_repo.py"
     if sync.is_file():
@@ -130,6 +150,17 @@ def main():
             print("  完成")
     else:
         print("\n[1/3] 没找到 tools/sync_repo.py，跳过同步")
+
+    # 不论词从哪个设备添加，都在实际待提交的仓库工作树中检查。
+    if not args.dry_run:
+        print("\n[预检] 比较最新 main，检查新增词组候选规则…")
+        for baseline in (remote_head, "9e9dce67c9c14d0a6b493760e1e41c29b1304380"):
+            result = run([sys.executable, str(checker), "--root", str(repo),
+                          "--git", git, "--base", baseline], check=False)
+            print(result.stdout.strip())
+            if result.returncode:
+                print(result.stderr.strip())
+                raise SystemExit("新增候选预检未通过：未提交、未推送；请按规则审核。")
 
     # 2. 提交
     print("\n[2/3] 提交改动…")
