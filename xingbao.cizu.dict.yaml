@@ -2634,7 +2634,7 @@ sort: original
 潜台词	qtc
 护身符	hef
 比翼鸟	byn
-恶作剧	xzj
+小组件	xzj
 连锅端	lgd
 地头蛇	dte
 并蒂莲	bdlo
@@ -6145,7 +6145,7 @@ sort: original
 风险	frxm
 规则	gbze
 末世	mlek
-阴凉	yblx
+音量	yblx
 歧途	qktj
 北边	bwbm
 缺陷	qhxm
@@ -9053,7 +9053,7 @@ sort: original
 欢庆	htqg
 来回	lhhb
 完毕	wfbk
-走漏	zdld
+自动亮度	zdld
 上学	epxh
 吞没	twml
 多心	dlxb
@@ -37972,3 +37972,24 @@ sort: original
 恕罪	ejzb
 恕我直言	ewfy
 多一点呀	dydy
+#region 2026-12-21 控制中心族
+控制中心	kffx
+通知中心	tffx
+开始菜单	kecd
+下拉菜单	xlcd
+快捷开关	kjkg
+恶作剧	xzj
+后台运行	htyx
+多任务	drw
+系统设置	xtef
+勿扰模式	wrme
+静音模式	jyme
+提醒事项	txex
+阴凉	yblx
+移动数据	ydej
+悬浮球	xfq
+深色模式	esme
+护眼模式	hyme
+省电模式	edme
+节能模式	jnme
+走漏	zdld
