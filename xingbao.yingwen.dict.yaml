@@ -292,7 +292,7 @@ FOXMAIL	flxlv
 智能ABC	fnsc
 GIF	gkf
 GIT	gkt
-GITHUB	gktb
+GitHub	gktb
 GITEE	gkte
 GOOD	glld
 GOOGLE	gllgl
@@ -417,3 +417,41 @@ Midjourney	mjd
 Gemini	gmna
 Claude	cld
 # END 品牌/工具快捷词
+# BEGIN 网络热词/含字母数字快捷词（2026-12-22）
+芭比Q	bbq
+芭比Q了	bbql
+emo了	emll
+栓Q	eq
+4S店	ssd
+c位	cwv
+双11	eyy
+A股	sgg
+双12	eee
+2G网	egw
+3Q了	sql
+925银	jewy
+走A	zss
+UP主	jpf
+磕CP	kcp
+磕cp	kcp
+CP粉	cpf
+拆cp	wcp
+CP超话	cpwh
+HR面	hrm
+361度	slyd
+7-11	qyy
+H&M	hmv
+芒果TV	mgtv
+BP机	bpj
+# END 网络热词/含字母数字快捷词
+# BEGIN 国产/海外 AI 工具补充（2026-12-22）
+Doubao	db
+Doubao	dljbsl
+Kimi	kkmk
+Qwen	qwen
+Sora	slrs
+Grok	grlk
+Llama	llsms
+MiniMax	mmx
+MiniMax	mknkmsx
+# END 国产/海外 AI 工具补充
