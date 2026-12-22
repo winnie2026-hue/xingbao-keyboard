@@ -74,6 +74,52 @@ local function translator(input, seg, env)
     end
 end
 
-M.func = translator
+-- Windows auto-repeat sends repeated key-downs followed by one key-up.
+-- A genuine tap releases a before another press, so aa/aaa remain ordinary codes.
+local function processor(key, env)
+    if not package.config or package.config:sub(1, 1) ~= "\\" then return 2 end
+    local ctx = env and env.engine and env.engine.context
+    if not ctx then return 2 end
+    local trigger = get_config_string(env, "repeat_history/input", DEFAULT_INPUT)
+    if #trigger ~= 1 or key.keycode ~= string.byte(trigger)
+        or key:shift() or key:ctrl() or key:alt() or key:super()
+        or ctx:get_option("ascii_mode") then
+        if not key:release() then env.repeat_hold = nil end
+        return 2
+    end
+    if key:release() then
+        env.repeat_hold = nil
+        return 2
+    end
+    local input = ctx.input or ""
+    local now = os.time()
+    local held = env.repeat_hold
+    -- Fail closed if the last event is stale (e.g. focus lost while held).
+    if held and (now < held.time or now - held.time > 2) then
+        held = nil
+        env.repeat_hold = nil
+    end
+    if held and ((not held.active and input == trigger) or (held.active and input == "")) then
+        held.active = true
+        held.time = now
+        -- Clear the pending a menu only after a real repeated key-down.
+        if input ~= "" then ctx:clear() end
+        env.engine:commit_text(held.text)
+        return 1
+    end
+    env.repeat_hold = nil
+    if input == "" then
+        local items = history()
+        local last = items[#items]
+        if type(last) == "string" and last ~= "" then env.repeat_hold = {text=last, time=now, active=false} end
+    end
+    return 2
+end
+
+function M.func(first, second, third)
+    if type(first) == "string" then return translator(first, second, third) end
+    return processor(first, second)
+end
+
 
 return M
