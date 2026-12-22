@@ -2651,7 +2651,7 @@ sort: original
 炒鱿鱼	wyy
 炒鱿鱼	jyy
 保护伞	bhs
-土包子	tbz
+他不在	tbz
 群言堂	qyta
 避风港	bfg
 走后门	zhm
@@ -14314,7 +14314,7 @@ sort: original
 技嘉	jkjs
 爱立信	xlxu
 滑盖	hqgh
-超薄	wzbz
+我在不在	wzbz
 魅族	mwzj
 中天	fytm
 视频播放	epbf
@@ -19137,7 +19137,7 @@ sort: original
 晾衣服	lyf
 洗衣服	xyf
 收衣服	eyf
-叠被子	dbz
+都不在	dbz
 换床单	hwd
 擦桌子	cfz
 收拾屋子	eewz
@@ -19198,7 +19198,7 @@ sort: original
 帮我看下	bwkx
 帮我看看	bwkk
 搭把手	dbei
-搭把手	dbe
+都不说	dbe
 递一下	dyxo
 递一下	dyx
 让一下	ryx
@@ -23371,11 +23371,11 @@ sort: original
 红了脸	hlla
 发红	fshy
 自己来	zjlu
-自己弄	zjn
+在家呢	zjn
 自己搞	zjg
-自己买	zjm
+在家吗	zjm
 自己吃	zjw
-自己写	zjx
+在家啊	zjx
 自己想	zjxu
 怪谁呢	geno
 #region 2026-12-21 羽绒服纷争族
@@ -35043,7 +35043,7 @@ sort: original
 正是如此	qerc
 的确如此	dqrc
 我也觉得	wyjd
-我赞成	wzj
+我在家	wzj
 我支持	wfwu
 必须支持	bxfw
 就这么定	jfmd
@@ -37410,3 +37410,31 @@ sort: original
 收纳箱	enx
 防滑鞋	fhx
 保暖性	bnx
+#region 2026-12-21 否定在家用语族
+你不说	nbe
+自己买	zjm
+他不说	tbe
+她不说	tbe
+都别说	dbe
+别不说	bbe
+搭把手	dbe
+我说不说	webe
+她不在	tbz
+土包子	tbz
+叠被子	dbz
+没在家	mzj
+我赞成	wzj
+他在家	tzj
+她在家	tzj
+自己弄	zjn
+自己写	zjx
+在不在家	zbzj
+超薄	wzbz
+你在不在	nzbz
+他在不在	tzbz
+都不在家	dbzj
+我在外面	wzwm
+在外面	zwm
+不在外面	bzwm
+我不说了	wbel
+你不说了	nbel
