@@ -46,6 +46,11 @@ ADD_SOURCES = [
     "词库来源/emojiall.xlsx",
 ]
 
+# 取音数据：人工定音表必须随仓库走，否则换机重算会退回错音（如 暖和 nuan huo）
+ADD_DATA = [
+    "tools/data/duoyin_override.txt",
+]
+
 SKIP_NAMES = {
     "installation.yaml", "user.yaml", "candidate_order.txt",
     "new_phrase_pending.tsv", "phrase_usage.tsv", "dynamic_phrases.txt",
@@ -129,7 +134,7 @@ def main() -> None:
         if src.is_file() and not dst.exists():
             shutil.copy2(src, dst)
             added += 1
-    for name in ADD_LUA + ADD_SOURCES:
+    for name in ADD_LUA + ADD_SOURCES + ADD_DATA:
         src, dst = SRC / name, repo / name
         if src.is_file() and not dst.exists():
             dst.parent.mkdir(parents=True, exist_ok=True)
