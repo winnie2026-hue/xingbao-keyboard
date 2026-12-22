@@ -1013,7 +1013,7 @@ sort: original
 总经理	zjl
 对你	dbnk
 年的	nmde
-股价	gjjs
+估价	gjjsu
 十年	eknm
 不像	bjxx
 游客	ydke
@@ -2772,7 +2772,7 @@ sort: original
 激将法	jjfa
 拉皮条	lpt
 驴肝肺	lgf
-一锅粥	ygf
+预估值	ygf
 台柱子	tqz
 两面光	lmg
 醋坛子	ctz
@@ -12545,7 +12545,7 @@ sort: original
 矻蹬蹬	kddv
 吉铮铮	jqq
 屹剌剌	yll
-吉令令	jll
+净利率	jll
 咯喳喳	gffo
 克匝匝	kzz
 淅零零	xll
@@ -17857,7 +17857,7 @@ sort: original
 强力	qxlk
 大雨	dsyl
 全场	qtjp
-与之	ylfk
+预知	ylfk
 邓小平	dxp
 很开心	hkx
 没有必要	myby
@@ -18173,7 +18173,7 @@ sort: original
 一早	ykzz
 网点	wpdm
 工作量	gzl
-英格兰	ygl
+预估量	ygl
 搬迁	bfqm
 看懂	kfdy
 福建省	fjeo
@@ -18944,7 +18944,7 @@ sort: original
 忙吗	mpms
 睡了吗	elm
 吃了吗	wlm
-打搅了	djl
+达成率	djl
 出门了	jml
 在路上	zlev
 在路上	zle
@@ -19066,7 +19066,7 @@ sort: original
 在路上了	zlel
 堵车了	dwl
 堵车了	djlv
-到家了	djl
+打搅了	djl
 快到家了	kdjl
 我回来了	whll
 回来了	hll
@@ -20689,7 +20689,7 @@ sort: original
 串串	wtwt
 烤鱼	kzyl
 糖醋	tpcj
-鱼香	ylxx
+预想	ylxx
 宫保	gybz
 水煮肉片	eqrp
 毛血旺	mxw
@@ -23793,7 +23793,7 @@ sort: original
 成团	jrtt
 团品	ttpb
 起团	qktt
-接龙了	jll
+吉令令	jll
 接龙表	jlbv
 报名接龙	bmjl
 碰面	prmm
@@ -24065,7 +24065,7 @@ sort: original
 瘦筋筋	ejjo
 甜咪咪	tmm
 酸叽叽	sjjv
-麻噜噜	mll
+毛利率	mll
 辣飞飞	lffo
 绵扯扯	mww
 软叽叽	rjj
@@ -27519,7 +27519,7 @@ sort: original
 受教了	ejl
 涨知识了	qfel
 长见识了	jjel
-吃撑了	wjl
+完成率	wjl
 改天聊	gtla
 先不聊了	xbll
 晚安啦	wxli
@@ -27633,7 +27633,7 @@ sort: original
 事儿妈	exm
 磨磨蹭蹭	mmcc
 慢半拍	mbp
-一根筋	ygj
+预估价	ygj
 钻牛角尖	znjj
 想不开	xbkv
 稀里糊涂	xlht
@@ -28346,7 +28346,7 @@ sort: original
 出去了	jql
 捡漏	jmld
 捡便宜	jby
-捡回来	jhl
+出货量	jhl
 #region 2026-12-21 嘴炮族
 嘴炮	zbpz
 键盘侠	jpx
@@ -30896,7 +30896,7 @@ sort: original
 一头牛	ytn
 一辆车	ylw
 一本书	ybe
-一张纸	yqf
+预期值	yqf
 一支笔	yfb
 一件衣服	yjyf
 一双鞋	yex
@@ -35905,7 +35905,7 @@ sort: original
 鱼皮	ylpk
 鱼生	yler
 鱼刺	ylck
-鱼骨	ylgj
+预估	ylgj
 鱼头	yltd
 鱼尾	ylyk
 鱼身	ylen
@@ -36796,7 +36796,7 @@ sort: original
 下载成功	xzjg
 同步了	tbl
 不同步	btb
-堵车了	djl
+到家了	djl
 本地机	bdj
 导入了	drl
 不导入	bdr
@@ -37965,7 +37965,7 @@ sort: original
 多义	dlyk
 多冒昧啊	dmmx
 慢慢来	mml
-导出了	djl
+堵车了	djl
 湿淋淋	ell
 请见谅	qjl
 海涵	hhhf
@@ -38072,7 +38072,7 @@ sort: original
 回头聊	htl
 酒醉	jqzb
 脏兮兮	zxx
-我尽量	wjl
+吃撑了	wjl
 撑着	jrfe
 保鲜盒	bxh
 雪白	xhbh
@@ -38116,3 +38116,38 @@ sort: original
 鬼故事	gge
 大吉大利	djdl
 咋地了	zdl
+#region 2026-12-21 预估测算族
+鱼骨	ylgj
+估算	gjst
+预判	ylpf
+推断	tbdt
+推算	tbst
+测算	cest
+英格兰	ygl
+一锅粥	ygf
+一张纸	yqf
+股价	gjjs
+一根筋	ygj
+预警	yljg
+鱼香	ylxx
+销量预测	xlyc
+需求预测	xqyc
+成本预估	jbyg
+预估成本	ygjb
+导出了	djl
+我尽量	wjl
+超预期	wyq
+预期收益	yqey
+麻噜噜	mll
+接龙了	jll
+产能预估	jnyg
+捡回来	jhl
+预演	ylyf
+与之	ylfk
+预收款	yek
+预估报价	ygbj
+市场预测	ejyc
+季度预估	jdyg
+年度预估	ndyg
+上浮	epfj
+下浮	xsfj
