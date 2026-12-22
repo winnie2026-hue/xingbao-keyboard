@@ -1,0 +1,117 @@
+name: 自动发布完整安装包
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.yaml'
+      - 'lua/**'
+      - 'opencc/**'
+      - 'cidian/**'
+      - 'days.txt'
+      - 'fx_rates.tsv'
+      - 'essay.txt'
+      - 'xingbao.ico'
+      - '通用安装说明.md'
+      - '手机完整安装说明.md'
+      - 'tools/build_mobile_full.py'
+      - 'tools/build_mobile_punctuation.py'
+      - '.github/workflows/release-full.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xingbao-full-release
+  cancel-in-progress: false
+
+jobs:
+  build-release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 检查必需词库（不允许无候选的安装包）
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('xingbao.extended.dict.yaml').read_text(encoding='utf-8-sig')
+          tables = text.split('import_tables:', 1)[1].split('...', 1)[0]
+          missing = [name + '.dict.yaml' for name in re.findall(r'^\s*-\s*([\w.]+)', tables, re.M) if not Path(name + '.dict.yaml').is_file()]
+          if missing:
+              raise SystemExit('Missing dictionary dependencies: ' + ', '.join(missing))
+          # Never bundle private dynamic phrases from a working computer.
+          Path('dynamic_phrases.txt').write_text('', encoding='utf-8')
+          user = Path('xingbao.user.dict.yaml').read_text(encoding='utf-8-sig')
+          assert '...' in user, 'User dictionary needs a standard YAML header'
+          assert all(not line.strip() or line.lstrip().startswith('#') for line in user.split('...', 1)[1].splitlines()), 'Private user entries are not permitted in installer'
+          PY
+      - name: 获取固定版本的长句模型
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/xingbao-model"
+          gh release download v2026.12.17.11 --repo "$GITHUB_REPOSITORY" --pattern xingbao-2026.12.17.11-full.zip --dir "$RUNNER_TEMP/xingbao-model"
+          echo "568d366472a602c14caf8f344becda12498bfe8c05ec02040ccacb6f0a4740b3  $RUNNER_TEMP/xingbao-model/xingbao-2026.12.17.11-full.zip" | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, shutil, zipfile
+          model = 'wanxiang-lts-zh-hans.gram'
+          base = Path(os.environ['RUNNER_TEMP']) / 'xingbao-model' / 'xingbao-2026.12.17.11-full.zip'
+          with zipfile.ZipFile(base) as archive:
+              matches = [n for n in archive.namelist() if Path(n).name == model]
+              assert len(matches) == 1, matches
+              with archive.open(matches[0]) as source, Path(model).open('wb') as output:
+                  shutil.copyfileobj(source, output)
+          assert Path(model).stat().st_size > 100_000_000
+          PY
+      - name: 构建并校验多端完整安装包
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-yaml librime-bin librime-data librime-plugin-lua librime-plugin-octagram
+          /usr/bin/python3 tools/build_mobile_full.py "$RUNNER_TEMP/xingbao-full.zip" --universal
+          python3 - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          package = Path(os.environ['RUNNER_TEMP']) / 'xingbao-full.zip'
+          with zipfile.ZipFile(package) as archive:
+              assert archive.testzip() is None
+              names = set(archive.namelist())
+              assert {'xingbao.schema.yaml', 'xingbao.extended.dict.yaml', 'wanxiang-lts-zh-hans.gram'} <= names
+              for path in Path('.').glob('*.dict.yaml'):
+                  assert archive.read(path.name) == path.read_bytes(), path.name
+              assert archive.read('dynamic_phrases.txt') == b''
+              archive.extractall(Path(os.environ['RUNNER_TEMP']) / 'xingbao-clean')
+          PY
+          rime_deployer --build "$RUNNER_TEMP/xingbao-clean" /usr/share/rime-data "$RUNNER_TEMP/xingbao-clean/build"
+          test -s "$RUNNER_TEMP/xingbao-clean/build/xingbao.extended.table.bin"
+          test -s "$RUNNER_TEMP/xingbao-clean/build/xingbao.prism.bin"
+          cd "$RUNNER_TEMP"
+          sha256sum xingbao-full.zip > xingbao-full.zip.sha256
+      - name: 发布已通过检查的完整版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          tag="full-${sha:0:12}"
+          title="星宝键道完整安装包 $(TZ=Asia/Shanghai date +%Y.%m.%d) (${sha:0:7})"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it."
+            exit 0
+          fi
+          gh release create "$tag" "$RUNNER_TEMP/xingbao-full.zip" "$RUNNER_TEMP/xingbao-full.zip.sha256" \
+            --repo "$GITHUB_REPOSITORY" --target "$sha" --title "$title" --draft \
+            --notes "完整安装包（含当前词库、方案和长句模型）。源码提交：$sha。通过 ZIP、词库一致性及 Rime 空目录编译检查。元书皮肤另行导入。"
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
