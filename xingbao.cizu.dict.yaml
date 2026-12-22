@@ -2628,7 +2628,7 @@ sort: original
 多面手	dme
 唱高调	jgd
 阶下囚	jxq
-笑面虎	xmh
+厦门话	xmh
 眼中钉	yfdi
 死对头	sdt
 潜台词	qtc
@@ -2864,7 +2864,7 @@ sort: original
 一小撮	yxc
 短平快	dpk
 老古板	lgbu
-套近乎	tjh
+天津话	tjh
 清道夫	qdf
 土八路	tblv
 座上宾	zeb
@@ -15059,7 +15059,7 @@ sort: original
 忌口	jkkd
 过敏原	gmyo
 餐具	cfjl
-打包盒	dbh
+东北话	dbh
 吸管	xkgt
 叫号	jchz
 等位	drww
@@ -16551,7 +16551,7 @@ sort: original
 描写	mcxd
 化工	hqgy
 评测	pgce
-越狱	yhyl
+粤语	yhyl
 蛮好	mfhz
 人说	rnel
 办事处	bej
@@ -17030,7 +17030,7 @@ sort: original
 刊登	kfdr
 向你	xxnk
 意愿	ykyt
-个性化	gxh
+广西话	gxh
 知名度	fmdu
 带到	dhdz
 高的	gzde
@@ -17745,7 +17745,7 @@ sort: original
 就叫	jqjc
 缺口	qhkd
 有益	ydyk
-觉得很	jdh
+成都话	jdh
 许可证	xkq
 分页	fnye
 击败	jkbh
@@ -19006,7 +19006,7 @@ sort: original
 看到了	kdl
 看到了吗	kdlm
 稍等哈	edhu
-稍等哈	edh
+山东话	edh
 等一下下	dyxx
 马上好	meh
 快好了	khlo
@@ -19632,7 +19632,7 @@ sort: original
 小一会儿	xyhx
 睡好	ebhz
 睡得好	edhi
-睡得好	edh
+稍等哈	edh
 吃好	wkhz
 吃得好	wdho
 吃得好	wdh
@@ -21057,7 +21057,7 @@ sort: original
 #region 2026-12-21 用户确认全加（二手交易）
 闲置	xmfk
 闲鱼号	xyho
-转转号	ffh
+福州话	ffh
 出闲置	jxfa
 闲置物品	xfwp
 成色	jrse
@@ -23877,7 +23877,7 @@ sort: original
 干爽	gfem
 湿答答	eddo
 湿漉漉	ell
-潮乎乎	whh
+武汉话	whh
 黏糊糊	nhh
 很划算	hhs
 好划算	hhs
@@ -24084,7 +24084,7 @@ sort: original
 热烘烘	rhh
 痒酥酥	yss
 哭稀稀	kxx
-笑呵呵	xhh
+安徽话	xhh
 气鼓鼓	qggu
 汗津津	hjjv
 巴巴适适	bbee
@@ -24624,7 +24624,7 @@ sort: original
 玫瑰红	mgh
 珊瑚红	ehhv
 樱桃红	yth
-玛瑙红	mnh
+闽南话	mnh
 宝石蓝	belo
 湖水蓝	helo
 天空蓝	tklv
@@ -25866,7 +25866,7 @@ sort: original
 躺平任嘲	tprw
 躺赢	tpyg
 躺枪	tpqx
-丧文化	swh
+四川话	swh
 干饭	gfff
 干饭人	gfrv
 干饭魂	gfhv
@@ -27969,7 +27969,7 @@ sort: original
 酸得很	sdh
 辣得很	ldh
 咸得很	xdh
-贵得很	gdh
+广东话	gdh
 难得很	ndh
 慢得很	mdh
 快得很	kdho
@@ -30122,7 +30122,7 @@ sort: original
 傻子吧	ezb
 傻了	esle
 傻了吧	elb
-傻乎乎	ehh
+上海话	ehh
 笨死了	bsl
 蠢死了	jsl
 傻眼了	eyl
@@ -30826,7 +30826,7 @@ sort: original
 弄好	nyhz
 整好	qrhz
 整好了	qhl
-弄不好	nbh
+宁波话	nbh
 整不了	qbl
 弄不了	nbl
 搞不了	gbl
@@ -30855,7 +30855,7 @@ sort: original
 倾盆大雨	qpdy
 瓢泼大雨	ppdy
 多云转晴	dyfq
-晒得慌	edh
+睡得好	edh
 下雨天	xyt
 大热天	drt
 #region 2026-12-21 叠字形容词族
@@ -31344,7 +31344,7 @@ sort: original
 油腻腻	ynn
 冷冰冰	lbb
 热腾腾	rtt
-臭烘烘	whh
+潮乎乎	whh
 甜丝丝	tss
 酸溜溜	sll
 美滋滋	mzz
@@ -31768,7 +31768,7 @@ sort: original
 我跟下	wgxu
 我跟下啊	wgxx
 我跟下吧	wgxb
-稍后回	ehh
+傻乎乎	ehh
 稍后回啊	ehhx
 稍后回吧	ehhb
 晚点回	wdh
@@ -35373,8 +35373,8 @@ sort: original
 馋虫	jfwy
 解馋了	jjlu
 嘴馋了	zjli
+觉得很	jdh
 馋得慌	jdh
-馋得很	jdh
 馋哭了	jklu
 馋人吧	jrb
 #region 2026-12-21 场馆文化族
@@ -37030,3 +37030,52 @@ sort: original
 练习题	lxt
 背课文	bkw
 莲子	lmzk
+#region 2026-12-21 方言类别族
+丧文化	swh
+越狱	yhyl
+个性化	gxh
+云南话	ynh
+打包盒	dbh
+北京话	bjh
+套近乎	tjh
+稍后回	ehh
+苏州话	sfh
+杭州话	hfh
+南京话	njh
+臭烘烘	whh
+长沙话	jeh
+馋得很	jdh
+重庆话	fqh
+广州话	gfh
+潮汕话	weh
+客家话	kjh
+玛瑙红	mnh
+转转号	ffh
+笑面虎	xmh
+温州话	wfh
+弄不好	nbh
+河南话	hnh
+湖北话	hbh
+湖南话	hnh
+晒得慌	edh
+陕西话	exh
+山西话	exh
+贵州话	gfh
+笑呵呵	xhh
+江苏话	jsh
+浙江话	fjh
+福建话	fjh
+贵得很	gdh
+海南话	hnh
+台湾话	twh
+吴语	wjyl
+闽语	mbyl
+赣语	gfyl
+湘语	xxyl
+晋语	jbyl
+徽语	hbyl
+平话	pghq
+西南官话	xngh
+江淮官话	jhgh
+中原官话	fygh
+川渝话	wyh
