@@ -4137,7 +4137,7 @@ sort: original
 一蹴而就	ycxj
 坐而论道	zxld
 拖拖拉拉	ttll
-有板有眼	ybyy
+饮用	ybyyu
 无价之宝	wjfb
 徒有虚名	tyxm
 扑朔迷离	peml
@@ -19810,7 +19810,7 @@ sort: original
 手背	edbw
 #region 分泌物与药品剂型（用户指定，2026-12-21）
 眼屎	yfek
-眼药水	yye
+饮用水	yye
 药水	yzeb
 滴眼液	dyy
 鼻屎	bkek
@@ -20898,7 +20898,7 @@ sort: original
 京味	jgww
 沪菜	hjch
 天津菜	tjc
-新疆菜	xjc
+下酒菜	xjc
 云南菜	ync
 贵州菜	gfc
 江西菜	jxc
@@ -25244,7 +25244,7 @@ sort: original
 女儿红	nxh
 竹叶青	qyq
 酒厂	jqjp
-酒家	jqjs
+酒驾	jqjs
 酒馆	jqgt
 酒窖	jqjc
 醒酒	xgjq
@@ -28151,7 +28151,7 @@ sort: original
 一进一出	yjyj
 一问一答	ywyd
 一唱一和	yjyh
-一板一眼	ybyy
+要不要呀	ybyy
 一生一世	yeye
 一言一行	yyyx
 #region 2026-12-21 一砖一瓦族
@@ -28504,7 +28504,7 @@ sort: original
 放得下	fdx
 塞得下	sdx
 挤得下	jdxv
-加得进去	jdjq
+解酒	jdjq
 #region 2026-12-21 还得是你族
 还得是你	hden
 还是你	hen
@@ -28512,7 +28512,7 @@ sort: original
 就你了	jnlo
 只能是你	fnen
 还是得你	hedn
-还是你好	henh
+喝奶	henh
 就得是你	jden
 #region 2026-12-21 棒棒哒族
 棒棒哒	bbd
@@ -34920,7 +34920,7 @@ sort: original
 说快点	ekdo
 别拖了	btl
 #region 2026-12-21 口语续扩-疑问确认
-要不要呀	ybyy
+有板有眼	ybyy
 有没有呀	ymyy
 你没骗我	nmpw
 骗人的吧	prdb
@@ -36690,7 +36690,7 @@ sort: original
 得不得	dbd
 干不干	gbg
 得不得行	dbdx
-愿不愿意	ybyy
+一板一眼	ybyy
 认不认	rbr
 说不说	ebe
 听不听	tbt
@@ -37809,3 +37809,22 @@ sort: original
 堆积如山	djre
 海量数据	hlej
 讲完了啊	jwlx
+#region 2026-12-21 饮酒饮用族
+饮酒	ybjq
+愿不愿意	ybyy
+喝醉	hezb
+喝多	hedl
+喝完	hewf
+喝掉	hedc
+还是你好	henh
+喝药	heyz
+洋酒	ypjq
+酒醒	jqxgo
+醉汉	zbhf
+眼药水	yye
+酗酒	xljq
+宿醉	sjzb
+加得进去	jdjq
+酒家	jqjs
+陪酒	pwjq
+新疆菜	xjc
