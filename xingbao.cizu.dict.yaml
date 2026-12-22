@@ -994,7 +994,7 @@ sort: original
 思维	skww
 昨日	zlrk
 让她	rpts
-几十	jkek
+急事	jkek
 男孩	nfhh
 不停	bjtg
 的新	dexb
@@ -1017,7 +1017,7 @@ sort: original
 十年	eknm
 不像	bjxx
 游客	ydke
-药物	yzwj
+要务	yzwj
 智能	fknr
 到时	dzek
 前提	qmtk
@@ -4772,7 +4772,7 @@ sort: original
 外圆内方	wynf
 披肝沥胆	pgld
 投其所好	tqsh
-知法犯法	ffff
+重中之重	ffff
 气宇轩昂	qyxx
 大势已去	deyq
 息息相关	xxxg
@@ -9593,7 +9593,7 @@ sort: original
 俨然	yfrf
 种种	fyfy
 茫茫	mpmp
-泛泛	ffff
+知法犯法	ffff
 纤巧	xmqc
 稳当	wndp
 对面	dbmm
@@ -11098,7 +11098,7 @@ sort: original
 相互	xxhj
 近来	jblh
 终究	fyjq
-几时	jkek
+即使	jkek
 无非	wjfw
 万分	wffn
 轰然	hyrf
@@ -11340,7 +11340,7 @@ sort: original
 甚为	enww
 现下	xmxs
 兴许	xgxl
-逐次	qjck
+主次	qjck
 较比	jcbk
 全都	quo
 全都	qtdd
@@ -12551,7 +12551,7 @@ sort: original
 吸力力	xll
 丁丁当当	dddd
 劈留扑碌	plpl
-支支喳喳	ffff
+泛泛	ffff
 呜哩哇啦	wlwl
 必必剥剥	bbbb
 纥梯纥榻	gtgt
@@ -12597,7 +12597,7 @@ sort: original
 淅零淅留	xlxl
 砰砰訇訇	pphh
 荣荣汪汪	rrww
-棹棹轧轧	ffff
+支支喳喳	ffff
 轰轰阗阗	hhtt
 刮刮匝匝	ggzz
 哇喇哇喇	wlwl
@@ -12766,7 +12766,7 @@ sort: original
 只要	fkyz
 然后	ru
 然后	rfhd
-即使	jkek
+几十	jkek
 因此	yc
 因此	ybck
 可否	kefd
@@ -14625,7 +14625,7 @@ sort: original
 显示	xmek
 快㨗键	kjjo
 有必要	ybyv
-计时	jkek
+几时	jkek
 纪念日	jnr
 各有	geyd
 侧重	cefy
@@ -15776,7 +15776,7 @@ sort: original
 成吉思汗	jjsh
 抓狂	fqkm
 抓狂	fqkx
-饭饭	ffff
+棹棹轧轧	ffff
 觉觉	jcjc
 夜宵	yexc
 凉皮	lxpk
@@ -16829,7 +16829,7 @@ sort: original
 主要原因	qyyy
 录入	ljrj
 黑客	hwke
-即时	jkek
+计时	jkek
 千万不要	qwby
 放开	fpkh
 功率	gyll
@@ -17255,7 +17255,7 @@ sort: original
 放着	fpfe
 放着	fpqe
 几分	jkfn
-既是	jkek
+即时	jkek
 请在	qgzh
 仅代表	jdb
 她也	tsye
@@ -19125,7 +19125,7 @@ sort: original
 多喝水	dhe
 吃药了	wylo
 吃药了	wyl
-洗澡中	xzf
+先做这	xzf
 洗碗了	xwl
 扫地	szdk
 拖地	tldk
@@ -22928,7 +22928,7 @@ sort: original
 争不过	qbgu
 大前天	dqtv
 包青天	bqt
-集市	jkek
+既是	jkek
 赶场	gfjp
 赶圩	gfww
 集上	jkep
@@ -28692,7 +28692,7 @@ sort: original
 一往无前	ywwq
 异想天开	yxtk
 优柔寡断	yrgd
-有增无减	yzwj
+药物	yzwj
 雨后春笋	yhjs
 欲速不达	ysbd
 约定俗成	ydsj
@@ -30386,7 +30386,7 @@ sort: original
 关键词库	gjck
 #region 2026-12-21 语气词这个词
 语气词	yqc
-助词	qjck
+逐次	qjck
 叹词	tfck
 虚词	xlck
 连词	lmck
@@ -31072,7 +31072,7 @@ sort: original
 长尾	jpww
 短词	dtck
 核心词	hxco
-主词	qjck
+助词	qjck
 热词	reck
 热搜词	rsc
 冷门词	lmc
@@ -36784,7 +36784,7 @@ sort: original
 上传失败	eweb
 上传成功	ewjg
 下载了	xzl
-下载中	xzf
+洗澡中	xzf
 下载完	xzw
 不下载	bxz
 已下载	yxz
@@ -37175,3 +37175,28 @@ sort: original
 滚开呀	gky
 酒瘾	jqyb
 正音	qryb
+#region 2026-12-21 首要任务族
+首要任务	eyrw
+主要任务	qyrw
+次要	ckyz
+第一要务	dyyw
+饭饭	ffff
+头等大事	tdde
+集市	jkek
+有增无减	yzwj
+排第一	pdy
+下载中	xzf
+最要紧	zyj
+顶尖	dgjm
+急事优先	jeyx
+分主次	fqc
+先后顺序	xhex
+重点任务	fdrw
+次要任务	cyrw
+紧急程度	jjjd
+一键排序	yjpx
+排优先级	pyxj
+主词	qjck
+顺位	ewww
+核心任务	hxrw
+加急	jsjk
