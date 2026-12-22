@@ -13633,7 +13633,7 @@ sort: original
 电器车间	dqjj
 设备处	ebjo
 设计部	ejbo
-质管部	fgb
+专供版	fgb
 铸造厂	qzji
 凭证	pgqr
 投影机	tyj
@@ -14503,7 +14503,7 @@ sort: original
 只需要	fxy
 看看	kfkf
 前台	qmth
-表情包	bqb
+标准版	bqb
 导出	dzjj
 过期	glqk
 问问	wnwn
@@ -14794,7 +14794,7 @@ sort: original
 没问题	mwt
 当然可以	drky
 我同意	wty
-电饭煲	dfb
+定制版	dfb
 电饭锅	dfg
 冲凉	wylx
 肥皂	fwzz
@@ -15307,7 +15307,7 @@ sort: original
 毛衣	mzyku
 针织衫	qfe
 短袖	dtxq
-长袖	jpxq
+产品需求	jpxq
 背心	bwxb
 风衣	fryk
 羽绒服	yrf
@@ -19297,7 +19297,7 @@ sort: original
 救命啊	jmx
 太好笑	thx
 好搞笑	hgxa
-好搞笑	hgx
+合规性	hgx
 笑死我了	xswl
 太难了	tnlv
 太难了	tnl
@@ -19792,7 +19792,7 @@ sort: original
 中麻辣	fml
 #region 品牌与日用百货（用户指定，2026-12-21）
 迪卡侬	dkn
-优衣库	yyk
+有一款	yyk
 安踏	xfts
 山姆	efmj
 沃尔玛	wxm
@@ -20280,7 +20280,7 @@ sort: original
 搜索框	ssk
 弹窗	tfwm
 消息框	xxk
-语音框	yyk
+优衣库	yyk
 输入栏	erl
 编辑框	bjk
 列表框	lbkv
@@ -21137,7 +21137,7 @@ sort: original
 生态链	etl
 生态圈	etq
 生态伙伴	ethb
-华为商城	hwej
+海外市场	hwej
 华为生态	hwet
 鸿蒙生态	hmet
 三星手机	sxej
@@ -21501,7 +21501,7 @@ sort: original
 优惠价	yhj
 #region 2026-12-21 单间户型族
 单间出租	djjz
-单间公寓	djgy
+独家供应	djgy
 大单间	ddjv
 小单间	xdji
 开间	khjm
@@ -21937,7 +21937,7 @@ sort: original
 提案包	txb
 资料包	zlb
 素材包	scb
-工具包	gjb
+国际版	gjb
 作业本	zyb
 模板包	mbb
 交付包	jfb
@@ -22200,7 +22200,7 @@ sort: original
 瞪什么瞪	demd
 你瞅啥	nwe
 瞅你咋地	wnzd
-咋地了	zdl
+总代理	zdl
 你咋地	nzd
 你想咋	nxzu
 你要咋	nyz
@@ -22333,7 +22333,7 @@ sort: original
 身体健康	etjk
 合家欢乐	hjhl
 阖家欢乐	hjhl
-大吉大利	djdl
+独家代理	djdl
 红包拿来	hbnl
 新年快乐	xnkl
 春节快乐	jjkl
@@ -23634,7 +23634,7 @@ sort: original
 六约站	lyqo
 塘坑	tpkr
 塘坑站	tkq
-横岗站	hgq
+合格证	hgq
 永湖	yyhj
 永湖站	yhqo
 荷坳	hexz
@@ -30078,7 +30078,7 @@ sort: original
 去污	qlwj
 水垢	ebgd
 油污	ydwja
-霉斑	mwbf
+美版	mwbf
 拖把桶	tbt
 清扫	qgsz
 #region 2026-12-21 裸露族
@@ -30821,7 +30821,7 @@ sort: original
 软著	rtqj
 侵权投诉	qqts
 #region 2026-12-21 改好族
-不好改	bhg
+不合规	bhg
 不好整	bhq
 不好弄	bhn
 弄好	nyhz
@@ -31267,7 +31267,7 @@ sort: original
 商检单	ejd
 提单号	tdh
 订舱单	dcd
-装货单	fhd
+符合的	fhd
 收货单	ehd
 出库单	jkd
 入库单	rkd
@@ -33279,7 +33279,7 @@ sort: original
 甜不甜啊	tbtx
 甜不甜嘛	tbtm
 甜不甜呢	tbtn
-好吃不	hwb
+海外版	hwb
 好吃不啊	hwbx
 好吃不呢	hwbn
 好吃不呀	hwby
@@ -33754,7 +33754,7 @@ sort: original
 好无聊呀	hwly
 真贵啊	qgxv
 气管炎	qgy
-好贵啊	hgx
+好搞笑	hgx
 好贵呀	hgya
 冷死了啊	lslx
 冷死了呀	lsly
@@ -33888,7 +33888,7 @@ sort: original
 渴得很吧	kdhb
 晒得很啊	edhx
 晒得很吧	edhb
-好改啊	hgx
+好贵啊	hgx
 好改呀	hgy
 好弄啊	hnx
 好弄呀	hny
@@ -34387,7 +34387,7 @@ sort: original
 不气了啊	bqlx
 不气了吧	bqlb
 不气啊	bqxv
-不气吧	bqb
+表情包	bqb
 别气了啊	bqlx
 别气了吧	bqlb
 别气啊	bqxi
@@ -34470,7 +34470,7 @@ sort: original
 开题啊	ktxv
 开题吧	ktb
 打饭啊	dfx
-打饭吧	dfb
+电饭煲	dfb
 抢课啊	qkx
 抢课吧	qkb
 选课啊	xkxu
@@ -34726,7 +34726,7 @@ sort: original
 别装了	bfl
 别装了啊	bflx
 别装了呀	bfly
-说重话	efh
+是符合	efh
 少废话啊	efhx
 少废话呀	efhy
 别装傻	bfei
@@ -34910,7 +34910,7 @@ sort: original
 立刻办	lkb
 现在就办	xzjb
 抓紧办	fjbv
-尽快办	jkb
+出口版	jkb
 尽快回复	jkhf
 马上回复	mehf
 快点回复	kdhf
@@ -35471,7 +35471,7 @@ sort: original
 闹鬼	nzgb
 鬼屋	gbwj
 鬼片	gbpm
-鬼故事	gge
+规格书	gge
 鬼脸	gblm
 鬼魂	gbhw
 鬼神	gben
@@ -37092,7 +37092,7 @@ sort: original
 少放辣	efl
 收起来了	eql
 绘图纸	htf
-少废话	efh
+说重话	efh
 说轻话	eqh
 简直了	jfl
 话说重了	hefl
@@ -38078,3 +38078,41 @@ sort: original
 雪白	xhbh
 胃不舒服	wbef
 喝酒脸红	hjlh
+#region 2026-12-21 合规符合族
+语音框	yyk
+长袖	jpxq
+是符合的	efhd
+装货单	fhd
+少废话	efh
+专供	ftgy
+好吃不	hwb
+合规	hegb
+好改啊	hgx
+符合要求	fhyq
+符合标准	fhbq
+功能需求	gnxq
+需求分析	xqfx
+华为商城	hwej
+国内市场	gnej
+尽快办	jkb
+国行	glxg
+港版	gpbf
+霉斑	mwbf
+欧版	xdbf
+日版	rkbf
+工具包	gjb
+不气吧	bqb
+打饭吧	dfb
+质管部	fgb
+特供	tegy
+定向供应	dxgy
+单间公寓	djgy
+检测报告	jcbg
+横岗站	hgq
+合规要求	hgyq
+符合规定	fhgd
+不好改	bhg
+产品版本	jpbb
+鬼故事	gge
+大吉大利	djdl
+咋地了	zdl
