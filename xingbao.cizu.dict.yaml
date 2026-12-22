@@ -436,7 +436,7 @@ sort: original
 大陆	dslj
 不多	bjdl
 坐在	zlzh
-机制	jkfk
+尽快反馈	jkfk
 患者	htfe
 患者	htqe
 上述	epej
@@ -1751,7 +1751,7 @@ sort: original
 胖子	ppzk
 要在	yzzh
 题材	tkch
-鸡蛋	jkdf
+尽快答复	jkdf
 也行	yexg
 工会	gyhb
 测量	celx
@@ -2495,7 +2495,7 @@ sort: original
 生病	erbg
 舞蹈	wjdz
 这时候	feh
-这时候	qeh
+请稍候	qeho
 那个人	ngr
 报警	bzjg
 笑了	xcle
@@ -6272,7 +6272,7 @@ sort: original
 劳力	lzlk
 小姐	xcjd
 老小	lzxc
-伎俩	jklx
+尽快联系	jklx
 水师	ebek
 时刻	ekke
 巡捕	xwbj
@@ -8753,7 +8753,7 @@ sort: original
 阻挠	zjnz
 混合	hwhe
 赐予	ckyl
-忌惮	jkdf
+急单	jkdf
 回绝	hbjh
 逊色	xwse
 脱手	tled
@@ -15362,7 +15362,7 @@ sort: original
 病理	bglk
 报告单	bgdi
 药方	yzfp
-剂量	jklx
+伎俩	jklx
 饭前	ffqm
 饭后	ffhd
 副作用	fzyv
@@ -15872,7 +15872,7 @@ sort: original
 机遇	jkyl
 局部	jlbj
 分区	fnql
-几句	jkjl
+尽快处理	jkjl
 秩序	fkxl
 录取	ljql
 呼吁	hjyl
@@ -17319,7 +17319,7 @@ sort: original
 就得	jqde
 祈祷	qkdz
 想让	xxrp
-出具	jjjl
+加急处理	jjjl
 舍得	eede
 我爸	wlbs
 标准化	bqh
@@ -20055,7 +20055,7 @@ sort: original
 几套	jktz
 几片	jkpm
 几瓶	jkpg
-几辆	jklx
+剂量	jklx
 几亿	jkyku
 几斤	jkjbu
 几组	jkzj
@@ -20064,7 +20064,7 @@ sort: original
 几份	jkfn
 几碗	jkwf
 几包	jkbz
-几袋	jkdh
+尽快到货	jkdh
 几盒	jkhe
 几箱	jkxx
 几批	jkpk
@@ -23234,7 +23234,7 @@ sort: original
 这就办	fjb
 这就弄	fjno
 这就好	fjho
-马上就来	mejl
+马上处理	mejl
 #region 2026-12-21 小火煎炸族
 小火	xchl
 慢慢炖	mmd
@@ -26383,7 +26383,7 @@ sort: original
 站边	qfbm
 归票	gbpc
 自刀	zkdz
-出局	jjjl
+出具	jjjl
 预言家	yyja
 抢地主	qdq
 王炸	wpfs
@@ -31111,7 +31111,7 @@ sort: original
 健全人	jqro
 残疾	cfjk
 残障	cfqp
-残障人	cqr
+催确认	cqr
 伤残	epcf
 伤残人	ecr
 失明	ekmg
@@ -34179,7 +34179,7 @@ sort: original
 取件码啊	qjmx
 取件码吧	qjmb
 送上来	sel
-送上来啊	selx
+随时联系	selx
 送上来吧	selb
 送楼下	slx
 送楼下啊	slxx
@@ -36872,7 +36872,7 @@ sort: original
 精简	jgjm
 从简	cyjm
 轻装	qgfm
-轻生活	qeh
+这时候	qeh
 断舍	dtee
 离舍	lkee
 家居整理	jjql
@@ -38151,3 +38151,35 @@ sort: original
 年度预估	ndyg
 上浮	epfj
 下浮	xsfj
+#region 2026-12-21 尽快确认族
+尽快确认	jkqr
+几句	jkjl
+尽快解决	jkjj
+尽快安排	jkxp
+尽快落实	jkle
+尽快付款	jkfk
+尽快发货	jkfh
+尽快下单	jkxd
+机制	jkfk
+几袋	jkdh
+尽快回电	jkhd
+几辆	jklx
+鸡蛋	jkdf
+尽快给我	jkgw
+催货	cbhl
+催促	cbcj
+催办	cbbf
+急用	jkyy
+马上就来	mejl
+今日回复	jrhf
+今天回复	jthf
+送上来啊	selx
+轻生活	qeh
+稍后回复	ehhf
+出局	jjjl
+忌惮	jkdf
+残障人	cqr
+催回复	chf
+催发货	cfh
+请尽快	qjk
+速回	sjhb
