@@ -75,6 +75,19 @@ def has_emoji_entries(path: Path) -> bool:
     return any(line.strip() and not line.lstrip().startswith("#") and "\t" in line
                for line in text.split("...", 1)[1].splitlines())
 
+def entry_count(path: Path) -> int:
+    """词表有效条目数（跳过注释与表头）。"""
+    if not path.is_file():
+        return 0
+    return sum(1 for line in path.read_text(encoding="utf-8-sig").splitlines()
+               if "\t" in line and not line.lstrip().startswith("#"))
+
+
+def would_shrink(source: Path, target: Path) -> bool:
+    """本地词表比仓库版更少时不覆盖，避免把已发布的大表砍成残本。"""
+    return entry_count(target) > entry_count(source)
+
+
 def anonymize_days(text: str) -> str:
     """days.txt 脱敏：把「自定义」段整段换成示例，绝不带出真实日期。
 
@@ -164,6 +177,8 @@ def main() -> None:
             continue
         source = SRC / rel
         if path.name == "xingbao.biaoqing.dict.yaml" and not has_emoji_entries(source):
+            continue
+        if path.name == "xingbao.biaoqing.dict.yaml" and would_shrink(source, path):
             continue
         if source.is_file() and source.read_bytes() != path.read_bytes():
             shutil.copy2(source, path)
