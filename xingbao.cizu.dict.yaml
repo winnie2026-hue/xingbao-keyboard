@@ -4452,7 +4452,7 @@ sort: original
 裹足不前	gzbq
 百感交集	bgjj
 民不聊生	mble
-呕心沥血	xxlx
+响亮	xxlx
 双喜临门	exlm
 默默无闻	mmww
 爱财如命	xcrm
@@ -10199,7 +10199,7 @@ sort: original
 深重	enfy
 紧凑	jbcd
 丰美	frmw
-响亮	xxlx
+向量	xxlx
 准确	qwqh
 悠久	ydjq
 谦和	qmhe
@@ -24579,7 +24579,7 @@ sort: original
 丰富多彩	ffdc
 五色	wjse
 #region 2026-12-21 色彩词族
-鲜亮	xmlx
+限量	xmlx
 明艳	mgyf
 清丽	qglk
 明媚	mgmw
@@ -31847,7 +31847,7 @@ sort: original
 记下了吧	jxlb
 过奖了啊	gjlx
 过奖了吧	gjlb
-我走了啊	wzlx
+超量	wzlx
 我走了吧	wzlb
 上班了啊	eblx
 上班了吧	eblb
@@ -31931,7 +31931,7 @@ sort: original
 都在这吧	dzfb
 我下了啊	wxlx
 我下了吧	wxlb
-我撤了啊	wwlx
+微量	wwlx
 我撤了吧	wwlb
 给力啊	glxa
 给力吧	glb
@@ -32066,15 +32066,15 @@ sort: original
 有点惨吧	ydcb
 起来了啊	qllx
 起来了吧	qllb
-出来了啊	jllx
+巨量	jllx
 出来了吧	jllb
-进来了啊	jllx
+出来了啊	jllx
 进来了吧	jllb
 下去了啊	xqlx
 下去了吧	xqlb
 上来了啊	ellx
 上来了吧	ellb
-过来了啊	gllx
+过量	gllx
 过来了吧	gllb
 出去了啊	jqlx
 出去了吧	jqlb
@@ -32116,7 +32116,7 @@ sort: original
 听岔了吧	twlb
 坐不住啊	zbqx
 坐不住吧	zbqb
-见外了啊	jwlx
+均量	jwlx
 见外了吧	jwlb
 我试试啊	weex
 我试试吧	weeb
@@ -32180,7 +32180,7 @@ sort: original
 遭不住吧	zbqb
 莫得啊	mdx
 莫得吧	mdbv
-我忘了啊	wwlx
+我撤了啊	wwlx
 我忘了吧	wwlb
 我记得啊	wjdx
 我记得吧	wjdb
@@ -32738,7 +32738,7 @@ sort: original
 快好了吧	khlb
 看完了啊	kwlx
 看完了吧	kwlb
-吃完了啊	wwlx
+我忘了啊	wwlx
 吃完了吧	wwlb
 回你了啊	hnlx
 回你了吧	hnlb
@@ -32788,7 +32788,7 @@ sort: original
 看你的吧	kndb
 说完了啊	ewlx
 说完了吧	ewlb
-讲完了啊	jwlx
+见外了啊	jwlx
 讲完了吧	jwlb
 看好了啊	khlx
 看好了吧	khlb
@@ -33404,7 +33404,7 @@ sort: original
 你咋了呀	nzly
 他咋了啊	tzlx
 他咋了呀	tzly
-我咋了啊	wzlx
+我走了啊	wzlx
 我咋了呀	wzly
 改了没啊	glmx
 改了没呀	glmy
@@ -33806,11 +33806,11 @@ sort: original
 好美呀	hmy
 好漂亮啊	hplx
 好漂亮呀	hply
-太美了啊	tmlx
+天量	tmlx
 太美了呀	tmly
 太厉害啊	tlhx
 太厉害呀	tlhy
-太酷了啊	tklx
+体量	tklx
 太酷了呀	tkly
 太过分啊	tgfx
 太过分呀	tgfy
@@ -37789,3 +37789,23 @@ sort: original
 狼狗	lpgd
 狼嚎	lphz
 群狼	qwlp
+#region 2026-12-22 海量规模族
+海量	hhlx
+太美了啊	tmlx
+进来了啊	jllx
+吃完了啊	wwlx
+过来了啊	gllx
+我咋了啊	wzlx
+鲜亮	xmlx
+定量	dglx
+存量	cwlx
+呕心沥血	xxlx
+太酷了啊	tklx
+数据量	ejlv
+吞吐量	ttl
+存储量	cjl
+天文数字	twez
+多如牛毛	drnm
+堆积如山	djre
+海量数据	hlej
+讲完了啊	jwlx
