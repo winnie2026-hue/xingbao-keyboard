@@ -13418,7 +13418,7 @@ sort: original
 表姐	bcjd
 表弟	bcdk
 女婿	nlxl
-姨妈	ykms
+一码	ykms
 老哥	lzge
 老姐	lzjd
 伯伯	blbl
@@ -16200,7 +16200,7 @@ sort: original
 耽误	dfwj
 浙江省	fjea
 浙江省	qjea
-罗马	llms
+落码	llms
 群里	qwlk
 帝国	dkgl
 冬季	dyjk
@@ -18982,7 +18982,7 @@ sort: original
 免单	mmdf
 换货	hthl
 单号	dfhz
-极简	jkjm
+击键	jkjm
 派送	phsy
 自提	zktk
 #region 日常高频短语（聊天应答/状态汇报/家务琐事/时间约定/关心客套，2026-12-18）
@@ -19588,7 +19588,7 @@ sort: original
 日期	rkqk
 热搜	resd
 三次	sfck
-司马	skms
+四码	skms
 索取	slql
 太难	thnf
 一年	yknm
@@ -20046,7 +20046,7 @@ sort: original
 几万	jkwf
 几条	jktc
 几只	jkfk
-寄件	jkjm
+极简	jkjm
 几块	jkkg
 几本	jkbn
 几遍	jkbm
@@ -20531,7 +20531,7 @@ sort: original
 不要香菜	byxc
 多放辣	dflu
 说重了	efl
-加麻	jsms
+加码	jsms
 微咸	wwxm
 微甜	wwtm
 外带	whdh
@@ -23742,7 +23742,7 @@ sort: original
 告退	gztb
 乡音	xxyb
 加急件	jjjv
-几件	jkjm
+寄件	jkjm
 漏气	ldqk
 漏雨	ldyl
 赏识	epek
@@ -24731,7 +24731,7 @@ sort: original
 化纤	hqxm
 棉麻	mmms
 亚麻	ysms
-苎麻	qjms
+逐码	qjms
 真丝	qnsk
 桑蚕丝	scs
 生丝	ersk
@@ -27096,7 +27096,7 @@ sort: original
 惠州	hbfd
 汕头	eftd
 绍兴	ezxg
-嘉兴	jsxg
+加形	jsxg
 南通	nfty
 潍坊	wwfp
 襄阳	xxyp
@@ -30963,9 +30963,9 @@ sort: original
 酸吗	stms
 辣吗	lsms
 咸吗	xmms
-淡吗	dfms
+单码	dfms
 胖吗	ppms
-瘦吗	edms
+首码	edms
 高吗	gzms
 矮吗	xhms
 好看吗	hkm
@@ -36858,7 +36858,7 @@ sort: original
 卤豆干	ldg
 卤海带	lhd
 #region 2026-12-21 极简断舍族
-急件	jkjm
+几件	jkjm
 极简主义	jjqy
 整理术	qle
 减法	jmfs
@@ -37282,7 +37282,7 @@ sort: original
 披肩	pkjm
 齐耳	qkxj
 丸子汤	wzt
-马尾	msww
+码位	msww
 没有吧	myb
 书面语	emy
 没回吧	mhb
@@ -37692,3 +37692,35 @@ sort: original
 发我啊	fwx
 我睡了	wel
 下载下来	xzxl
+#region 2026-12-21 输入法码术语族
+苎麻	qjms
+姨妈	ykms
+长码	jpms
+短码	dtms
+码长	msjp
+共码	gyms
+韵码	ywms
+瘦吗	edms
+末码	mlms
+司马	skms
+三码	sfms
+双码	emms
+淡吗	dfms
+调序	tcxl
+急件	jkjm
+取码	qlms
+拆码	jhms
+补码	bjms
+加麻	jsms
+减码	jmms
+出码	jjms
+马尾	msww
+五码	wjms
+两码	lxms
+零码	lgms
+字频	zkpb
+空格键	kgj
+嘉兴	jsxg
+罗马	llms
+丢码	dqms
+错码	clms
