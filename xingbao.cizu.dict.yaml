@@ -1152,7 +1152,7 @@ sort: original
 目光	mjgx
 破解	pljd
 废话	fwhq
-的一种	dyf
+大洋洲	dyf
 反弹	fftf
 咖啡	ksfw
 调节	tcjd
@@ -11909,7 +11909,7 @@ sort: original
 窅窅	yzyz
 拍拍	phph
 蚩蚩	wkwk
-呕哑	xdys
+欧亚	xdys
 戢戢	jkjk
 飞飞	fwfw
 淅淅	xkxk
@@ -11941,7 +11941,7 @@ sort: original
 支楞	fklr
 扑扑	pjpj
 澌澌	sksk
-呕鸦	xdys
+呕哑	xdys
 阁阁	gege
 潭潭	tftf
 逢逢	frfr
@@ -12047,7 +12047,7 @@ sort: original
 飒拉	ssls
 嗈嗈	yyyy
 哗啷	hqlp
-讴哑	xdys
+呕鸦	xdys
 荦然	llrf
 扑鹿	pjlj
 哽哽	grgr
@@ -12093,7 +12093,7 @@ sort: original
 砰轰	prhy
 毂毂	gjgj
 铮摐	qrwm
-呕呀	xdys
+讴哑	xdys
 劈扑	pkpj
 砰铿	prkr
 撒撒	ssss
@@ -12195,7 +12195,7 @@ sort: original
 唅唅	hfhf
 楂楂	fsfs
 庶庶	ejej
-鸥鸦	xdys
+呕呀	xdys
 呕哇	xdws
 锵鎯	qxlp
 录蔌	ljsj
@@ -12205,7 +12205,7 @@ sort: original
 枭枭	xcxc
 嘘哩	xllk
 哄咙	hyly
-哑呕	ysxd
+亚欧	ysxd
 刮喇	gqls
 啪脱	pstl
 栗喇	lkls
@@ -30671,7 +30671,7 @@ sort: original
 老幺	lzyz
 次子	ckzk
 多多的	ddd
-第一种	dyf
+的一种	dyf
 第二种	dxf
 第三种	dsf
 第四种	dsf
@@ -31200,7 +31200,7 @@ sort: original
 底价	dkjs
 起订量	qdl
 样品费	ypf
-打样费	dyf
+第一种	dyf
 模具费	mjf
 到岸价	dxj
 离岸价	lxj
@@ -36637,3 +36637,30 @@ sort: original
 本族	bnzj
 混血	hwxh
 黄人	hmrn
+#region 2026-12-21 洲名大区族
+美洲	mwfd
+打样费	dyf
+北美洲	bmf
+南美洲	nmf
+中美洲	fmf
+拉丁美洲	ldmf
+拉美	lsmw
+鸥鸦	xdys
+哑呕	ysxd
+亚太	ysth
+西欧	xkxd
+东欧	dyxd
+南欧	nfxd
+中欧	fyxd
+中亚	fyys
+南亚	nfys
+西亚	xkys
+东北亚	dby
+外宾	whbb
+大洲	dsfd
+洲际	fdjk
+亚太区	ytq
+亚细亚	yxy
+欧罗巴	xlb
+南半球	nbq
+北半球	bbq
