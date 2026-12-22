@@ -9,7 +9,6 @@
 --   =of  Finder / Explorer
 --   =od  days.txt
 --   =op  dynamic_phrases.txt
---   =ow  phrase frequency ranking
 --
 -- The app opens as soon as an exact code is typed.
 --
@@ -95,18 +94,9 @@ M.apps = {
             windows = 'start "" "%PHRASE%"',
         },
     },
-    -- =ow：打开本机词频排行榜，不改动原始记录。
-    w = {
-        code = "w",
-        name = "词频排行榜",
-        comment = "open phrase frequency ranking",
-        commands = {
-            windows = 'start "" "%RANK%"',
-        },
-    },
 }
 
-M.order = { "c", "s", "n", "t", "f", "d", "p", "w" }
+M.order = { "c", "s", "n", "t", "f", "d", "p" }
 
 function M.user_dir()
     local ok, dir = pcall(function() return rime_api.get_user_data_dir() end)
@@ -140,64 +130,6 @@ function M.dynamic_phrase_path()
 end
 
 -- 待打开队列：lua 只往这里追加一行命令，绝不自己拉起进程。
--- Generate a local-only report on demand; never change the recorder or its file.
-function M.frequency_path()
-    return M.user_dir() .. "/build/phrase_frequency.html"
-end
-
-local function html_escape(value)
-    return (tostring(value):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
-end
-
-function M.write_frequency_report()
-    local words, rows, total = {}, {}, 0
-    local input = io.open(M.user_dir() .. "/phrase_usage.tsv", "r")
-    if input then
-        for line in input:lines() do
-            local word, code = line:match("^%d%d%d%d%-%d%d%-%d%d %d%d:%d%d:%d%d\t([^\t]+)\t([a-z;']+)%s*$")
-            if word and code then
-                local entry = words[word]
-                if not entry then
-                    entry = {word=word, count=0, codes={}}
-                    words[word] = entry
-                    rows[#rows+1] = entry
-                end
-                entry.count = entry.count + 1
-                entry.codes[code] = (entry.codes[code] or 0) + 1
-                total = total + 1
-            end
-        end
-        input:close()
-    end
-    table.sort(rows, function(a,b)
-        if a.count ~= b.count then return a.count > b.count end
-        return a.word < b.word
-    end)
-    local out = assert(io.open(M.frequency_path(), "w"))
-    out:write([=[<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<title>星宝 · 词频排行榜</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{font:16px "Microsoft YaHei",system-ui,sans-serif;color:#172b42;background:#f3f6fa;margin:0}main{max-width:960px;margin:32px auto;padding:24px;background:white;border-radius:14px}h1{margin:0 0 8px}p{color:#526579;line-height:1.6}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:12px;border-bottom:1px solid #e4e9ef}th{background:#183d62;color:white;position:sticky;top:0}td:nth-child(3){font-weight:700;color:#145c99;font-variant-numeric:tabular-nums}tr:nth-child(even){background:#f6f9fc}code{font-size:14px;overflow-wrap:anywhere}tr:hover{background:#eaf3fc}</style>
-<main><h1>星宝 · 词频排行榜</h1>]=])
-    out:write("<p>共 ", tostring(#rows), " 个不同词语 · ", tostring(total), " 次记录<br>更新于 ", os.date("%Y-%m-%d %H:%M:%S"), "。按词语合并编码，按次数降序排列。仅统计本机记录的多字词语；数据不上传。</p>")
-    out:write("<table><thead><tr><th>排名</th><th>词语</th><th>使用次数</th><th>编码（次数）</th></tr></thead><tbody>")
-    for i, row in ipairs(rows) do
-        local codes = {}
-        for code, n in pairs(row.codes) do codes[#codes+1] = {code=code,count=n} end
-        table.sort(codes, function(a,b)
-            if a.count ~= b.count then return a.count > b.count end
-            return a.code < b.code
-        end)
-        local display = {}
-        for _, c in ipairs(codes) do display[#display+1] = html_escape(c.code) .. " (" .. c.count .. ")" end
-        out:write("<tr><td>", i, "</td><td>", html_escape(row.word), "</td><td>", row.count, "</td><td><code>", table.concat(display, " · "), "</code></td></tr>\n")
-    end
-    if #rows == 0 then out:write('<tr><td colspan="4">暂无可统计的词频记录。</td></tr>') end
-    out:write("</tbody></table></main></html>")
-    assert(out:close())
-    return true
-end
-
 function M.open_queue_path()
     return M.user_dir() .. "/_open_queue.txt"
 end
@@ -263,7 +195,6 @@ function M.command_for(app, platform)
     if command then
         command = command:gsub("%%FILE%%", M.days_path())
         command = command:gsub("%%PHRASE%%", M.dynamic_phrase_path())
-        command = command:gsub("%%RANK%%", function() return M.frequency_path() end)
     end
     return command
 end
@@ -280,12 +211,6 @@ function M.launch(input, platform, execute_fn)
         return false, app, nil, "unsupported_platform"
     end
 
-    if app.code == "w" and platform == "windows" then
-        local ran, written = pcall(M.write_frequency_report)
-        if not ran or not written then
-            return false, app, command, "report_failed"
-        end
-    end
     execute_fn = execute_fn or M.enqueue
     local ok = pcall(execute_fn, command)
     if not ok then
