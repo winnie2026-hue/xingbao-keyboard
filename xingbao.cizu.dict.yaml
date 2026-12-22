@@ -8747,7 +8747,7 @@ sort: original
 揭穿	jdwt
 气愤	qkfn
 健全	jmqt
-揭发	jdfs
+接发	jdfs
 聚合	jlhe
 反叛	ffpf
 阻挠	zjnz
@@ -11581,7 +11581,7 @@ sort: original
 市勺	ekez
 千卡	qmks
 便士	bmek
-法拉	fsls
+发蜡	fsls
 米尺	mkwk
 市寸	ekcw
 市引	ekyb
@@ -11817,7 +11817,7 @@ sort: original
 啵啵	blbl
 嘈嗷	czxz
 刹刹	eses
-轧拉	fsls
+法拉	fsls
 促促	cjcj
 轰铿	hykr
 咿呜	ykwj
@@ -12127,7 +12127,7 @@ sort: original
 溢溢	ykyk
 碎碎	sbsb
 仓仓	cpcp
-发剌	fsls
+轧拉	fsls
 率率	llll
 所所	slsl
 跫跫	qyqy
@@ -12281,7 +12281,7 @@ sort: original
 瀖泋	hlhb
 嘹嘹	lclc
 紞然	dfrf
-吱喳	fkfs
+直发	fkfsv
 伊嚘	ykyd
 滋溜	zklq
 嗞嗞	zkzko
@@ -17770,7 +17770,7 @@ sort: original
 碎片	sbpm
 又会	ydhb
 产业链	jyl
-法制	fsfk
+发质	fsfka
 点卡	dmks
 挂着	gqfe
 挂着	gqqe
@@ -18700,7 +18700,7 @@ sort: original
 不会的	bhd
 不会啊	bhx
 没有啊	myx
-没有吧	myb
+马尾辫	myb
 我没有	wmyu
 我没有	wmy
 不是我啊	bewx
@@ -22385,7 +22385,7 @@ sort: original
 入夏	rjxs
 入冬	rjdy
 春寒	jwhf
-秋老虎	qlh
+齐刘海	qlh
 立冬了	ldlo
 #region 2026-12-21 耳与稳族二批
 连轴转	lffv
@@ -23360,7 +23360,7 @@ sort: original
 自己做	zjz
 一桌子	yfzv
 一整桌菜	yqfc
-丸子汤	wzt
+丸子头	wzt
 肉丸	rdwf
 炸丸子	fwz
 怪你	ggnk
@@ -27384,7 +27384,7 @@ sort: original
 网络热词	wlrc
 专业词库	fyck
 打字速度	dzsd
-指法	fkfs
+吱喳	fkfs
 调频	tcpb
 联想输入	lxer
 整句输入	qjer
@@ -28518,7 +28518,7 @@ sort: original
 棒棒的	bbdv
 棒棒	bpbp
 厉害了	lhl
-真厉害	qlh
+秋老虎	qlh
 棒极了	bjl
 #region 2026-12-21 数码操作族
 截屏	jdpg
@@ -30415,7 +30415,7 @@ sort: original
 打官腔	dgq
 说黑话	ehho
 方言	fpyf
-舌面音	emy
+双马尾	emy
 客套话	kth
 场面话	jmh
 你知道	nfd
@@ -34062,7 +34062,7 @@ sort: original
 没看到啊	mkdx
 没看到吧	mkdb
 没回啊	mhx
-没回吧	mhb
+麻花辫	mhb
 不敢当啊	bgdx
 不敢当吧	bgdb
 没吃啊	mwxo
@@ -37158,7 +37158,7 @@ sort: original
 口音	kdyb
 卷舌	jtee
 舌尖音	ejy
-书面语	emy
+舌面音	emy
 齿音	wkyb
 轻音	qgyb
 浊音	flyb
@@ -37272,3 +37272,39 @@ sort: original
 漱口	ejkd
 裤型	kjxg
 裤线	kjxm
+#region 2026-12-21 短发锁骨族
+短发	dtfs
+锁骨	slgj
+锁骨发	sgf
+齐肩	qkjm
+披肩	pkjm
+齐耳	qkxj
+丸子汤	wzt
+马尾	msww
+没有吧	myb
+书面语	emy
+没回吧	mhb
+编发	bmfs
+刘海	lqhh
+真厉害	qlh
+空气刘海	kqlh
+鬓角	bbjc
+发尾	fsyk
+发梢	fsez
+法制	fsfk
+卷发	jtfs
+指法	fkfs
+烫发	tpfs
+揭发	jdfs
+假发	jsfs
+寸头	cwtd
+板寸	bfcw
+剃头	tktd
+盘发	pffs
+洗剪吹	xjw
+发际线	fjx
+掉发	dcfs
+护发	hjfs
+发胶	fsjc
+发剌	fsls
+发膜	fsml
