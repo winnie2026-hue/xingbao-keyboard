@@ -87,7 +87,7 @@ sort: original
 网上	wpep
 让我	rpwl
 上班	epbf
-哪个	nsgeo
+哪个	nsge
 城市	jrek
 达到	dsdz
 环境	htjg
@@ -516,7 +516,7 @@ sort: original
 世纪	ekjkv
 洗澡	xkzz
 高度	gzdj
-哪些	nsxdo
+哪些	nsxd
 有所	ydsl
 转载	ftzh
 近期	jbqk
@@ -2380,7 +2380,6 @@ sort: original
 猪猪	qjqj
 了一	leyk
 新手	xbed
-顶顶顶顶	dddd
 国民党	gmd
 指令	fklg
 深处	enjj
@@ -2710,7 +2709,7 @@ sort: original
 跑龙套	plt
 卷铺盖	jpg
 丧门神	sme
-空城计	kjj
+空城计	kjjv
 装门面	fmm
 马生角	mej
 应声虫	yewo
@@ -11763,7 +11762,7 @@ sort: original
 咯咯	gegeo
 壳壳	kekev
 战战	qfqf
-薨薨	hyhyi
+薨薨	hyhyii
 阿嚏	xstk
 咯吱	gefk
 析析	xkxkvv
@@ -12942,7 +12941,6 @@ sort: original
 那里	nia
 那里	nslka
 那个	nii
-那个	nsge
 自己	za
 自己	zkjk
 这个	fi
@@ -12980,7 +12978,6 @@ sort: original
 兀的	wjde
 人人	rnrn
 那些	niv
-那些	nsxd
 自身	zken
 本人	bnrn
 有些	yx
@@ -20150,7 +20147,7 @@ sort: original
 起泡	qkpz
 落枕	llqn
 闪腰	efyz
-睡落枕	elq
+睡落枕	elqv
 # 数量短语
 总计	zyjk
 加起来	jqlv
@@ -26758,7 +26755,7 @@ sort: original
 夭寿	yzed
 犄角旮旯	jjglu
 旮旯	gslsu
-造一气	zyq
+造一气	zyqv
 打狼	dslpv
 稀碎	xksbu
 稀烂	xklf
@@ -27055,7 +27052,7 @@ sort: original
 粉丝滤镜	fslj
 路人缘	lry
 营业照	yyfv
-不营业	byy
+不营业	byyv
 番位	ffwwu
 顶流	dglq
 通告	tygz
@@ -28884,4 +28881,277 @@ sort: original
 论断	lwdt
 统计算	tjs
 统计图	tjt
+#endregion
+
+#region 2026-12-21 生理期族
+生理期	elq
+经期	jgqka
+例假	lkjsu
+大姨妈	dym
+痛经	tyjg
+经痛	jgtya
+来事	lhek
+排卵期	plq
+安全期	xqq
+月经期	yjqu
+经期护理	jqhl
+#endregion
+
+#region 2026-12-21 净些族
+净整些	jqxo
+尽是些	jex
+净是些	jexo
+净搞些	jgxo
+净说些	jexoo
+净做些	jzx
+整些什么	qxem
+净整这些	jqfx
+净是这些	jefxo
+尽是这些	jefxa
+#endregion
+
+#region 2026-12-21 骗骗族
+骗骗	pmpma
+骗骗人	ppra
+哄哄	hyhyi
+哄哄人	hhr
+逗逗	dddd
+逗逗你	ddn
+逗逗我	ddwvv
+玩玩看	wwk
+问问看	wwko
+#endregion
+
+#region 2026-12-21 假式族
+假把假式	jbje
+假模假式	jmjev
+假心假意	jxjyo
+假仁假义	jrjy
+装样子	fyzo
+怪模怪样	gmgy
+傻里傻气	eleq
+#endregion
+
+#region 2026-12-21 情感族
+渣男	fsnfo
+渣女	fsnl
+舔狗	tmgd
+直男	fknfv
+直女	fknlv
+暖男	ntnf
+凤凰男	fhn
+妈宝男	mbn
+软饭男	rfn
+绿茶婊	lwba
+#endregion
+
+#region 2026-12-21 自称族
+劳资	lzzkv
+本宝宝	bbbv
+在下	zhxsv
+老娘	lznx
+本姑娘	bgnv
+本少爷	bey
+劳资们	lzm
+#endregion
+
+#region 2026-12-21 说事族
+说事	eleko
+说事儿	eexo
+有事说事	yeee
+就事论事	jele
+说长道短	ejdd
+说正事	eqeov
+说明白	emb
+谈事	tfek
+聊事	lcek
+论事	lwek
+#endregion
+
+#region 2026-12-21 管用族
+管用	gtyy
+不管用	bgyvu
+很管用	hgy
+挺管用	tgy
+真管用	qgyv
+管事儿	gex
+顶用	dgyy
+不顶用	bdyvv
+管得了	gdlu
+说了算	els
+#endregion
+
+#region 2026-12-21 烟族
+烟民	yfmb
+烟人	yfrn
+烟鬼	yfgb
+老烟枪	lyqvo
+戒烟	jdyf
+电子烟	dzy
+烟头	yftd
+烟瘾	yfyb
+二手烟	xeyv
+#endregion
+
+#region 2026-12-21 扒捡族
+扒开	bskh
+捡到	jmdzv
+扒拉	bslsv
+扒手	bsed
+捡起	jmqk
+捡起来	jqlvv
+捡漏	jmldv
+捡便宜	jby
+捡回来	jhl
+#endregion
+
+#region 2026-12-21 嘴炮族
+嘴炮	zbpz
+键盘侠	jpx
+想尽	xxjbv
+想尽办法	xjbf
+想尽一切	xjyq
+不明智	bmf
+想方设法	xfef
+#endregion
+
+#region 2026-12-21 事儿族
+办事儿	bexav
+这事儿	fexov
+那事儿	nex
+啥事儿	eexi
+聊事儿	lexv
+正经事儿	qjex
+#endregion
+
+#region 2026-12-21 人妖族
+人妖	rnyz
+变性	bmxgo
+变性人	bxr
+跨性别	kxb
+伪娘	wwnx
+娘炮	nxpz
+异装	ykfm
+中性	fyxgi
+不男不女	bnbnv
+第三性别	dsxbu
+#endregion
+
+#region 2026-12-21 性向族
+异性恋	yxla
+双性恋	exl
+无性恋	wxlv
+男同	nftyi
+女同	nlty
+出柜	jjgb
+恐同	kyty
+彩虹旗	chq
+性取向	xqxo
+#endregion
+
+#region 2026-12-21 记在族
+记在	jkzho
+记下	jkxs
+记着	jkfeo
+记下来	jxlov
+记在心里	jzxl
+记在账上	jzqe
+记在本上	jzbe
+#endregion
+
+#region 2026-12-21 快捷码族
+快捷码	kjmo
+快捷方式	kjfeo
+快捷支付	kjff
+快捷菜单	kjcd
+快捷指令	kjfl
+快码	kgms
+#endregion
+
+#region 2026-12-21 痴怨族
+痴男怨女	wnyn
+痴心	wkxb
+痴迷	wkmk
+怨妇	ytfj
+怨气	ytqku
+怨念	ytnm
+痴痴地	wwdo
+#endregion
+
+#region 2026-12-21 男女成语族
+善男信女	enxn
+红男绿女	hnln
+才子佳人	czjr
+郎才女貌	lcnm
+男男女女	nnnn
+痴情男女	wqnn
+痴心一片	wxyp
+#endregion
+
+#region 2026-12-21 疑问代词族
+哪个人	ngri
+哪一次	nyc
+哪一条	nytivu
+哪一项	nyxi
+哪些人	nxr
+哪个地方	ngdf
+哪会儿	nhxiu
+#endregion
+
+#region 2026-12-21 在一起族
+在一起	zyq
+不在一起	bzyq
+待在一起	dzyq
+呆在一起	dzyqi
+住在一起	qzyq
+在一起时	zyqev
+在一起玩	zyqw
+#endregion
+
+#region 2026-12-21 不一样族
+不一样	byy
+不太一样	btyy
+都不一样	dbyy
+各不一样	gbyy
+#endregion
+
+#region 2026-12-21 坏的族
+坏的	hgde
+差的	wsde
+烂的	lfdeo
+破的	plde
+坏掉了	hdlv
+坏透了	htlv
+坏习惯	hxg
+坏处	hgjj
+#endregion
+
+#region 2026-12-21 调侃族
+调侃	tckf
+插科打诨	wkdhv
+打趣	dsql
+嬉皮笑脸	xpxl
+调侃人	tkr
+逗乐	ddle
+#endregion
+
+#region 2026-12-21 数万族
+两万	lxwfv
+三万	sfwf
+四万	skwf
+五万	wjwfv
+六万	lqwfo
+七万	qkwf
+八万	bswf
+九万	jqwf
+十万	ekwf
+#endregion
+
+#region 2026-12-21 数千万族
+几十万	jewu
+十多万	edw
+好几万	hjw
+上百万	ebwi
+上万	epwf
+几千万	jqwu
 #endregion
