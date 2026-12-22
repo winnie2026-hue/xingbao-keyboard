@@ -12,6 +12,7 @@ on:
       - 'fx_rates.tsv'
       - 'essay.txt'
       - 'xingbao.ico'
+      - 'xingbao.cskin'
       - '通用安装说明.md'
       - '手机完整安装说明.md'
       - 'tools/build_mobile_full.py'
@@ -84,11 +85,27 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends python3-yaml librime-bin librime-data librime-plugin-lua librime-plugin-octagram
           /usr/bin/python3 tools/build_mobile_full.py "$RUNNER_TEMP/xingbao-full.zip" --universal
-          python3 - <<'PY'
-          import os, zipfile
-          from pathlib import Path
+          /usr/bin/python3 - <<'PY'
+          import os, zipfile, yaml
+          from pathlib import Path, PurePosixPath
           package = Path(os.environ['RUNNER_TEMP']) / 'xingbao-full.zip'
+          skin = Path('xingbao.cskin')
+          with zipfile.ZipFile(skin) as z:
+              assert z.testzip() is None
+              paths = z.namelist()
+              assert all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts and '\\' not in n for n in paths)
+              configs = [n for n in paths if PurePosixPath(n).name == 'config.yaml']
+              assert len(configs) == 1, configs
+              config = yaml.safe_load(z.read(configs[0]))
+              assert config['name'] == '星宝' and config['author'] == '天线宝宝' and config['schemaVersion'] == 2
+              assert any(PurePosixPath(n).name == 'demo.png' for n in paths)
+              pads = [n for n in paths if 'numberpad' in n.lower() and n.endswith('.yaml')]
+              assert len(pads) == 8 and all(b'numericSymbols' in z.read(n) for n in pads)
+          with zipfile.ZipFile(package, 'a', compression=zipfile.ZIP_DEFLATED) as archive:
+              assert 'xingbao.cskin' not in archive.namelist()
+              archive.write(skin, 'xingbao.cskin')
           with zipfile.ZipFile(package) as archive:
+              assert archive.read('xingbao.cskin') == skin.read_bytes()
               assert archive.testzip() is None
               names = set(archive.namelist())
               assert {'xingbao.schema.yaml', 'xingbao.extended.dict.yaml', 'wanxiang-lts-zh-hans.gram'} <= names
@@ -116,5 +133,5 @@ jobs:
           fi
           gh release create "$tag" "$RUNNER_TEMP/xingbao-full.zip" "$RUNNER_TEMP/xingbao-full.zip.sha256" \
             --repo "$GITHUB_REPOSITORY" --target "$sha" --title "$title" --draft \
-            --notes "完整安装包（含当前词库、方案和长句模型）。源码提交：$sha。通过 ZIP、词库一致性及 Rime 空目录编译检查。元书皮肤另行导入。"
+            --notes "完整安装包（含当前词库、方案和长句模型）。源码提交：$sha。通过 ZIP、词库一致性及 Rime 空目录编译检查。内含星宝元书皮肤 xingbao.cskin，需在元书皮肤页面单独导入；Windows 可忽略。"
           gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
