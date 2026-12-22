@@ -748,7 +748,7 @@ sort: original
 上线	epxm
 不见	bjjm
 他是	tsek
-房地产	fdj
+付定金	fdj
 提到	tkdz
 硬件	ygjm
 好友	hzyd
@@ -13762,7 +13762,7 @@ sort: original
 荧光笔	ygb
 裁纸刀	cfdu
 裁纸机	cfj
-装订机	fdj
+房地产	fdj
 订书机	dejo
 订书针	deqo
 记号笔	jhb
@@ -22258,7 +22258,7 @@ sort: original
 闹心	nzxb
 贴心	tdxb
 不省心	bex
-省省心	eex
+双十二	eex
 做菜	zlch
 摘菜	fhch
 菜地	chdk
@@ -33352,8 +33352,8 @@ sort: original
 听不懂吗	tbdm
 图呢	tjne
 堵吗	djms
-啥事啊	eex
-啥事呀	eey
+省省心	eex
+双十一	eey
 咋了啊	zlxi
 吃了没啊	wlmx
 吃了没呀	wlmy
@@ -37231,3 +37231,12 @@ sort: original
 看准	kfqw
 挑准	tcqw
 选准	xtqw
+#region 2026-12-21 双十一双十二族
+啥事啊	eex
+啥事呀	eey
+双十二节	eexj
+双十一节	eeyj
+狂欢节	khj
+购物节	gwj
+大促	dscj
+装订机	fdj
