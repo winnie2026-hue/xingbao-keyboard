@@ -2255,7 +2255,7 @@ sort: original
 应用程序	yyjx
 维生素	wes
 老家	lzjs
-赛季	shjk
+赛级	shjk
 这样做	fyz
 这样做	qyz
 刚开始	gke
@@ -2909,7 +2909,7 @@ sort: original
 铁算盘	tsp
 留尾巴	lwb
 花脚猫	hjm
-风月场	fyj
+繁育级	fyj
 麒麟阁	qlgo
 隐君子	yjz
 走马灯	zmd
@@ -14408,7 +14408,7 @@ sort: original
 元宵节	yxjv
 立秋	lkqq
 白露	bhlj
-重阳节	fyj
+风月场	fyj
 重阳节	wyju
 中元节	fyji
 地藏节	dcj
@@ -17218,7 +17218,7 @@ sort: original
 响起	xxqk
 审美	enmw
 屋子	wjzk
-复印件	fyj
+重阳节	fyj
 基础设施	jjee
 分局	fnjl
 加重	jsfy
@@ -18649,7 +18649,7 @@ sort: original
 数字键	ezj
 字母键	zmj
 候选窗	hxw
-翻页键	fyj
+复印件	fyj
 #region 口语功能词（否定/程度/应答/连接/评价/时间/疑问，2026-12-18）
 不可能	bkn
 不一定	bydv
@@ -36664,3 +36664,26 @@ sort: original
 欧罗巴	xlb
 南半球	nbq
 北半球	bbq
+#region 2026-12-21 赛级品相族
+赛季	shjk
+宠物级	wwj
+翻页键	fyj
+血统级	xtj
+赛级犬	sjq
+冠军级	gjj
+品相	pbxx
+品级	pbjk
+纯血	jwxh
+名血	mgxh
+赛犬	shqt
+赛猫	shmz
+种犬	fyqt
+种猫	fymz
+繁育	ffyl
+配种	pwfy
+血统	xhty
+打比赛	dbs
+名犬	mgqt
+名猫	mgmz
+繁育猫	fym
+冠军犬	gjq
