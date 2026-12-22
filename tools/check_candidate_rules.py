@@ -241,6 +241,29 @@ def new_coding_findings(before, after, readings):
     return findings, review
 
 
+def check_rule_integrity(snap):
+    """旧设备不能覆盖中央维护规则或推送预检后仍继续发布。"""
+    stroke_map = "横 "+chr(96)+"v"+chr(96)+"、竖 "+chr(96)+"i"+chr(96)+"、撇 "+chr(96)+"u"+chr(96)+"、点 "+chr(96)+"o"+chr(96)+"、折 "+chr(96)+"a"+chr(96)
+    markers = {
+        "AGENTS.md": ("首笔横 v、竖 i、撇 u、点 o、折 a", "tools/check_candidate_rules.py"),
+        "词库维护规则.md": (stroke_map,),
+        "AI交接说明-星宝键道当前规则.md": (stroke_map,),
+        "tools/push_github.py": ("check_candidate_rules.py", "ls-remote", "merge-base", "remote_head"),
+        "tools/sync_repo.py": ("REPO_CONTROLLED", "tools/check_candidate_rules.py", "AGENTS.md",
+                              ".github/workflows/release-full.yml"),
+    }
+    failures = []
+    for path, required in markers.items():
+        try:
+            text = snap.read(path)
+        except (OSError, RuntimeError):
+            failures.append(path)
+            continue
+        if not all(m in text for m in required):
+            failures.append(path)
+    return failures
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
@@ -279,8 +302,11 @@ def main():
             print("人工审查:", code, word, why, sep="\t")
         if len(review) > 50:
             print(f"其他人工审查项 {len(review)-50}，请在词库中复核。")
-        print(f"历史问题 {len(old)}；新增明确问题 {len(regressions)}；新增人工审查项 {len(review)}")
-        return 1 if regressions else 0
+        integrity = check_rule_integrity(head)
+        for path in integrity:
+            print("规则/预检被旧副本覆盖或缺失:", path)
+        print(f"历史问题 {len(old)}；新增明确问题 {len(regressions)}；新增人工审查项 {len(review)}；规则完整性异常 {len(integrity)}")
+        return 1 if regressions or integrity else 0
     return 0
 
 

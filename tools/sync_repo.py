@@ -63,6 +63,13 @@ SKIP_NAMES = {
 }
 
 SKIP_SUFFIX = (".gram", ".userdb", ".bak")
+# 仓库是跨设备规则及门禁的唯一来源，旧本地副本不得覆盖这些文件。
+REPO_CONTROLLED = {
+    "AGENTS.md", "词库维护规则.md", "AI交接说明-星宝键道当前规则.md",
+    "tools/check_candidate_rules.py", "tools/push_github.py", "tools/sync_repo.py",
+    ".github/workflows/release-full.yml",
+}
+
 
 
 def has_emoji_entries(path: Path) -> bool:
@@ -186,7 +193,7 @@ def main() -> None:
         if ".git" in path.parts or not path.is_file():
             continue
         rel = path.relative_to(repo).as_posix()
-        if path.name in SKIP_NAMES or path.name.endswith(SKIP_SUFFIX):
+        if rel in REPO_CONTROLLED or path.name in SKIP_NAMES or path.name.endswith(SKIP_SUFFIX):
             continue
         source = SRC / rel
         if path.name == "xingbao.biaoqing.dict.yaml" and not has_emoji_entries(source):

@@ -819,7 +819,7 @@
 3. 加一位仍撞 → 再加第二字首笔；够用即止，不再往后加；两位仍撞就共存，不发明新后缀。
 
 配套：
-- “加码”是追加**首笔形码**，不是随意加字母。首笔形码固定：横 `i`、竖 `u`、撇 `a`、点 `o`、折 `v`，以 `tools/suggest_common_phrases.py` 的 `shape_index()` 为准。
+- “加码”是追加**首笔形码**，不是随意加字母。首笔形码固定：横 `v`、竖 `i`、撇 `u`、点 `o`、折 `a`，以 `tools/suggest_common_phrases.py` 的 `shape_index()` 为准。
 - 频率参考 `pinyin_simp.dict.yaml` 第三列；查不到（0）不等于低频，库里有大量人工词都是 0 频，不能据此踢旧词。拿不准就共存。
 - 用户已裁决的两组：`无比 wjbk` / `五笔 wjbkv` 保持；`序列号 xlh` / `小狼毫 xlhi` 保持（他很少打“五笔”，也不说“小狼毫”，直接说 rime）。
 - 已按此反转的 6 组：`yfek` 眼屎（演示 `yfeko`）、`yye` 眼药水（运营商 `yyev`）、`dyy` 滴眼液（但由于 `dyyu`）、`bkek` 鼻屎（鄙视 `bkeki`）、`xjek` 耳屎（而是 `xjekvi`）、`dsms` 打码（大妈 `dsmsv`）。
