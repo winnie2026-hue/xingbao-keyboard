@@ -49,6 +49,9 @@ jobs:
           missing = [name + '.dict.yaml' for name in re.findall(r'^\s*-\s*([\w.]+)', tables, re.M) if not Path(name + '.dict.yaml').is_file()]
           if missing:
               raise SystemExit('Missing dictionary dependencies: ' + ', '.join(missing))
+          if 'xingbao.biaoqing' in tables:
+              emoji = Path('xingbao.biaoqing.dict.yaml').read_text(encoding='utf-8-sig')
+              assert '...' in emoji and any(line.strip() and not line.lstrip().startswith('#') and '\t' in line for line in emoji.split('...', 1)[1].splitlines()), 'Emoji dictionary is empty'
           # Never bundle private dynamic phrases from a working computer.
           Path('dynamic_phrases.txt').write_text('', encoding='utf-8')
           user = Path('xingbao.user.dict.yaml').read_text(encoding='utf-8-sig')
@@ -96,7 +99,7 @@ jobs:
           PY
           rime_deployer --build "$RUNNER_TEMP/xingbao-clean" /usr/share/rime-data "$RUNNER_TEMP/xingbao-clean/build"
           test -s "$RUNNER_TEMP/xingbao-clean/build/xingbao.extended.table.bin"
-          test -s "$RUNNER_TEMP/xingbao-clean/build/xingbao.prism.bin"
+          test -s "$RUNNER_TEMP/xingbao-clean/build/xingbao.extended.prism.bin"
           cd "$RUNNER_TEMP"
           sha256sum xingbao-full.zip > xingbao-full.zip.sha256
       - name: 发布已通过检查的完整版本

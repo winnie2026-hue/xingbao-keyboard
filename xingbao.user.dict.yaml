@@ -9,3 +9,13 @@
 # 词组	bmmso
 # 单字	bb
 # \n回车 |空格
+
+---
+name: xingbao.user
+version: "1.0"
+sort: original
+use_preset_vocabulary: false
+columns:
+  - text
+  - code
+...

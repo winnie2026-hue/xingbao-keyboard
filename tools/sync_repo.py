@@ -27,6 +27,7 @@ ADD_ROOT = [
     "AI交接总览-星宝键道与所有聊天窗口.md",
     "fx_rates.tsv",
     "days.txt",
+    "xingbao.biaoqing.dict.yaml",
 ]
 
 ADD_TOOLS = [
@@ -61,6 +62,16 @@ SKIP_NAMES = {
 
 SKIP_SUFFIX = (".gram", ".userdb", ".bak")
 
+
+def has_emoji_entries(path: Path) -> bool:
+    """Do not replace the released name-to-emoji table with an empty local placeholder."""
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding="utf-8-sig")
+    if "..." not in text:
+        return False
+    return any(line.strip() and not line.lstrip().startswith("#") and "\t" in line
+               for line in text.split("...", 1)[1].splitlines())
 
 def anonymize_days(text: str) -> str:
     """days.txt 脱敏：把「自定义」段整段换成示例，绝不带出真实日期。
@@ -126,6 +137,8 @@ def main() -> None:
 
     for name in ADD_ROOT:
         target = repo / name
+        if name == "xingbao.biaoqing.dict.yaml" and not has_emoji_entries(SRC / name):
+            continue
         if not target.exists() and (SRC / name).is_file():
             shutil.copy2(SRC / name, target)
             added += 1
@@ -148,6 +161,8 @@ def main() -> None:
         if path.name in SKIP_NAMES or path.name.endswith(SKIP_SUFFIX):
             continue
         source = SRC / rel
+        if path.name == "xingbao.biaoqing.dict.yaml" and not has_emoji_entries(source):
+            continue
         if source.is_file() and source.read_bytes() != path.read_bytes():
             shutil.copy2(source, path)
             copied += 1
@@ -168,7 +183,10 @@ def main() -> None:
         raw = user_dict.read_text(encoding="utf-8")
         kept = [l for l in raw.splitlines()
                 if not l.strip() or l.startswith("#")]
-        cleaned = "\n".join(kept).rstrip("\n") + "\n"
+        cleaned = "\n".join(kept).rstrip("\n") + "\n\n" + (
+            '---\nname: xingbao.user\nversion: "1.0"\nsort: original\n'
+            'use_preset_vocabulary: false\ncolumns:\n  - text\n  - code\n...\n'
+        )
         if cleaned != raw:
             user_dict.write_text(cleaned, encoding="utf-8", newline="\n")
 
