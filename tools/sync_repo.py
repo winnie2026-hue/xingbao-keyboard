@@ -58,6 +58,8 @@ SKIP_NAMES = {
     "phrase_promotion_log.txt",
     # 隐私：个人词表只留本地；days.txt 由 anonymize_days() 单独写脱敏版
     "xingbao.user.dict.yaml", "days.txt",
+    # The repository homepage and permanent download URL are maintained in GitHub.
+    "README.md",
 }
 
 SKIP_SUFFIX = (".gram", ".userdb", ".bak")
