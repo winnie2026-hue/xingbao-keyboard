@@ -389,3 +389,31 @@ WINDOWS	wkns
 WORD	wlrd
 WPS	wps
 X战警	xqju
+# BEGIN 品牌/工具快捷词（元音移键 a→s i→k o→l u→j；短码为避位缩写）
+WhatsApp	wsp
+WhatsApp	whstsspp
+ChatGPT	cgpt
+ChatGPT	chstgpt
+OpenAI	oai
+OpenAI	lpensk
+WeChat	wct
+Facebook	fbk
+TikTok	tkt
+YouTube	ytb
+Instagram	ins
+Twitter	twt
+Telegram	tglv
+Gmail	gmlv
+Amazon	amz
+Apple	apl
+Netflix	nfx
+LinkedIn	lkd
+Discord	dscv
+Zoom	zom
+Skype	skp
+Copilot	cpl
+DeepSeek	dsk
+Midjourney	mjd
+Gemini	gmna
+Claude	cld
+# END 品牌/工具快捷词
