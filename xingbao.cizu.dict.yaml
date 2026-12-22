@@ -26917,7 +26917,7 @@ sort: original
 行程分享	xjfx
 高峰期	gfq
 上高速	egs
-停车费	twf
+腾位置	twf
 找车位	fwwv
 地下车库	dxwk
 司机师傅	sjef
@@ -30627,7 +30627,7 @@ sort: original
 公测版	gcb
 抢先版	qxb
 完整版	wqb
-精简版	jjb
+交接班	jjb
 加强版	jqba
 免费版	mfb
 付费版	ffbu
@@ -34796,7 +34796,7 @@ sort: original
 没法子啊	mfzx
 没法子吧	mfzb
 算我倒霉	swdm
-将就吧	jjb
+精简版	jjb
 到时再说	deze
 随便你啊	sbnx
 随便你吧	sbnb
@@ -37926,3 +37926,27 @@ sort: original
 嘡啷	tplp
 悉率	xkeg
 瓢虫	pcwy
+#region 2026-12-22 让位退让族
+让位	rpww
+让位给	rwg
+让给	rpgw
+让出	rpjj
+让贤	rpxm
+让路	rplj
+让道	rpdz
+让座	rpzl
+退位	tbww
+让步	rpbj
+避让	bkrp
+躲让	dlrp
+推让	tbrp
+拱手相让	gexr
+禅让	jfrp
+停车费	twf
+接任	jdrn
+卸任	xdrn
+退居	tbjl
+让位于	rwy
+退居二线	tjxx
+让贤退位	rxtw
+将就吧	jjb
