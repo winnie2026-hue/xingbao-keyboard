@@ -16,6 +16,8 @@ on:
       - '通用安装说明.md'
       - '手机完整安装说明.md'
       - 'tools/build_mobile_full.py'
+      - 'tools/check_candidate_rules.py'
+      - 'tools/suggest_common_phrases.py'
       - 'tools/keytao6-reverse.html'
       - 'tools/open_queue.vbs'
       - 'tools/build_mobile_punctuation.py'
@@ -39,7 +41,19 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: main
+          fetch-depth: 0
           persist-credentials: false
+      - name: 新增词组候选规则预检（历史问题单列）
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # 固定门禁启用时的历史基准：旧同码问题不会因首次上线检查而拦截。
+          python3 tools/check_candidate_rules.py --base 9e9dce67c9c14d0a6b493760e1e41c29b1304380 --head HEAD
+          # 另比较本次变更之前的提交，避免已经修复的历史问题被重新引入。
+          if [[ "${BEFORE:-}" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$BEFORE" HEAD; then
+            python3 tools/check_candidate_rules.py --base "$BEFORE" --head HEAD
+          fi
       - name: 检查必需词库（不允许无候选的安装包）
         shell: bash
         run: |
@@ -112,6 +126,7 @@ jobs:
               assert archive.read('tools/open_queue.vbs') == Path('tools/open_queue.vbs').read_bytes()
               assert archive.testzip() is None
               names = set(archive.namelist())
+              assert not any(PurePosixPath(n).name == 'phrase_usage.tsv' for n in names), 'Private frequency history must never enter the installer'
               assert {'xingbao.schema.yaml', 'xingbao.extended.dict.yaml', 'wanxiang-lts-zh-hans.gram'} <= names
               for path in Path('.').glob('*.dict.yaml'):
                   assert archive.read(path.name) == path.read_bytes(), path.name
