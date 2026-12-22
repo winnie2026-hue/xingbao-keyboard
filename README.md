@@ -152,14 +152,14 @@ Windows 还提供计算器、设置、记事本、命令提示符、文件管理
 
 ### 元书星宝皮肤
 
-旧版完整包中的 `自定义-xingbao` 布局与新版独立 `.cskin` 皮肤分别导入，不能混为同一个文件。
+最新完整安装包内含星宝皮肤 `xingbao.cskin`；一次下载即可取得方案和皮肤，两者在元书中分别导入。
 
 - 星宝皮肤基于 Noctua 调整，中文和西文模式的上滑标点分别设置。
 - 点击 `123` 直接进入九宫格，取消中间的符号键盘。
 - 九宫格左侧使用元书原生可自定义符号栏，保留 `!?#`。
 - 算式由前置 `=` 触发；九宫格乘法目前使用 `*`，原生符号栏中的 `×` 会直接上屏，不能触发计算。
 
-皮肤和方案是两回事。在 [2026.12.18 发布页面](https://github.com/winnie2026-hue/xingbao-keyboard/releases/tag/2026.12.18) 可查看已发布的皮肤与更新包；根据所用版本分别导入方案及皮肤。
+方案和皮肤仍是不同的文件：完整 ZIP 用于导入方案，包内 `xingbao.cskin` 用于导入皮肤。Windows 小狼毫可忽略皮肤文件。
 
 ---
 
@@ -178,12 +178,12 @@ Windows 还提供计算器、设置、记事本、命令提示符、文件管理
 
 ### 下载星宝键道
 
-- **完整安装包（Windows 小狼毫、iPhone／iPad 元书）：** [下载最新完整安装包](https://github.com/winnie2026-hue/xingbao-keyboard/releases/latest/download/xingbao-full.zip)（含完整词库、方案及长句模型，约 333 MB；首次安装、重装或覆盖更新均可使用）。
-- **历史版本与手机皮肤：** [Releases 发布记录](https://github.com/winnie2026-hue/xingbao-keyboard/releases)。旧版增量更新包只用于对应旧版本，不能独立安装。升级前请备份个人词库。
+- **完整安装包（Windows 小狼毫、iPhone／iPad 元书）：** [下载最新完整安装包](https://github.com/winnie2026-hue/xingbao-keyboard/releases/latest/download/xingbao-full.zip)（含完整词库、方案、长句模型及星宝元书皮肤，约 333 MB；首次安装、重装或覆盖更新均可使用）。
+- **历史版本：** [Releases 发布记录](https://github.com/winnie2026-hue/xingbao-keyboard/releases)。旧版增量更新包只用于对应旧版本，不能独立安装。升级前请备份个人词库。
 
 > **不要用 Code → Download ZIP 安装。** 它下载的是仓库源码，不是完整安装包。
 
-词库或方案推送到 main 后，GitHub Actions 自动打包、检查并发布完整安装包。最新安装包以 Releases 的 Latest 为准；若检查失败，保留上一个通过验证的完整版本。
+词库、方案或星宝皮肤推送到 main 后，GitHub Actions 自动打包、检查并发布完整安装包。最新安装包以 Releases 的 Latest 为准；若检查失败，保留上一个通过验证的完整版本。
 
 ### Windows
 
@@ -195,7 +195,7 @@ Windows 还提供计算器、设置、记事本、命令提示符、文件管理
 
 1. 安装元书，并在系统设置中添加元书键盘。
 2. 用元书导入完整 ZIP，手动部署并选择“星宝键道”。
-3. 使用旧版自定义布局时，可导入包内 `hamster.yaml` 并选择 `自定义-xingbao`；使用新版独立星宝皮肤时，另行导入对应 `.cskin`。
+3. 在手机「文件」中解压下载的 ZIP，找到 `xingbao.cskin`，在元书「键盘皮肤」中导入该文件，然后选择「星宝」。
 
 升级前请先备份自己的动态词、人工词和学习数据。更完整的首次安装、更新和检查步骤见[安装与更新](通用安装说明.md)。
 
