@@ -88,6 +88,19 @@ def would_shrink(source: Path, target: Path) -> bool:
     return entry_count(target) > entry_count(source)
 
 
+def is_older_than(source: Path, target: Path) -> bool:
+    """本地文件比仓库副本旧时不覆盖：说明仓库侧被另一台设备改过。"""
+    try:
+        return source.stat().st_mtime < target.stat().st_mtime - 1
+    except OSError:
+        return False
+
+
+# 两台设备都会改、需按新旧让路的文件（lua 脚本、功能说明）
+SHARED_WITH_REMOTE_SUFFIX = (".lua",)
+SHARED_WITH_REMOTE_NAMES = ("星宝键道-功能说明.md",)
+
+
 def anonymize_days(text: str) -> str:
     """days.txt 脱敏：把「自定义」段整段换成示例，绝不带出真实日期。
 
@@ -179,6 +192,9 @@ def main() -> None:
         if path.name == "xingbao.biaoqing.dict.yaml" and not has_emoji_entries(source):
             continue
         if path.name == "xingbao.biaoqing.dict.yaml" and would_shrink(source, path):
+            continue
+        if (path.suffix in SHARED_WITH_REMOTE_SUFFIX or path.name in SHARED_WITH_REMOTE_NAMES) \
+                and source.is_file() and is_older_than(source, path):
             continue
         if source.is_file() and source.read_bytes() != path.read_bytes():
             shutil.copy2(source, path)
