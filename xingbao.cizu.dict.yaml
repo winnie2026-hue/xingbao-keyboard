@@ -11705,7 +11705,7 @@ sort: original
 轰轰	hyhy
 嘤嘤	ygyg
 丝丝	sksk
-冬冬	dydy
+多音多义	dydy
 啊哈	xshs
 啾啾	jqjq
 飗飗	lqlq
@@ -11718,7 +11718,7 @@ sort: original
 嗡嗡	wrwr
 躏跞	lbll
 荷荷	hehe
-洞洞	dydy
+大于等于	dydy
 侧侧	cece
 啊哟	xsyl
 呵呵	hehe
@@ -11773,7 +11773,7 @@ sort: original
 刷拉	eqls
 嘲哳	fzfs
 嘲哳	qzfs
-董董	dydy
+冬冬	dydy
 咪咪	mkmk
 踢踏	tkts
 哐啷	kmlp
@@ -11821,7 +11821,7 @@ sort: original
 促促	cjcj
 轰铿	hykr
 咿呜	ykwj
-咚咚	dydy
+洞洞	dydy
 唬唬	hjhj
 鉠鉠	ypyp
 克勒	kele
@@ -11855,7 +11855,7 @@ sort: original
 扑噜	pjlj
 哼哧	hrwk
 噶噶	gsgs
-东东	dydy
+董董	dydy
 砰韸	prpr
 噶拉	gsls
 噶嘣	gsbr
@@ -12225,7 +12225,7 @@ sort: original
 砯砯	pgpg
 欧轧	xdfs
 扑秃	pjtj
-冻冻	dydy
+咚咚	dydy
 呜咿	wjyk
 啾飕	jqsd
 碰牌	prph
@@ -12473,7 +12473,7 @@ sort: original
 古剌剌	gll
 发完了	fwl
 花琅琅	hlli
-疏剌剌	ell
+失礼了	ell
 扑簌簌	pssi
 黑娄娄	hll
 扑腾腾	ptt
@@ -12539,7 +12539,7 @@ sort: original
 普碌碌	pll
 唰喇喇	ello
 泊隆通	blt
-刷剌剌	ell
+疏剌剌	ell
 趷蹬蹬	kddi
 合剌剌	hll
 矻蹬蹬	kddv
@@ -14076,7 +14076,7 @@ sort: original
 对数	dbej
 不等于	bdyv
 千分	qmfn
-大于等于	dydy
+东东	dydy
 小于等于	xydy
 约等于	ydya
 牙齿	yswk
@@ -18926,7 +18926,7 @@ sort: original
 加一下	jyx
 备份一下	bfyx
 另存	lgcw
-已读	ykdj
+异读	ykdj
 未读	wwdj
 拉黑	lshw
 私聊	sklc
@@ -18944,7 +18944,7 @@ sort: original
 忙吗	mpms
 睡了吗	elm
 吃了吗	wlm
-到家了	djl
+打搅了	djl
 出门了	jml
 在路上	zlev
 在路上	zle
@@ -19066,7 +19066,7 @@ sort: original
 在路上了	zlel
 堵车了	dwl
 堵车了	djlv
-堵车了	djl
+到家了	djl
 快到家了	kdjl
 我回来了	whll
 回来了	hll
@@ -19221,7 +19221,7 @@ sort: original
 别着急	bqjo
 别着急	bfj
 别着急	bqj
-慢慢来	mml
+冒昧了	mml
 别担心	bdx
 有我在	ywzv
 有我在	ywz
@@ -23877,7 +23877,7 @@ sort: original
 #region 2026-12-21 干爽辣椒城族
 干爽	gfem
 湿答答	eddo
-湿漉漉	ell
+刷剌剌	ell
 武汉话	whh
 黏糊糊	nhh
 很划算	hhs
@@ -24030,7 +24030,7 @@ sort: original
 溚溚	dsds
 煤溚	mwts
 水溚	ebts
-湿淋淋	ell
+湿漉漉	ell
 #region 2026-12-21 框子叠词族
 框子	kmzk
 箩筐	llkm
@@ -31483,7 +31483,7 @@ sort: original
 少一点呀	eydy
 多一点啊	dydx
 多一点吧	dydb
-多一点呀	dydy
+冻冻	dydy
 就这个啊	jfgx
 就这个吧	jfgb
 就这个呀	jfgy
@@ -36796,7 +36796,7 @@ sort: original
 下载成功	xzjg
 同步了	tbl
 不同步	btb
-导出了	djl
+堵车了	djl
 本地机	bdj
 导入了	drl
 不导入	bdr
@@ -37950,3 +37950,25 @@ sort: original
 退居二线	tjxx
 让贤退位	rxtw
 将就吧	jjb
+#region 2026-12-21 多音冒昧族
+多音	dlyb
+读音	djyb
+字音	zkyb
+音节	ybjd
+音调	ybdc
+语调	yldc
+已读	ykdj
+同音	tyyb
+谐音	xdyb
+近音	jbyb
+音标	ybbc
+多义	dlyk
+多冒昧啊	dmmx
+慢慢来	mml
+导出了	djl
+湿淋淋	ell
+请见谅	qjl
+海涵	hhhf
+恕罪	ejzb
+恕我直言	ewfy
+多一点呀	dydy
