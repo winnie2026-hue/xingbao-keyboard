@@ -12608,7 +12608,7 @@ sort: original
 伊哩乌卢	ylwl
 吸力豁剌	xlhl
 沙啦沙啦	elel
-揲揲锤锤	eeww
+舌位	eeww
 咭噔咯噔	jdld
 剔剔挞挞	tttt
 劈丢扑搭	pdpd
@@ -13715,7 +13715,7 @@ sort: original
 打孔机	dkj
 打字机	dzj
 折射仪	fey
-折射仪	qey
+翘舌音	qey
 报事贴	bet
 提款箱	tkx
 摄影棚	eypi
@@ -15750,7 +15750,7 @@ sort: original
 企业年金	qynj
 主体性	qtx
 通透	tytd
-圣母	ermj
+声母	ermj
 无语	wjyl
 治愈	fkyl
 小丑	xcwd
@@ -23739,7 +23739,7 @@ sort: original
 接班	jdbf
 失陪	ekpw
 告退	gztb
-先行一步	xxyb
+乡音	xxyb
 加急件	jjjv
 几件	jkjm
 漏气	ldqk
@@ -25255,7 +25255,7 @@ sort: original
 酒话	jqhq
 酒气	jqqk
 酒劲	jqjb
-酒瘾	jqyb
+纠音	jqyb
 酒品	jqpb
 酒鬼	jqgb
 #region 2026-12-21 席面族
@@ -30415,7 +30415,7 @@ sort: original
 打官腔	dgq
 说黑话	ehho
 方言	fpyf
-书面语	emy
+舌面音	emy
 客套话	kth
 场面话	jmh
 你知道	nfd
@@ -33898,7 +33898,7 @@ sort: original
 太爽呀	teyv
 太爽了啊	telx
 真爽啊	qex
-真爽呀	qey
+折射仪	qey
 好爽啊	hex
 好爽呀	hey
 好蠢啊	hjx
@@ -33918,7 +33918,7 @@ sort: original
 不知道吧	bfdb
 不知道呀	bfdy
 不可以啊	bkyx
-不可以吧	bkyb
+鼻音	bkyb
 不可以呀	bkyy
 不方便啊	bfbx
 不方便吧	bfbb
@@ -34708,7 +34708,7 @@ sort: original
 要你管啊	yngx
 要你管呀	yngy
 凭啥啊	pexu
-凭啥呀	pey
+平舌音	pey
 你谁啊	nex
 你算老几	nslj
 你说谁呢	neen
@@ -34742,7 +34742,7 @@ sort: original
 谁信你呀	exny
 骗鬼呢	pgn
 滚开啊	gkxo
-滚开呀	gky
+改口音	gky
 闭嘴啊	bzxo
 闭嘴呀	bzyo
 放屁啊	fpx
@@ -37142,3 +37142,36 @@ sort: original
 现场检查	xjjw
 专项检查	fxjw
 整改落实	qgle
+#region 2026-12-21 平翘舌音族
+平舌	pgee
+翘舌	qcee
+凭啥呀	pey
+真爽呀	qey
+平翘舌	pqe
+前后鼻音	qhby
+不可以吧	bkyb
+边音	bmyb
+圣母	ermj
+韵母	ywmj
+声调	erdc
+咬字	yzzk
+口音	kdyb
+卷舌	jtee
+舌尖音	ejy
+书面语	emy
+齿音	wkyb
+轻音	qgyb
+浊音	flyb
+清音	qgyb
+送气	syqk
+不送气	bsq
+平翘	pgqc
+揲揲锤锤	eeww
+咬字不清	yzbq
+发音不准	fybq
+口齿不清	kwbq
+先行一步	xxyb
+方言腔	fyq
+滚开呀	gky
+酒瘾	jqyb
+正音	qryb
