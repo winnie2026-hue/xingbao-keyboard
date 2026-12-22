@@ -23398,7 +23398,7 @@ sort: original
 争吵	qrwz
 争端	qrdt
 抢走	qxzd
-抢过来	qgl
+群管理	qgl
 抢回来	qhlv
 抢不过	qbgv
 王者	wpfe
@@ -25787,7 +25787,7 @@ sort: original
 你别说	nbeu
 还别说	hbev
 别说还真	behq
-真假呀	qjy
+群成员	qjy
 不至于吧	bfyb
 哪儿有	nxy
 才没有	cmy
@@ -33567,7 +33567,7 @@ sort: original
 真绝啊	qjx
 气死了呀	qsly
 真绝呀	qjyv
-真绝哟	qjy
+真假呀	qjy
 急死了啊	jslx
 真好看啊	qhkx
 急死了呀	jsly
@@ -33735,7 +33735,7 @@ sort: original
 真远啊	qyx
 真远呀	qyyv
 真近啊	qjxv
-真近呀	qjy
+真绝哟	qjy
 真冷啊	qlx
 真冷呀	qlyv
 真热啊	qrx
@@ -34533,7 +34533,7 @@ sort: original
 别刷屏吧	bepb
 秒回啊	mhxu
 秒回吧	mhbu
-取关了	qgl
+抢过来	qgl
 取关了啊	qglx
 取关了吧	qglb
 拉黑了	lhl
@@ -34635,7 +34635,7 @@ sort: original
 没完了	mwl
 没完了啊	mwlx
 没完了呀	mwly
-真够了	qgl
+取关了	qgl
 真够了啊	qglx
 真够了呀	qgly
 太烦人	tfr
@@ -36920,3 +36920,25 @@ sort: original
 肩周炎	jfy
 腿疼	tbtr
 脚疼	jctr
+#region 2026-12-21 群聊社群族
+交流群	jlq
+群友	qwyd
+社群	eeqw
+群主	qwqj
+真够了	qgl
+真近呀	qjy
+退群	tbqw
+进群	jbqw
+加群	jsqw
+群二维码	qxwm
+群邀请	qyq
+禁言	jbyf
+踢人	tkrn
+水群	ebqw
+单聊	dflc
+群发	qwfs
+群号	qwhz
+群规	qwgb
+群名片	qmp
+群相册	qxc
+活跃群	hyq
