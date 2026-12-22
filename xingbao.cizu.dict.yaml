@@ -2551,7 +2551,7 @@ sort: original
 宝石	bzek
 带给	dhgw
 此类	cklw
-董事会	deh
+待审核	deh
 谷歌	gjge
 单词	dfck
 辽宁	lcng
@@ -2662,9 +2662,9 @@ sort: original
 穷措大	qcd
 鬼门关	gmg
 露马脚	lmj
-硬骨头	ygt
+已沟通	ygt
 背黑锅	bhgv
-摇钱树	yqe
+已签收	yqe
 一把手	ybea
 假惺惺	jxx
 马后炮	mhp
@@ -2791,7 +2791,7 @@ sort: original
 和事老	helu
 拖后腿	tht
 狗吃屎	gweu
-耳旁风	xpf
+安排中	xpf
 耍手腕	eewa
 饱眼福	byf
 自留地	zld
@@ -8629,7 +8629,7 @@ sort: original
 杀青	esqg
 寄生	jker
 照管	fzgt
-照管	qzgt
+正在沟通	qzgt
 飞跃	fwyh
 打算	duv
 打算	dsst
@@ -13554,7 +13554,7 @@ sort: original
 阿爸	xsbs
 阿爹	xsdd
 高祖母	gzm
-高祖父	gzf
+工作中	gzf
 变形金刚	bxjg
 黄河	hmhe
 黄河	hxhe
@@ -17603,7 +17603,7 @@ sort: original
 原材料	ycl
 点击这里	djfl
 恶化	xehq
-有钱人	yqr
+已确认	yqr
 充分利用	wfly
 棉花	mmhq
 豆豆	dddd
@@ -18338,7 +18338,7 @@ sort: original
 新区	xbql
 终将	fyjx
 演变	yfbm
-受害者	ehf
+审核中	ehf
 受害者	ehq
 三个人	sgr
 通货膨胀	thpq
@@ -19911,7 +19911,7 @@ sort: original
 床单	wmdf
 书架	ejjsa
 衣柜	ykgb
-办公桌	bgf
+报关中	bgf
 托盘	tlpf
 床垫	wmdm
 书桌	ejfl
@@ -21235,7 +21235,7 @@ sort: original
 整柜	qrgb
 散货	sfhl
 尾程	ykjr
-清关费	qgf
+清关中	qgf
 仓租	cpzj
 海外仓	hwc
 头程	tdjr
@@ -25872,7 +25872,7 @@ sort: original
 干饭人	gfrv
 干饭魂	gfhv
 冲鸭	wyys
-破大防	pdf
+排队中	pdf
 笑到打鸣	xddm
 笑出鹅叫	xjxj
 笑到捶桌	xdwf
@@ -29793,7 +29793,7 @@ sort: original
 冰块	bgkg
 冰饮	bgyb
 冰水机	bejo
-冰咖啡	bgf
+办公桌	bgf
 #region 2026-12-21 葫芦族
 葫芦	hjlj
 葫芦娃	hlwv
@@ -31316,7 +31316,7 @@ sort: original
 懂点分寸	ddfc
 懂点道理	dddl
 读点书吧	ddeb
-懂规矩	dgj
+待跟进	dgj
 懂礼貌	dlm
 讲规矩	jgj
 讲礼貌	jlm
@@ -31564,7 +31564,7 @@ sort: original
 联系我呀	lxwy
 语音吧	yybo
 稍等啊	edx
-马上来啊	melx
+马上联系	melx
 马上来吧	melb
 马上来呀	mely
 这就来啊	fjlx
@@ -32772,7 +32772,7 @@ sort: original
 关电视吧	gdeb
 开电视啊	kdex
 开电视吧	kdeb
-改天约啊	gtyx
+沟通一下	gtyx
 观音	gtyb
 别熬夜啊	bxyx
 别熬夜吧	bxyb
@@ -33255,7 +33255,7 @@ sort: original
 能包邮吗	nbym
 多久发货	djfh
 能便宜吗	nbym
-打几折	djf
+对接中	djf
 打几折啊	djfx
 打几折呢	djfn
 打几折呀	djfy
@@ -33364,7 +33364,7 @@ sort: original
 在干啥啊	zgex
 在干啥呀	zgey
 在不啊	zbxv
-没谁了啊	melx
+马上来啊	melx
 没谁了呀	mely
 哪儿有啊	nxyx
 哪儿有呀	nxyy
@@ -36717,7 +36717,7 @@ sort: original
 贸易商	mye
 出厂价	jjj
 复样	fjyp
-港杂费	gzf
+高祖父	gzf
 收汇	edhb
 #region 2026-12-21 买买买购物族
 孟买猫	mmm
@@ -38183,3 +38183,36 @@ sort: original
 催发货	cfh
 请尽快	qjk
 速回	sjhb
+#region 2026-12-21 跟进沟通族
+我在确认	wzqr
+在确认了	zqrl
+沟通中	gtf
+在沟通了	zgtl
+在跟进了	zgjl
+确认中	qrf
+港杂费	gzf
+耳旁风	xpf
+受害者	ehf
+待确认	dqr
+待回复	dhf
+董事会	deh
+懂规矩	dgj
+改天约啊	gtyx
+沟通到位	gtdw
+同步一下	tbyx
+同步进度	tbjd
+回复中	hff
+破大防	pdf
+发货中	fhf
+运输中	yef
+冰咖啡	bgf
+清关费	qgf
+摇钱树	yqe
+有钱人	yqr
+照管	qzgt
+正在确认	qzqr
+没谁了啊	melx
+稍后答复	ehdf
+洽谈中	qtf
+打几折	djf
+硬骨头	ygt
