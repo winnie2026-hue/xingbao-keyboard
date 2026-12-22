@@ -2895,7 +2895,7 @@ sort: original
 救世主	jeq
 冒失鬼	megi
 钓鳌客	dxk
-安乐窝	xlw
+巡逻车	xlw
 一杯羹	ybg
 二杆子	xgz
 装孙子	fsz
@@ -6870,7 +6870,7 @@ sort: original
 支流	fklq
 好感	hzgf
 进行	jbxg
-金星	jbxg
+禁行	jbxg
 大计	dsjk
 盈亏	ygkb
 烟花	yfhq
@@ -7421,7 +7421,7 @@ sort: original
 情愿	qgyt
 倾倒	qgdz
 闭塞	bkse
-奉承	frjr
+封城	frjr
 栽培	zhpw
 交加	jcjs
 便利	bmlk
@@ -14622,7 +14622,7 @@ sort: original
 不是吗	bem
 换算	htst
 汇率	hbll
-仙逝	xmek
+限时	xmeka
 快㨗键	kjjo
 有必要	ybyv
 几时	jkekuo
@@ -16573,7 +16573,7 @@ sort: original
 拿起	nsqk
 那只	nsfk
 困扰	kwrz
-现行	xmxg
+限行	xmxg
 书店	ejdm
 语气	ylqk
 导弹	dztf
@@ -18728,7 +18728,7 @@ sort: original
 多了点	dld
 大了点	dldv
 大了点	dld
-小了点	xld
+巡逻队	xld
 行吧	xgbs
 成吧	jrbs
 可以啊	kyxv
@@ -21061,7 +21061,7 @@ sort: original
 出闲置	jxfa
 闲置物品	xfwp
 成色	jrse
-九成新	jjx
+警戒线	jjxv
 二手价	xejv
 二手市场	xeej
 验货	yfhl
@@ -23265,7 +23265,7 @@ sort: original
 油温	ydwn
 下锅	xsgl
 起锅	qkgl
-出锅	jjgl
+居家隔离	jjgl
 马上办	meb
 马上弄	mena
 马上来	melv
@@ -26207,7 +26207,7 @@ sort: original
 堂客	tpke
 古早	gjzz
 夭寿	yzed
-犄角旮旯	jjgl
+出锅	jjgl
 旮旯	gsls
 造一气	zyqv
 打狼	dslp
@@ -37603,7 +37603,7 @@ sort: original
 过时	glek
 力士	lkeka
 试试	ekek
-闲事	xmek
+仙逝	xmek
 病逝	bgek
 故去	gjql
 亡故	wpgj
@@ -37724,3 +37724,32 @@ sort: original
 罗马	llms
 丢码	dqms
 错码	clms
+#region 2026-12-22 宵禁管控族
+宵禁	xcjb
+戒严	jdyf
+封控	frky
+奉承	frjr
+封路	frlj
+金星	jbxg
+禁令	jblg
+禁足	jbzj
+软禁	rtjb
+现行	xmxg
+闲事	xmek
+管控	gtky
+管制	gtfk
+巡逻	xwll
+九成新	jjx
+查岗	wsgp
+查夜	wsye
+停气	tgqk
+解封	jdfr
+宵禁时间	xjej
+宵禁期间	xjqj
+夜间巡逻	yjxl
+犄角旮旯	jjgl
+安乐窝	xlw
+岗哨	gpez
+哨卡	ezks
+关卡	gtks
+小了点	xld
