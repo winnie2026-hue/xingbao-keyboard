@@ -1294,7 +1294,7 @@ sort: original
 村民	cwmb
 栏目	lfmj
 校园	xcyt
-赢得	ygde
+用功读书	ygde
 之处	fkjj
 街道	jddz
 商家	epjs
@@ -1765,7 +1765,7 @@ sort: original
 你家	nkjs
 忽悠	hjyd
 再发	zhfs
-还想	hhxx
+好好学习	hhxx
 上有	epyd
 交往	jcwp
 更大	grds
@@ -8205,7 +8205,7 @@ sort: original
 称心	jnxb
 扫兴	szxg
 烦躁	ffzz
-还乡	hhxx
+还想	hhxx
 注释	qjek
 升迁	erqm
 衰老	eglz
@@ -19214,7 +19214,7 @@ sort: original
 别累着	blf
 别累着	blqo
 别累着	blq
-好好休息	hhxx
+还乡	hhxx
 休息一下	xxyx
 放松点	fsd
 别着急	bfjo
@@ -21938,7 +21938,7 @@ sort: original
 资料包	zlb
 素材包	scb
 工具包	gjb
-资源包	zyb
+作业本	zyb
 模板包	mbb
 交付包	jfb
 发布包	fbb
@@ -22507,7 +22507,7 @@ sort: original
 怪我嘴快	gwzk
 一个礼拜	yglb
 大半年	dbn
-带点啥	dde
+读点书	dde
 捎点	ezdm
 先回去啦	xhql
 我先走	wxzu
@@ -23147,7 +23147,7 @@ sort: original
 批了没批	plmp
 #region 2026-12-21 嘚吧嘚族
 嘚吧嘚	dbdi
-嘚啵嘚	dbdc
+多背单词	dbdc
 嘚吧嘚吧	dbdb
 嘚啵嘚啵	dbdb
 唠叨	lzdz
@@ -24388,7 +24388,7 @@ sort: original
 麦芽	mhys
 鸡内金	jnj
 薏米	ykmk
-莲子	lmzk
+练字	lmzk
 芡实	qmek
 桂圆	gbyt
 红枣	hyzz
@@ -27553,7 +27553,7 @@ sort: original
 憨笑	hfxc
 得意脸	dyl
 酷酷	kjkj
-打瞌睡	dke
+多看书	dke
 流汗	lqhf
 冷汗	lrhf
 擦汗	cshf
@@ -27580,7 +27580,7 @@ sort: original
 谢咯	xdll
 谢了哈	xlho
 小事一桩	xeyf
-多大点事	ddde
+多读点书	ddde
 好的好的	hdhd
 收到啦	edla
 我记着呢	wjfn
@@ -31340,7 +31340,7 @@ sort: original
 懂点礼貌	ddlm
 懂点分寸	ddfc
 懂点道理	dddl
-懂点事吧	ddeb
+读点书吧	ddeb
 懂规矩	dgj
 懂礼貌	dlm
 讲规矩	jgj
@@ -31534,9 +31534,9 @@ sort: original
 小点声啊	xdex
 小点声吧	xdeb
 小点声呀	xdey
-大点声	dde
+多读书	dde
 大点声啊	ddex
-大点声吧	ddeb
+懂点事吧	ddeb
 大点声呀	ddey
 借过一下	jgyx
 趁热吃	jrw
@@ -36319,9 +36319,9 @@ sort: original
 大声点	ded
 多少斤	dej
 还有多少	hyde
-到底多少	ddde
+多大点事	ddde
 大概多少	dgde
-一共多少	ygde
+赢得	ygde
 总共多少	zgde
 多少米	dem
 还有几个	hyjg
@@ -37026,3 +37026,33 @@ sort: original
 分仓	fncp
 租仓	zjcp
 囤仓	twcp
+#region 2026-12-21 读书学习族
+写作业去	xzyq
+到底多少	ddde
+大点声吧	ddeb
+带点啥	dde
+大点声	dde
+看点书	kde
+读书去	deq
+打瞌睡	dke
+少玩手机	ewej
+别玩手机	bwej
+好好休息	hhxx
+天天向上	ttxe
+一共多少	ygde
+认真读书	rqde
+抓紧学习	fjxx
+读书吧	deb
+嘚啵嘚	dbdc
+做功课	zgk
+温习	wnxk
+自习	zkxk
+听课	tgke
+补课	bjke
+写功课	xgk
+赶作业	gzy
+熬夜写	xyx
+资源包	zyb
+练习题	lxt
+背课文	bkw
+莲子	lmzk
