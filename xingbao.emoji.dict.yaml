@@ -6276,27 +6276,26 @@ _(:3⌒ﾞ)_	tpuiio
 👦🏻	hfr
 👧🏻	hfr
 🦞	lyxs
-#region 国家/地区裸旗（273 条）
+#region 国家/地区裸旗（289 条）
 🇧🇧	bbds
 🇵🇬	bbyy
 🇧🇼	bcwn
 🇵🇷	bdlg
 🇮🇸	bgdz
-🇧🇸	bhm
+🇧🇸	bhmi
 🇧🇹	bjdf
-🇧🇹	bjdfvu
 🇧🇬	bjly
 🇧🇫	bjns
 🇵🇰	bjst
-🇵🇰	bjsta
 🇵🇪	bklj
 🇧🇮	bld
+🇧🇮	bldv
 🇧🇪	ble
 🇵🇾	blg
 🇵🇱	bllf
 🇵🇸	blst
 🇧🇴	blwy
-🇧🇿	blz
+🇧🇿	blzv
 🇧🇲	bmd
 🇲🇵	bmld
 🇲🇰	bmqd
@@ -6317,6 +6316,7 @@ _(:3⌒ﾞ)_	tpuiio
 🇨🇳	dslj
 🇧🇱	ebtm
 🇨🇽	edd
+🇨🇽	edda
 🇸🇹	edmb
 🇸🇭	ehln
 🇰🇳	ejcs
@@ -6328,15 +6328,19 @@ _(:3⌒ﾞ)_	tpuiio
 🇬🇮	fblt
 🇻🇦	fdg
 🇨🇻	fdj
+🇨🇻	fdji
 🇵🇫	feby
 🇲🇫	feed
+🇲🇫	feeda
 🇬🇫	fegn
 🇹🇫	fend
 🇨🇫	ffgg
+🇨🇫	ffggi
 🇨🇳	fg
 🇨🇳	fgdl
 🇭🇰	fgxq
 🇲🇴	fgxq
+🇲🇴	fgxqi
 🇫🇰	fkld
 🇫🇰	fklda
 🇨🇱	fklk
@@ -6358,12 +6362,15 @@ _(:3⌒ﾞ)_	tpuiio
 🇬🇩	glnd
 🇨🇷	gsdj
 🇬🇺	gtdz
-🇬🇬	gxd
+🇬🇬	gxdo
 🇬🇾	gyn
 🇭🇲	hddd
+🇭🇲	hdddv
 🇭🇳	hdls
 🇸🇽	heed
+🇸🇽	heedi
 🇧🇶	hejq
+🇧🇶	hejqi
 🇳🇱	helf
 🇰🇷	hfgl
 🇭🇹	hhdk
@@ -6390,6 +6397,7 @@ _(:3⌒ﾞ)_	tpuiio
 🇨🇼	kls
 🇨🇲	kml
 🇰🇲	kml
+🇰🇲	kmlu
 🇰🇾	kmqd
 🇰🇪	kny
 🇽🇰	ksw
@@ -6398,7 +6406,8 @@ _(:3⌒ﾞ)_	tpuiio
 🇰🇼	kwt
 🇱🇷	lbly
 🇱🇧	lbn
-🇱🇾	lby
+🇱🇧	lbnu
+🇱🇾	lbyv
 🇱🇮	lfdd
 🇺🇳	lhg
 🇷🇴	lmny
@@ -6466,6 +6475,7 @@ _(:3⌒ﾞ)_	tpuiio
 🇸🇮	slwy
 🇸🇴	sml
 🇼🇸	smy
+🇼🇸	smyi
 🇸🇳	snjx
 🇨🇾	spls
 🇸🇿	swel
@@ -6507,6 +6517,7 @@ _(:3⌒ﾞ)_	tpuiio
 🇪🇨	xgdx
 🇦🇮	xgl
 🇦🇴	xgl
+🇦🇮	xglo
 🇦🇷	xgt
 🇪🇬	xhjk
 🇸🇬	xjp
@@ -6524,12 +6535,16 @@ _(:3⌒ﾞ)_	tpuiio
 🇦🇨	xssd
 🇪🇹	xsxy
 🇦🇬	xtgd
+🇦🇬	xtgdo
 🇦🇱	xxby
+🇦🇱	xxbya
 🇭🇰	xxgp
 🇩🇿	xxjy
 🇮🇪	xxl
 🇳🇿	xxl
+🇮🇪	xxlu
 🇭🇺	xyl
+🇭🇺	xylu
 🇦🇺	xzfd
 🇲🇴	xzmn
 🇮🇳	ybdj
@@ -6539,6 +6554,7 @@ _(:3⌒ﾞ)_	tpuiio
 🇾🇪	yemn
 🇻🇬	yewd
 🇮🇴	yeyd
+🇮🇴	yeydi
 🇬🇧	yggl
 🇬🇧	ygl
 🇯🇴	yhdf
@@ -6549,5 +6565,5 @@ _(:3⌒ﾞ)_	tpuiio
 🇦🇲	ymny
 🇮🇱	ysl
 🇿🇲	zby
-🇯🇪	zxd
+🇯🇪	zxdb
 #endregion
