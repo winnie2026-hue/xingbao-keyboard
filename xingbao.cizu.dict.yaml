@@ -9407,6 +9407,8 @@ sort: original
 鄙陋	bkld
 丰沛	frpw
 朴素	pjsj
+何以	heyk
+合一	heyk
 合意	heyk
 激烈	jkld
 腐烂	fjlf
@@ -10981,7 +10983,6 @@ sort: original
 从头	coo
 从头	cytd
 如期	rjqk
-何以	heyk
 索性	slxg
 仍旧	rrjq
 毕竟	bov
@@ -11833,6 +11834,7 @@ sort: original
 咿哇	ykws
 澎澎	prpr
 趷跶	keds
+不冷	bjlr
 卜楞	bjlr
 砯砰	pgpr
 劈剥	pkbz
@@ -24597,6 +24599,7 @@ sort: original
 闽南话	mnh
 宝石蓝	belo
 天空蓝	tklv
+与会者	yhf
 樱花粉	yhf
 蜜桃粉	mtfo
 豆沙色	des
@@ -38416,18 +38419,17 @@ sort: original
 #endregion
 
 #region 2026-12-23 扩词族（82 条）
-义体	yktko
+义体	yktk
 互撕	hjsk
 五哈	wjhs
 传世	wtek
-其一	qkykv
+其一	qkyk
 凯旋	khxt
 剁馅	dlxm
-半麻	bfmso
+半麻	bfms
 印钱	ybqm
 厚乳	hdrj
 取餐	qlcf
-合一	heyki
 图一	tjyk
 复方	fjfp
 外媒	whmw
@@ -38438,66 +38440,65 @@ sort: original
 得要	dwyz
 播片	blpm
 旁的	ppde
-桑启	spqka
+桑启	spqk
 次抛	ckpz
 没品	mwpb
-浅烘	qmhya
+浅烘	qmhy
 热梗	regr
 诸侯	qjhd
-象甲	xxjsu
+象甲	xxjs
 软桃	rttz
 闹麻了	nml
 饭撒	ffss
 高一	gzyk
-下一排	xypv
-与会者	yhfv
-优时颜	yeyi
-冰霸杯	bbbov
-劳模姐	lmji
-午高峰	wgfu
-双线性	exxa
-反手刀	fedu
+下一排	xyp
+优时颜	yey
+冰霸杯	bbb
+劳模姐	lmj
+午高峰	wgf
+双线性	exx
+反手刀	fed
 周黑鸭	fhy
-哈基米	hjmo
-在校生	zxev
+哈基米	hjm
+在校生	zxe
 大肥羊	dfy
-大肥鱼	dfyv
-幸运咖	xykvv
-心血管	xxgo
+大肥鱼	dfy
+幸运咖	xyk
+心血管	xxg
 梁启超	lqw
 沃集鲜	wjx
 活人感	hrg
 甘草片	gcp
-生态位	etwu
-白矮星	bxxu
-知更鸟	fgnu
-红黄蓝	hhla
+生态位	etw
+白矮星	bxx
+知更鸟	fgn
+红黄蓝	hhl
 胖东来	pdl
 茶话弄	whn
-莫兰迪	mldi
-转文字	fwzv
+莫兰迪	mld
+转文字	fwz
 那一轮	nyl
-鳌太线	xtxv
+鳌太线	xtx
 不可置信	bkfx
 什么什么	emem
 保持一致	bwyf
-保持距离	bwjli
+保持距离	bwjl
 农副产品	nfjpo
-千金小姐	qjxju
+千金小姐	qjxj
 历史记录	lejl
-双目失明	emema
+双目失明	emem
 大内高手	dnge
-施加压力	ejylo
+施加压力	ejyl
 无能狂怒	wnkn
-有好有坏	yhyhv
-沙门氏菌	emeja
+有好有坏	yhyh
+沙门氏菌	emej
 浑浑噩噩	hhxxaa
 熟门熟路	emel
 第一产业	dyjy
 第三世界	dseju
 经济社会	jjeh
 草台班子	ctbz
-西安事变	xxebv
+西安事变	xxeb
 #endregion
 
 #region 2026-12-23 扩词族二（12 条）
@@ -38507,11 +38508,11 @@ sort: original
 二寸	xjcw
 五寸	wjcw
 沃柑	wlgf
-油柑	ydgfa
+油柑	ydgf
 避孕	bkyw
 海东青	hdq
 呲牙咧嘴	cylz
-心宽体胖	xktpo
+心宽体胖	xktp
 曼秀雷敦	mxld
 #endregion
 
@@ -38522,20 +38523,19 @@ sort: original
 卡号	kshz
 对公账户	dgqh
 香港账户	xgqh
-香港帐号	xgqhu
+香港帐号	xgqh
 #endregion
 
 #region 2026-12-23 状态短语（4 条）
 结束了	jel
-开始了	kelv
+开始了	kel
 还没开始	hmke
 还没结束	hmje
 #endregion
 
 #region 2026-12-23 温度短语（5 条）
-不冷	bjlrv
 不热	bjre
-不凉	bjlxv
+不凉	bjlx
 很烫	hntp
-有点烫	ydtv
+有点烫	ydt
 #endregion
