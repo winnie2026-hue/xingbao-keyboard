@@ -19,3 +19,7 @@
 心宽体胖	xin kuan ti pan
 银行帐号	yin hang zhang hao
 香港帐号	xiang gang zhang hao
+腌菜	yan cai
+腌肉	yan rou
+腌法	yan fa
+腌制	yan zhi
