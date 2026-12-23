@@ -67,6 +67,7 @@ SKIP_SUFFIX = (".gram", ".userdb", ".bak")
 REPO_CONTROLLED = {
     "AGENTS.md", "词库维护规则.md", "AI交接说明-星宝键道当前规则.md",
     "tools/check_candidate_rules.py", "tools/push_github.py", "tools/sync_repo.py",
+    "tools/import_country_flag_emoji.py", "xingbao.biaoqing.dict.yaml",
     ".github/workflows/release-full.yml",
 }
 

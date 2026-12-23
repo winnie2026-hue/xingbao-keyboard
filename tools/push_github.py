@@ -153,6 +153,7 @@ def main():
 
     # 不论词从哪个设备添加，都在实际待提交的仓库工作树中检查。
     if not args.dry_run:
+        run([sys.executable, str(repo / "tools" / "import_country_flag_emoji.py"), "--check"], cwd=repo)
         print("\n[预检] 比较最新 main，检查新增词组候选规则…")
         for baseline in (remote_head, "9e9dce67c9c14d0a6b493760e1e41c29b1304380"):
             result = run([sys.executable, str(checker), "--root", str(repo),

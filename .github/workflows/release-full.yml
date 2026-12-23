@@ -17,6 +17,8 @@ on:
       - '手机完整安装说明.md'
       - 'tools/build_mobile_full.py'
       - 'tools/check_candidate_rules.py'
+      - 'tools/import_country_flag_emoji.py'
+      - '词库来源/emojiall.xlsx'
       - 'tools/suggest_common_phrases.py'
       - 'tools/keytao6-reverse.html'
       - 'tools/open_queue.vbs'
@@ -50,6 +52,7 @@ jobs:
           set -euo pipefail
           # 防止旧设备将已批准的 2 倍词频门槛覆盖回旧配置。
           grep -qx "RATIO = 2" tools/check_candidate_rules.py
+          python3 tools/import_country_flag_emoji.py --check
           # 固定门禁启用时的历史基准：旧同码问题不会因首次上线检查而拦截。
           python3 tools/check_candidate_rules.py --base 9e9dce67c9c14d0a6b493760e1e41c29b1304380 --head HEAD
           # 另比较本次变更之前的提交，避免已经修复的历史问题被重新引入。
