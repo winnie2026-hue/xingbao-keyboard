@@ -108,6 +108,19 @@ def load(snap):
     return tables, groups, rows, shapes
 
 
+def overrides(snap):
+    """人工定音表：pinyin_simp 缺词级读音或读音不对时以此为准（与重建工具同源）。"""
+    table = {}
+    for line in snap.read("tools/data/duoyin_override.txt", optional=True).splitlines():
+        if "\t" not in line or line.lstrip().startswith("#"):
+            continue
+        word, pinyin = line.split("\t")[:2]
+        parts = pinyin.split()
+        if word and len(parts) == len(word):
+            table[word] = tuple(parts)
+    return table
+
+
 def corpus(snap):
     weights = defaultdict(int)
     readings = defaultdict(set)
@@ -119,6 +132,8 @@ def corpus(snap):
             continue
         weights[f[0]] = max(weights[f[0]], int(f[2]))
         readings[f[0]].add(tuple(f[1].split()))
+    for word, parts in overrides(snap).items():
+        readings[word] = {parts}
     usage = Counter()
     for line in snap.read("personal/phrase_usage.tsv", optional=True).splitlines():
         if line and not line.startswith("#"):
@@ -137,6 +152,9 @@ def char_readings(snap):
         weight = int(f[2]) if len(f) > 2 and f[2].isdigit() else 0
         if f[0] not in result or weight > result[f[0]][1]:
             result[f[0]] = (f[1].split()[0], weight)
+    for word, parts in overrides(snap).items():
+        if len(word) == 1:
+            result[word] = (parts[0], 10 ** 9)
     return result
 
 
