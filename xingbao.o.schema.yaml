@@ -29,19 +29,12 @@ engine:
   translators:
     - punct_translator
     - table_translator@ostroke
-    - table_translator@oemoji
 
 speller:
   alphabet: "abcdefghijklmnopqrstuvwxyz"
 
 ostroke:
   dictionary: xingbao.ostroke_common
-  enable_sentence: false
-  enable_completion: true
-  enable_user_dict: false
-
-oemoji:
-  dictionary: xingbao.oemoji
   enable_sentence: false
   enable_completion: true
   enable_user_dict: false

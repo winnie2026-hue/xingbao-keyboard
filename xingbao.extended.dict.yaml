@@ -31,7 +31,7 @@ import_tables:
   - xingbao.cizu
   # 普通编码符号与表情：排在所有文字之后，同码时永远是文字在前。
   - xingbao.fuhao
-  - xingbao.biaoqing
+  - xingbao.emoji
   # 扩展汉字、罕见字词。
   - xingbao.chaojizici
   # 键道编码的英文及中英混合快捷词。

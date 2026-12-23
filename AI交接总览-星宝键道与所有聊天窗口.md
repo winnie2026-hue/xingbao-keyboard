@@ -50,7 +50,7 @@ Codex 项目：输入法
 - `xingbao.cx.dict.yaml`：反查/拆分提示相关词库。
 - `xingbao.fuhao.dict.yaml`：符号相关词库。
 - `xingbao.chaojizici.dict.yaml`：历史/辅助层，修改前先确认主方案是否实际引用。
-- `xingbao.oemoji.dict.yaml`、`xingbao.ostroke_common.dict.yaml`：O 辅助层。
+- `xingbao.ostroke_common.dict.yaml`：O 辅助层。（原 `xingbao.oemoji.dict.yaml` 已于 2026-12-23 移除，不再保留。）
 
 词库统计必须区分：根目录源文件、`sync/` 同步副本、`build/` 编译产物、主方案直接引用和运行时完整依赖。不能把这几个口径混为一个“全部词库数量”。`sync/` 和 `build/` 不是日常编辑源文件。
 

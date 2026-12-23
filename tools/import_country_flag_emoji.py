@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "词库来源" / "emojiall.xlsx"
-EMOJI = ROOT / "xingbao.biaoqing.dict.yaml"
+EMOJI = ROOT / "xingbao.emoji.dict.yaml"
 ENGLISH = ROOT / "xingbao.yingwen.dict.yaml"
 TABLES = ("user", "danzi", "wxw", "cizu", "chaojizici", "yingwen")
 KEYS = str.maketrans("aiou", "sklj")
@@ -51,7 +51,8 @@ def rules(source):
         if name not in index:
             raise ValueError(f"Missing existing code for country: {name}")
         for code in index[name]:
-            required.update(((iso + flag, code), (flag, code)))
+            # 2026-12-23 起只保留裸国旗候选；两位字母缩写+旗形式已废止，不再要求。
+            required.add((flag, code))
             flags.setdefault(flag, set()).add(code)
         obsolete.add((flag, iso.lower().translate(KEYS)))
         iso_of[iso] = flag
@@ -106,7 +107,7 @@ def apply(source):
     header, body = text.split("...", 1)
     kept, seen = [], set()
     for line in body.splitlines():
-        if not line.strip():
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
         pair = tuple(line.split("\t")[:2])
         # 旧缩写直码、重复行、中文名改码后遗留的废弃旗帜码一律移除。
@@ -114,12 +115,25 @@ def apply(source):
             continue
         kept.append(line)
         seen.add(pair)
-    # Combined code+flag before a bare flag when adding a new country pair.
-    for value, code in sorted(required - seen, key=lambda pair: (pair[1], not pair[0][:2].isascii(), pair[0])):
+    # 只补缺失的裸旗候选。
+    for value, code in sorted(required - seen, key=lambda pair: (pair[1], pair[0])):
         kept.append(f"{value}\t{code}")
+    # 分区：非旗帜表情/颜文字在前，国家/地区裸旗单独成块置末，块内按编码排序。
+    non_flag, flag = [], []
+    for line in kept:
+        if line.lstrip().startswith("#"):
+            continue
+        pair = tuple(line.split("\t")[:2])
+        if flag_of(pair[0], flags, iso_of):
+            flag.append(line)
+        else:
+            non_flag.append(line)
+    flag.sort(key=lambda ln: (ln.split("\t")[1], ln.split("\t")[0]))
+    body_out = (non_flag + [f"#region 国家/地区裸旗（{len(flag)} 条）"]
+                + flag + ["#endregion"])
     english = ENGLISH.read_text(encoding="utf-8-sig")
     english = re.sub(r"(?ms)^# BEGIN 国家/地区两位代码 Emoji[^\n]*\n.*?^# END 国家/地区两位代码 Emoji[^\n]*\n", "", english)
-    EMOJI.write_text(header + "...\n" + "\n".join(kept) + "\n", encoding="utf-8", newline="\n")
+    EMOJI.write_text(header + "...\n" + "\n".join(body_out) + "\n", encoding="utf-8", newline="\n")
     if english != ENGLISH.read_text(encoding="utf-8-sig"):
         ENGLISH.write_text(english, encoding="utf-8", newline="\n")
     check(source)

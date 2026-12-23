@@ -140,7 +140,7 @@ engine:
     - reverse_lookup_filter@pinyin_simp_lookup
     - reverse_lookup_filter@quanpinerfen_lookup
     - lua_filter@*xingbao/cx_pinyin_hint # 反查/单字候选追加拼音提示，拼音只从源注释读取，不进入 prism
-    # - lua_filter@*xingbao/lazy_simplifier@emoji_cn # 已停用：emoji 自动替换层删除，改由 xingbao.biaoqing 词库按名称打
+    # - lua_filter@*xingbao/lazy_simplifier@emoji_cn # 已停用：emoji 自动替换层删除，改由 xingbao.emoji 词库按名称打
     - lua_filter@*xingbao/no_single_char_user_dict # 单字不使用学习库；屏蔽已知错误词
     - lua_filter@*xingbao/for_hint
     - simplifier@jffh
@@ -215,7 +215,7 @@ direct_ascii:
 phrase_usage:
   file: phrase_usage.tsv
 
-# emoji_cn 段已移除：自动转 emoji 层不再维护，表情改由 xingbao.biaoqing 词库按名称上屏
+# emoji_cn 段已移除：自动转 emoji 层不再维护，表情改由 xingbao.emoji 词库按名称上屏
 # emoji_cn:
 #   opencc_config: emoji.json
 #   option_name: emoji_cn

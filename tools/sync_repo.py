@@ -27,16 +27,18 @@ ADD_ROOT = [
     "AI交接总览-星宝键道与所有聊天窗口.md",
     "fx_rates.tsv",
     "days.txt",
-    "xingbao.biaoqing.dict.yaml",
+    "xingbao.emoji.dict.yaml",
 ]
 
 ADD_TOOLS = [
     "build_mobile_full.py", "build_mobile_punctuation.py",
-    "build_yuanshu_first_install.py", "build_yuanshu_skin_tests.py",
+    "build_mobile_bundle.py",
     "import_country_flag_emoji.py", "prune_emoji_text_outputs.py",
     "promote_pending.py", "suggest_common_phrases.py", "update_fx_rates.py",
     "check_phrase_features.py", "check_phrase_features.ps1",
     "rebuild_on_demand_shapes.py", "rename_yuanshu_docs.py", "fix_yuanshu_wording.py",
+    "probe_new_phrases.py", "review_new_phrases.py", "import_new_phrases.py",
+    "regroup_emoji_flags.py",
     "sync_repo.py", "push_github.py", "open_queue.vbs", "keytao6-reverse.html",
 ]
 
@@ -67,7 +69,7 @@ SKIP_SUFFIX = (".gram", ".userdb", ".bak")
 REPO_CONTROLLED = {
     "AGENTS.md", "词库维护规则.md", "AI交接说明-星宝键道当前规则.md",
     "tools/check_candidate_rules.py", "tools/push_github.py", "tools/sync_repo.py",
-    "tools/import_country_flag_emoji.py", "xingbao.biaoqing.dict.yaml",
+    "tools/import_country_flag_emoji.py", "xingbao.emoji.dict.yaml",
     ".github/workflows/release-full.yml",
 }
 
@@ -152,7 +154,9 @@ def legacy(path: str) -> bool:
                 "AI交接说明-星猫键道当前规则.md",
                 "lua/xingbao/mobile_shift.lua",
                 "tools/check_mobile_shift.lua",
-                "tools/build_hamster_skin.py"}:
+                "tools/build_hamster_skin.py",
+                "tools/build_yuanshu_first_install.py",
+                "tools/build_yuanshu_skin_tests.py"}:
         return True
     return False
 
@@ -173,7 +177,7 @@ def main() -> None:
 
     for name in ADD_ROOT:
         target = repo / name
-        if name == "xingbao.biaoqing.dict.yaml" and not has_emoji_entries(SRC / name):
+        if name == "xingbao.emoji.dict.yaml" and not has_emoji_entries(SRC / name):
             continue
         if not target.exists() and (SRC / name).is_file():
             shutil.copy2(SRC / name, target)
@@ -197,9 +201,9 @@ def main() -> None:
         if rel in REPO_CONTROLLED or path.name in SKIP_NAMES or path.name.endswith(SKIP_SUFFIX):
             continue
         source = SRC / rel
-        if path.name == "xingbao.biaoqing.dict.yaml" and not has_emoji_entries(source):
+        if path.name == "xingbao.emoji.dict.yaml" and not has_emoji_entries(source):
             continue
-        if path.name == "xingbao.biaoqing.dict.yaml" and would_shrink(source, path):
+        if path.name == "xingbao.emoji.dict.yaml" and would_shrink(source, path):
             continue
         if (path.suffix in SHARED_WITH_REMOTE_SUFFIX or path.name in SHARED_WITH_REMOTE_NAMES) \
                 and source.is_file() and is_older_than(source, path):

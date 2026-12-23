@@ -24,7 +24,7 @@ import xingbao_roots  # noqa: E402
 
 GIT = "git"
 CIZU = "xingbao.cizu.dict.yaml"
-BIAOQING = "xingbao.biaoqing.dict.yaml"
+EMOJI = "xingbao.emoji.dict.yaml"
 HAN = re.compile(r"^[\u3400-\u9fff\U00020000-\U0003134f]{2,4}$")
 ALL_HAN = re.compile(r"^[\u3400-\u9fff\U00020000-\U0003134f]+$")
 CODE = re.compile("[a-z]+")
@@ -312,7 +312,7 @@ def check_emoji_codes(before, after):
     new = defaultdict(set)
     for r in cizu_rows(rows):
         new[r.word].add(r.code)
-    alive = {r.code for r in rows if r.file != BIAOQING}
+    alive = {r.code for r in rows if r.file != EMOJI}
     dropped = {}
     for word, codes in old.items():
         target = new.get(word, set())
@@ -322,7 +322,7 @@ def check_emoji_codes(before, after):
             dropped[code] = next(iter(target)) if len(target) == 1 else ""
     findings = set()
     for row in rows:
-        if row.file == BIAOQING and row.code in dropped:
+        if row.file == EMOJI and row.code in dropped:
             findings.add(("表情沿用已废弃旧码", row.code, row.word, dropped[row.code] or "待人工定码"))
     return findings
 

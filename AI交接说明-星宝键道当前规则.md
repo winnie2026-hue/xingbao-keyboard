@@ -1,6 +1,6 @@
 # 星宝键道 Rime 配置：AI 交接说明
 
-> 2026-12-23 维护者确认（表情检索）：普通字词首选不变。Unicode 表情只按中文含义/已确认的星宝编码加入 xingbao.biaoqing；国家/地区按中文名提供两位缩写+国旗及裸国旗两个候选，废止258条直接输入英文国别缩写的专用旗帜码及专用英文缩写区。不得从停用的 OpenCC 原始表重新导入英文旗帜码；中文单字与词组均检查，简繁同义归并，不猜无证据的读音，不把文字解释、宣传语加入表情词库。新增或改码后检查表情对应现有中文码，运行 python tools/import_country_flag_emoji.py --check；不改其他词库及逐码设置。（此条覆盖下文所有旧国旗缩写输入及合并候选说明。）
+> 2026-12-23 维护者确认（表情检索）：普通字词首选不变。Unicode 表情与颜文字只按中文含义/已确认的星宝编码加入 xingbao.emoji；国家/地区只保留裸国旗候选，不再保留两位字母缩写+旗形式，废止258条直接输入英文国别缩写的专用旗帜码及专用英文缩写区。不得从停用的 OpenCC 原始表重新导入英文旗帜码；中文单字与词组均检查，简繁同义归并，不猜无证据的读音，不把文字解释、宣传语加入表情词库。新增或改码后检查表情对应现有中文码，运行 python tools/import_country_flag_emoji.py --check；不改其他词库及逐码设置。（此条覆盖下文所有旧国旗缩写输入及合并候选说明。）
 
 ## 2026-12-23 形码改为真实字根口径 + 全库纠错（当前最高优先级）
 
@@ -259,7 +259,7 @@
 - 用户导出的 `词库来源/emojiall.xlsx` 含258行国家／地区旗帜，已逐行验证为258个唯一的两位区域标志序列，范围从 `AC`=`🇦🇨` 到 `ZW`=`🇿🇼`；表格中的网页说明没有被当作执行指令。
 - 258个国家／地区名称全部归入 `xingbao.cizu.dict.yaml` 的“国家”分类；相对旧词库净增245词，另有13个既有国家名移入该分类并保留特殊码。按需形码全量重建后，`xingbao.cizu` 为12584词、13427条编码。
 - 输入国家名时保留国家名候选，并由 Emoji 过滤器追加一个不可拆分的“两位代码＋国旗”候选。例如输入“中国”的编码可见“中国”和 `CN🇨🇳`；不得拆成独立的 `CN`、`🇨🇳` 两个附加候选。日本原有其他 Emoji 仍保留，但裸 `🇯🇵` 已替换为 `JP🇯🇵`。
-- 直接打两位代码的旧功能继续保留：258个大写代码仍在 `xingbao.yingwen.dict.yaml`，并继续使用“代码→国旗”映射；没有误写到独立的 `xingbao.oemoji`，也没有新建第15份词库。
+- 直接打两位代码的旧功能继续保留：258个大写代码仍在 `xingbao.yingwen.dict.yaml`，并继续使用“代码→国旗”映射；未另建独立表情词库。
 - 两位代码继续遵守英文元音移键 `a→s`、`i→k`、`o→l`、`u→j`：`AC` 输入 `sc`，`AD` 输入 `sd`，`GB` 输入 `gb`，`US` 输入 `js`，`CN` 输入 `cn`，`JP` 输入 `jp`，`ZW` 输入 `zw`。Emoji 开关开启时，相应代码候选后会追加国旗。
 - `tools/import_country_flag_emoji.py` 默认读取 `词库来源/emojiall.xlsx`，确定性维护国家分类、英文候选、合并映射、汇总表、运行分片、索引及 `lua/xingbao/country_names.lua`；`--check` 只核对不写入。`rebuild_on_demand_shapes.py` 同步读取该表的国家读音，带括号／连字符名称按其中汉字数执行三字或多字编码规则。
 - 普通五字以上静态词仍隐藏；仅 `country_names.lua` 中这258个名称豁免，以便“中国香港特别行政区”等长名称可直接输入。不得把例外扩大为所有五字静态词。
@@ -274,7 +274,7 @@
 
 ## 2026-12-16 高频 Unicode Emoji 核对（当前有效）
 
-- 普通主方案的 Unicode Emoji 实际由 `lua/xingbao/lazy_simplifier.lua` 按需读取 `opencc/Data/xingbao_emoji_chars.lua`、首字索引和16份短语分片；`xingbao.oemoji.dict.yaml` 只是独立 O 辅助层的微信文字表情表，不是此次维护目标。
+- 普通主方案的 Unicode Emoji 实际由 `lua/xingbao/lazy_simplifier.lua` 按需读取 `opencc/Data/xingbao_emoji_chars.lua`、首字索引和16份短语分片；原独立 O 辅助层微信文字表情词典 `xingbao.oemoji.dict.yaml` 已于 2026-12-23 移除，不再保留、不恢复。
 - 对用户列出的64个高频 Emoji 逐个检查实际运行数据，63个已经存在，唯一完全缺失的是粉红心 `🩷`。没有用中文说明词是否完全一致来误判 Emoji 图形缺失，也没有重复加入已有63项。
 - 已把 `🩷` 放到既有“爱心”映射首位，并新增“粉红心”=`🩷`；同步更新未分片汇总表、运行分片 `xingbao_emoji_phrases_1.lua`／`9.lua` 和首字索引（`粉`→`9`）。现有静态词“爱心”编码仍为 `xhxb`，未改中文词库和单字顺序。
 - `tools/check_candidate_duplicates.py` 已增加实际候选回归：隔离真实 Rime 完整编译后，`xhxb` 开启 Emoji 能得到粉红心 U+1FA77；原候选稳定去重、常用词、飞键、`uang`、英文 `Emoji` 和单字顺序同时通过。
@@ -339,12 +339,12 @@
 
 - 用户已在 `原版词库参考` 中选定最终词库集合；根目录顶层词库已精确替换为其中14份文件。此前“三份主词库”及旧文件增删记录仅作历史，不再代表当前结构。
 - `xmjd6.extended` 已重建为普通输入主入口，依次导入 `xmjd6.user`、`xmjd6.danzi`、`xmjd6.wxw`、`xmjd6.cizu`、`xmjd6.chaojizici`、`xkjd6.yingwen`。主翻译器、词组学习翻译器及英文方案中的键道引用均改回 `xmjd6.extended`。
-- 当时其余保留词库为 `english`、`pinyin_simp`、`liangfen`、`xmjd6.cx`、`xmjd6.fuhao`、`xmjd6.ostroke_common`、`xmjd6.oemoji`，只由各自辅助组件调用；其中 `xmjd6.fuhao` 已由上方 `2026.12.15.3` 规则改为导入普通候选。
+- 当时其余保留词库为 `english`、`pinyin_simp`、`liangfen`、`xmjd6.cx`、`xmjd6.fuhao`、`xmjd6.ostroke_common`、`xmjd6.oemoji`，只由各自辅助组件调用；其中 `xmjd6.fuhao` 已由上方 `2026.12.15.3` 规则改为导入普通候选。（其中 `xmjd6.oemoji` 对应的 `xingbao.oemoji.dict.yaml` 已于 2026-12-23 移除，本条为历史记录。）
 - `xmjd6.cizu` 与 `xmjd6.user` 按用户选定的参考文件替换后均为空白模板；旧根目录静态自定义词没有合并回来。`dynamic_phrases.txt` 和用户数据库不属于本次顶层词库替换范围，未改动。
 - 参考文件 `xmjd6.wxw` 的内部名称已从错误的 `xkjd6.wxw` 修正为 `xmjd6.wxw`。根目录只删除了未入选的 `luna_pinyin.dict.yaml`、`stroke.dict.yaml`。
 - 为避免删除 `luna_pinyin` 后破坏双拼长句，`xmjd6_luna` 的底表改用已保留的 `pinyin_simp`；普通输入仍是双拼和简码，`u` 前缀拼音反查保留，不开启普通全拼输入。
 - 同步清除了 `pinyin_simp.schema.yaml` 对已删除 `stroke` 的失效反查段，并把 `liangfen.schema.yaml` 的拼音反查底表由 `luna_pinyin` 改为 `pinyin_simp`，避免重新部署时出现缺词库依赖。
-- `xmjd6.o.schema.yaml` 改为直接加载 `xmjd6.ostroke_common` 和 `xmjd6.oemoji`，不再依赖已删除的空壳 `xmjd6.o` 词库。
+- `xmjd6.o.schema.yaml` 改为直接加载 `xmjd6.ostroke_common` 和 `xmjd6.oemoji`，不再依赖已删除的空壳 `xmjd6.o` 词库。（其 `xmjd6.oemoji` 依赖已随 2026-12-23 词库移除而删除，现仅保留 ostroke_common。）
 - 删除无对应词库且不在方案列表中的孤立 `xmjd6.gbk.schema.yaml`。打包脚本不再补回 `luna_pinyin`、`stroke`，改为只打包根目录最终14份词库，并随包附带 `词库维护规则.md`。
 - 新增 `词库维护规则.md`，固定14份词库、导入关系、人工词归属、同码共存、完整编码、飞键及 `uang` 左右互击规则。以后人工固定词只写入 `xmjd6.cizu` 或 `xmjd6.user`，由用户区分目标文件。
 - 已生成 `发布/星宝键道-多端通用安装包-20261215-词库定版.zip`。打包检查通过：109个文件、7个方案、14份词库，依赖闭包与ZIP完整；隔离检查通过真实方案合并、120项中英/半全角标点、快捷加词、工具、翻页、手机大小写模拟及Windows记录器平台保护。未做实体iPhone验收。

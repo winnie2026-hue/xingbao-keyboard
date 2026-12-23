@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CIZU = "xingbao.cizu.dict.yaml"
-EMOJI = ROOT / "xingbao.biaoqing.dict.yaml"
+EMOJI = ROOT / "xingbao.emoji.dict.yaml"
 TABLES = ("user", "danzi", "wxw", "cizu", "chaojizici", "yingwen", "fuhao")
 FLAG = re.compile("[\U0001F1E6-\U0001F1FF]{2}")
 

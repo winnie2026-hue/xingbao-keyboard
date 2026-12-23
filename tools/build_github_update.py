@@ -26,6 +26,8 @@ REMOVED = {
     "lua/xingbao/mobile_shift.lua",
     "tools/check_mobile_shift.lua",
     "lua/xingbao/quick_day.lua",
+    # 2026-12-23 移除独立 O 辅助层微信文字表情词典
+    "xingbao.oemoji.dict.yaml",
     # 2026-12-17 清理：这些 lua 没有挂进任何方案，也没有被 require
     # 注意 mem_cleaner / candidate_order 不能删：分别被 lua/eng/english.lua 和
     # auto_fallback、dynamic_phrase、xingbao_topup_processor 通过 pcall(require) 引用

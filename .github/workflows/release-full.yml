@@ -71,8 +71,8 @@ jobs:
           missing = [name + '.dict.yaml' for name in re.findall(r'^\s*-\s*([\w.]+)', tables, re.M) if not Path(name + '.dict.yaml').is_file()]
           if missing:
               raise SystemExit('Missing dictionary dependencies: ' + ', '.join(missing))
-          if 'xingbao.biaoqing' in tables:
-              emoji = Path('xingbao.biaoqing.dict.yaml').read_text(encoding='utf-8-sig')
+          if 'xingbao.emoji' in tables:
+              emoji = Path('xingbao.emoji.dict.yaml').read_text(encoding='utf-8-sig')
               assert '...' in emoji and any(line.strip() and not line.lstrip().startswith('#') and '\t' in line for line in emoji.split('...', 1)[1].splitlines()), 'Emoji dictionary is empty'
           # Never bundle private dynamic phrases from a working computer.
           Path('dynamic_phrases.txt').write_text('', encoding='utf-8')
