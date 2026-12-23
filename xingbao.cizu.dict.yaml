@@ -1408,7 +1408,7 @@ sort: original
 某种	mdfy
 电力	dmlk
 做个	zlge
-感兴趣	gxq
+改需求	gxq
 哪天	nstm
 也不知道	ybfd
 一颗	ykke
@@ -12533,7 +12533,7 @@ sort: original
 噗喇喇	pll
 沙拉拉	ella
 克答扑	kdpu
-圪登登	gdd
+改订单	gdd
 吃剌剌	wll
 括辣辣	klli
 普碌碌	pll
@@ -14813,7 +14813,7 @@ sort: original
 终身学习	fexx
 勤奋努力	qfnl
 明天见	mtjo
-鬼谷子	ggz
+改稿子	ggz
 大眼睛	dyjv
 皮肤黝黑	pfyh
 一个月	ygy
@@ -16901,7 +16901,7 @@ sort: original
 了新的	lxd
 判决	pfjh
 款式	ktek
-工作室	gze
+改字数	gze
 话语	hqyl
 自已	zkyk
 犹如	ydrj
@@ -18859,7 +18859,7 @@ sort: original
 咋整	zsqr
 怎么整	zmqu
 怎么整	zmq
-搞得定	gdd
+改得对	gdd
 搞得定吗	gddm
 对不对	dbda
 对不对	dbd
@@ -19617,7 +19617,7 @@ sort: original
 讲完了	jwl
 看好了	khli
 看好了	khl
-刚回来	ghl
+改回来	ghl
 回到了	hdl
 好一点	hyd
 好一些	hyx
@@ -21294,7 +21294,7 @@ sort: original
 拎包入住	lbrq
 长方形	jfx
 毛坯房	mpf
-隔断房	gdf
+改地址	gdf
 群租房	qzf
 民房	mbfp
 一室一厅	yeyt
@@ -24957,7 +24957,7 @@ sort: original
 赶往	gfwp
 赶路	gflj
 赶车	gfwe
-赶时间	gej
+改时间	gej
 赶工	gfgy
 赶趟	gftp
 赶巧	gfqc
@@ -26224,7 +26224,7 @@ sort: original
 边度	bmdj
 蒙查查	mwwv
 懵盛盛	meeo
-搞搞震	ggq
+改过去	ggq
 一于	ykyl
 而家	xjjs
 森七七	sqq
@@ -27256,7 +27256,7 @@ sort: original
 市净率	ejlo
 除权	jjqt
 龙头股	ltg
-概念股	gng
+改那个	gng
 北向资金	bxzj
 打新	dsxb
 中签	fyqm
@@ -28476,7 +28476,7 @@ sort: original
 更聪明	gcm
 更厉害	glhv
 更努力	gnlv
-更认真	grq
+改日期	grq
 更强	grqx
 更早	grzz
 更晚	grwf
@@ -29308,7 +29308,7 @@ sort: original
 坏孩子	hhzv
 #region 2026-12-21 姐弟兄妹族
 亲弟弟	qdd
-干弟弟	gdd
+圪登登	gdd
 #region 2026-12-21 国别人族
 英国人	ygrv
 法国人	fgra
@@ -29890,7 +29890,7 @@ sort: original
 搁着	gefe
 搁板	gebf
 搁不下	gbx
-搁一边	gyb
+改一遍	gyb
 置办	fkbf
 置办年货	fbnh
 添置	tmfk
@@ -31911,7 +31911,7 @@ sort: original
 用得着啊	ydfx
 忙好了啊	mhlx
 忙好了吧	mhlb
-搞好了啊	ghlx
+改良	ghlx
 搞好了吧	ghlb
 睡好啊	ehxi
 睡好吧	ehbi
@@ -32760,7 +32760,7 @@ sort: original
 关灯吧	gdb
 开灯啊	kdxv
 开灯吧	kdbv
-关窗啊	gwx
+改文案	gwx
 关窗吧	gwb
 开窗啊	kwxv
 开窗吧	kwb
@@ -32898,7 +32898,7 @@ sort: original
 改完了吧	gwlb
 改好啊	ghx
 改好吧	ghb
-改好了啊	ghlx
+搞好了啊	ghlx
 改好了吧	ghlb
 改掉啊	gdxa
 改掉吧	gdba
@@ -35626,7 +35626,7 @@ sort: original
 凤鸣镇	fmqu
 榕山镇	reqv
 白鹿镇	blqu
-甘雨镇	gyq
+改语气	gyq
 福宝镇	fbq
 先市镇	xeqa
 车辋镇	wwq
@@ -37583,7 +37583,7 @@ sort: original
 淅零零	xll
 收起来	eql
 赶巧了	gql
-搞好了	ghl
+刚回来	ghl
 还没回来	hmhl
 忙好了	mhl
 没回家	mhj
@@ -38021,7 +38021,7 @@ sort: original
 墨子	mlzk
 荀子	xwzk
 韩非	hffw
-高个子	ggz
+鬼谷子	ggz
 真够了	qgl
 关公	gtgy
 门神	mnen
@@ -38229,7 +38229,7 @@ sort: original
 完蛋了	wdl
 烂尾楼	lwl
 领悟一下	lwyx
-搞懂了	gdl
+改掉了	gdl
 弄丢了	ndl
 弄清楚	nqj
 吃透了	wtl
@@ -38357,4 +38357,39 @@ sort: original
 躲着你	dfn
 躲开点	dkd
 怎么没说	zmme
+#endregion
+
+#region 2026-12-21 改字短语族
+改的	ghde
+改一版	gyb
+搞懂了	gdl
+搞好了	ghl
+搞搞震	ggq
+改这个	gfg
+概念股	gng
+搁一边	gyb
+高个子	ggz
+改价格	gjg
+工作室	gze
+改颜色	gys
+改尺寸	gwc
+隔断房	gdf
+改密码	gmm
+赶时间	gej
+更认真	grq
+甘雨镇	gyq
+改措辞	gcc
+关窗啊	gwx
+感兴趣	gxq
+改合同	ght
+搞得定	gdd
+改完了吗	gwlm
+改好了吗	ghlm
+干弟弟	gdd
+改错了	gcl
+改价	ghjs
+改口	ghkd
+改行	ghhp
+改判	ghpf
+改好了啊	ghlx
 #endregion
