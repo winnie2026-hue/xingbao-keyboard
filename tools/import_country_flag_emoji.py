@@ -45,22 +45,55 @@ def rules(source):
     # No ordinary entry for Zambia in current dictionary. Confirmed three
     # initials from 赞(zf), 比(bk), 亚(ys). Only the emoji trigger is added.
     index.setdefault("赞比亚", {"zby"})
-    required, obsolete = set(), set()
+    alive = {code for codes in index.values() for code in codes}
+    required, obsolete, flags, iso_of = set(), set(), {}, {}
     for name, iso, flag in countries(source):
         if name not in index:
             raise ValueError(f"Missing existing code for country: {name}")
         for code in index[name]:
             required.update(((iso + flag, code), (flag, code)))
+            flags.setdefault(flag, set()).add(code)
         obsolete.add((flag, iso.lower().translate(KEYS)))
-    return required, obsolete - required
+        iso_of[iso] = flag
+    return required, obsolete - required, flags, iso_of, alive
+
+
+# 2026-12-23 形码改字根后这五国旧码已被别的词占用，旗帜码只允许等于中文名编码。
+STRICT_FLAGS = {"🇧🇸", "🇧🇿", "🇬🇬", "🇯🇪", "🇱🇾"}
+
+
+def flag_of(value, flags, iso_of):
+    """行文本属于国家/地区旗帜时返回该旗帜，否则返回 None。"""
+    if value in flags:
+        return value
+    if len(value) > 2 and value[2:] in flags:
+        return iso_of.get(value[:2])
+    return None
+
+
+def stale_flag_pair(value, code, flags, iso_of, alive):
+    """旗帜行的编码既不是中文名编码、也不对应任何在用中文词时，就是过期旧码。"""
+    flag = flag_of(value, flags, iso_of)
+    if not flag:
+        return False
+    if code in flags[flag]:
+        return False
+    # 别名（中国大陆/香港/澳门/英格兰/澳洲等）只要编码仍是真实中文词码就保留。
+    return flag in STRICT_FLAGS or code not in alive
+
+
+def stale_country_codes(rows, flags, iso_of, alive):
+    return [(v, c) for v, c in rows if stale_flag_pair(v, c, flags, iso_of, alive)]
 
 def check(source):
-    required, obsolete = rules(source)
+    required, obsolete, flags, iso_of, alive = rules(source)
     rows = pairs(EMOJI)
     present = set(rows)
     assert len(rows) == len(present), "Duplicate emoji entries"
     assert not (required - present), f"Missing country-name candidates: {sorted(required-present)[:12]}"
     assert not (obsolete & present), f"Old direct abbreviation flag codes: {sorted(obsolete&present)[:12]}"
+    stale = stale_country_codes(rows, flags, iso_of, alive)
+    assert not stale, f"Stale country flag codes: {sorted(stale)[:12]}"
     assert "# BEGIN 国家/地区两位代码 Emoji" not in ENGLISH.read_text(encoding="utf-8-sig")
     samples = {("🚗", "we"), ("🚗", "je"), ("🚗", "qkwe"),
                ("🐱", "mzu"), ("🐶", "gdu"), ("🌸", "hqii"), ("🐟", "ylu")}
@@ -68,7 +101,7 @@ def check(source):
     print(f"PASS: 258 country names, {len(required)} flag/name code pairs; {len(rows)} emoji rows")
 
 def apply(source):
-    required, obsolete = rules(source)
+    required, obsolete, flags, iso_of, alive = rules(source)
     text = EMOJI.read_text(encoding="utf-8-sig")
     header, body = text.split("...", 1)
     kept, seen = [], set()
@@ -76,7 +109,8 @@ def apply(source):
         if not line.strip():
             continue
         pair = tuple(line.split("\t")[:2])
-        if pair in obsolete or pair in seen:
+        # 旧缩写直码、重复行、中文名改码后遗留的废弃旗帜码一律移除。
+        if pair in obsolete or pair in seen or stale_flag_pair(pair[0], pair[1], flags, iso_of, alive):
             continue
         kept.append(line)
         seen.add(pair)

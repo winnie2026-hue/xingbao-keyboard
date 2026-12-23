@@ -24,6 +24,7 @@ import xingbao_roots  # noqa: E402
 
 GIT = "git"
 CIZU = "xingbao.cizu.dict.yaml"
+BIAOQING = "xingbao.biaoqing.dict.yaml"
 HAN = re.compile(r"^[\u3400-\u9fff\U00020000-\U0003134f]{2,4}$")
 ALL_HAN = re.compile(r"^[\u3400-\u9fff\U00020000-\U0003134f]+$")
 CODE = re.compile("[a-z]+")
@@ -283,6 +284,31 @@ def new_coding_findings(before, after, readings, chars):
     return findings, review
 
 
+def check_emoji_codes(before, after):
+    """表情条目不得沿用本次改动后已经没人使用的旧词码。"""
+    _, _, oldrows, _ = before
+    _, _, rows, _ = after
+    old = defaultdict(set)
+    for r in cizu_rows(oldrows):
+        old[r.word].add(r.code)
+    new = defaultdict(set)
+    for r in cizu_rows(rows):
+        new[r.word].add(r.code)
+    alive = {r.code for r in rows if r.file != BIAOQING}
+    dropped = {}
+    for word, codes in old.items():
+        target = new.get(word, set())
+        for code in codes - target:
+            if code in alive:
+                continue
+            dropped[code] = next(iter(target)) if len(target) == 1 else ""
+    findings = set()
+    for row in rows:
+        if row.file == BIAOQING and row.code in dropped:
+            findings.add(("表情沿用已废弃旧码", row.code, row.word, dropped[row.code] or "待人工定码"))
+    return findings
+
+
 def check_rule_integrity(snap):
     """旧设备不能覆盖中央维护规则或推送预检后仍继续发布。"""
     root_rule = "形码取字根，不是实际笔画"
@@ -339,7 +365,8 @@ def main():
         before = load(Snapshot(args.root, args.base))
         old, _ = analyze(before, weights, readings, char_readings(Snapshot(args.root, args.base)))
         findings, review = new_coding_findings(before, current, readings, chars)
-        regressions = (issues - old) | findings
+        emoji = check_emoji_codes(before, current)
+        regressions = (issues - old) | findings | emoji
         for item in sorted(regressions):
             print("新增明确问题:", *item, sep="\t")
         for code, word, why in review[:50]:
@@ -350,6 +377,7 @@ def main():
         for path in integrity:
             print("规则/预检被旧副本覆盖或缺失:", path)
         print(f"历史问题 {len(old)}；新增明确问题 {len(regressions)}；"
+              f"其中表情沿用废弃旧码 {len(emoji)}；"
               f"新增人工审查项 {len(review)}；规则完整性异常 {len(integrity)}")
         return 1 if regressions or integrity else 0
     return 0
