@@ -129,32 +129,29 @@ WORD	wlrd
 WPS	wps
 X战警	xqju
 # BEGIN 品牌/工具快捷词（元音移键 a→s i→k o→l u→j；短码为避位缩写）
-WhatsApp	wsp
-WhatsApp	whstsspp
-ChatGPT	cgpt
-ChatGPT	chstgpt
-OpenAI	oai
-OpenAI	lpensk
-WeChat	wct
-Facebook	fbk
-TikTok	tkt
-YouTube	ytb
-Instagram	ins
-Twitter	twt
-Telegram	tglv
-Gmail	gmlv
-Amazon	amz
-Apple	apl
-Netflix	nfx
-LinkedIn	lkd
-Discord	dscv
-Zoom	zom
-Skype	skp
-Copilot	cpl
-DeepSeek	dsk
-Midjourney	mjd
-Gemini	gmna
-Claude	cld
+WhatsApp	what
+ChatGPT	chat
+OpenAI	open
+WeChat	wech
+Facebook	face
+TikTok	tikt
+YouTube	yout
+Instagram	inst
+Twitter	twit
+Telegram	tele
+Gmail	gmai
+Amazon	amaz
+Apple	appl
+Netflix	netf
+LinkedIn	link
+Discord	disc
+Zoom	zoom
+Skype	skyp
+Copilot	copi
+DeepSeek	deep
+Midjourney	midj
+Gemini	gemi
+Claude	clau
 # END 品牌/工具快捷词
 # BEGIN 网络热词/含字母数字快捷词（2026-12-22）
 芭比Q	bbq
@@ -182,13 +179,11 @@ H&M	hmv
 BP机	bpj
 # END 网络热词/含字母数字快捷词
 # BEGIN 国产/海外 AI 工具补充（2026-12-22）
-Doubao	db
-Doubao	dljbsl
-Kimi	kkmk
+Doubao	doub
+Kimi	kimi
 Qwen	qwen
-Sora	slrs
-Grok	grlk
-Llama	llsms
-MiniMax	mmx
-MiniMax	mknkmsx
+Sora	sora
+Grok	grok
+Llama	llam
+MiniMax	mini
 # END 国产/海外 AI 工具补充
