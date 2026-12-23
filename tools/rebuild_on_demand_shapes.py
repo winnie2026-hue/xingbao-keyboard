@@ -15,6 +15,10 @@ import xingbao_roots
 CIZU = ROOT / "xingbao.cizu.dict.yaml"
 SOURCE = ROOT / "词库来源"
 HAN_PHRASE = re.compile(r"[\u3400-\u9fff]{2,}")
+# 同码组让位门槛（与 check_candidate_rules.py 对齐）：最高频 ≥1000 且 ≥2 倍次高频，
+# 且两边都有词频证据，才判悬殊、高频保基础码；否则频率相近或证据不足，整组共存。
+MIN_FREQ = 1000
+RATIO = 2
 
 
 def han_text(text):
@@ -42,6 +46,12 @@ READING_FIXES = {
     "嗯哼": ("en", "heng"),
     "嗯嗯嗯": ("en", "en", "en"),
     "嗯好的": ("en", "hao", "de"),
+    "和面": ("huo", "mian"),
+    "软和": ("ruan", "huo"),
+    "得要": ("dei", "yao"),
+    "幸运咖": ("xing", "yun", "ka"),
+    "呲牙咧嘴": ("ci", "ya", "lie", "zui"),
+    "银行帐号": ("yin", "hang", "zhang", "hao"),
 }
 
 
@@ -210,13 +220,24 @@ def rebuild():
 
     external = external_phrase_codes()
     winners = {}
+    coexist = set()
     for base, texts in claims.items():
         foreign = set(external[base]) - set(texts)
-        if not foreign and len(texts) > 1:
-            winners[base] = max(texts, key=lambda text: (
-                chosen[text][1], -word_position[text]))
-        elif not foreign:
+        if foreign:
+            # 外部表占用该基础码：组内词在 pending 阶段避让，本族不设 winner。
+            continue
+        if len(texts) == 1:
             winners[base] = texts[0]
+            continue
+        ranked = sorted(texts, key=lambda t: (-chosen[t][1], word_position[t]))
+        known = [t for t in ranked if chosen[t][1] > 0]
+        if (len(known) >= 2 and chosen[known[0]][1] >= MIN_FREQ
+                and chosen[known[0]][1] >= RATIO * chosen[known[1]][1]):
+            # 悬殊：最高频保基础码，其余进 pending 补形码避让。
+            winners[base] = known[0]
+        else:
+            # 频率相近或证据不足：整组共存，保留基础码，不补形码。
+            coexist.add(base)
 
     final_codes, kept_specials, shape_rows = {}, 0, 0
     generated_shape_codes = set()
@@ -242,7 +263,9 @@ def rebuild():
         for code in specials:
             taken.add(code)
         for base in bases:
-            if winners.get(base) == text:
+            if base in coexist:
+                resolved.append(base)
+            elif winners.get(base) == text:
                 resolved.append(base)
             else:
                 pending.append((text, base))
