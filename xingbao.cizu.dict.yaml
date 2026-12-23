@@ -3,7 +3,7 @@ name: xingbao.cizu
 version: "2026.12.23.1"
 sort: original
 ...
-#region 两字词（20856 条）
+#region 两字词（20800 条）
 啊啊	xsxs
 阿坝	xsbs
 阿巴	xsbs
@@ -20,7 +20,6 @@ sort: original
 阿剌	xsls
 阿里	xslk
 阿妈	xsms
-阿曼	xsmf
 阿嬷	xsml
 阿那	xsns
 阿娘	xsnx
@@ -55,7 +54,6 @@ sort: original
 哎嘿	xhhw
 爱护	xhhj
 挨户	xhhj
-埃及	xhjk
 挨家	xhjs
 爱联	xhlm
 挨骂	xhms
@@ -206,7 +204,6 @@ sort: original
 芭蕾	bslw
 巴黎	bslk
 八两	bslxu
-巴林	bslb
 爸妈	bsms
 霸蛮	bsmf
 罢免	bsmm
@@ -226,7 +223,6 @@ sort: original
 霸王	bswp
 把握	bswl
 把我	bswl
-巴西	bsxk
 把戏	bsxki
 扒瞎	bsxs
 罢休	bsxq
@@ -602,7 +598,6 @@ sort: original
 北面	bwmm
 贝母	bwmj
 被你	bwnk
-贝宁	bwng
 北欧	bwxd
 背叛	bwpf
 北漂	bwpc
@@ -734,7 +729,6 @@ sort: original
 比例	bklk
 鼻梁	bklx
 鄙陋	bkld
-秘鲁	bklj
 比率	bkll
 碧绿	bkll
 闭麦	bkmh
@@ -969,7 +963,6 @@ sort: original
 濒死	bbsk
 冰雹	bgbz
 并不	bgbj
-冰岛	bgdz
 冰滴	bgdk
 丙丁	bgdg
 病毒	bgdj
@@ -1049,7 +1042,6 @@ sort: original
 勃肯	blkn
 薄款	blkt
 拨剌	blls
-波兰	bllf
 波澜	bllf
 波浪	bllp
 拨浪	bllp
@@ -1109,7 +1101,6 @@ sort: original
 不但	bio
 不但	bjdf
 不单	bjdfv
-不丹	bjdfvu
 补单	bjdfo
 不当	bjdp
 不到	bjdz
@@ -1826,8 +1817,6 @@ sort: original
 超脱	jztl
 抄袭	wzxk
 抄袭	jzxk
-朝鲜	wzxm
-朝鲜	jzxm
 朝向	wzxx
 朝向	jzxx
 嘲笑	wzxc
@@ -2990,7 +2979,6 @@ sort: original
 单聊	dflc
 单码	dfms
 淡吗	dfms
-丹麦	dfmh
 耽美	dfmw
 淡漠	dfml
 单排	dfph
@@ -3154,7 +3142,6 @@ sort: original
 得多	dedl
 得分	defn
 的歌	dege
-德国	degl
 的好	dehz
 得很	dehn
 的话	dehq
@@ -3834,7 +3821,6 @@ sort: original
 多多	dldl
 多方	dlfp
 多个	dlge
-多哥	dlge
 夺冠	dlgt
 多好	dlhz
 多家	dljs
@@ -4012,7 +3998,6 @@ sort: original
 发给	fsgw
 法官	fsgt
 法规	fsgb
-法国	fsgl
 发红	fshy
 发慌	fshm
 发慌	fshx
@@ -4293,7 +4278,6 @@ sort: original
 肥厚	fwhd
 废话	fwhq
 飞机	fwjk
-斐济	fwjk
 飞键	fwjm
 费劲	fwjb
 飞快	fwkg
@@ -4365,7 +4349,6 @@ sort: original
 分局	fnjl
 分句	fnjl
 分开	fnkh
-芬兰	fnlf
 分类	fnlw
 分离	fnlk
 分量	fnlx
@@ -5252,7 +5235,6 @@ sort: original
 钩子	gdzk
 狗子	gdzk
 钩辀	gdfd
-古巴	gjbs
 古城	gjjr
 古驰	gjwk
 咕哧	gjwk
@@ -5410,7 +5392,6 @@ sort: original
 关窗	gtwx
 掼蛋	gtdf
 管道	gtdz
-关岛	gtdz
 关灯	gtdr
 观点	giv
 观点	gtdm
@@ -5743,7 +5724,6 @@ sort: original
 海胆	hhdf
 海盗	hhdz
 还得	hhde
-海地	hhdk
 海尔	hhxj
 海关	hhgt
 海龟	hhgb
@@ -5810,7 +5790,6 @@ sort: original
 寒潮	hfjz
 韩非	hffw
 寒风	hffr
-韩国	hfgl
 唅唅	hfhf
 憨憨	hfhf
 含糊	hfhj
@@ -6055,7 +6034,6 @@ sort: original
 何苦	hekj
 何况	hekm
 何况	hekx
-荷兰	helf
 合理	helk
 贺礼	helk
 合流	helq
@@ -6124,7 +6102,6 @@ sort: original
 黑女	hwnl
 黑人	hwrn
 黑色	hwse
-黑山	hwef
 黑头	hwtd
 黑熊	hwxy
 嘿呀	hwys
@@ -7212,10 +7189,8 @@ sort: original
 加密	jsmk
 加面	jsmm
 假名	jsmg
-加纳	jsns
 加奶	jsnh
 佳能	jsnr
-加蓬	jspr
 假期	jsqk
 价钱	jsqm
 加强	jsqx
@@ -7678,7 +7653,6 @@ sort: original
 解决	jov
 解决	jdjh
 揭开	jdkh
-捷克	jdke
 解控	jdky
 接口	jdkd
 借口	jdkdi
@@ -9084,7 +9058,6 @@ sort: original
 老头	lztd
 老外	lzwh
 老翁	lzwr
-老挝	lzwl
 老窝	lzwl
 老吴	lzwj
 老五	lzwj
@@ -9946,7 +9919,6 @@ sort: original
 麻了	msle
 马力	mslk
 麻利	mslk
-马里	mslk
 麻溜	mslq
 吗喽	msld
 马路	mslj
@@ -10170,7 +10142,6 @@ sort: original
 没给	mwgw
 美观	mwgt
 玫瑰	mwgb
-美国	mwgl
 美好	mau
 美好	mwhz
 每盒	mwhe
@@ -10304,7 +10275,6 @@ sort: original
 门诊	mnqn
 门子	mnzk
 萌点	mrdm
-蒙古	mrgj
 梦话	mrhq
 梦幻	mrht
 梦见	mrjm
@@ -10387,7 +10357,6 @@ sort: original
 免单	mmdf
 面单	mmdf
 免得	mmde
-缅甸	mmdm
 面对	mao
 面对	mmdb
 免费	mmfw
@@ -10761,7 +10730,6 @@ sort: original
 难得	nfde
 难度	nfdj
 南方	nffp
-南非	nffw
 南风	nffr
 难改	nfgh
 南宫	nfgy
@@ -10817,7 +10785,6 @@ sort: original
 闹僵	nzjx
 脑筋	nzjb
 脑壳	nzke
-瑙鲁	nzlj
 脑门	nzmn
 恼怒	nznj
 闹心	nzxb
@@ -10996,7 +10963,6 @@ sort: original
 宁愿	ngyt
 凝滞	ngfk
 牛啊	nqxs
-纽埃	nqxh
 牛逼	nqbk
 扭蛋	nqdf
 牛顿	nqdw
@@ -11065,7 +11031,6 @@ sort: original
 挪客	nlke
 糯米	nlmk
 懦弱	nlrl
-挪威	nlww
 挪窝	nlwl
 女兵	nlbg
 女厕	nlce
@@ -11103,7 +11068,6 @@ sort: original
 欧皇	xdhx
 欧美	xdmw
 偶们	xdmn
-欧盟	xdmr
 欧姆	xdmj
 呕呢	xdne
 欧气	xdqk
@@ -11131,7 +11095,6 @@ sort: original
 啪嗒	psds
 啪唧	psjk
 啪啦	psls
-帕劳	pslz
 怕怕	psps
 爬山	psef
 啪塌	psts
@@ -12624,7 +12587,6 @@ sort: original
 仍在	rrzh
 日版	rkbf
 日报	rkbz
-日本	rkbn
 日产	rkjf
 日常	rkjp
 日程	rkjr
@@ -12769,9 +12731,7 @@ sort: original
 软桃	rttz
 软硬	rtyg
 软著	rtqj
-瑞典	rbdm
 锐利	rblk
-瑞士	rbek
 瑞星	rbxg
 瑞幸	rbxg
 锐意	rbyk
@@ -14388,7 +14348,6 @@ sort: original
 素常	sjjp
 酥脆	sjcb
 苏打	sjds
-苏丹	sjdf
 速度	sov
 速度	sjdj
 速回	sjhb
@@ -14603,7 +14562,6 @@ sort: original
 太高	thgz
 太公	thgy
 太贵	thgb
-泰国	thgl
 太过	thgl
 太好	thhz
 太极	thjk
@@ -14640,7 +14598,6 @@ sort: original
 太烫	thtp
 太甜	thtm
 抬头	thtd
-台湾	thwf
 太晚	thwfv
 太咸	thxm
 太小	thxc
@@ -14717,7 +14674,6 @@ sort: original
 汤羹	tpgr
 堂皇	tphm
 堂皇	tphx
-汤加	tpjs
 糖浆	tpjx
 堂姐	tpjd
 烫酒	tpjq
@@ -15800,7 +15756,6 @@ sort: original
 稳健	wnjmu
 文具	wnjl
 温居	wnjl
-文莱	wnlh
 稳了	wnle
 文理	wnlk
 紊乱	wnlt
@@ -16161,7 +16116,6 @@ sort: original
 细看	xkkf
 稀客	xkke
 西裤	xkkj
-希腊	xkls
 稀烂	xklf
 细佬	xklz
 稀了	xkle
@@ -17688,7 +17642,6 @@ sort: original
 夜盲	yemp
 野猫	yemz
 也没	yemw
-也门	yemn
 页面	yemm
 夜奶	yenh
 椰奶	yenh
@@ -17894,7 +17847,6 @@ sort: original
 尾款	ykkt
 以来	yklh
 依赖	yklhi
-伊朗	yklp
 遗老	yklz
 一类	yklw
 一粒	yklk
@@ -18164,7 +18116,6 @@ sort: original
 引导	ybdz
 阴道	ybdza
 音调	ybdc
-印度	ybdj
 阴毒	ybdj
 因而	yx
 因而	ybxj
@@ -18255,7 +18206,6 @@ sort: original
 应付	ygfj
 应该	yoa
 应该	yggh
-英国	yggl
 硬核	yghe
 樱花	yghq
 硬话	ygh
@@ -18748,7 +18698,6 @@ sort: original
 粤菜	yhch
 月初	yhjj
 越大	yhds
-约旦	yhdf
 月底	yhdk
 约定	yhdg
 阅读	yhdj
@@ -18780,7 +18729,6 @@ sort: original
 约莫	yhml
 岳母	yhmj
 悦目	yhmj
-越南	yhnf
 月球	yhqq
 越是	yhek
 约束	yhej
@@ -19069,7 +19017,6 @@ sort: original
 榨菜	fschv
 炸弹	fstf
 炸弹	fsdf
-乍得	fsde
 炸鸡	fsjk
 轧拉	fsls
 炸了	fsle
@@ -19809,7 +19756,6 @@ sort: original
 治理	fklk
 智力	fklk
 致力	fklk
-智利	fklk
 直立	fklk
 支离	fklk
 质量	fklx
@@ -19977,8 +19923,6 @@ sort: original
 终稿	fygz
 中共	fygy
 终归	fygb
-中国	fg
-中国	fygl
 忠厚	fyhd
 中华	fyhq
 种花	fyhqu
@@ -20861,16 +20805,13 @@ sort: original
 飗飗	lqlq
 鸧鸧	cpcpi
 #endregion
-#region 三字词（8672 条）
+#region 三字词（8593 条）
 啊啊啊	xxx
 阿昌族	xjz
-阿富汗	xfh
 阿各绰	xgw
 阿各绰	xgj
-阿根廷	xgt
 阿可赤	xkw
 阿来来	xll
-阿鲁巴	xlb
 阿曼人	xmr
 啊那个	xng
 阿癐癐	xggo
@@ -20879,7 +20820,6 @@ sort: original
 哎哎哎	xxx
 爱彼迎	xby
 爱不爱	xbxu
-爱尔兰	xxl
 爱国者	xgf
 爱国者	xgq
 爱好者	xhf
@@ -20900,11 +20840,8 @@ sort: original
 爱咋咋	xzz
 艾滋病	xzb
 安保部	xbb
-安道尔	xdx
 暗地里	xdl
-安哥拉	xgl
 按规定	xgd
-安圭拉	xgl
 安徽话	xhh
 安徽人	xhr
 安徽省	xhe
@@ -20922,7 +20859,6 @@ sort: original
 按这里	xql
 安装包	xfb
 坳背站	xbq
-奥地利	xdl
 澳门人	xmr
 傲霜枝	xef
 奥斯卡	xsk
@@ -20941,14 +20877,11 @@ sort: original
 拔钉子	bdz
 八段锦	bdj
 八公里	bgl
-巴哈马	bhm
 八号线	bhx
 巴戟天	bjt
-巴拉圭	blg
 芭蕾舞	blw
 巴厘岛	bld
 巴林人	blr
-巴拿马	bnm
 霸权番	bqf
 巴适不	beb
 巴西人	bxr
@@ -20982,7 +20915,6 @@ sort: original
 百里才	blc
 白鹿镇	blq
 白忙活	bmh
-百慕大	bmd
 白泥乡	bnx
 白胖子	bpz
 白嫖党	bpd
@@ -21182,7 +21114,6 @@ sort: original
 闭卷考	bjk
 避雷啊	blxa
 避雷吧	blb
-比利时	ble
 必律律	bll
 闭门羹	bmg
 比如说	bre
@@ -21405,7 +21336,6 @@ sort: original
 波棱盖	blg
 玻璃杯	blb
 玻璃渣	blf
-伯利兹	blz
 泊隆通	blt
 伯曼猫	bmm
 波司登	bsd
@@ -21508,7 +21438,6 @@ sort: original
 不来了	bll
 不朗朗	bll
 布朗族	blz
-布隆迪	bld
 不漏词	blc
 布洛芬	blf
 不骂你	bmn
@@ -21559,7 +21488,6 @@ sort: original
 不同步	btbvi
 补位啊	bwx
 补位吧	bwb
-布韦岛	bwd
 不喜欢	bxh
 不下载	bxz
 不想啊	bxx
@@ -22461,7 +22389,6 @@ sort: original
 动不动	dbdv
 懂不懂	dbdo
 东道主	ddq
-东帝汶	ddw
 懂点事	dde
 洞洞鞋	ddx
 懂规矩	dgj
@@ -22619,7 +22546,6 @@ sort: original
 饿了啊	xlxua
 饿了吗	xlm
 饿了么	xlm
-俄罗斯	xls
 峨眉山	xme
 饿死鬼	xsg
 饿死了	xsl
@@ -22704,7 +22630,6 @@ sort: original
 反刍料	fjl
 反刍胃	fjw
 饭搭子	fdz
-梵蒂冈	fdg
 翻翻匠	ffj
 返工啊	fgx
 返工吧	fgb
@@ -22787,7 +22712,6 @@ sort: original
 飞机票	fjp
 斐济人	fjr
 飞利浦	flp
-菲律宾	flb
 费心了	fxl
 肥皂泡	fzp
 非洲人	ffr
@@ -22820,7 +22744,6 @@ sort: original
 风信子	fxz
 风一样	fyy
 风月场	fyjuu
-佛得角	fdj
 佛跳墙	ftq
 否定词	fdc
 福宝镇	fbq
@@ -23003,7 +22926,6 @@ sort: original
 干着呢	gqn
 干纸巾	gfj
 赶作业	gzy
-冈比亚	gby
 刚出门	gjm
 港戳戳	gww
 刚到家	gdj
@@ -23065,7 +22987,6 @@ sort: original
 仡佬族	glz
 格楞楞	gll
 隔离霜	gle
-格陵兰	gll
 哥们儿	gmx
 搁起来	gql
 格式化	geh
@@ -23106,7 +23027,6 @@ sort: original
 跟他学	gtx
 跟我来	gwl
 跟我说	gwe
-根西岛	gxd
 跟着你	gfn
 跟着你	gqn
 跟着他	gft
@@ -23321,7 +23241,6 @@ sort: original
 贵人鸟	grn
 贵是贵	geg
 鬼晓得	gxd
-圭亚那	gyn
 鬼样子	gyz
 规则化	gzh
 规则性	gzx
@@ -23904,7 +23823,6 @@ sort: original
 记本上	jbeov
 记不起	jbq
 记不清	jbq
-吉布提	jbt
 记不住	jbq
 基础款	jjkv
 急匆匆	jcc
@@ -23951,7 +23869,6 @@ sort: original
 吉隆坡	jlp
 记明白	jmb
 鸡内金	jnj
-几内亚	jny
 技能点	jnd
 吉尼斯	jns
 纪念馆	jng
@@ -24042,7 +23959,6 @@ sort: original
 加两个	jlg
 加盟店	jmd
 嘉明镇	jmq
-加拿大	jnd
 加纳人	jnr
 加蓬人	jpr
 加起来	jqla
@@ -24083,8 +23999,6 @@ sort: original
 见面会	jmh
 剑南春	jnj
 键盘侠	jpx
-柬埔寨	jpf
-柬埔寨	jpq
 捡起来	jqli
 健全人	jqr
 健身房	jef
@@ -24382,12 +24296,10 @@ sort: original
 卡了啊	klx
 卡了吧	klb
 卡路里	kll
-喀麦隆	kml
 卡其布	kqb
 卡其色	kqs
 卡式炉	kel
 卡死了	ksl
-卡塔尔	ktx
 卡哇伊	kwy
 卡住了	kql
 开不开	kbk
@@ -24530,7 +24442,6 @@ sort: original
 颗粒物	klw
 可怜鬼	klg
 客流量	kll
-科摩罗	kml
 可能吧	knb
 可能是	kne
 可能性	knx
@@ -24538,9 +24449,7 @@ sort: original
 客气了	kql
 可千万	kqw
 可算是	kse
-科索沃	ksw
 客套话	kth
-科威特	kwt
 科沃斯	kws
 可行吗	kxm
 科学家	kxj
@@ -24557,7 +24466,6 @@ sort: original
 课桌椅	kfy
 刻字机	kzj
 肯德基	kdj
-肯尼亚	kny
 坑队友	kdy
 坑人啊	krx
 坑梓站	kzq
@@ -24587,7 +24495,6 @@ sort: original
 库存量	kcl
 苦得很	kdh
 矻蹬蹬	kdd
-库拉索	kls
 苦肉计	krj
 库位号	kwh
 哭稀稀	kxx
@@ -24688,7 +24595,6 @@ sort: original
 莱赛尔	lsx
 来三份	lsf
 来水了	lel
-莱索托	lst
 来碗面	lwm
 来我家	lwj
 来一份	lyfv
@@ -24804,8 +24710,6 @@ sort: original
 冷嗖嗖	lss
 冷下来	lxl
 离岸价	lxj
-黎巴嫩	lbn
-利比亚	lby
 离不开	lbk
 里程碑	ljb
 立大功	ldg
@@ -24827,7 +24731,6 @@ sort: original
 利润率	lrl
 立石镇	leq
 傈僳族	lsz
-立陶宛	ltw
 理一理	lyl
 李宇春	lyj
 离远点	lyd
@@ -24835,7 +24738,6 @@ sort: original
 荔枝肉	lfr
 恋爱脑	lxn
 连锅端	lgd
-联合国	lhg
 莲花村	lhc
 链接呢	ljn
 连理枝	llf
@@ -24952,7 +24854,6 @@ sort: original
 流量池	llw
 流量词	llc
 溜溜球	llq
-留尼汪	lnw
 溜肉段	lrd
 流水席	lex
 流水线	lex
@@ -25002,9 +24903,7 @@ sort: original
 卤牛肉	lnr
 路人粉	lrf
 路人缘	lry
-卢森堡	lsb
 路通了	ltl
-卢旺达	lwd
 卤味店	lwd
 卤鸭脖	lyb
 卤鸭翅	lyw
@@ -25056,8 +24955,6 @@ sort: original
 妈宝男	mbn
 马大哈	mdh
 马丁靴	mdx
-马恩岛	mxd
-马耳他	mxt
 麻烦了	mfl
 麻烦你	mfn
 麻烦您	mfn
@@ -25070,7 +24967,6 @@ sort: original
 麻辣锅	mlg
 马拉松	mls
 麻辣烫	mlt
-马拉维	mlw
 马来人	mlr
 麻了啊	mlx
 麻了呀	mly
@@ -25102,7 +24998,6 @@ sort: original
 马桶盖	mtg
 马桶刷	mte
 马尾辫	myb
-马约特	myt
 卖不掉	mbd
 卖不动	mbd
 买不买	mbm
@@ -25409,16 +25304,13 @@ sort: original
 莫客气	mkq
 莫兰迪	mld
 墨蓝色	mls
-摩洛哥	mlg
 摸摸头	mmt
-摩纳哥	mng
 模拟考	mnk
 摩尼镇	mnq
 陌生人	mer
 墨水瓶	mep
 摩托车	mtw
 摩托车	mtj
-墨西哥	mxg
 抹稀泥	mxn
 莫须有	mxy
 摸一摸	mym
@@ -25527,7 +25419,6 @@ sort: original
 男孩子	nhzi
 难喝啊	nhx
 难喝吧	nhb
-南极洲	njf
 南京话	njh
 南联站	nlq
 南美洲	nmf
@@ -25536,7 +25427,6 @@ sort: original
 南欧人	nxr
 男朋友	npy
 南山区	neq
-南苏丹	nsd
 难整啊	nqx
 难整吧	nqb
 男主角	nqj
@@ -25564,7 +25454,6 @@ sort: original
 能咋办	nzb
 你别说	nbe
 你别装	nbf
-尼泊尔	nbx
 你不能	nbn
 你不是	nbe
 你不说	nbe
@@ -25613,7 +25502,6 @@ sort: original
 你女儿	nnx
 你品品	npp
 你确定	nqd
-尼日尔	nrx
 你傻啊	nex
 你少来	nel
 拟声词	nec
@@ -25890,7 +25778,6 @@ sort: original
 普速速	pss
 扑索索	pss
 葡萄酒	ptj
-葡萄牙	pty
 葡萄紫	ptz
 扑腾腾	ptt
 普通话	pth
@@ -26216,7 +26103,6 @@ sort: original
 撒哈拉	shl
 萨克斯	sks
 撒拉族	slz
-萨摩亚	smy
 萨摩耶	smy
 撒手锏	sej
 撒丫子	syz
@@ -26227,7 +26113,6 @@ sort: original
 赛级猫	sjm
 赛级犬	sjq
 塞进去	sjq
-塞舌尔	sex
 三百多	sbd
 三不知	sbf
 三次元	scy
@@ -26456,7 +26341,6 @@ sort: original
 生产力	ejl
 生产线	ejx
 生成式	ejeuv
-圣诞岛	edd
 圣诞节	edj
 圣诞夜	edy
 生力军	elj
@@ -26880,7 +26764,6 @@ sort: original
 塑封机	sfj
 速干裤	sgk
 速干衣	sgy
-苏里南	sln
 速碌碌	sll
 苏州话	sfh
 算不上	sbe
@@ -26926,7 +26809,6 @@ sort: original
 孙媳妇	sxf
 锁骨发	sgf
 锁好门	shm
-索马里	sml
 所有人	syr
 梭子蟹	szx
 他不能	tbn
@@ -27280,18 +27162,15 @@ sort: original
 土地公	tdg
 土豆粉	tdf
 土豆丝	tds
-土耳其	txq
 图个乐	tgl
 图个啥	tge
 土皇帝	thd
 土家族	tjz
 秃噜皮	tlp
-突尼斯	tns
 土石方	tef
 图书馆	teg
 图书室	tee
 菟丝子	tsz
-图瓦卢	twl
 团购券	tgq
 团体舞	ttw
 团团转	ttf
@@ -27310,7 +27189,6 @@ sort: original
 吞吐量	ttl
 拖把桶	tbt
 拖后腿	tht
-托克劳	tkl
 脱口秀	tkx
 妥了啊	tlx
 妥了吧	tlb
@@ -27617,7 +27495,6 @@ sort: original
 五分裤	wfk
 五分熟	wfe
 五分袖	wfx
-乌干达	wgd
 午高峰	wgf
 五个字	wgz
 五公里	wgl
@@ -27627,8 +27504,6 @@ sort: original
 五花肉	whr
 误会了	whl
 误解了	wjl
-乌克兰	wkl
-乌拉圭	wlg
 雾蓝色	wls
 物理机	wlj
 无厘头	wlt
@@ -27668,7 +27543,6 @@ sort: original
 无语住	wyq
 无语子	wyz
 稀巴烂	xbl
-西班牙	xby
 西北菜	xbc
 锡伯族	xbz
 西藏人	xcr
@@ -28021,7 +27895,6 @@ sort: original
 新华网	xhw
 新花样	xhy
 新家具	xjj
-新加坡	xjp
 新疆菜	xjc
 新疆人	xjr
 新客户	xkh
@@ -28044,7 +27917,6 @@ sort: original
 新同事	xte
 新同学	xtx
 信息化	xxh
-新西兰	xxl
 心血管	xxg
 新衣服	xyf
 新一轮	xyl
@@ -28093,7 +27965,6 @@ sort: original
 性子急	xzj
 熊孩子	xhz
 兄台好	xth
-匈牙利	xyl
 修订版	xdb
 修手机	xej
 休息区	xxq
@@ -28106,7 +27977,6 @@ sort: original
 修枝剪	xfj
 许多人	xdr
 许可证	xkq
-叙利亚	xly
 序列号	xlh
 虚拟机	xnj
 需求包	xqb
@@ -28157,7 +28027,6 @@ sort: original
 牙结石	yjeva
 亚克力	ykl
 亚马逊	ymx
-牙买加	ymj
 鸭舌帽	yem
 压岁钱	ysq
 压缩包	ysb
@@ -28298,7 +28167,6 @@ sort: original
 一次性	ycx
 一大步	ydb
 一大堆	yddv
-意大利	ydl
 一大早	ydz
 一袋袋	yddvi
 一刀切	ydq
@@ -28356,7 +28224,6 @@ sort: original
 一块去	ykqv
 一块玩	ykw
 一块走	ykz
-伊拉克	ylk
 屹剌剌	yll
 已拦截	ylj
 一篮子	ylz
@@ -28389,7 +28256,6 @@ sort: original
 已签收	yqe
 已确认	yqr
 一群群	yqqva
-以色列	ysl
 已上传	yew
 已收到	yed
 艺术家	yej
@@ -28833,7 +28699,6 @@ sort: original
 造一气	zyq
 早一天	zyt
 早知道	zfd
-泽西岛	zxd
 贼便宜	zby
 贼方便	zfb
 贼高兴	zgx
@@ -29535,7 +29400,7 @@ sort: original
 做做事	zze
 做作业	zzy
 #endregion
-#region 四字词（9187 条）
+#region 四字词（9128 条）
 啊啊啊啊	xxxx
 阿巴阿巴	xbxba
 阿迪达斯	xdds
@@ -29547,8 +29412,6 @@ sort: original
 阿里巴巴	xlbb
 阿联酋人	xlqr
 阿莫西林	xmxl
-阿塞拜疆	xsbj
-阿森松岛	xssd
 阿司匹林	xspl
 啊这这这	xfff
 啊这这这	xffq
@@ -29573,7 +29436,6 @@ sort: original
 爱买不买	xmbm
 爱莫能助	xmnq
 爱去不去	xqbq
-爱沙尼亚	xeny
 唉声叹气	xetq
 爱睡不睡	xebe
 爱说不说	xebe
@@ -29635,19 +29497,15 @@ sort: original
 安之若素	xfrs
 昂首阔步	xekb
 嗷嗷待哺	xxdb
-澳大利亚	xdly
 奥地利人	xdlr
-奥兰群岛	xlqd
 奥林匹克	xlpk
 凹凸不平	xtbp
 熬夜冠军	xygj
-巴巴多斯	bbds
 爸爸妈妈	bbmm
 巴巴适适	bbee
 巴布亚人	bbyr
 拔刀相助	bdxq
 巴哈马人	bhmr
-巴基斯坦	bjsta
 吧啦吧啦	blbl
 巴拉圭人	blgr
 吧啦两句	bllj
@@ -29666,7 +29524,6 @@ sort: original
 百川归海	bwgh
 百川智能	bwfn
 百度地图	bddt
-白俄罗斯	bxls
 百发百中	bfbf
 百分之百	bffb
 百感交集	bgjj
@@ -29769,7 +29626,6 @@ sort: original
 报价多少	bjde
 报价给我	bjgw
 报价了吗	bjlm
-保加利亚	bjly
 饱经沧桑	bjcs
 饱经风霜	bjfe
 宝里宝气	blbq
@@ -29815,7 +29671,6 @@ sort: original
 背景调查	bjtw
 贝壳找房	bkff
 贝壳找房	bkqf
-北马其顿	bmqd
 杯盘狼藉	bplj
 杯水车薪	bewx
 杯水车薪	bejx
@@ -30098,15 +29953,12 @@ sort: original
 冰雪聪明	bxcm
 波霸奶茶	bbnw
 博采众长	bcfj
-博茨瓦纳	bcwn
-波多黎各	bdlg
 播放列表	bflb
 博古通今	bgtj
 薄今厚古	bjhg
 博览群书	blqe
 波澜壮阔	blfk
 薄利多销	bldx
-玻利维亚	blwy
 伯利兹人	blzr
 拨乱反正	blfq
 薄膜键盘	bmjp
@@ -31408,7 +31260,6 @@ sort: original
 多久发货	djfh
 多劳多得	dldd
 多冒昧啊	dmmx
-多米尼克	dmnk
 多肉葡萄	drpt
 多如牛毛	drnm
 多少公里	degl
@@ -31438,7 +31289,6 @@ sort: original
 饿不饿呢	xbxn
 饿得很啊	xdhx
 饿得很吧	xdhb
-厄瓜多尔	xgdx
 恶贯满盈	xgmy
 鄂伦春族	xljz
 俄罗斯人	xlsr
@@ -31496,7 +31346,6 @@ sort: original
 发快递吧	fkdb
 发链接啊	fljx
 发链接吧	fljb
-法罗群岛	flqd
 法律法规	flfg
 法律责任	flzr
 发明专利	fmfl
@@ -31865,9 +31714,6 @@ sort: original
 革故鼎新	ggdx
 格局打开	gjdk
 格局小了	gjxl
-格林纳达	glnd
-格鲁吉亚	gljy
-哥伦比亚	glby
 各让一步	gryb
 个人观点	grgd
 隔三差五	gsww
@@ -32017,7 +31863,6 @@ sort: original
 股指期货	gfqh
 孤注一掷	gqyf
 寡不敌众	gbdf
-瓜德罗普	gdlp
 寡恩少义	gxey
 刮刮匝匝	ggzz
 刮目相看	gmxku
@@ -32358,7 +32203,6 @@ sort: original
 红包收好	hbeh
 红得发紫	hdfz
 轰动一时	hdye
-洪都拉斯	hdls
 宏观调控	hgtk
 红光满面	hgmm
 红果短剧	hgdj
@@ -32650,7 +32494,6 @@ sort: original
 犄角旮旯	jjglu
 济困扶危	jkfw
 积劳成疾	jljj
-基里巴斯	jlbs
 吉里骨碌	jlgl
 咭力骨碌	jlgl
 唧哩咕噜	jlgl
@@ -32901,7 +32744,6 @@ sort: original
 截止时间	jfeju
 接踵而至	jfxf
 捷足先登	jzxd
-津巴布韦	jbbw
 金榜题名	jbtm
 金碧辉煌	jbhh
 金蝉脱壳	jjtq
@@ -33156,7 +32998,6 @@ sort: original
 开快点吧	kkdb
 开慢点啊	kmdx
 开慢点吧	kmdb
-开曼群岛	kmqd
 开门见山	kmje
 开门揖盗	kmyd
 开始菜单	kecd
@@ -33252,7 +33093,6 @@ sort: original
 可口可乐	kkkl
 可乐鸡翅	kljw
 克里马擦	klmc
-克罗地亚	kldy
 可能不行	knbx
 可能是啊	knex
 可能是吧	kneb
@@ -33268,7 +33108,6 @@ sort: original
 可算走了	kszl
 可塔扑支	ktpf
 课堂展示	ktqe
-科特迪瓦	ktdw
 科威特人	kwtr
 可想而知	kxxf
 可以的啊	kydx
@@ -33333,7 +33172,6 @@ sort: original
 苦得很啊	kdhx
 苦得很吧	kdhb
 苦尽甘来	kjgl
-库克群岛	kkqd
 苦口婆心	kkpx
 枯木逢春	kmfj
 哭丧着脸	ksfl
@@ -33428,7 +33266,6 @@ sort: original
 拉拉扯扯	llwj
 拉拉扯扯	lljw
 拉拉扯扯	lljj
-拉脱维亚	ltwy
 腊味合蒸	lwhq
 来杯水啊	lbex
 来杯水吧	lbeb
@@ -33553,7 +33390,6 @@ sort: original
 冷死了呀	lsly
 冷死我了	lswl
 黎巴嫩人	lbnr
-利比里亚	lbly
 利比亚人	lbyr
 厉兵秣马	lbmm
 力不从心	lbcx
@@ -33716,7 +33552,6 @@ sort: original
 落花流水	lhle
 落井下石	ljxe
 落落大方	lldf
-罗马尼亚	lmny
 落实到位	ledw
 落实一下	leyx
 络绎不绝	lybj
@@ -33731,7 +33566,6 @@ sort: original
 马不停蹄	mbtt
 马到成功	mdjg
 马到功成	mdgj
-马尔代夫	mxdf
 马耳他人	mxtr
 麻烦了啊	mflx
 麻烦了吧	mflb
@@ -33745,7 +33579,6 @@ sort: original
 马拉维人	mlwr
 麻辣鲜香	mlxx
 麻辣香锅	mlxg
-马来西亚	mlxy
 玛丽珍鞋	mlqx
 马马虎虎	mmhh
 麻婆豆腐	mpdf
@@ -33768,7 +33601,6 @@ sort: original
 马绍尔人	mexr
 骂声一片	meyp
 马首是瞻	meeq
-马提尼克	mtnk
 买不买啊	mbmx
 买不买嘛	mbmm
 买不买呢	mbmn
@@ -33843,7 +33675,6 @@ sort: original
 茫无头绪	mwtx
 貌合神离	mhel
 毛焦火辣	mjhl
-毛里求斯	mlqs
 冒昧打扰	mmdr
 冒名顶替	mmdt
 茅塞顿开	msdk
@@ -33942,7 +33773,6 @@ sort: original
 门庭若市	mtre
 蒙古人种	mgrf
 蒙混过关	mhgg
-孟加拉国	mjlg
 孟加拉人	mjlr
 孟兰盆节	mlpj
 梦寐以求	mmyq
@@ -34021,7 +33851,6 @@ sort: original
 摸不着底	mbfd
 摸不着底	mbqd
 抹茶奶茶	mwnw
-摩尔多瓦	mxdw
 抹个零啊	mglx
 抹个零吧	mglb
 磨叽什么	mjem
@@ -34035,7 +33864,6 @@ sort: original
 默默无闻	mmww
 摩纳哥人	mngr
 莫逆之交	mnfj
-莫桑比克	msbk
 墨守成规	mejg
 摩托罗拉	mtll
 墨西哥人	mxgr
@@ -34082,7 +33910,6 @@ sort: original
 哪里的话	nldh
 哪里哪里	nlnl
 那么点儿	nmdx
-纳米比亚	nmby
 那你记得	nnjd
 拿捏了啊	nnlx
 拿捏了吧	nnlb
@@ -34209,7 +34036,6 @@ sort: original
 你会不会	nhbh
 你记得啊	njdx
 你记得吧	njdb
-尼加拉瓜	njlg
 你解释下	njex
 你接我啊	njwx
 你接我吧	njwb
@@ -34246,7 +34072,6 @@ sort: original
 你确定呀	nqdy
 你认为呢	nrwn
 尼日尔人	nrxr
-尼日利亚	nrly
 泥沙俱下	nejx
 你啥意思	neys
 你试试啊	neex
@@ -34380,7 +34205,6 @@ sort: original
 奴颜婢膝	nybx
 奴颜媚骨	nymg
 暖宝宝贴	nbbt
-诺福克岛	nfkd
 糯米粑粑	nmbb
 女扮男装	nbnf
 女生宿舍	nese
@@ -34919,13 +34743,8 @@ sort: original
 弱肉强食	rrqe
 若无其事	rwqe
 若隐若现	ryrx
-萨尔瓦多	sxwd
 萨摩亚人	smyr
 撒手人寰	serh
-塞尔维亚	sxwy
-塞拉利昂	sllx
-塞内加尔	snjx
-塞浦路斯	spls
 塞舌尔人	sexr
 塞翁失马	swem
 三长两短	sjld
@@ -35166,7 +34985,6 @@ sort: original
 生的米突	edmt
 省电模式	edme
 声东击西	edjx
-圣赫勒拿	ehln
 生活方式	ehfe
 生活服务	ehfw
 生机盎然	ejxr
@@ -35176,8 +34994,6 @@ sort: original
 生离死别	elsb
 生灵涂炭	eltt
 生龙活虎	elhh
-圣卢西亚	elxy
-圣马力诺	emln
 声名狼藉	emlj
 声名鹊起	emqq
 生命周期	emfq
@@ -35517,9 +35333,7 @@ sort: original
 四角号码	sjhm
 司空见惯	skjg
 斯拉夫人	slfr
-斯里兰卡	sllk
 死里逃生	slte
-斯洛伐克	slfk
 四面楚歌	smjg
 死皮赖脸	spll
 四平八稳	spbw
@@ -35534,7 +35348,6 @@ sort: original
 四通八达	stbd
 死亡微笑	swwx
 思维导图	swdt
-斯威士兰	swel
 四喜丸子	sxwz
 死心塌地	sxtd
 丝血反杀	sxfe
@@ -35751,7 +35564,6 @@ sort: original
 谈何容易	thry
 谈虎色变	thsb
 弹幕护体	tmht
-坦桑尼亚	tsny
 贪生舍义	teey
 忐忑不安	ttbx
 弹丸之地	dwfd
@@ -36003,7 +35815,6 @@ sort: original
 拖拖拉拉	ttll
 脱颖而出	tyxj
 哇喇哇喇	wlwl
-瓦努阿图	wnxt
 歪风邪气	wfxq
 外观设计	wgej
 外链建设	wlje
@@ -36108,7 +35919,6 @@ sort: original
 胃不舒服	wbef
 未卜先知	wbxf
 微不足道	wbzd
-危地马拉	wdml
 违法乱纪	wflj
 为非作歹	wfzd
 威风凛凛	wfll
@@ -36119,7 +35929,6 @@ sort: original
 唯利是图	wlet
 为民除害	wmjh
 唯命是从	wmec
-委内瑞拉	wnrl
 委屈巴巴	wqbb
 委曲求全	wqqq
 为人师表	wreb
@@ -36590,7 +36399,6 @@ sort: original
 稀奇古怪	xqgg
 喜气洋洋	xqyy
 吸取教训	xqjx
-西撒哈拉	xshl
 喜上眉梢	xeme
 洗手去啊	xeqx
 洗手去吧	xeqb
@@ -37011,7 +36819,6 @@ sort: original
 哑口无言	ykwy
 鸭梨山大	yled
 牙买加人	ymjr
-亚美尼亚	ymny
 鸦雀无声	yqwe
 哑然失笑	yrex
 雅诗兰黛	yeld
@@ -38295,7 +38102,6 @@ sort: original
 置办年货	fbnh
 治病救人	fbjr
 直播带货	fbdh
-直布罗陀	fblt
 值不值啊	fbfx
 值不值嘛	fbfm
 值不值呢	fbfn
@@ -38724,7 +38530,201 @@ sort: original
 做作业吧	zzyb
 鸮心鸝舌	xxle
 #endregion
-#region 国家，来源：国旗候选（超四字 67 条，勿删）
+#region 国家，来源（261 条）
+阿曼	xsmf
+埃及	xhjk
+巴林	bslb
+巴西	bsxk
+贝宁	bwng
+秘鲁	bklj
+冰岛	bgdz
+波兰	bllf
+不丹	bjdfvu
+朝鲜	wzxm
+朝鲜	jzxm
+丹麦	dfmh
+德国	degl
+多哥	dlge
+法国	fsgl
+斐济	fwjk
+芬兰	fnlf
+古巴	gjbs
+关岛	gtdz
+海地	hhdk
+韩国	hfgl
+荷兰	helf
+黑山	hwef
+加纳	jsns
+加蓬	jspr
+捷克	jdke
+老挝	lzwl
+马里	mslk
+美国	mwgl
+蒙古	mrgj
+缅甸	mmdm
+南非	nffw
+瑙鲁	nzlj
+纽埃	nqxh
+挪威	nlww
+欧盟	xdmr
+帕劳	pslz
+日本	rkbn
+瑞典	rbdm
+瑞士	rbek
+苏丹	sjdf
+泰国	thgl
+台湾	thwf
+汤加	tpjs
+文莱	wnlh
+希腊	xkls
+也门	yemn
+伊朗	yklp
+印度	ybdj
+英国	yggl
+约旦	yhdf
+越南	yhnf
+乍得	fsde
+智利	fklk
+中国	fg
+中国	fygl
+阿富汗	xfh
+阿根廷	xgt
+阿鲁巴	xlb
+爱尔兰	xxl
+安道尔	xdx
+安哥拉	xgl
+安圭拉	xgl
+奥地利	xdl
+巴哈马	bhm
+巴拉圭	blg
+巴拿马	bnm
+百慕大	bmd
+比利时	ble
+伯利兹	blz
+布隆迪	bld
+布韦岛	bwd
+东帝汶	ddw
+俄罗斯	xls
+梵蒂冈	fdg
+菲律宾	flb
+佛得角	fdj
+冈比亚	gby
+格陵兰	gll
+根西岛	gxd
+圭亚那	gyn
+吉布提	jbt
+几内亚	jny
+加拿大	jnd
+柬埔寨	jpf
+柬埔寨	jpq
+喀麦隆	kml
+卡塔尔	ktx
+科摩罗	kml
+科索沃	ksw
+科威特	kwt
+肯尼亚	kny
+库拉索	kls
+莱索托	lst
+黎巴嫩	lbn
+利比亚	lby
+立陶宛	ltw
+联合国	lhg
+留尼汪	lnw
+卢森堡	lsb
+卢旺达	lwd
+马恩岛	mxd
+马耳他	mxt
+马拉维	mlw
+马约特	myt
+摩洛哥	mlg
+摩纳哥	mng
+墨西哥	mxg
+南极洲	njf
+南苏丹	nsd
+尼泊尔	nbx
+尼日尔	nrx
+葡萄牙	pty
+萨摩亚	smy
+塞舌尔	sex
+圣诞岛	edd
+苏里南	sln
+索马里	sml
+土耳其	txq
+突尼斯	tns
+图瓦卢	twl
+托克劳	tkl
+乌干达	wgd
+乌克兰	wkl
+乌拉圭	wlg
+西班牙	xby
+新加坡	xjp
+新西兰	xxl
+匈牙利	xyl
+叙利亚	xly
+牙买加	ymj
+意大利	ydl
+伊拉克	ylk
+以色列	ysl
+泽西岛	zxd
+阿塞拜疆	xsbj
+阿森松岛	xssd
+爱沙尼亚	xeny
+澳大利亚	xdly
+奥兰群岛	xlqd
+巴巴多斯	bbds
+巴基斯坦	bjsta
+白俄罗斯	bxls
+保加利亚	bjly
+北马其顿	bmqd
+博茨瓦纳	bcwn
+波多黎各	bdlg
+玻利维亚	blwy
+多米尼克	dmnk
+厄瓜多尔	xgdx
+法罗群岛	flqd
+格林纳达	glnd
+格鲁吉亚	gljy
+哥伦比亚	glby
+瓜德罗普	gdlp
+洪都拉斯	hdls
+基里巴斯	jlbs
+津巴布韦	jbbw
+开曼群岛	kmqd
+克罗地亚	kldy
+科特迪瓦	ktdw
+库克群岛	kkqd
+拉脱维亚	ltwy
+利比里亚	lbly
+罗马尼亚	lmny
+马尔代夫	mxdf
+马来西亚	mlxy
+马提尼克	mtnk
+毛里求斯	mlqs
+孟加拉国	mjlg
+摩尔多瓦	mxdw
+莫桑比克	msbk
+纳米比亚	nmby
+尼加拉瓜	njlg
+尼日利亚	nrly
+诺福克岛	nfkd
+萨尔瓦多	sxwd
+塞尔维亚	sxwy
+塞拉利昂	sllx
+塞内加尔	snjx
+塞浦路斯	spls
+圣赫勒拿	ehln
+圣卢西亚	elxy
+圣马力诺	emln
+斯里兰卡	sllk
+斯洛伐克	slfk
+斯威士兰	swel
+坦桑尼亚	tsny
+瓦努阿图	wnxt
+危地马拉	wdml
+委内瑞拉	wnrl
+西撒哈拉	xshl
+亚美尼亚	ymny
+直布罗陀	fblt
 阿尔巴尼亚	xxby
 阿尔及利亚	xxjy
 埃塞俄比亚	xsxy
