@@ -25,7 +25,7 @@ PROTECTED_REGIONS = ("核心词库", "口语功能词", "日常高频短语", "�
 FUNCTION_CODES = {"dje", "jnr", "rq", "nl", "eo", "ej", "xq", "nylk"}
 # 保守的审核阈值，非自动改码算法。未知频率绝不当零；有个人反证转人工。
 MIN_FREQ = 1000
-RATIO = 5
+RATIO = 2
 
 
 @dataclass(frozen=True)
@@ -245,9 +245,9 @@ def check_rule_integrity(snap):
     """旧设备不能覆盖中央维护规则或推送预检后仍继续发布。"""
     stroke_map = "横 "+chr(96)+"v"+chr(96)+"、竖 "+chr(96)+"i"+chr(96)+"、撇 "+chr(96)+"u"+chr(96)+"、点 "+chr(96)+"o"+chr(96)+"、折 "+chr(96)+"a"+chr(96)
     markers = {
-        "AGENTS.md": ("首笔横 v、竖 i、撇 u、点 o、折 a", "tools/check_candidate_rules.py"),
-        "词库维护规则.md": (stroke_map,),
-        "AI交接说明-星宝键道当前规则.md": (stroke_map,),
+        "AGENTS.md": ("首笔横 v、竖 i、撇 u、点 o、折 a", "tools/check_candidate_rules.py", "至少是低项的 2 倍"),
+        "词库维护规则.md": (stroke_map, "至少是低项的 2 倍"),
+        "AI交接说明-星宝键道当前规则.md": (stroke_map, "至少是低项的 2 倍"),
         "tools/push_github.py": ("check_candidate_rules.py", "ls-remote", "merge-base", "remote_head"),
         "tools/sync_repo.py": ("REPO_CONTROLLED", "tools/check_candidate_rules.py", "AGENTS.md",
                               ".github/workflows/release-full.yml"),
