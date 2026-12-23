@@ -47,7 +47,7 @@ def verify(files, universal=False):
         "xingbao.emoji.dict.yaml",
         "xingbao.cizu.dict.yaml", "xingbao.cx.dict.yaml", "xingbao.danzi.dict.yaml",
         "xingbao.extended.dict.yaml", "xingbao.fuhao.dict.yaml",
-        "xingbao.ostroke_common.dict.yaml",
+        "xingbao.ostroke_common.dict.yaml", "xingbao.biaoqing.dict.yaml",
 
         "xingbao.user.dict.yaml", "xingbao.wxw.dict.yaml",
     }
