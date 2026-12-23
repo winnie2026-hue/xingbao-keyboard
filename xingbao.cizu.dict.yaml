@@ -14847,7 +14847,7 @@ sort: original
 候车	hdje
 换乘	htjri
 面包车	mbw
-末班车	mbj
+没报价	mbj
 首班车	ebwa
 打车	dswe
 打车	dsje
@@ -17778,7 +17778,7 @@ sort: original
 日军	rkjw
 要点	yzdm
 威力	wwlk
-较好的	jhd
+出货单	jhd
 反感	ffgf
 裸体	lltk
 交友	jcyd
@@ -19316,7 +19316,7 @@ sort: original
 用得着吗	ydfm
 #region 五笔词库补拼音码（2026-12-18）
 不能	bjnr
-不给	bjgw
+报价给我	bjgw
 不让	bjrp
 不用	bjyy
 别的	bdde
@@ -20755,7 +20755,7 @@ sort: original
 收走	edzd
 放起来	fql
 装起来	fql
-摆出来	bjl
+报价了	bjl
 过去了	gql
 存起来	cql
 腾出来	tjl
@@ -22828,7 +22828,7 @@ sort: original
 食盐	ekyfiv
 炎炎	yfyf
 盐味	yfww
-加个冰	jgb
+价格表	jgb
 加点糖	jdti
 加多点	jddu
 #region 2026-12-21 摔了丢了族
@@ -23483,7 +23483,7 @@ sort: original
 深圳大学	eqdx
 深南中路	enfl
 #region 2026-12-21 外贸物流族
-报价单	bjda
+报价单	bjdi
 打样	dsyp
 截关	jdgt
 拖车	tlwe
@@ -26854,7 +26854,7 @@ sort: original
 跨店满减	kdmj
 限时抢购	xeqg
 付尾款	fyk
-补差价	bwj
+报完价	bwj
 不包邮	bbyv
 正品保障	qpbq
 假一赔十	jype
@@ -28520,7 +28520,7 @@ sort: original
 棒棒	bpbp
 领会了	lhl
 秋老虎	qlh
-棒极了	bjl
+摆出来	bjl
 #region 2026-12-21 数码操作族
 截屏	jdpg
 长按	jpxf
@@ -30283,7 +30283,7 @@ sort: original
 随便啦	sbl
 算啦	stls
 就好嘛	jhm
-别急嘛	bjm
+报价没	bjm
 别慌嘛	bhm
 好吧呀	hby
 好呀呀	hyy
@@ -31234,7 +31234,7 @@ sort: original
 明白点	mbd
 干净点	gjdo
 舒服点	efd
-安静点	xjd
+询价单	xjd
 懂事点	ded
 小声点	xedo
 注意点	qyd
@@ -31401,7 +31401,7 @@ sort: original
 意识形态	yext
 共同富裕	gtfyv
 小康社会	xkeh
-新时代	xed
+销售单	xed
 集体经济	jtjj
 #region 2026-12-21 剧本杀族
 狼人	lprn
@@ -36249,7 +36249,7 @@ sort: original
 考过没	kgm
 通过没	tgm
 搞定没	gdm
-办成没	bjm
+别急嘛	bjm
 结果如何	jgrh
 成不成	jbj
 有戏吗	yxm
@@ -36264,7 +36264,7 @@ sort: original
 过关	glgt
 考过	kzgl
 #region 2026-12-21 胡说瞎扯族
-瞎说的	xed
+新时代	xed
 我瞎说的	wxed
 你瞎说	nxe
 净瞎说	jxe
@@ -37675,7 +37675,7 @@ sort: original
 发到群里	fdql
 晒被单	ebd
 马上到	med
-已收到	yed
+验收单	yed
 支兀另	fwl
 重发	wyfs
 音频文件	ypwj
@@ -38082,7 +38082,7 @@ sort: original
 语音框	yyk
 长袖	jpxq
 是符合的	efhd
-装货单	fhd
+发货单	fhd
 少废话	efh
 专供	ftgy
 好吃不	hwb
@@ -38392,4 +38392,29 @@ sort: original
 改行	ghhp
 改判	ghpf
 改好了啊	ghlx
+#endregion
+
+#region 2026-12-21 单据报价族
+安静点	xjd
+订货单	dhd
+较好的	jhd
+瞎说的	xed
+装货单	fhd
+已收到	yed
+结算单	jsd
+报价表	bjb
+加个冰	jgb
+棒极了	bjl
+不给	bjgw
+报个价	bgj
+报价吧	bjb
+报了价	blj
+办成没	bjm
+末班车	mbj
+报价了吗	bjlm
+报过价	bgj
+补差价	bwj
+重新报价	fxbj
+再报一次	zbyc
+报个价呗	bgjb
 #endregion
