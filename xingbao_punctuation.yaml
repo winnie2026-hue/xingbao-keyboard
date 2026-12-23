@@ -45,31 +45,31 @@ punctuator:
       commit: ……
     '&': &id020
       commit: '&'
-    (: &id022
+    (: &id021
       commit: （
-    ): &id023
+    ): &id022
       commit: ）
-    '-': &id024
+    '-': &id023
       commit: '-'
-    _: &id025
+    _: &id024
       commit: ——
-    +: &id026
+    +: &id025
       commit: +
-    '*': &id033
+    '*': &id026
       commit: '*'
-    ×: &id034
+    ×: &id027
       commit: ×
-    /: &id027
+    /: &id028
       commit: /
-    '=': &id028
+    '=': &id029
       commit: '='
-    '[': &id029
+    '[': &id030
       commit: 【
-    ']': &id030
+    ']': &id031
       commit: 】
-    '{': &id031
+    '{': &id032
       commit: 「
-    '}': &id032
+    '}': &id033
       commit: 」
     ' ':
       commit: 　
@@ -94,16 +94,16 @@ punctuator:
     $: *id018
     ^: *id019
     '&': *id020
-    (: *id022
-    ): *id023
-    '-': *id024
-    _: *id025
-    +: *id026
-    '*': *id033
-    ×: *id034
-    /: *id027
-    '=': *id028
-    '[': *id029
-    ']': *id030
-    '{': *id031
-    '}': *id032
+    (: *id021
+    ): *id022
+    '-': *id023
+    _: *id024
+    +: *id025
+    '*': *id026
+    ×: *id027
+    /: *id028
+    '=': *id029
+    '[': *id030
+    ']': *id031
+    '{': *id032
+    '}': *id033
