@@ -59,16 +59,12 @@ def double_codes(syllable):
 
 
 def shape_index():
-    result = {}
-    for fields in entries(ROOT / "xingbao.danzi.dict.yaml"):
-        if len(fields) < 2 or len(fields[1]) < 3:
-            continue
-        result.setdefault((fields[0], fields[1][:2]), fields[1][2])
-    for fields in entries(ROOT / "xingbao.cx.dict.yaml"):
-        if len(fields) < 2 or len(fields[1]) < 4 or not fields[1].startswith("o"):
-            continue
-        result.setdefault((fields[0], fields[1][1:3]), fields[1][3])
-        result.setdefault((fields[0], None), fields[1][3])
+    """形码索引：只取单字库真实字根（见 xingbao_roots）。笔画反查码不再参与。"""
+    from xingbao_roots import load
+    per_reading, per_char, _ = load()
+    result = dict(per_reading)
+    for char, letter in per_char.items():
+        result.setdefault((char, None), letter)
     return result
 
 

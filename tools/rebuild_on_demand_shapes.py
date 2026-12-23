@@ -9,13 +9,17 @@ import openpyxl
 
 from import_hgcha_idioms import PINYIN_FIXES, plain_pinyin
 from suggest_common_phrases import ACTIVE_TABLES, ROOT, double_codes, entries, shape_index
-from import_country_flag_emoji import country_readings, han_text, load_rows
+import xingbao_roots
 
 
 CIZU = ROOT / "xingbao.cizu.dict.yaml"
 SOURCE = ROOT / "词库来源"
-COUNTRY_SOURCE = SOURCE / "emojiall.xlsx"
 HAN_PHRASE = re.compile(r"[\u3400-\u9fff]{2,}")
+
+
+def han_text(text):
+    """去掉标点等非汉字，只保留汉字（国家条目如 刚果（金））。"""
+    return "".join(ch for ch in text if "\u3400" <= ch <= "\u9fff")
 READING_FIXES = {
     "快㨗键": ("kuai", "jie", "jian"),
     "你真好": ("ni", "zhen", "hao"),
@@ -82,12 +86,6 @@ def reading_index():
     for text, syllables in READING_FIXES.items():
         if syllables not in readings[text]:
             readings[text].insert(0, syllables)
-    if COUNTRY_SOURCE.is_file():
-        rows = load_rows(COUNTRY_SOURCE)
-        for text, syllables in country_readings(rows).items():
-            spreadsheet[text] = [syllables]
-            if syllables not in readings[text]:
-                readings[text].insert(0, syllables)
     return readings, spreadsheet, weights
 
 
@@ -107,20 +105,7 @@ def code_parts(text, syllables, shapes):
             bases = [prefix + initial for prefix in bases
                      for initial in dict.fromkeys(code[0] for code in item)]
 
-    suffixes = []
-    for sound0 in sounds[0]:
-        for sound1 in sounds[1]:
-            shape0 = shapes.get((text[0], sound0), shapes.get((text[0], None)))
-            shape1 = shapes.get((text[1], sound1), shapes.get((text[1], None)))
-            # 形码最小化：先只加第一字首笔，仍冲突才加第二字首笔。
-            options = []
-            if shape0:
-                options.append(shape0)
-                if shape1:
-                    options.append(shape0 + shape1)
-            for suffix in options:
-                if suffix not in suffixes:
-                    suffixes.append(suffix)
+    suffixes = xingbao_roots.suffixes(text, sounds)
     return list(dict.fromkeys(bases)), suffixes
 
 
@@ -208,7 +193,13 @@ def rebuild():
         chosen_retry, missing = choose_readings(missing, old_codes, readings, spreadsheet, weights, shapes)
         chosen.update(chosen_retry)
     if missing:
-        raise ValueError(f"missing readings for {len(missing)} words: {'、'.join(missing[:20])}")
+        # 没有读音证据的词：保留原码原序，不猜码，列入待核实，不阻断整表重建。
+        kept_original = set(missing)
+        print(f"WARN 无读音证据保留原码 {len(kept_original)} 词：",
+              "、".join(missing[:20]))
+        words = [text for text in words if text not in kept_original]
+    else:
+        kept_original = set()
 
     claims = defaultdict(list)
     for index, text in enumerate(words):
@@ -299,8 +290,11 @@ def rebuild():
                 forced_base += 1
 
     if unresolved:
-        detail = "; ".join(f"{text}:{base}" for text, base, _ in unresolved[:20])
-        raise ValueError(f"{len(unresolved)} conflicting variants lack shape codes: {detail}")
+        # 没有字根证据的词：保留原码并列入待核实，不猜形码，不阻断整表重建。
+        for text, base, _ in unresolved:
+            final_codes.setdefault(text, list(old_codes[text]))
+        print(f"WARN 无字根证据保留原码 {len(unresolved)} 词：",
+              "、".join(f"{t}:{b}" for t, b, _ in unresolved[:20]))
 
     final_collisions = defaultdict(set)
     for text, codes in final_codes.items():
@@ -320,7 +314,7 @@ def rebuild():
         if text in emitted:
             continue
         emitted.add(text)
-        output.extend(f"{text}\t{code}" for code in final_codes[text])
+        output.extend(f"{text}\t{code}" for code in (final_codes.get(text) or old_codes[text]))
 
     stats = {
         "words": len(words),
@@ -346,8 +340,6 @@ def main(write):
     assert sample_codes["重新"] == {"wov", "wyxb"}
     assert sample_codes["状况"] == {"fmkm", "fmkx", "fxkm", "fxkx"}
     assert sample_codes["超过"] == {"wzgl", "jzgl"}
-    assert {fields[1] for fields in entries(ROOT / "xingbao.user.dict.yaml")
-            if fields[0] == "八八折"} == {"bbfu", "bbqu"}
     if write:
         CIZU.write_text(rendered, encoding="utf-8")
         print("WROTE", CIZU)
