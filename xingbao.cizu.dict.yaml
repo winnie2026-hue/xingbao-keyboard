@@ -36872,11 +36872,11 @@ sort: original
 阿尔巴尼亚	xxbya
 亚美尼亚	ymny
 安哥拉	xgl
-南极洲	njf	01
+南极洲	njf
 阿根廷	xgt
 美属萨摩亚	mesy
 澳大利亚	xdly
-阿鲁巴	xlb	01
+阿鲁巴	xlb
 奥兰群岛	xlqd
 阿塞拜疆	xsbj
 波斯尼亚和黑塞哥维那	bsnn
@@ -36884,7 +36884,7 @@ sort: original
 孟加拉国	mjlg
 比利时	ble
 布基纳法索	bjns
-保加利亚	bjly	01
+保加利亚	bjly
 巴林	bslb
 布隆迪	bldv
 贝宁	bwng
@@ -36893,9 +36893,9 @@ sort: original
 文莱	wnlh
 玻利维亚	blwy
 荷属加勒比区	hejqi
-巴西	bsxk	01
+巴西	bsxk
 巴哈马	bhmi
-不丹	bjdf	02
+不丹	bjdf
 博茨瓦纳	bcwn
 白俄罗斯	bxls
 伯利兹	blzv
@@ -36907,7 +36907,7 @@ sort: original
 瑞士	rbek
 科特迪瓦	ktdw
 库克群岛	kkqd
-智利	fklk	04
+智利	fklk
 喀麦隆	kml
 中国	fg
 中国	fygl
@@ -36920,7 +36920,7 @@ sort: original
 圣诞岛	edda
 塞浦路斯	spls
 捷克	jdke
-德国	degl	01
+德国	degl
 迪戈加西亚岛	dgjd
 吉布提	jbt
 丹麦	dfmh
@@ -36930,27 +36930,27 @@ sort: original
 休达及梅利利亚	xdjy
 厄瓜多尔	xgdx
 爱沙尼亚	xeny
-埃及	xhjk	01
+埃及	xhjk
 西撒哈拉	xshl
 厄立特里亚	xlty
 西班牙	xby
 埃塞俄比亚	xsxy
 欧盟	xdmr
 芬兰	fnlf
-斐济	fwjk	02
+斐济	fwjk
 福克兰群岛	fklda
 密克罗尼西亚	mkly
 法罗群岛	flqd
 法国	fsgl
 加蓬	jspr
-英国	yggl	01
+英国	yggl
 格林纳达	glnd
 格鲁吉亚	gljy
 法属圭亚那	fegn
 根西岛	gxdo
 加纳	jsns
 直布罗陀	fblt
-格陵兰	gll	01
+格陵兰	gll
 冈比亚	gby
 几内亚	jny
 瓜德罗普	gdlp
@@ -36958,7 +36958,7 @@ sort: original
 希腊	xkls
 南乔治亚和南桑威奇群岛	nqfd
 危地马拉	wdml
-关岛	gtdz	02
+关岛	gtdz
 几内亚比绍	jnye
 圭亚那	gyn
 中国香港特别行政区	fgxq
@@ -36967,20 +36967,20 @@ sort: original
 克罗地亚	kldy
 海地	hhdk
 匈牙利	xylu
-加纳利群岛	jnld	01
+加纳利群岛	jnld
 印度尼西亚	ydny
 爱尔兰	xxlu
 以色列	ysl
-马恩岛	mxd	01
-印度	ybdj	01
+马恩岛	mxd
+印度	ybdj
 英属印度洋领地	yeydi
 伊拉克	ylk
 伊朗	yklp
 冰岛	bgdz
-意大利	ydl	01
+意大利	ydl
 泽西岛	zxdb
 牙买加	ymj
-约旦	yhdf	01
+约旦	yhdf
 日本	rkbn
 肯尼亚	kny
 吉尔吉斯斯坦	jxjt
@@ -36993,20 +36993,20 @@ sort: original
 朝鲜	jzxm
 韩国	hfgl
 科威特	kwt
-开曼群岛	kmqd	01
+开曼群岛	kmqd
 哈萨克斯坦	hskt
-老挝	lzwl	01
+老挝	lzwl
 黎巴嫩	lbnu
-圣卢西亚	elxy	01
+圣卢西亚	elxy
 列支敦士登	lfdd
 斯里兰卡	sllk
 利比里亚	lbly
 莱索托	lst
 立陶宛	ltw
 卢森堡	lsb
-拉脱维亚	ltwy	01
+拉脱维亚	ltwy
 利比亚	lbyv
-摩洛哥	mlg	01
+摩洛哥	mlg
 摩纳哥	mng
 摩尔多瓦	mxdw
 黑山	hwef
@@ -37014,7 +37014,7 @@ sort: original
 马达加斯加	mdjj
 马绍尔群岛	mexd
 北马其顿	bmqd
-马里	mslk	03
+马里	mslk
 缅甸	mmdm
 蒙古	mrgj
 中国澳门特别行政区	fgxqi
@@ -37022,46 +37022,46 @@ sort: original
 马提尼克	mtnk
 毛里塔尼亚	mlty
 蒙特塞拉特	mtst
-马耳他	mxt	01
+马耳他	mxt
 毛里求斯	mlqs
 马尔代夫	mxdf
 马拉维	mlw
 墨西哥	mxg
 马来西亚	mlxy
-莫桑比克	msbk	01
+莫桑比克	msbk
 纳米比亚	nmby
-新喀里多尼亚	xkly	01
+新喀里多尼亚	xkly
 尼日尔	nrx
 诺福克岛	nfkd
 尼日利亚	nrly
 尼加拉瓜	njlg
 荷兰	helf
-挪威	nlww	01
+挪威	nlww
 尼泊尔	nbx
 瑙鲁	nzlj
 纽埃	nqxh
-新西兰	xxl	01
+新西兰	xxl
 阿曼	xsmf
 巴拿马	bnm
 秘鲁	bklj
 法属波利尼西亚	feby
 巴布亚新几内亚	bbyy
 菲律宾	flb
-巴基斯坦	bjst	01
-波兰	bllf	01
+巴基斯坦	bjst
+波兰	bllf
 圣皮埃尔和密克隆群岛	epxd
 皮特凯恩群岛	ptkd
-波多黎各	bdlg	01
+波多黎各	bdlg
 巴勒斯坦领土	blst
 葡萄牙	pty
 帕劳	pslz
-巴拉圭	blg	01
+巴拉圭	blg
 卡塔尔	ktx
 留尼汪	lnw
 罗马尼亚	lmny
 塞尔维亚	sxwy
 俄罗斯	xls
-卢旺达	lwd	01
+卢旺达	lwd
 沙特阿拉伯	etxb
 所罗门群岛	slmd
 塞舌尔	sex
@@ -37071,7 +37071,7 @@ sort: original
 圣赫勒拿	ehln
 斯洛文尼亚	slwy
 斯瓦尔巴和扬马延	swxy
-斯洛伐克	slfk	01
+斯洛伐克	slfk
 塞拉利昂	sllx
 圣马力诺	emln
 塞内加尔	snjx
@@ -37087,25 +37087,25 @@ sort: original
 特克斯和凯科斯群岛	tksd
 乍得	fsde
 法属南部领地	fend
-多哥	dlgeu	02
-泰国	thgl	01
+多哥	dlge
+泰国	thgl
 塔吉克斯坦	tjkt
-托克劳	tkl	01
-东帝汶	ddw	01
+托克劳	tkl
+东帝汶	ddw
 土库曼斯坦	tkmt
 突尼斯	tns
 汤加	tpjs
-土耳其	txq	01
+土耳其	txq
 特立尼达和多巴哥	tlng
-图瓦卢	twl	01
-台湾	thwf	01
+图瓦卢	twl
+台湾	thwf
 坦桑尼亚	tsny
-乌克兰	wkl	01
+乌克兰	wkl
 乌干达	wgd
 美国本土外小岛屿	mgby
 联合国	lhg
 美国	mwgl
-乌拉圭	wlg	01
+乌拉圭	wlg
 乌兹别克斯坦	wzbt
 梵蒂冈	fdg
 圣文森特和格林纳丁斯	ewss
@@ -37121,9 +37121,9 @@ sort: original
 马约特	myt
 南非	nffw
 津巴布韦	jbbw
-安道尔	xdx	01
-奥地利	xdl	01
-布韦岛	bwd	01
+安道尔	xdx
+奥地利	xdl
+布韦岛	bwd
 #endregion
 #region 其他长词（1 条）
 何乐而不为	hlxw
