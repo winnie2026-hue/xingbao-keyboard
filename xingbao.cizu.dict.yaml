@@ -1,13 +1,12 @@
 ---
 name: xingbao.cizu
-version: "2026.12.24.3"
+version: "2026.12.24.4"
 sort: original
 ...
-#region 两字词（19710 条）
+#region 两字词（19668 条）
 下巴	xsbs	01
 阿爸	xsbs	01
 阿巴	xsbs	02
-阿坝	xsbs	03
 阿伯	xsbl	01
 下播	xsbl	01
 下跌	xsdd	01
@@ -32,7 +31,6 @@ sort: original
 阿宅	xsfh	01
 狭窄	xsqh	01
 阿宅	xsqh	01
-阿鹊	xsqh	01
 啊啊	xsxs
 啊哈	xshs
 啊呀	xsys
@@ -197,8 +195,7 @@ sort: original
 巴中	bsfy
 扒开	bskh
 扒拉	bsls	01
-拔剌	bsls	02
-吧啦	bsls	03
+吧啦	bsls	02
 扒手	bsed
 芭蕾	bslw
 疤痕	bshn
@@ -314,7 +311,6 @@ sort: original
 班师	bfek	02
 班委	bfww	01
 班味	bfww	02
-瓣胃	bfww	03
 班长	bfqp	01
 半张	bfqp	02
 班子	bfzk
@@ -1024,7 +1020,6 @@ sort: original
 博世	bleku	02
 簸箕	bljk	01
 搏击	bljki	02
-卜卜	bjbj	01
 部落	bjll	01
 卜落	bjll	02
 不同	bjty	01
@@ -1071,7 +1066,6 @@ sort: original
 不已	bjyk	03
 补益	bjyk	04
 补助	bjqjo
-补缀	bjfb	01
 补足	bjzjo
 捕食	bjeki
 捕捉	bjfl
@@ -2397,8 +2391,6 @@ sort: original
 崔嵬	cbww
 催办	cbbf
 催菜	cbch	01
-萃蔡	cbch	02
-綷縩	cbch	01
 催促	cbcj
 催单	cbdf
 催更	cbgr
@@ -3282,11 +3274,9 @@ sort: original
 碟机	ddjk
 叮当	dgdp	01
 丁当	dgdp	02
-钉铛	dgdp	03
 丁丁	dgdg
 叮咚	dgdy	01
 丁冬	dgdy	02
-丁东	dgdy	03
 定价	dgjs	01
 丁家	dgjs	02
 玎玲	dglg	01
@@ -3824,7 +3814,6 @@ sort: original
 法拉	fsls	01
 发剌	fsls	02
 发蜡	fsls	03
-轧拉	fsls	01
 发来	fslh
 炸了	fsle	01
 发了	fsle	01
@@ -5930,8 +5919,6 @@ sort: original
 哄哄	hyhy	01
 红红	hyhya	02
 哄咙	hyly	01
-鸿龙	hyly	02
-鸿珑	hyly	03
 哄骗	hypm
 洪水	hyeb	01
 哄睡	hyeb	02
@@ -6052,7 +6039,6 @@ sort: original
 护士	hjek	01
 忽视	hjeku	02
 忽通	hjty	01
-唬通	hjty	02
 忽悠	hjyd
 狐狸	hjlk	01
 护理	hjlki	02
@@ -9119,9 +9105,6 @@ sort: original
 刘翔	lqxx
 浏览	lqlf
 流利	lqlk	01
-浏莅	lqlk	02
-浏栗	lqlk	03
-藰莅	lqlk	04
 留给	lqgw
 留恋	lqlm	01
 流连	lqlma	02
@@ -9204,7 +9187,6 @@ sort: original
 隆胸	lyxy	01
 拢共	lygy	01
 垄断	lydt
-偻罗	ldll	01
 楼层	ldcr
 楼盘	ldpf
 楼上	ldep
@@ -10503,14 +10485,8 @@ sort: original
 讴歌	xdge
 欧亚	xdys	01
 讴哑	xdys	02
-鸥鸦	xdys	03
-呕鸦	xdys	04
-呕哑	xdys	05
-呕呀	xdys	06
+呕哑	xdys	03
 写法	xdfs	01
-讴轧	xdfs	01
-欧轧	xdfs	02
-呕轧	xdfs	03
 欧版	xdbf
 欧皇	xdhm
 欧美	xdmw	01
@@ -12844,7 +12820,6 @@ sort: original
 是以	ekyko	02
 事宜	ekykv	03
 适宜	ekyk	04
-适意	ekyk	05
 十足	ekzj
 石锤	ekwb	01
 实锤	ekwb	02
@@ -12891,8 +12866,7 @@ sort: original
 事实	ekek	02
 试试	ekek	03
 时势	ekek	04
-市石	ekek	05
-事势	ekek	06
+事势	ekek	05
 时事	ekekov
 时说	ekel	01
 是说	ekelo	02
@@ -12908,7 +12882,6 @@ sort: original
 实词	ekck
 实地	ekdk	01
 蚀底	ekdk	02
-史迪	ekdk	03
 实话	ekhq
 实惠	ekhb
 实际	eai
@@ -15166,7 +15139,6 @@ sort: original
 无氧	wjyp
 五一	wjyk	01
 无疑	wjyk	02
-唔伊	wjyk	03
 无益	wjykv
 无意	wjykvo
 毋庸	wjyy	01
@@ -15271,8 +15243,7 @@ sort: original
 西西	xkxk	02
 细细	xkxk	03
 淅淅	xkxk	04
-熙熙	xkxk	05
-息息	xkxku	06
+息息	xkxku	05
 细想	xkxx	01
 西乡	xkxxv	02
 喜爱	xkxh	01
@@ -16410,7 +16381,6 @@ sort: original
 迅雷	xwlw
 迅速	xwsj
 驯服	xwfj
-驯良	xwlx	01
 驯养	xwyp
 逊色	xwse
 丫头	ystd
@@ -17089,14 +17059,9 @@ sort: original
 咿呀	ykys	01
 伊鸦	ykys	02
 依法	ykfs	01
-伊轧	ykfs	01
-咿轧	ykfs	02
 益发	ykfs	02
 已有	ykyd	01
 益友	ykydo	02
-伊优	ykyd	03
-伊嚘	ykyd	04
-乙游	ykyd	05
 衣钩	ykgd
 衣冠	ykgto
 衣柜	ykgb
@@ -17421,11 +17386,9 @@ sort: original
 优先	ydxm	02
 优秀	ydxq
 优雅	ydys	01
-幽輵	ydys	02
 优异	ydyki
 又有	ydyd	01
 呦呦	ydydo	02
-优游	ydyd	03
 优越	ydyh
 优质	ydfk
 忧愁	ydwd
@@ -17495,8 +17458,6 @@ sort: original
 有意	ydyk	02
 有益	ydyk	03
 友谊	ydyk	04
-游移	ydyk	05
-游艺	ydyk	06
 游泳	ydyy	01
 有用	ydyyv	02
 游走	ydzd	01
@@ -18699,7 +18660,6 @@ sort: original
 治理	fklk	01
 智力	fklk	02
 致力	fklkv	03
-支离	fklk	05
 支流	fklq	01
 滞留	fklqa	02
 植物	fkwj	01
@@ -19093,7 +19053,6 @@ sort: original
 逐一	qjykv	04
 主力	qjlk	01
 助理	qjlk	02
-烛力	qjlk	03
 主板	qjbf
 主办	qjbfo
 主编	qjbm
@@ -19711,11 +19670,10 @@ sort: original
 做主	zlqj
 做作	zlzl	01
 阿那	xsns
-阿拉	xsls	01
-阿剌	xsls	02
+阿剌	xsls	01
 阿叱	xswk
 #endregion
-#region 三字词（8390 条）
+#region 三字词（8351 条）
 阿昌族	xjza
 阿各绰	xgw
 阿可赤	xkw
@@ -19820,7 +19778,6 @@ sort: original
 不详细	bxx	01
 白板笔	bbbu
 白炽灯	bwdu
-白费蜡	bfl	01
 别装了	bfl	01
 不服来	bfl	01
 白花花	bhh
@@ -19863,10 +19820,7 @@ sort: original
 报价了	bjl	01
 摆架子	bjzi
 摆烂了	bll	01
-必律律	bll	01
-拨喇喇	bll	01
 不来了	bll	01
-不朗朗	bll	01
 摆事实	beev
 摆一哈	byh
 拜把子	bbz
@@ -19929,7 +19883,6 @@ sort: original
 帮我问	bwwv
 棒棒啊	bbx
 棒棒吧	bbb	01
-觱剥剥	bbb	01
 冰霸杯	bbb	01
 并不比	bbb	01
 棒棒哒	bbd	01
@@ -20637,7 +20590,6 @@ sort: original
 沉住气	jqqo
 陈独秀	jdx	01
 记得啊	jdx	01
-陈水扁	jeb	01
 巨爽吧	jeb	01
 趁热吃	jrw
 称之为	jfw	01
@@ -20893,11 +20845,8 @@ sort: original
 大包装	dbf	01
 打包盒	dbh	01
 东北话	dbh	01
-东北亚	dby	01
 都不要	dby	01
 打包呀	dby	01
-大班椅	dby	01
-滴鼻液	dby	01
 打报告	dbgv
 都不算	dbs	01
 打比赛	dbs	01
@@ -21789,7 +21738,6 @@ sort: original
 改订单	gdd	01
 干弟弟	gdd	01
 搞得定	gdd	01
-圪登登	gdd	01
 改得好	gdha
 改地址	gdf	01
 隔断房	gdf	01
@@ -21896,13 +21844,8 @@ sort: original
 感冒药	gmy
 感叹词	gtc
 骨碌碌	gll	01
-刮剌剌	gll	01
 橄榄绿	gll	01
-各剌剌	gll	01
-各琅琅	gll	01
-古剌剌	gll	01
 骨辘辘	gll	01
-光朗朗	gll	01
 过来了	gll	01
 橄榄油	glyv
 干巴巴	gbb	01
@@ -22441,7 +22384,6 @@ sort: original
 好了啊	hlx	01
 好冷啊	hlx	01
 好凉啊	hlx	01
-葫芦形	hlx	01
 回聊啊	hlx	01
 好了吧	hlba
 好了吗	hlma
@@ -22537,13 +22479,8 @@ sort: original
 喝喝水	hhei
 喝开开	hkk
 呼啦啦	hll	01
-喝喽喽	hll	01
-合剌剌	hll	01
-黑娄娄	hll	01
 哗拉拉	hll	01
 回来了	hll	01
-豁拉拉	hll	01
-豁剌剌	hll	02
 喝慢点	hmdi
 喝啥啊	hexi
 喝啥呢	heni
@@ -22799,7 +22736,6 @@ sort: original
 加床啊	jwx	01
 激将法	jjfa
 及时雨	jeyu
-吉当当	jdd	01
 几点到	jdd	01
 记得带	jdd	01
 加得动	jdd	01
@@ -22814,7 +22750,6 @@ sort: original
 吉娃娃	jww
 吉祥站	jxqv
 静悄悄	jqq	01
-吉铮铮	jqq	01
 加珍珠	jqq	01
 极少数	jee	01
 举手手	jee	01
@@ -22879,7 +22814,6 @@ sort: original
 记一记	jyjo
 记一下	jyxo
 记住啊	jqx	01
-就这些	jqx	01
 记住了	jqlo
 纪念馆	jng
 纪念品	jnp
@@ -23082,7 +23016,6 @@ sort: original
 长方形	jfx	01
 精装修	jfx	01
 解放鞋	jfx	01
-九分袖	jfx	01
 就这啊	jfx	01
 就这些	jfx	01
 戒烟贴	jytv
@@ -23176,7 +23109,6 @@ sort: original
 就它了	jtl
 就这个	jfgo
 就这个	jqgo
-就这些	jfxo
 就这样	jfyo
 就诊卡	jqk
 舅母子	jmz
@@ -23229,7 +23161,6 @@ sort: original
 开导航	kdh	01
 渴得很	kdh	01
 苦得很	kdh	01
-款冬花	kdh	01
 开灯啊	kdxv
 开灯吧	kdbv
 开电视	kdev
@@ -23375,10 +23306,8 @@ sort: original
 可以的	kyd	01
 可以吗	kym
 可以呢	kyn
-可以呀	kyyv
 可以用	kyy	01
 可以呀	kyy	01
-苦茵茵	kyy	01
 可真是	kqev
 渴了啊	klxo
 渴了吧	klbo
@@ -24655,10 +24584,6 @@ sort: original
 破题儿	ptx
 破天荒	pthv
 扑冬冬	pdd
-扑剌剌	pll	01
-噗喇喇	pll	02
-噗楞楞	pll	01
-普碌碌	pll	01
 扑碌碌	plli
 扑索索	pss	01
 普速速	pss	01
@@ -25364,8 +25289,6 @@ sort: original
 剩余量	eylu
 湿漉漉	ell	01
 失礼了	ell	01
-疏剌剌	ell	01
-刷剌剌	ell	01
 狮子吼	ezh
 狮子猫	ezm
 狮子头	eztu
@@ -25817,7 +25740,6 @@ sort: original
 太累了	tll	01
 太冷了	tll	01
 太乱了	tll	01
-天噜啦	tll	01
 太冷啊	tlxv
 太冷呀	tly
 太离谱	tlp	01
@@ -26417,8 +26339,6 @@ sort: original
 吸尘器	xjq
 吸哩哩	xllo
 吸力力	xll	01
-淅冽冽	xll	01
-淅零零	xll	01
 下来了	xll	01
 心领了	xll	01
 吸血鬼	xxg	01
@@ -27810,7 +27730,6 @@ sort: original
 之所以	fsy
 支付宝	ffb	01
 纸质版	ffb	01
-中发白	ffb	01
 芝加哥	fjgi
 芝麻糊	fmhv
 吱喽喽	zllo
@@ -28107,7 +28026,7 @@ sort: original
 做做饭	zzf
 做做事	zzeu
 #endregion
-#region 四字词（8754 条）
+#region 四字词（8699 条）
 阿巴阿巴	xbxb	01
 行吧行吧	xbxb	01
 阿迪达斯	xdds
@@ -28149,8 +28068,6 @@ sort: original
 爱理不理	xlbl	01
 爱了爱了	xlxl	01
 吸溜吸溜	xlxl	01
-昔留昔零	xlxl	01
-淅零淅留	xlxl	01
 行了行了	xlxl	01
 爱买不买	xmbm
 爱莫能助	xmnq
@@ -28228,10 +28145,7 @@ sort: original
 霸王茶姬	bwwj
 不伦不类	blbl	01
 吧啦吧啦	blbl	01
-吡哩叭喇	blbl	01
-必律不剌	blbl	01
 哔哩哔哩	blbl	01
-哔哩礴喇	blbl	01
 吧啦两句	bllj
 掰扯清楚	bwqj	01
 白驹过隙	bjgx	01
@@ -28288,7 +28202,6 @@ sort: original
 拜托了吧	btlb	01
 别提了吧	btlb	01
 不提了吧	btlb	01
-扳不倒儿	bbdx	01
 版本答案	bbdx	01
 棒棒的啊	bbdx	01
 班门弄斧	bmnf
@@ -28463,11 +28376,6 @@ sort: original
 绷不住啊	bbqx	01
 绷不住笑	bbqx	01
 绷不住吧	bbqb
-逼逼剥剥	bbbb	01
-必必剥剥	bbbb	02
-哔哔剥剥	bbbb	03
-腷腷膊膊	bbbb	04
-咇咇剥剥	bbbb	01
 比表面积	bbmj
 比不过你	bbgn
 比不了你	bbln
@@ -28563,7 +28471,6 @@ sort: original
 别害怕吧	bhpb
 别慌张啊	bhqx	01
 不好整啊	bhqx	01
-别慌张吧	bhqb	01
 不好整吧	bhqb	01
 别灰心啊	bhxx	01
 别灰心吧	bhxb
@@ -28738,8 +28645,7 @@ sort: original
 不方便呀	bfby
 不分彼此	bfbc
 不分皂白	bfzb
-不孚众望	bffw	01
-不负众望	bffw	02
+不负众望	bffw	01
 不甘寂寞	bgjm	01
 不敢不敢	bgbg	01
 不管不管	bgbg	01
@@ -29746,10 +29652,7 @@ sort: original
 低碳城站	dtjq
 滴滴出行	ddjx	01
 滴滴答答	dddd	01
-滴滴搭搭	dddd	02
-滴滴嗒嗒	dddd	03
-滴滴打打	dddd	04
-丁丁当当	dddd	01
+滴滴嗒嗒	dddd	02
 懂的都懂	dddd	01
 滴滴拉拉	ddll
 滴水不漏	debl	01
@@ -30214,9 +30117,7 @@ sort: original
 凤毛麟角	fmlj
 奉公守法	fgef
 奉若神明	frem	01
-缝缝连连	ffll	01
 付费流量	ffll	01
-吱吱咯咯	ffll	01
 否极泰来	fjtl
 夫妻肺片	fqfp
 敷衍了事	fyle	01
@@ -31127,11 +31028,6 @@ sort: original
 鸡鸭鱼肉	jyyr
 咭噔咯噔	jdld
 咭咭咯咯	jjll
-咭力骨碌	jlgl	01
-咭咧呱啦	jlgl	01
-唧哩咕噜	jlgl	01
-吉里骨碌	jlgl	02
-急留骨碌	jlgl	01
 积极进取	jjjq
 积劳成疾	jljj
 积少成多	jejd
@@ -31150,9 +31046,6 @@ sort: original
 即便如此	jbrc
 即即足足	jjzz	01
 节节足足	jjzz	01
-急迸格邦	jbgb	01
-急彪各邦	jbgb	01
-急并各邦	jbgb	01
 急不可待	jbkd	01
 皆大欢喜	jdhx	01
 急得很啊	jdhx	01
@@ -31335,7 +31228,6 @@ sort: original
 江郎才尽	jlcj	01
 将错就错	jcjc	01
 将计就计	jjjj	01
-胶胶角角	jjjj	01
 将就一下	jjyx
 将心比心	jxbx
 讲不讲理	jbjl
@@ -31360,7 +31252,6 @@ sort: original
 娇生惯养	jegy
 娇小玲珑	jxll
 骄兵必败	jbbb
-胶胶膊膊	jjbb	01
 结结巴巴	jjbb	01
 胶原蛋白	jydb
 胶柱鼓瑟	jqgs
@@ -31915,7 +31806,6 @@ sort: original
 来来来吧	lllb
 来了来了	llll	01
 溜了溜了	llll	01
-碌碌剌剌	llll	01
 来料不良	llbl	01
 来料加工	lljg
 来料检验	lljy
@@ -32857,19 +32747,11 @@ sort: original
 披肝沥胆	pgld
 披头散发	ptsf
 披星戴月	pxdy
-劈嗒拍嗒	pdpd	01
-劈丢扑搭	pdpd	01
-劈丢扑冬	pdpd	01
-匹丢扑搭	pdpd	02
 屁颠屁颠	pdpd	01
 劈哩叭啦	plbl	01
-劈里巴拉	plbl	02
-劈里叭拉	plbl	03
+劈里叭拉	plbl	02
 劈哩啪啦	plpl	01
-劈留扑碌	plpl	01
-扑哩扑剌	plpl	01
 乒乒乓乓	pppp	01
-劈劈拍拍	pppp	01
 劈头盖脸	ptgl
 皮肤过敏	pfgm
 皮肤配置	pfpf
@@ -33384,14 +33266,12 @@ sort: original
 扫一下啊	syxx	01
 扫一下吧	syxb
 色厉内荏	slnr	01
-苏里南人	slnr	01
 瑟瑟发抖	ssfd
 杀毒软件	edrju
 杀鸡取卵	ejql
 杀气腾腾	eqtt
 沙茶牛肉	ewnr
 沙啦沙啦	elel	01
-失留疎剌	elel	01
 什么时间	emej	01
 沙门氏菌	emej	01
 沙县小吃	exxw
@@ -33959,7 +33839,6 @@ sort: original
 肃然起敬	srqj
 素不相识	sbxe
 速度快点	sdkd
-速禄飒拉	slsl	01
 算了算了	slsl	01
 速战速决	sqsj
 宿舍夜聊	seyl
@@ -34192,10 +34071,8 @@ sort: original
 腾讯视频	txep
 腾讯文档	txwd
 吞吞吐吐	tttt	01
-剔剔挞挞	tttt	01
 踢嚓咯嚓	twgw
 踢里踏拉	tltl	01
-踢里拖落	tltl	01
 提拉米苏	tlms	01
 提心吊胆	txdd	01
 通宵达旦	txdd	01
@@ -34380,7 +34257,6 @@ sort: original
 完了完了	wlwl	01
 我来我来	wlwl	01
 呜哩哇啦	wlwl	01
-呜哩呜喇	wlwl	01
 歪门邪道	wmxd
 外观设计	wgej
 外链建设	wlje
@@ -34871,13 +34747,8 @@ sort: original
 西安事变	xxebv
 西班牙人	xbyr
 西湖醋鱼	xhcy
-西啷花啷	xlhl	01
-吸里忽剌	xlhl	01
-吸力豁剌	xlhl	01
-吸留忽剌	xlhl	01
-唏哩哗啦	xlhl	01
 稀里呼噜	xlhl	01
-稀里花拉	xlhl	02
+稀里花拉	xlhl	01
 西南官话	xngh
 西双版纳	xebn	01
 心神不宁	xebn	01
@@ -35254,7 +35125,6 @@ sort: original
 旭日东升	xrde
 叙利亚人	xlyr
 喧宾夺主	xbdq
-烜赫一时	xhye	01
 绚丽多彩	xldc
 削足适履	xzel
 学而不厌	xxby
@@ -35362,7 +35232,6 @@ sort: original
 摇尾乞怜	ywql
 摇摇晃晃	yyhh	01
 殷殷洪洪	yyhh	01
-隐隐耾耾	yyhh	02
 摇摇欲坠	yyyf
 遥相呼应	yxhy
 遥遥领先	yylx
@@ -35671,9 +35540,6 @@ sort: original
 一字千金	yzqj
 一左一右	yzyy	01
 伊拉克人	ylkr
-伊哩乌卢	ylwl	01
-咿呖呜剌	ylwl	01
-壹留兀渌	ylwl	01
 云里雾里	ylwl	01
 衣食住行	yeqx
 依然如故	yrrg
@@ -36324,8 +36190,6 @@ sort: original
 找我啥事	fwee
 重中之重	ffff	01
 知法犯法	ffff	01
-棹棹轧轧	ffff	01
-支支喳喳	ffff	01
 照本宣科	fbxk
 照本宣科	qbxk
 照你说的	fned	01
