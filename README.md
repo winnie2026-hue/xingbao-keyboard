@@ -1,4 +1,4 @@
-# ⭐ 星宝键道
+# <img src="./xingbao.png" alt="⭐" width="32" height="32"> 星宝键道
 
 星宝键道是在 Rime 中使用的中文输入方案，以键道双拼为基础，兼顾短码效率、候选稳定和长句智能输入。
 
@@ -8,13 +8,13 @@
 
 ---
 
-## ⭐ 星宝键道溯源
+## <img src="./xingbao.png" alt="⭐" width="24" height="24"> 星宝键道溯源
 
 [星空键道](https://github.com/xkinput/Rime_JD) → [星猫键道6](https://github.com/hugh7007/xmjd6-rere) → 星宝键道
 
 星宝在星猫的编码与词库基础上进行个人化调整，保留键道输入思路，重新整理简码、词组规则、长句学习和手机键盘。各来源及许可见 [SOURCES.md](SOURCES.md) 和 [LICENSE.md](LICENSE.md)。
 
-## ⭐ 星宝键道设计初衷
+## <img src="./xingbao.png" alt="⭐" width="24" height="24"> 星宝键道设计初衷
 
 - 常用字词尽量少击键，短词的候选顺序尽量可预测。
 - 遇到重码才使用形码辅助，避免为了消除所有重码而强行加长编码。
@@ -23,7 +23,7 @@
 
 ---
 
-## ⭐ 星宝键道优化细节
+## <img src="./xingbao.png" alt="⭐" width="24" height="24"> 星宝键道优化细节
 
 | 特点 | 实际体验 |
 |---|---|
@@ -38,7 +38,7 @@
 
 ---
 
-## ⭐ 星宝键道编码与输入规则
+## <img src="./xingbao.png" alt="⭐" width="24" height="24"> 星宝键道编码与输入规则
 
 ### 双拼与简码
 
