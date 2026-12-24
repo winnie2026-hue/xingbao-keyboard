@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.24.4"
+version: "2026.12.24.8"
 sort: original
 ...
-#region 两字词（19668 条）
+#region 两字词（19684 条）
 下巴	xsbs	01
 阿爸	xsbs	01
 阿巴	xsbs	02
@@ -5234,6 +5234,7 @@ sort: original
 掼蛋	gtdf	01
 惯例	gtlko
 灌水	gteb
+罐罐	gtgt	01
 光彩	gmch
 光彩	gxch
 光电	gmdm
@@ -7797,6 +7798,7 @@ sort: original
 卷烟	jtyf
 卷纸	jtfk
 隽永	jtyy
+卷毛	jtmz
 绝不	jhbj	01
 决不	jhbjo	02
 决策	jhce
@@ -10375,6 +10377,7 @@ sort: original
 袅袅	ncnc
 尿盆	ncpn
 尿液	ncye
+尿垫	ncdm
 捏造	ndzz
 您的	nbde
 您好	nbhz
@@ -12648,7 +12651,8 @@ sort: original
 生存	ercw
 生地	erdk
 生动	erdy
-生粉	erfn
+省份	erfn	01
+生粉	erfn	02
 生蚝	erhz
 生化	erhq
 生活	ea
@@ -12720,7 +12724,8 @@ sort: original
 圣诞	erdf
 圣经	erjg
 圣旨	erfka
-胜负	erfj
+胜负	erfj	01
+省服	erfj	02
 盛大	erds
 盛开	erkh
 盛夏	erxsv
@@ -12959,6 +12964,7 @@ sort: original
 市里	eklkoi
 适量	eklx	01
 市两	eklx	02
+湿粮	eklx	03
 市民	ekmb
 市亩	ekmj
 市内	eknwo
@@ -14245,6 +14251,7 @@ sort: original
 挺小	tgxc
 挺远	tgyt
 挺住	tgqj	01
+听劝	tgqt
 同胞	tybz	01
 通报	tybza	02
 痛包	tybz	03
@@ -14563,6 +14570,7 @@ sort: original
 驼色	tlse
 鸵鸟	tlnc
 橐橐	tltl	01
+妥妥	tltl	02
 妥当	tldp
 妥了	tlle
 唾骂	tlms	01
@@ -14768,6 +14776,7 @@ sort: original
 旺盛	wper
 旺旺	wpwpo
 望着	wpqe
+网红	wphy
 危害	wwhh	01
 危机	wwjk	01
 未及	wwjkv	02
@@ -15513,8 +15522,9 @@ sort: original
 闲人	xmrno
 闲散	xmsf
 闲谈	xmtf
-闲暇	xmxs	01
-现下	xmxs	02
+线下	xmxs	01
+闲暇	xmxs	02
+现下	xmxs	03
 咸鱼	xmyl	01
 闲鱼	xmyl	02
 闲杂	xmzs
@@ -15938,8 +15948,10 @@ sort: original
 写下	xdxs
 写信	xdxb
 写意	xdyko
-写着	xdfe
-写着	xdqe
+写着	xdfe	01
+斜着	xdfei	02
+斜着	xdqei	02
+写着	xdqe	01
 写真	xdqn
 泄漏	xdld
 泄露	xdlj
@@ -17366,6 +17378,7 @@ sort: original
 用心	yyxb	01
 用药	yyyz
 用于	yyyl
+用料	yylc
 优待	yddhi
 优点	yddmi
 优厚	ydhd
@@ -17443,7 +17456,8 @@ sort: original
 有你	ydnk	01
 油腻	ydnka	02
 油条	ydtc
-油温	ydwn
+又问	ydwn	01
+油温	ydwn	02
 油污	ydwja
 油盐	ydyf
 游船	ydwt
@@ -17529,7 +17543,8 @@ sort: original
 幼稚	ydfkau
 柚子	ydzk
 诱导	yddz
-诱惑	ydhl
+诱惑	ydhl	01
+有货	ydhlv	02
 诱人	ydrno
 迂回	ylhb
 淤青	ylqg
@@ -18287,7 +18302,6 @@ sort: original
 这儿	fexj	01
 折耳	fexj	02
 折法	fefs
-着急	fejk	01
 折戟	fejk	01
 折扣	fekd
 折扣	qekd
@@ -19629,8 +19643,9 @@ sort: original
 作用	zlyy
 作战	zlqf
 作者	zuo
-作者	zlfe
-作者	zlqe
+作者	zlfe	01
+作者	zlqe	01
+做着	zlqei	02
 坐吧	zlbs	01
 做吧	zlbs	02
 坐标	zlbc
@@ -19641,7 +19656,8 @@ sort: original
 坐骑	zlqki
 坐下	zlxs
 坐在	zlzh
-坐着	zlfei
+坐着	zlfei	02
+做着	zlfe	03
 座充	zlwy
 座位	zlwwoi
 做爱	zlxh
@@ -19673,7 +19689,7 @@ sort: original
 阿剌	xsls	01
 阿叱	xswk
 #endregion
-#region 三字词（8351 条）
+#region 三字词（8364 条）
 阿昌族	xjza
 阿各绰	xgw
 阿可赤	xkw
@@ -19752,7 +19768,7 @@ sort: original
 波动率	bdl	01
 八段锦	bdjo
 八公里	bgl
-八号线	bhxu
+八号线	bhxu	01
 巴巴掌	bbqa
 巴宝莉	bbl
 巴戟天	bjt
@@ -19810,7 +19826,7 @@ sort: original
 白灼虾	bfx
 百草味	bcw
 百分百	bfb
-百和镇	bhqa
+百和镇	bhqa	01
 百里才	blc
 百天宴	bty
 百香果	bxgv
@@ -19914,7 +19930,7 @@ sort: original
 不用找	byf	01
 饱眼福	byf	01
 宝安区	bxq
-宝荷站	bhqv
+宝荷站	bhqv	01
 宝葫芦	bhlo
 宝蓝色	blso
 保龄球	blq	01
@@ -20148,7 +20164,7 @@ sort: original
 别管吧	bgbi
 别管了	bgli
 别害怕	bhp
-别喊啊	bhxi
+别喊啊	bhxi	01
 不会吧	bhb	01
 别喊吧	bhb	01
 不好办	bhb	01
@@ -20156,7 +20172,7 @@ sort: original
 别胡说	bhei
 别慌吧	bhbi
 别慌嘛	bhm
-别慌张	bhqi
+别慌张	bhqi	01
 别灰心	bhx	01
 不会啊	bhx	01
 别急啊	bjx
@@ -20310,8 +20326,10 @@ sort: original
 不好弄	bhn
 不好说	bhe
 不好用	bhy
-不好整	bhq
-不喝啊	bhxv
+不好整	bhq	01
+不会去	bhq	01
+不喝啊	bhxv	01
+不会嫌	bhx	01
 不合适	bhev
 不划算	bhsv
 不会的	bhd
@@ -20853,7 +20871,7 @@ sort: original
 打边鼓	dbg
 打不开	dbki
 打车吧	dwbv
-打打球	ddqv
+打打球	ddqv	01
 打打杂	ddz
 打底裤	ddk
 打底衫	ddev
@@ -21298,7 +21316,7 @@ sort: original
 丁烷气	dwq
 丁香紫	dxzv
 盯细节	dxjv
-钉钉群	ddqu
+钉钉群	ddqu	01
 钉一下	dyxd	01
 钉子户	dzh
 订舱单	dcd
@@ -21318,7 +21336,8 @@ sort: original
 丢东西	ddxu
 丢了钱	dlq
 东北菜	dbc
-东道主	ddq
+对得起	ddq	01
+东道主	ddq	01
 东南亚	dny
 东欧人	dxrv
 东坡肉	dpr
@@ -21404,6 +21423,7 @@ sort: original
 多功能	dgn
 多喝水	dheu
 多会儿	dhxu
+大环境	dhj
 多加点	djdu
 多看着	dkf
 多来点	dldu
@@ -21702,7 +21722,8 @@ sort: original
 复印机	fyju
 复印纸	fyfu
 副作用	fzyv
-富贵命	fgm
+富贵命	fgm	01
+这个吗	fgm	01
 富坪站	fpq
 覆盆子	fpz
 馥芮白	frb
@@ -21712,7 +21733,7 @@ sort: original
 噶啷啷	gllo
 尬了啊	glxv
 尬了吧	glbv
-尬住啊	gqxv
+尬住啊	gqxv	01
 尬住吧	gqbv
 该不该	gbgov
 该公司	ggs
@@ -21746,7 +21767,8 @@ sort: original
 搞定了	gdl	01
 改掉了	gdl	01
 搞懂了	gdl	01
-改方案	gfx
+改方案	gfx	01
+干这些	gfx	01
 改改看	ggk
 改稿啊	ggxa
 改稿吧	ggba
@@ -22042,7 +22064,8 @@ sort: original
 购物节	gwj
 购置费	gffi
 够了吧	glbu
-够呛啊	gqx
+够呛啊	gqx	01
+干这些	gqx	01
 够呛吧	gqb
 估计是	gjei
 估摸着	gmfu
@@ -23061,6 +23084,7 @@ sort: original
 精准词	jqc
 井冈山	jge
 景颇族	jpz
+厂仔	jpzh
 警报器	jbqb	01
 警戒线	jjxi
 净搞些	jgxo
@@ -24230,6 +24254,7 @@ sort: original
 你先走	nxz	01
 纳溪区	nxq
 奶茶店	nwd
+内胆	nwdf
 奶茶色	nws
 奶盖茶	ngw
 奶咖色	ngs
@@ -24318,9 +24343,10 @@ sort: original
 你好吗	nhm
 你好傻	nhe
 你黑我	nhw
-你记得	njdu
+你记得	njdu	01
 你接我	njw
-你决定	njd
+你决定	njd	01
+你觉得	njd	01
 你看啊	nkx
 你看吧	nkb
 你看看	nkk
@@ -26013,6 +26039,7 @@ sort: original
 退烧药	tey
 退退退	ttta
 吞吐量	ttl
+妥妥的	ttd
 拖后腿	tht
 拖鞋架	txj
 拖油瓶	typ
@@ -26979,7 +27006,7 @@ sort: original
 一脚蹬	yjdv
 一句话	yjh
 一棵草	ykc
-一棵树	yke
+一棵树	yke	01
 一颗颗	ykk
 一颗心	ykx
 一口气	ykq
@@ -27244,7 +27271,8 @@ sort: original
 又不能	ybn
 又迟到	ywda
 又坏了	yhla
-又开始	ykev
+又开始	ykev	01
+一开始	yke	01
 又来了	ylla
 又忘了	ywl
 又一次	yyca
@@ -27276,7 +27304,8 @@ sort: original
 芋头糕	ytg
 郁金香	yjx
 预产期	yjq
-预付款	yfk
+预付款	yfk	01
+已付款	yfk	01
 预告片	ygp
 预收款	yek
 预言家	yyja
@@ -28026,7 +28055,7 @@ sort: original
 做做饭	zzf
 做做事	zzeu
 #endregion
-#region 四字词（8699 条）
+#region 四字词（8711 条）
 阿巴阿巴	xbxb	01
 行吧行吧	xbxb	01
 阿迪达斯	xdds
@@ -30329,7 +30358,7 @@ sort: original
 告诉我啊	gswx
 告诉我吧	gswb
 告诉我呀	gswy
-纥梯纥榻	gtgt
+纥梯纥榻	gtgt	01
 搁这儿呢	gfxn	01
 割舍不下	gebx
 歌功颂德	ggsd
@@ -30536,6 +30565,8 @@ sort: original
 鬼鬼祟祟	ggss
 鬼迷日眼	gmry	01
 鬼迷心窍	gmxq
+逛下	gmxs
+逛下	gxxs
 鬼使神差	geew
 贵气逼人	gqbr
 贵人相助	grxq
@@ -31467,6 +31498,7 @@ sort: original
 据理力争	jllq	01
 据为己有	jwjy
 聚精会神	jjhe
+出汗	jjhf
 聚沙成塔	jejt
 捐给山区	jgeq
 捐弃前嫌	jqqx
@@ -32183,6 +32215,7 @@ sort: original
 毛焦火辣	mjhl
 毛遂自荐	mszj
 毛线活儿	mxhx
+没想好	mxh
 茅塞顿开	msdk
 冒昧打扰	mmdr
 冒名顶替	mmdt
@@ -32784,6 +32817,7 @@ sort: original
 平心而论	pxxl
 平心静气	pxjq
 平易近人	pyjr
+便宜搂搜	pyls
 评头品足	ptpz
 坪山广场	pegj
 坪山围站	pewq
@@ -34034,6 +34068,7 @@ sort: original
 贪生舍义	teey
 贪小失大	txed
 贪心不足	txbz
+天线宝宝	txbb
 谈辞如云	tcry	01
 谈何容易	thry
 谈虎色变	thsb	01
@@ -34241,6 +34276,7 @@ sort: original
 推卸责任	txzr
 推心置腹	txff
 退避三舍	tbse
+推送	tbsy
 退货退款	thtk
 退居二线	tjxx	01
 退款到账	tkdq
@@ -34412,6 +34448,7 @@ sort: original
 稳操胜券	wceq
 稳得一批	wdyp
 稳如老狗	wrlg
+冲绒量	wrl
 稳稳当当	wwdd
 稳扎稳打	wfwd
 稳中求进	wfqj
@@ -34516,6 +34553,7 @@ sort: original
 我都行啊	wdxx	01
 我都行吧	wdxb	01
 我都行呗	wdxb	01
+丑鞋	wdxd
 我改下啊	wgxx	01
 我跟下啊	wgxx	01
 我改下吧	wgxb	01
@@ -34744,6 +34782,7 @@ sort: original
 物流信息	wlxx	01
 物美价廉	wmjl
 物以类聚	wylj
+冲绒	wyry
 西安事变	xxebv
 西班牙人	xbyr
 西湖醋鱼	xhcy
@@ -35486,6 +35525,7 @@ sort: original
 一塌糊涂	ytht
 一体水冷	ytel
 一天到晚	ytdw
+远端	ytdt
 一天两顿	ytld
 一天三顿	ytsd
 一天一包	ytyb	01
@@ -36169,6 +36209,7 @@ sort: original
 长驱直入	jqfr
 长生不老	jebl
 长尾流量	jyll
+经营看板	jykb
 涨知识了	qfel
 仗义疏财	qyec
 招兵买马	fbmm
