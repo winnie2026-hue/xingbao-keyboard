@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.24.8"
+version: "2026.12.24.9"
 sort: original
 ...
-#region 两字词（19684 条）
+#region 两字词（19704 条）
 下巴	xsbs	01
 阿爸	xsbs	01
 阿巴	xsbs	02
@@ -303,6 +303,8 @@ sort: original
 拜访	bhfp
 拜佛	bhfl
 拜年	bhnmi
+白来	bhlh	01
+白得	bhde
 班次	bfck
 班机	bfjkv
 班级	bfjk
@@ -377,6 +379,7 @@ sort: original
 伴随	bfsb
 伴舞	bfwj
 拌饭	bfff
+半点	bfdm
 邦交	bpjc
 帮扶	bpfj
 帮忙	bpmp
@@ -1569,7 +1572,8 @@ sort: original
 孱弱	jfrl
 缠绵	jfmm
 蟾蜍	jfjj	01
-铲除	jfjji	02
+产出	jfjjo	02
+铲除	jfjji	03
 产地	jfdk
 产检	jfjm
 产量	jflx	01
@@ -2043,7 +2047,8 @@ sort: original
 出家	jjjsa
 出价	jjjs
 出嫁	jjjsaa
-出警	jjjg
+出警	jjjg	01
+出镜	jjjga	02
 出具	jjjl	01
 出局	jjjla	02
 出坑	jjkr
@@ -3202,6 +3207,7 @@ sort: original
 店长	dmqp
 惦记	dmjko
 奠定	dmdg
+点开	dmkh
 刁横	dchr
 刁滑	dchq
 刁民	dcmb
@@ -3398,6 +3404,7 @@ sort: original
 侗族	dyzj
 洞房	dyfpa
 洞然	dyrf
+氡气	dyqk
 都不	ddbj
 都懂	dddy
 都给	ddgw
@@ -4445,6 +4452,7 @@ sort: original
 腹泻	fjxd
 覆盖	fjgh
 覆灭	fjmd
+复工	fjgy
 旮旯	gsls	01
 嘎啦	gsls	02
 噶拉	gsls	03
@@ -4480,7 +4488,8 @@ sort: original
 改动	ghdy
 改改	ghgh
 改稿	ghgz
-改革	ghge
+改革	ghge	01
+改个	ghgea	02
 改观	ghgt
 改过	ghgl
 改好	ghhz
@@ -6181,6 +6190,7 @@ sort: original
 话体	hqtk	02
 话头	hqtd
 话语	hqyl
+化疗	hqlc
 怀抱	hgbz
 怀里	hglk
 怀念	hgnm
@@ -6231,6 +6241,7 @@ sort: original
 患者	htfe
 患者	htqe
 豢养	htyp
+换的	htde
 荒诞	hmdf
 荒诞	hxdf
 荒废	hmfw
@@ -6402,6 +6413,7 @@ sort: original
 晦涩	hbseo
 惠普	hbpj
 惠州	hbfdv
+回你	hbnk
 昏沉	hwjn
 昏迷	hwmk
 荤菜	hwch
@@ -7353,6 +7365,7 @@ sort: original
 借以	jdyki
 借助	jdqj	01
 借住	jdqji	02
+洁柔	jdrd
 巾帼	jbgl
 尽量	jblx	01
 斤两	jblx	02
@@ -8862,6 +8875,7 @@ sort: original
 恋爱	lmxh
 恋人	lmrn
 链路	lmlj
+脸熟	lmej
 两侧	lxce	01
 良策	lxceo	02
 两册	lxce	03
@@ -10176,7 +10190,7 @@ sort: original
 南湖	nfhj
 南极	nfjk
 南京	nfjg
-南联	nflm
+南联	nflm	01
 南面	nfmmu
 南宁	nfng
 南山	nfef
@@ -12506,6 +12520,7 @@ sort: original
 涉猎	eeld	01
 涉嫌	eexm
 摄影	eeyg
+社媒	eemw
 谁啊	ebxs
 谁边	ebbm
 谁出	ebjj
@@ -13296,6 +13311,7 @@ sort: original
 刷新	eqxb
 刷牙	eqys
 刷野	eqye
+刷个	eqge
 衰老	eglz
 衰弱	egrl
 衰微	egww
@@ -16618,6 +16634,7 @@ sort: original
 样品	yppb
 样子	yai
 样子	ypzk
+洋节	ypjd
 要把	yzbs	01
 幺爸	yzbs	02
 幺儿	yzxj
@@ -17474,6 +17491,7 @@ sort: original
 友谊	ydyk	04
 游泳	ydyy	01
 有用	ydyyv	02
+又用	ydyya	03
 游走	ydzd	01
 友爱	ydxh
 友好	ydhz
@@ -18983,6 +19001,8 @@ sort: original
 重用	wyyy
 重置	wyfku
 重装	fyfm
+中钞	fywz	01
+中钞	fyjz
 重装	wyfm
 重装	wyfx	01
 周报	fdbz
@@ -19689,7 +19709,7 @@ sort: original
 阿剌	xsls	01
 阿叱	xswk
 #endregion
-#region 三字词（8364 条）
+#region 三字词（8373 条）
 阿昌族	xjza
 阿各绰	xgw
 阿可赤	xkw
@@ -20179,6 +20199,7 @@ sort: original
 别急吧	bjbi
 不仅仅	bjj	01
 别计较	bjj	01
+不出镜	bjj	01
 别见外	bjw
 别见笑	bjxi
 别讲了	bjli
@@ -20836,6 +20857,7 @@ sort: original
 存货量	chl
 存起来	cql
 存一下	cyx
+存一点	cyd
 存着吧	cfb
 存着点	cfdv
 搓夹夹	cjj
@@ -23066,7 +23088,7 @@ sort: original
 进去啊	jqxv
 进去吧	jqbv
 进一步	jyb
-近年来	jnl
+近年来	jnl	01
 禁忌症	jjqv
 禁烟区	jyqb
 经纪人	jjr
@@ -23127,8 +23149,10 @@ sort: original
 绝了啊	jlx	01
 就来吧	jlbo
 就那样	jnyo
-就你了	jnlo
+就你了	jnlo	01
+加你了	jnl	01
 就你行	jnx
+纪念册	jnc
 就是说	jeeo
 就它了	jtl
 就这个	jfgo
@@ -24112,6 +24136,7 @@ sort: original
 棉花糖	mht
 棉毛裤	mmkv
 棉柔巾	mrjv
+毛绒绒	mrr
 免打扰	mdr
 免单啊	mdxu
 免单吧	mdbu
@@ -26717,7 +26742,8 @@ sort: original
 星期六	xqlo
 星期天	xqt
 星期一	xqy
-星星眼	xxyi
+星星眼	xxyi	01
+心相印	xxy	01
 行的啊	xdxu
 行李架	xlj
 行驶证	xequ
@@ -26964,20 +26990,21 @@ sort: original
 一次次	ycc
 一次性	ycx
 一大步	ydbv
-一大堆	yddv
-一袋袋	ydda
+一大堆	yddv	01
+一袋袋	ydda	01
 一刀切	ydqv
 一点点	ydd	01
 有多大	ydd	01
 一堆堆	ydd	01
 一滴滴	ydd	01
+预订单	ydd	01
 亿点点	ydd	02
 有点淡	ydd	01
 一对一	ydyva
-一顿顿	yddn
+一顿顿	yddn	01
 用得着	ydf	01
 一顿饭	ydf	01
-一朵朵	yddo
+一朵朵	yddo	01
 一朵花	ydho
 一朵云	ydyo
 一耳光	yxg
@@ -27108,7 +27135,7 @@ sort: original
 以至于	yfy
 义务兵	ywb
 艺术家	yej
-屹蹬蹬	yddi
+屹蹬蹬	yddi	01
 屹剌剌	yll
 异丁烷	ydw	01
 有点晚	ydw	01
@@ -27203,7 +27230,7 @@ sort: original
 有点潮	ydwi
 有点吵	ydwv
 有点丑	ydwa
-有点多	yddu
+有点多	yddu	01
 有点儿	ydx	01
 有点饿	ydx	01
 有点悬	ydx	01
@@ -27351,7 +27378,8 @@ sort: original
 运动裤	ydk
 运动鞋	ydxv
 运费险	yfxv
-运输中	yef
+运输中	yef	01
+云闪付	yef	01
 运营商	yyev
 熨衣服	yyfa
 杂货店	zhdu
@@ -28026,6 +28054,7 @@ sort: original
 最要紧	zyj
 最重要	zfy
 醉排骨	zpg
+子品牌	zpp
 左耳进	zxjv
 左飞键	zfjv
 左右手	zye
@@ -28055,7 +28084,7 @@ sort: original
 做做饭	zzf
 做做事	zzeu
 #endregion
-#region 四字词（8711 条）
+#region 四字词（8718 条）
 阿巴阿巴	xbxb	01
 行吧行吧	xbxb	01
 阿迪达斯	xdds
@@ -28356,7 +28385,7 @@ sort: original
 卑鄙无耻	bbww
 卑躬屈膝	bgqx
 悲从中来	bcfl
-悲欢离合	bhlh
+悲欢离合	bhlh	01
 悲天悯人	btmr
 北城街道	bjjd	01
 北环大道	bhdd	01
@@ -30136,7 +30165,7 @@ sort: original
 风雨交加	fyjj
 风雨飘摇	fypy
 风雨同舟	fytf
-风雨无阻	fywz
+风雨无阻	fywz	01
 风云人物	fyrw
 风烛残年	fqcn	01
 酌情采纳	fqcn	01
@@ -32404,6 +32433,7 @@ sort: original
 目光炯炯	mgjj
 目光如炬	mgrj
 目空一切	mkyq
+蛮可爱的	mkxd
 目无法纪	mwfj	01
 目中无人	mfwr
 慕斯蛋糕	msdg
@@ -32715,15 +32745,18 @@ sort: original
 弄明白吧	nmbb	01
 糯米粑粑	nmbb	01
 弄巧成拙	nqjf
+你这里面	nqlm
 弄虚作假	nxzj
 奴颜媚骨	nymg
 怒不可遏	nbkx
 怒发冲冠	nfwg
+你这里面	nflm	01
 怒火中烧	nhfe
 暖宝宝贴	nbbt
 女扮男装	nbnf
 女生宿舍	nese
 女娲补天	nwbt
+你为什么	nwem
 呕心沥血	xxlx	01
 偶尔一次	xxyc
 藕断丝连	xdsl
@@ -33909,6 +33942,7 @@ sort: original
 所罗门人	slmr
 所剩不多	sebd
 所剩无几	sewj
+四舍五入	sewr
 所托非人	stfr
 所向披靡	sxpm
 所作所为	szsw
@@ -34771,6 +34805,7 @@ sort: original
 五险一金	wxyj
 五香瓜子	wxgz
 五星好评	wxhp
+我相信他	wxxt
 五颜六色	wyls
 武汉大学	whdx
 勿扰模式	wrme
@@ -36210,6 +36245,7 @@ sort: original
 长生不老	jebl
 长尾流量	jyll
 经营看板	jykb
+几月几号	jyjh
 涨知识了	qfel
 仗义疏财	qyec
 招兵买马	fbmm
@@ -36872,7 +36908,7 @@ sort: original
 克罗地亚	kldy
 海地	hhdk
 匈牙利	xylu
-加纳利群岛	jnld
+加纳利群岛	jnld	01
 印度尼西亚	ydny
 爱尔兰	xxlu
 以色列	ysl
