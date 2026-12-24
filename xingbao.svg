@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>星宝 · Xingbao</title>
+  <desc>Original rounded 宝 glyph with a radio antenna and a four-point star replacing the jade dot. White artwork on transparent background.</desc>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M116 82 C109 68 119 45 143 38" stroke-width="13"/>
+    <path d="M155 13 Q176 16 182 35" stroke-width="10"/>
+    <path d="M35 112 C36 83 58 79 128 79 C198 79 220 83 221 112" stroke-width="25"/>
+    <path d="M71 133 H185 M74 170 H182 M52 232 H204" stroke-width="23"/>
+    <path d="M128 133 V232" stroke-width="24"/>
+  </g>
+  <circle cx="148" cy="36" r="12" fill="#fff"/>
+  <path d="M176 186
+    C177.4 186 178.4 190 179.8 194
+    C181.3 198 183.5 200 187.6 201.5
+    C191.6 203 195 204.1 195 206
+    C195 207.9 191.6 209 187.6 210.5
+    C183.5 212 181.3 214 179.8 218
+    C178.4 222 177.4 224 176 224
+    C174.6 224 173.6 222 172.2 218
+    C170.7 214 168.5 212 164.4 210.5
+    C160.4 209 157 207.9 157 206
+    C157 204.1 160.4 203 164.4 201.5
+    C168.5 200 170.7 198 172.2 194
+    C173.6 190 174.6 186 176 186Z" fill="#fff" transform="translate(176 205) scale(.78) translate(-176 -206)"/>
+</svg>
