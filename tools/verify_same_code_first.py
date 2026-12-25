@@ -89,9 +89,13 @@ def main() -> int:
         if code not in word_codes[word]:
             problems.append((no, word, f"该词的码里没有 {code}（是 {sorted(word_codes[word])}）"))
             continue
-        others = codes.get(code, set()) - {word}
+        others = {w for w in codes.get(code, set()) if w != word}
         if not others:
-            problems.append((no, word, f"{code} 上只有它自己，不需要优先表"))
+            # 新口径：同基码的兄弟词可能已加形码（如 tyms 同码 / tymso 痛骂）
+            siblings = {w for c2, ws in codes.items() for w in ws
+                        if c2[:len(code)] == code and c2 != code}
+            if not siblings:
+                problems.append((no, word, f"{code} 上只有它自己，不需要优先表"))
         if (code, word) in seen:
             problems.append((no, word, f"{code} 重复登记"))
         seen.add((code, word))
