@@ -1,6 +1,6 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.9"
+version: "2026.12.25.10"
 sort: original
 ...
 #region 两字词（19721 条）
@@ -4756,7 +4756,7 @@ sort: original
 胳膊	gebl	2018
 各自	gezk	5485
 格子	gezkv	1431
-鸽子	gezkia	835
+鸽子	gezki	835
 个子	gezk	696
 搁板	gebf	0
 搁浅	geqm	257
@@ -20243,7 +20243,7 @@ sort: original
 不够咸	bgx	0
 别管啊	bgx	0
 笔记本	bjb	8461
-报价吧	bjbii	0
+报价吧	bjbi	0
 报价表	bjb	0
 边角边	bjb	0
 别急吧	bjb	0
@@ -20467,7 +20467,7 @@ sort: original
 不是很	beh	3072
 别上火	beh	0
 别说话	beh	0
-不适合	behvu	0
+不适合	behv	0
 别刷屏	bep	0
 别挑食	bte	0
 不要紧	byj	1168
@@ -20852,7 +20852,7 @@ sort: original
 成功没	jgm	0
 长高没	jgm	0
 成交量	jjl	2277
-长颈鹿	jjlua	105
+长颈鹿	jjlu	105
 金吉拉	jjl	0
 解馋了	jjl	0
 出了名	jlm	1
@@ -25742,7 +25742,7 @@ sort: original
 审批流	epl	0
 时间里	ejl	1285
 生产力	ejl	1075
-数据量	ejloi	250
+数据量	ejlo	250
 受教了	ejl	0
 市净率	ejl	0
 生产线	ejx	1395
@@ -30661,7 +30661,7 @@ sort: original
 好好先生	hhxe	566
 好好学习	hhxx	538
 好好休息	hhxx	1
-浑浑噩噩	hhxxaa	132
+浑浑噩噩	hhxxa	132
 好家伙啊	hjhx	0
 好久不见	hjbj	582
 好景不长	hjbj	0
