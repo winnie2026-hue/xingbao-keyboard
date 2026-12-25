@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.12"
+version: "2026.12.25.13"
 sort: original
 ...
-#region 两字词（19725 条）
+#region 两字词（19739 条）
 下巴	xsbs	1614
 阿爸	xsbs	582
 阿巴	xsbs	533
@@ -8260,6 +8260,7 @@ sort: original
 扣分	kdfn	987
 扣钱	kdqm	210
 扣押	kdys	905
+口才	kdch	1045
 枯槁	kjgz	535
 枯寂	kjjk	447
 枯竭	kjjd	897
@@ -8467,6 +8468,7 @@ sort: original
 辣手	lsed	595
 辣味	lsww	602
 啦呀	lsys	0
+辣条	lstc	0
 来啊	lhxs	227
 来吧	lhbs	1474
 来呗	lhbw	0
@@ -9014,6 +9016,7 @@ sort: original
 晾干	lxgf	141
 晾晒	lxeh	120
 晾衣	lxyk	533
+两元	lxyt	113
 辽东	lcdy	123
 辽阔	lckl	265
 辽南	lcnf	0
@@ -9494,6 +9497,7 @@ sort: original
 卖弄	mhny	230
 脉络	mhll	303
 唛头	mhtd	0
+买过	mhgl	868
 蛮贵	mfgb	0
 蛮好	mfhz	1623
 蛮横	mfhr	160
@@ -9606,6 +9610,7 @@ sort: original
 帽徽	mzhb	509
 帽子	mzzk	2805
 貌似	mzsk	11903
+猫狗	mzgd	137
 么么	meme	1272
 么事	meek	0
 么子	mezk	0
@@ -10476,6 +10481,7 @@ sort: original
 弄个	nyge	1059
 弄坏	nyhg	172
 弄啥	nyes	0
+农具	nyjl	0
 奴才	njch	1046
 努力	njlk	21175
 奴隶	njlk	1036
@@ -12208,6 +12214,7 @@ sort: original
 散乱	sflt	174
 散漫	sfmf	791
 散热	sfre	1370
+三元	sfyt	1143
 桑巴	spbs	595
 桑拿	spns	2525
 桑启	spqk	0
@@ -13609,6 +13616,9 @@ sort: original
 四周	sua	1795
 四周	skfd	1795
 饲养	skyp	847
+四元	skyt	0
+死光	skgm	734
+死光	skgx	734
 松弛	sywk	406
 松动	sydy	452
 松紧	syjb	0
@@ -14663,6 +14673,7 @@ sort: original
 外企	whqk	1838
 外人	whrn	1616
 外伤	whep	269
+外省	wher	1046
 外甥	wher	951
 外事	whek	904
 外孙	whsw	109
@@ -15209,6 +15220,7 @@ sort: original
 无语	wjyl	2593
 吴语	wjyl	0
 无缘	wjyt	766
+五元	wjyt	718
 物质	wjfk	5269
 无知	wjfkv	1595
 毋宁	wjng	0
@@ -15278,7 +15290,7 @@ sort: original
 物体	wjtk	1440
 物业	wjye	2364
 误解	wjjd	1254
-五天	wjtm
+五天	wjtm	1225
 夕阳	xkyp	939
 夕照	xkfz	601
 夕照	xkqz	601
@@ -15773,7 +15785,7 @@ sort: original
 像话	xxhq	0
 像素	xxsj	2801
 橡皮	xxpk	979
-相背	xxbw
+相背	xxbw	503
 骁勇	xcyy	0
 逍遥	xcyz	1147
 消除	xcjj	4227
@@ -16210,6 +16222,7 @@ sort: original
 姓张	xgqp	108
 姓赵	xgfz	0
 姓周	xgfd	0
+星猫	xgmz	0
 凶暴	xybz	0
 凶残	xycf	192
 凶悍	xyhf	178
@@ -17418,7 +17431,7 @@ sort: original
 用药	yyyz	1173
 用于	yyyl	8882
 用料	yylc	1093
-用处	yyjj
+用处	yyjj	884
 有待	yddh	1753
 优待	yddhi	186
 有点	yddm	31823
@@ -19726,11 +19739,12 @@ sort: original
 做事	zlek	3922
 做主	zlqj	1161
 做作	zlzl	1122
+做错	zlcl	623
 阿那	xsns	0
 阿剌	xsls	0
 阿叱	xswk	0
 #endregion
-#region 三字词（8262 条）
+#region 三字词（8272 条）
 小舅子	xjz	558
 阿昌族	xjz	486
 形近字	xjz	0
@@ -22560,6 +22574,7 @@ sort: original
 瓜娃子	gwz	0
 瓜兮兮	gxx	0
 过膝靴	gxx	0
+感谢信	gxx	0
 瓜子壳	gzk	0
 刮地皮	gdp	405
 挂号费	ghf	0
@@ -22930,6 +22945,7 @@ sort: original
 好热呀	hry	0
 好日子	hrz	1241
 混日子	hrz	773
+花生豆	hed	445
 好生点	hed	0
 好使吗	hem	0
 合适吗	hem	0
@@ -23096,6 +23112,7 @@ sort: original
 皇华镇	hhq	0
 黄阁坑	hgk	0
 黄褐斑	hhb	111
+好好看	hhk	1
 黄金周	hjf	1346
 黄木岗	hmg	0
 黄桑桑	hss	0
@@ -23654,7 +23671,7 @@ sort: original
 可真是	kqe	676
 矿泉水	kqe	563
 克分子	kfz	384
-阔直板	kfb
+阔直板	kfb	0
 克匝匝	kzz	0
 刻字机	kzj	0
 肯德基	kdj	1531
@@ -23998,6 +24015,7 @@ sort: original
 捋一捋	lyl	0
 立方米	lfm	1219
 立刻办	lkb	0
+两块钱	lkq	0
 立石镇	leq	0
 利润率	lrl	449
 傈僳族	lsz	582
@@ -24089,6 +24107,7 @@ sort: original
 氯霉素	lms	0
 滤光片	lgp	0
 滤色片	lsp	0
+两三百	lsb	0
 妈宝男	mbn	0
 妈妈粉	mmf	0
 妈妈呢	mmn	0
@@ -24430,7 +24449,7 @@ sort: original
 明白了	mbl	1
 明细表	mxb	160
 明知道	mfd	1085
-没反应	mfy
+没反应	mfy	0
 摸摸头	mmt	0
 模拟考	mnk	0
 摩卡色	mks	0
@@ -24853,7 +24872,7 @@ sort: original
 飘飘然	ppr	0
 骗谁呢	pen	0
 瞥一眼	pyy	485
-跑一次	pyc
+跑一次	pyc	0
 拼箱仓	pxc	0
 品控员	pky	0
 品牌词	ppc	0
@@ -25375,6 +25394,8 @@ sort: original
 三居室	sje	1
 桑寄生	sje	0
 三克油	sky	0
+三块钱	skq	0
+四块钱	skq	0
 三轮车	slw	336
 三明治	smf	792
 三匹马	spm	0
@@ -27055,6 +27076,7 @@ sort: original
 已签收	yqe	0
 一口气	ykq	1736
 遥控器	ykq	660
+一块钱	ykq	322
 一块去	ykq	0
 咬耳朵	yxd	492
 已下单	yxd	0
@@ -27425,7 +27447,7 @@ sort: original
 有位吗	ywm	0
 有问题	ywt	0
 有戏吗	yxm	0
-有效期	yxq
+有效期	yxq	1507
 有一次	yyc	2850
 又一次	yyca	2110
 有用吗	yym	152
@@ -27892,6 +27914,8 @@ sort: original
 装门面	fmm	0
 装傻吧	feb	0
 装孙子	fsz	0
+这三个	fsg	754
+这三个	qsg	754
 装箱单	fxd	0
 装洋蒜	fys	0
 状态好	fth	0
@@ -28867,7 +28891,7 @@ sort: original
 布达拉宫	bdlg	167
 布隆迪人	bldr	0
 步步高升	bbge	562
-并不合适	bbhe
+并不合适	bbhe	0
 步调一致	bdyf	0
 步履维艰	blwj	0
 部分内容	bfnr	1257
@@ -35955,7 +35979,7 @@ sort: original
 云端文件	ydwj	0
 云服务器	yfwq	0
 云消雾散	yxws	0
-允许一次	yxyc
+允许一次	yxyc	0
 运筹帷幄	ywww	0
 运动手环	ydeh	0
 运动水壶	ydeh	0
