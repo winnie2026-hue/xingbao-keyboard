@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.26"
+version: "2026.12.25.27"
 sort: original
 ...
-#region 两字词（20000 条）
+#region 两字词（20013 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -1093,6 +1093,7 @@ sort: original
 捕食	bjeki	721
 捕捉	bjfl	1815
 不爱	bjxh	1597
+不矮	bjxhv	0
 不安	bjxf	2374
 不必	bjbk	5247
 不变	bjbm	2148
@@ -1261,6 +1262,7 @@ sort: original
 部署	bjej	5289
 部属	bjejo	161
 部长	bjqp	3161
+不胖	bjpp	840
 擦擦	cscs	865
 擦窗	cswm	0
 擦地	csdk	0
@@ -2341,6 +2343,7 @@ sort: original
 从优	cyyd	0
 从中	cyfy	1532
 丛林	cylb	538
+从旁	cypp	0
 凑单	cddf	0
 凑合	cdhe	1162
 凑巧	cdqc	166
@@ -7777,6 +7780,7 @@ sort: original
 倔强	jhjx	557
 崛起	jhqk	2436
 爵士	jhek	1622
+绝世	jheka	338
 军队	jwdb	3149
 军官	jwgt	850
 军号	jwhz	0
@@ -8545,6 +8549,7 @@ sort: original
 老总	lzzy	2335
 老祖	lzzj	651
 老登	lzdr	0
+老母	lzmj	993
 乐队	yhdb	2172
 乐观	legt	2564
 乐呵	lehe	0
@@ -11674,6 +11679,7 @@ sort: original
 绕开	rzkh	134
 绕路	rzlj	0
 饶命	rzmg	0
+饶了	rzle	114
 惹眼	reyf	596
 热爱	rexh	2244
 热菜	rech	0
@@ -11731,6 +11737,7 @@ sort: original
 人呢	rnne	2579
 人品	rnpb	2515
 人气	rnqk	3585
+人齐	rnqki	0
 人情	rnqg	1485
 认清	rnqgo	477
 人权	rnqt	1413
@@ -12504,6 +12511,7 @@ sort: original
 渗透	entd	1370
 神人	enrn	847
 神力	enlk	788
+神性	enxg	576
 升高	ergz	1891
 升级	erjk	13705
 省级	erjki	2033
@@ -13039,6 +13047,7 @@ sort: original
 受命	edmgu	757
 寿司	edsk	330
 寿星	edxg	128
+兽性	edxgo	110
 受潮	edwz	593
 受苦	edkj	1131
 受用	edyy	836
@@ -13059,6 +13068,7 @@ sort: original
 书包	ejbz	632
 书店	ejdm	1615
 书法	ejfs	1103
+术法	ejfsv	0
 书房	ejfp	707
 书记	ejjk	2989
 书籍	ejjka	2191
@@ -18647,6 +18657,7 @@ sort: original
 中电	fydmi	142
 中毒	fydj	3288
 终端	fydt	3394
+中端	fydtio	970
 中断	fydti	1811
 中二	fyxj	0
 中方	fyfp	1882
@@ -18729,6 +18740,7 @@ sort: original
 忠厚	fyhd	729
 终归	fygb	287
 终极	fyjk	1028
+中级	fyjki	934
 终究	fyjq	1247
 终久	fyjqa	0
 终了	fylc	0
@@ -19964,6 +19976,7 @@ sort: original
 小炒	xcjz	608
 小命	xcmg	769
 容光	rygx	586
+容颜	ryyf	457
 宅男	qhnf	691
 宅女	qhnl	673
 姓黄	xghx	0
@@ -20005,7 +20018,7 @@ sort: original
 二创	xjwx	0
 争吵	qrjz	801
 #endregion
-#region 三字词（8370 条）
+#region 三字词（8374 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -20470,6 +20483,7 @@ sort: original
 饱和度	bhd	148
 不会的	bhdv	0
 宝安区	bxq	168
+不嫌弃	bxqv	0
 别泄气	bxqo	0
 宝蓝色	blso	0
 冰蓝色	bls	0
@@ -24170,6 +24184,7 @@ sort: original
 老鼻子	lbzu	430
 老陈醋	ljc	0
 流动性	ldx	1406
+老东西	ldxuv	0
 老爹鞋	ldxu	0
 老古板	lgb	416
 老干部	lgbu	324
@@ -24985,6 +25000,7 @@ sort: original
 你那个	nng	0
 你那位	nnw	0
 你你你	nnn	1
+嫩嫩的	nnd	0
 你品品	npp	0
 你确定	nqd	0
 你试试	nee	0
@@ -25616,6 +25632,7 @@ sort: original
 任何人	rhr	2849
 扔东西	rdx	0
 扔垃圾	rlj	0
+饶了你	rln	0
 柔肤水	rfe	0
 肉苁蓉	rcr	0
 肉夹馍	rjm	0
@@ -28377,7 +28394,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8848 条）
+#region 四字词（8854 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -29251,6 +29268,7 @@ sort: original
 布隆迪人	bldr	0
 步步高升	bbge	562
 并不合适	bbhe	0
+白白嫩嫩	bbnn	1
 步调一致	bdyf	0
 不对劲儿	bdjx	0
 步履维艰	blwj	0
@@ -31479,6 +31497,7 @@ sort: original
 净是这些	jefxo	0
 就剩这些	jefxou	0
 技术人员	jery	1019
+绝世容颜	jerya	0
 季度预估	jdyg	0
 觉得自己	jdzj	2554
 季度总结	jdzju	0
@@ -32739,6 +32758,7 @@ sort: original
 目光如炬	mgrj	474
 目空一切	mkyq	539
 蛮可爱的	mkxd	0
+玛卡巴卡	mkbk	0
 目无法纪	mwfj	0
 目中无人	mfwr	0
 慕斯蛋糕	msdg	0
@@ -36302,6 +36322,7 @@ sort: original
 预发环境	yfhj	0
 预估报价	ygbj	0
 预估成本	ygjb	0
+依古比古	ygbg	0
 预计送达	yjsd	0
 预期收益	yqey	0
 预算方案	ysfx	0
@@ -36672,6 +36693,7 @@ sort: original
 真可爱呀	qkxyu	0
 真可惜呀	qkxy	0
 真可惜啊	qkxx	0
+展开说说	qkee	0
 真了不起	qlbq	0
 真离谱呀	qlpy	0
 真厉害啊	qlhx	0
@@ -37226,6 +37248,7 @@ sort: original
 他这个人	tqgr	0
 仓储超市	cjje	0
 也就这样	yjqy	0
+饶你一命	rnym	0
 #endregion
 #region 国家，来源（260 条）
 阿森松岛	xssd	0
