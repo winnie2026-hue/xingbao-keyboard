@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.28"
+version: "2026.12.25.29"
 sort: original
 ...
-#region 两字词（20020 条）
+#region 两字词（20024 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -5921,6 +5921,7 @@ sort: original
 洪亮	hylx	763
 鸿沟	hygd	161
 鸿蒙	hymr	0
+红牛	hynq	149
 喉结	hdjd	0
 喉咙	hdly	734
 吼隆	hdlyo	0
@@ -6263,6 +6264,7 @@ sort: original
 晃荡	hmdp	163
 晃荡	hxdp	163
 谎言	hmyf	1108
+黄牛	hmnq	382
 谎言	hxyf	1108
 灰白	hbbh	748
 灰尘	hbjn	994
@@ -19867,6 +19869,7 @@ sort: original
 黄粑	hxbs	0
 黄掉	hxdc	0
 黄人	hxrn	0
+黄牛	hxnq	382
 麻黄	mshx	0
 鬼扯	gbje	473
 霜冻	exdy	0
@@ -19982,6 +19985,7 @@ sort: original
 巨爽	jlex	0
 小炒	xcjz	608
 小命	xcmg	769
+小牛	xcnq	1474
 容光	rygx	586
 容颜	ryyf	457
 宅男	qhnf	691
@@ -20025,7 +20029,7 @@ sort: original
 二创	xjwx	0
 争吵	qrjz	801
 #endregion
-#region 三字词（8382 条）
+#region 三字词（8384 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21867,7 +21871,8 @@ sort: original
 捣蛋鬼	ddg	0
 到岸价	dxj	0
 盯细节	dxji	0
-到店付	ddf	0
+等待中	ddf	1
+到店付	ddfv	0
 得了吧	dlb	1
 到了吧	dlbv	0
 得了呗	dlbu	0
@@ -22975,6 +22980,7 @@ sort: original
 还吃吗	hwmv	0
 好吃吗	hwm	0
 好东西	hdx	1797
+好大儿	hdxav	0
 还东西	hdxvv	0
 好的啊	hdxa	0
 核对下	hdxva	0
@@ -28409,7 +28415,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8856 条）
+#region 四字词（8861 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -31394,6 +31400,7 @@ sort: original
 活动扳手	hdbe	0
 活动中心	hdfx	179
 活动方案	hdfxa	0
+好大一只	hdyf	0
 活学活用	hxhy	0
 火冒三丈	hmsq	575
 火钳刘明	hqlm	0
@@ -35532,6 +35539,7 @@ sort: original
 虚拟主播	xnqb	0
 虚情假意	xqjy	0
 虚无缥缈	xwpm	0
+俄乌冲突	xwwt	0
 虚虚实实	xxee	0
 虚与委蛇	xywy	0
 虚张声势	xqee	0
@@ -36944,6 +36952,7 @@ sort: original
 助学贷款	qxdk	158
 助纣为虐	qfwn	0
 住在一起	qzyq	0
+正在思考	qzsk	0
 注册商标	qceb	231
 注塑车间	qswj	0
 注塑车间	qsjj	0
@@ -37197,6 +37206,7 @@ sort: original
 没招儿了	mqxl	0
 没事找事	meqe	0
 有这回事	yqhe	0
+元气森林	yqsl	0
 有事找我	yeqw	0
 是这样吗	eqym	0
 既然这样	jrqy	0
@@ -37266,6 +37276,7 @@ sort: original
 仓储超市	cjje	0
 也就这样	yjqy	0
 饶你一命	rnym	0
+流年不利	lnbl	506
 #endregion
 #region 国家，来源（260 条）
 阿森松岛	xssd	0
