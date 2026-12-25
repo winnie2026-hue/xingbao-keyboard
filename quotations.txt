@@ -1,5 +1,5 @@
 # 星宝键道 · 名句库（整码命中才出候选，不进普通候选）
-# 格式：整句<TAB>全码；全码 = 每字两位双拼码依次拼接（5~9 字）
+# 格式：整句<TAB>全码；全码 = 每字两位双拼码依次拼接（5~10 字）
 # 飞键孪生（zh=f/q、ch=w/j、uang=m/x）逐条列全，用户按哪种拼法打都能命中
 # 改完不用重新部署：lua 按 mtime + 文件大小自动重读
 
@@ -37,3 +37,65 @@
 不忘初心方得始终	bjwpwjxbfpdeekqy
 千里之行始于足下	qmlkfkxgekylzjxs
 千里之行始于足下	qmlkqkxgekylzjxs
+床前明月光	jmqmmgyhgm
+床前明月光	jmqmmgyhgx
+床前明月光	jxqmmgyhgm
+床前明月光	jxqmmgyhgx
+床前明月光	wmqmmgyhgm
+床前明月光	wmqmmgyhgx
+床前明月光	wxqmmgyhgm
+床前明月光	wxqmmgyhgx
+疑是地上霜	ykekdkepem
+疑是地上霜	ykekdkepex
+举头望明月	jltdwpmgyh
+低头思故乡	dktdskgjxx
+春眠不觉晓	jwmmbjjhxc
+春眠不觉晓	wwmmbjjhxc
+处处闻啼鸟	jjjjwntknc
+处处闻啼鸟	jjwjwntknc
+处处闻啼鸟	wjjjwntknc
+处处闻啼鸟	wjwjwntknc
+夜来风雨声	yelhfryler
+花落知多少	hqllfkdlez
+花落知多少	hqllqkdlez
+白日依山尽	bhrkykefjb
+黄河入海流	hmherjhhlq
+黄河入海流	hxherjhhlq
+欲穷千里目	ylqyqmlkmj
+更上一层楼	grepykcrld
+不识庐山真面目	bjekljeffnmmmj
+不识庐山真面目	bjekljefqnmmmj
+只缘身在此山中	fkytenzhckeffy
+只缘身在此山中	fkytenzhckefqy
+只缘身在此山中	qkytenzhckeffy
+只缘身在此山中	qkytenzhckefqy
+千山鸟飞绝	qmefncfwjh
+万径人踪灭	wfjgrnzymd
+孤舟蓑笠翁	gjfdsllkwr
+孤舟蓑笠翁	gjqdsllkwr
+独钓寒江雪	djdchfjxxh
+会当凌绝顶	hbdplgjhdg
+一览众山小	yklffyefxc
+一览众山小	yklfqyefxc
+天生我材必有用	tmerwlchbkydyy
+曾经沧海难为水	crjgcphhnfwweb
+除却巫山不是云	jjqhwjefbjekyw
+除却巫山不是云	wjqhwjefbjekyw
+落红不是无情物	llhybjekwjqgwj
+化作春泥更护花	hqzljwnkgrhjhq
+化作春泥更护花	hqzlwwnkgrhjhq
+春蚕到死丝方尽	jwcfdzskskfpjb
+春蚕到死丝方尽	wwcfdzskskfpjb
+蜡炬成灰泪始干	lsjljrhblwekgf
+蜡炬成灰泪始干	lsjlwrhblwekgf
+己所不欲勿施于人	jkslbjylwjekylrn
+三人行必有我师焉	sfrnxgbkydwlekyf
+天行健君子以自强不息	tmxgjmjwzkykzkqxbjxk
+地势坤君子以厚德载物	dkekkwjwzkykhddezhwj
+山高月小水落石出	efgzyhxcebllekjj
+山高月小水落石出	efgzyhxcebllekwj
+桃李不言下自成蹊	tzlkbjyfxszkjrxk
+桃李不言下自成蹊	tzlkbjyfxszkwrxk
+塞翁失马焉知非福	shwrekmsyffkfwfj
+塞翁失马焉知非福	shwrekmsyfqkfwfj
+一日不见如隔三秋	ykrkbjjmrjgesfqq
