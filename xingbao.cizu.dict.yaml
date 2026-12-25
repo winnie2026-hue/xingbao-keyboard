@@ -1,6 +1,6 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.13"
+version: "2026.12.25.14"
 sort: original
 ...
 #region 两字词（19739 条）
@@ -24714,7 +24714,6 @@ sort: original
 你在家	nzj	1
 你在吗	nzm	0
 你怎么	nzm	0
-您怎么	nzm	0
 你在哪	nzn	1
 你这个	nfg	0
 你这里	nfl	0
