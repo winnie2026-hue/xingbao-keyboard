@@ -1,12 +1,11 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.18"
+version: "2026.12.25.19"
 sort: original
 ...
 #region 两字词（19387 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
-阿巴	xsbsaa	533
 阿伯	xsbl	583
 下播	xsblv	0
 下跌	xsdd	5576
@@ -28,7 +27,6 @@ sort: original
 阿姨	xsyk	3839
 下雨	xsyl	4531
 啊哟	xsylo	128
-阿育	xsyla	0
 狭窄	xsfh	758
 阿宅	xsfha	0
 狭窄	xsqh	758
@@ -405,7 +403,6 @@ sort: original
 宝宝	bzbz	14714
 包包	bzbzu	2458
 抱抱	bzbzi	2449
-趵趵	bzbzo	197
 包边	bzbm	0
 包藏	bzcp	535
 包场	bzjp	0
@@ -18492,9 +18489,9 @@ sort: original
 直走	fkzd	571
 止损	fksw	545
 侄孙	fkswi	0
-值班	fkbf	2683
-直板	fkbfu	940
-置办	fkbfi	0
+值班	fkbfi	2683
+直板	fkbf	940
+置办	fkbfia	0
 值得	fkde	10229
 只得	fkdeo	1684
 值了	fkle	1
