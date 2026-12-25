@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.10"
+version: "2026.12.25.11"
 sort: original
 ...
-#region 两字词（19721 条）
+#region 两字词（19725 条）
 下巴	xsbs	1614
 阿爸	xsbs	582
 阿巴	xsbs	533
@@ -4756,7 +4756,7 @@ sort: original
 胳膊	gebl	2018
 各自	gezk	5485
 格子	gezkv	1431
-鸽子	gezki	835
+鸽子	gezk	835
 个子	gezk	696
 搁板	gebf	0
 搁浅	geqm	257
@@ -15278,6 +15278,7 @@ sort: original
 物体	wjtk	1440
 物业	wjye	2364
 误解	wjjd	1254
+五天	wjtm
 夕阳	xkyp	939
 夕照	xkfz	601
 夕照	xkqz	601
@@ -15772,6 +15773,7 @@ sort: original
 像话	xxhq	0
 像素	xxsj	2801
 橡皮	xxpk	979
+相背	xxbw
 骁勇	xcyy	0
 逍遥	xcyz	1147
 消除	xcjj	4227
@@ -17416,6 +17418,7 @@ sort: original
 用药	yyyz	1173
 用于	yyyl	8882
 用料	yylc	1093
+用处	yyjj
 有待	yddh	1753
 优待	yddhi	186
 有点	yddm	31823
@@ -18809,6 +18812,7 @@ sort: original
 止损	fksw	545
 侄孙	fksw	0
 值班	fkbf	2683
+直板	fkbfu	940
 置办	fkbf	0
 值得	fkde	10229
 只得	fkdeo	1684
@@ -19726,7 +19730,7 @@ sort: original
 阿剌	xsls	0
 阿叱	xswk	0
 #endregion
-#region 三字词（8258 条）
+#region 三字词（8262 条）
 小舅子	xjz	558
 阿昌族	xjz	486
 形近字	xjz	0
@@ -20243,7 +20247,7 @@ sort: original
 不够咸	bgx	0
 别管啊	bgx	0
 笔记本	bjb	8461
-报价吧	bjbi	0
+报价吧	bjb	0
 报价表	bjb	0
 边角边	bjb	0
 别急吧	bjb	0
@@ -20467,7 +20471,7 @@ sort: original
 不是很	beh	3072
 别上火	beh	0
 别说话	beh	0
-不适合	behv	0
+不适合	beh	0
 别刷屏	bep	0
 别挑食	bte	0
 不要紧	byj	1168
@@ -20852,7 +20856,7 @@ sort: original
 成功没	jgm	0
 长高没	jgm	0
 成交量	jjl	2277
-长颈鹿	jjlu	105
+长颈鹿	jjl	105
 金吉拉	jjl	0
 解馋了	jjl	0
 出了名	jlm	1
@@ -23650,6 +23654,7 @@ sort: original
 可真是	kqe	676
 矿泉水	kqe	563
 克分子	kfz	384
+阔直板	kfb
 克匝匝	kzz	0
 刻字机	kzj	0
 肯德基	kdj	1531
@@ -24425,6 +24430,7 @@ sort: original
 明白了	mbl	1
 明细表	mxb	160
 明知道	mfd	1085
+没反应	mfy
 摸摸头	mmt	0
 模拟考	mnk	0
 摩卡色	mks	0
@@ -24847,6 +24853,7 @@ sort: original
 飘飘然	ppr	0
 骗谁呢	pen	0
 瞥一眼	pyy	485
+跑一次	pyc
 拼箱仓	pxc	0
 品控员	pky	0
 品牌词	ppc	0
@@ -25742,7 +25749,7 @@ sort: original
 审批流	epl	0
 时间里	ejl	1285
 生产力	ejl	1075
-数据量	ejlo	250
+数据量	ejl	250
 受教了	ejl	0
 市净率	ejl	0
 生产线	ejx	1395
@@ -27418,6 +27425,7 @@ sort: original
 有位吗	ywm	0
 有问题	ywt	0
 有戏吗	yxm	0
+有效期	yxq
 有一次	yyc	2850
 又一次	yyca	2110
 有用吗	yym	152
@@ -27986,7 +27994,7 @@ sort: original
 做作业	zzy	253
 做做饭	zzf	0
 #endregion
-#region 四字词（8726 条）
+#region 四字词（8728 条）
 阿巴阿巴	xbxb	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -28859,6 +28867,7 @@ sort: original
 布达拉宫	bdlg	167
 布隆迪人	bldr	0
 步步高升	bbge	562
+并不合适	bbhe
 步调一致	bdyf	0
 步履维艰	blwj	0
 部分内容	bfnr	1257
@@ -30660,8 +30669,8 @@ sort: original
 好好收拾	hhee	0
 好好先生	hhxe	566
 好好学习	hhxx	538
+浑浑噩噩	hhxx	132
 好好休息	hhxx	1
-浑浑噩噩	hhxxa	132
 好家伙啊	hjhx	0
 好久不见	hjbj	582
 好景不长	hjbj	0
@@ -35946,6 +35955,7 @@ sort: original
 云端文件	ydwj	0
 云服务器	yfwq	0
 云消雾散	yxws	0
+允许一次	yxyc
 运筹帷幄	ywww	0
 运动手环	ydeh	0
 运动水壶	ydeh	0

@@ -80,6 +80,12 @@ switches:
   - name: eng_space
     states: [ 英文不加空格, 英文自动加空格 ]
     reset: 1
+  # 0 键调频开关（candidate_order_processor 的 is_enabled 认这个选项名）。
+  # 必须显式列在 switches 里并 reset: 1，否则 get_option 取不到 → 默认 false → 按 0 无反应。
+  # 追加在列表末尾，避免 custom 里 switches/@N/reset 的下标错位。
+  - name: candidate_order_enabled
+    states: [ 调频关, 调频开 ]
+    reset: 1
 
 
   # - name: full_shape
@@ -119,6 +125,7 @@ engine:
     - lua_translator@*xingbao/manual_phrase # 快捷加词预览
     - lua_translator@*xingbao/repeated_char    # hhh/sss 起按输入长度生成等量“哈”/“啊”
     - lua_translator@*xingbao/dynamic_phrase   # 读取正式动态词；旧单引号命令已禁用
+    - lua_translator@*xingbao/candidate_order  # candidate_order.txt 调频/挪码，改文件后无需重新部署
     - lua_translator@*xingbao/repeat_history   # 单独 a = again：显示最近上屏内容
     - lua_translator@*xingbao/xingbao_tools      # = 工具集：=? 帮助 / =pw密码 / =时间戳
     - lua_translator@*xingbao/app_launcher # Windows 的 =o 应用列表
@@ -141,6 +148,7 @@ engine:
     - reverse_lookup_filter@pinyin_simp_lookup
     - reverse_lookup_filter@quanpinerfen_lookup
     - lua_filter@*xingbao/cx_pinyin_hint # 反查/单字候选追加拼音提示，拼音只从源注释读取，不进入 prism
+    - lua_filter@*xingbao/candidate_order # 隐藏 candidate_order.txt 中被挪走的原候选；尽早执行
     # - lua_filter@*xingbao/lazy_simplifier@emoji_cn # 已停用：emoji 自动替换层删除，改由 xingbao.emoji 词库按名称打
     - lua_filter@*xingbao/no_single_char_user_dict # 单字不使用学习库；屏蔽已知错误词
     - lua_filter@*xingbao/for_hint
@@ -306,6 +314,7 @@ dynamic_phrase:
 # =tp 进入管理面板，选中〔调频·第N行·按0撤销〕再按 0 可撤销。改文件后无需重新部署。
 # 代价：有候选时 0 不再选第 10 条（第 10 条翻页后即第 1 条）。
 candidate_order:
+  enabled: true
   hotkey: "0"
   store_file: candidate_order.txt
 
