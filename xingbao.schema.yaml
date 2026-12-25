@@ -149,6 +149,7 @@ engine:
     - reverse_lookup_filter@quanpinerfen_lookup
     - lua_filter@*xingbao/cx_pinyin_hint # 反查/单字候选追加拼音提示，拼音只从源注释读取，不进入 prism
     - lua_filter@*xingbao/candidate_order # 隐藏 candidate_order.txt 中被挪走的原候选；尽早执行
+    - lua_filter@*xingbao/same_code_first # 同码候选优先表：same_code_first.txt 里的词在该码排到最前
     # - lua_filter@*xingbao/lazy_simplifier@emoji_cn # 已停用：emoji 自动替换层删除，改由 xingbao.emoji 词库按名称打
     - lua_filter@*xingbao/no_single_char_user_dict # 单字不使用学习库；屏蔽已知错误词
     - lua_filter@*xingbao/for_hint
@@ -317,6 +318,13 @@ candidate_order:
   enabled: true
   hotkey: "0"
   store_file: candidate_order.txt
+
+# 同码候选优先表（same_code_first.lua）：
+# 每行「码<TAB>词」，该码下这些词按表中顺序排到最前，其余保持词库原序。
+# 不改码、不改词频；只用来处理「同码里按词频排不到首位、但实际更常用」的情况。
+# 改完表下一次组码即生效，无需部署。校验：python tools/verify_same_code_first.py
+same_code_first:
+  store_file: same_code_first.txt
 
 repeat_history:
   input: "a"

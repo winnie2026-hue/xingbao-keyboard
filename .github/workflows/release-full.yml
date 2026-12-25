@@ -61,6 +61,8 @@ jobs:
           fi
           # 0 键调频记录必须与当前词库的码一致（码变了记录会静默失效）。
           python3 tools/verify_candidate_order.py
+          # 同码候选优先表必须挂在真实存在的码上，且不与调频记录打架。
+          python3 tools/verify_same_code_first.py
       - name: 检查必需词库（不允许无候选的安装包）
         shell: bash
         run: |
