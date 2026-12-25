@@ -33,7 +33,8 @@ punctuator:
       commit: ～
     '!': &id014
       commit: ！
-    '@': &id015 ['@', '@qq.com', '@163.com', '@gmail.com', '@126.com', '@foxmail.com', '@outlook.com', '@hotmail.com', '@sina.com', '@sohu.com', '@yahoo.com', '@aliyun.com']
+    '@': &id015
+      commit: '@'
     '#': &id016
       commit: '#'
     '%': &id017
