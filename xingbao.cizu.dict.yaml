@@ -1,6 +1,6 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.23"
+version: "2026.12.25.24"
 sort: original
 ...
 #region 两字词（19795 条）
@@ -4347,7 +4347,7 @@ sort: original
 俯首	fjed	616
 辅导	fjdz	1334
 辅助	fjqj	2286
-伏诛	fjqj	0
+伏诛	fjqji	0
 腐竹	fjqjo	579
 辅佐	fjzl	137
 腐败	fjbh	3060
@@ -21088,7 +21088,7 @@ sort: original
 出门了	jml	0
 姐妹俩	jmla	0
 出门没	jmm	0
-姐妹们	jmm	0
+姐妹们	jmma	0
 出气筒	jqt	0
 竞争力	jql	2561
 出去了	jql	0
@@ -22737,7 +22737,7 @@ sort: original
 黄荆乡	hjxvi	0
 回见啊	hjxi	0
 还成吧	hjb	0
-红酒杯	hjb	0
+红酒杯	hjba	0
 还吃吗	hwmv	0
 好吃吗	hwm	0
 好东西	hdx	1797
@@ -23132,7 +23132,7 @@ sort: original
 后援会	hyhu	0
 缓一缓	hyha	0
 会议号	hyh	0
-会一会	hyh	0
+会一会	hyhi	0
 候车厅	hwt	0
 候选窗	hxw	0
 候选栏	hxl	0
@@ -23168,7 +23168,7 @@ sort: original
 回家去	hjqi	1
 换乘站	hjqiu	0
 换床单	hwd	0
-护卫队	hwd	0
+护卫队	hwdi	0
 换尿布	hnb	0
 皇华镇	hhq	0
 黄阁坑	hgk	0
@@ -26063,7 +26063,7 @@ sort: original
 送走了	szl	1
 搜索词	ssc	0
 搜索框	ssk	1
-搜搜看	ssk	0
+搜搜看	sski	0
 算一算	sys	1
 搜一搜	sysi	0
 苏丹人	sdr	0
@@ -27870,7 +27870,7 @@ sort: original
 针织帽	qfm	0
 针织衫	qfe	0
 珍珠白	qqb	1
-曲奇饼	qqb	0
+曲奇饼	qqbi	0
 珍珠粉	qqf	802
 真棒啊	qbx	0
 真笨啊	qbxu	0
