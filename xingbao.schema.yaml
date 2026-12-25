@@ -432,7 +432,7 @@ topup:
 style:
    horizontal: false #竖排为false  横true
 menu:
-  page_size: 5 # 候選項數量
+  page_size: 9 # 候選項數量
   # # alternative_select_labels: ["壹","贰","叁","肆","伍","陆","柒","捌","玖"]
   # # alternative_select_labels: ["弌","弍","弎","亖","卌","丗","柒","捌","玖"]
   # # alternative_select_labels: ["Ⅰ","Ⅱ","Ⅲ","Ⅳ","Ⅴ","Ⅵ","Ⅶ","Ⅷ","Ⅸ"]
