@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.20"
+version: "2026.12.25.21"
 sort: original
 ...
-#region 两字词（19384 条）
+#region 两字词（19383 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -5547,7 +5547,6 @@ sort: original
 蚝油	hzydi	0
 毫安	hzxf	730
 好吧	hzbs	8946
-毫巴	hzbso	381
 毫不	hzbj	2407
 毫克	hzke	867
 好渴	hzkea	0
@@ -19762,7 +19761,7 @@ sort: original
 作用	zua	21534
 作者	zuo	11631
 #endregion
-#region 三字词（8282 条）
+#region 三字词（8281 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -19787,9 +19786,8 @@ sort: original
 谢谢啊	xxx	0
 哎哎哎	xxxoo	0
 嘻嘻嘻	xxxo	754
-行行行	xxxuu	0
+行行行	xxxu	0
 休闲鞋	xxxi	0
-行行啊	xxxu	0
 醒醒啊	xxxv	0
 啊那个	xng	0
 哎妈呀	xmy	0
@@ -28046,7 +28044,7 @@ sort: original
 做作业	zzy	253
 做做饭	zzf	0
 #endregion
-#region 四字词（8728 条）
+#region 四字词（8727 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -28061,7 +28059,6 @@ sort: original
 阿司匹林	xspl	747
 啊啊啊啊	xxxx	1405
 惺惺相惜	xxxxo	601
-行行行啊	xxxxuu	0
 啊这这这	xfff	0
 哎呀妈呀	xymy	0
 唉呀妈呀	xymyoo	0
