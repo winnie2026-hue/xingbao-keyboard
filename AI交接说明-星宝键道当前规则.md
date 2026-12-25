@@ -20,7 +20,10 @@
 
 ## 2026-12-25 同码候选优先表（新增机制，与「第三列真实词频」并列）
 
-- **同码候选先后只有两个合法来源**：第三列真实词频（默认）→ `same_code_first.txt`（按需覆盖）。表每行 `码<TAB>词`，该码下这些词按表中顺序排到最前，其余保持词库原序；**不改码、不改词频**，改表下一次组码即生效、免部署。
+- **同码候选先后只有两个合法来源**：第三列真实词频（默认）→ `same_code_first.txt`（按需覆盖）。表每行 `码<TAB>词`，该码下这些词按表中顺序排到最前，其余保持词库原序；**不改码、不改词频**。
+- **落地靠行序，不靠 lua**（2026-12-25 修正）：`sort: original` 只看行序，所以必须跑 `python tools/apply_same_code_first.py --write` 把登记词搬到码段段首，然后部署/重载。曾在 schema 里挂过运行时 filter（`lua/xingbao/same_code_first.lua`），真机上没复现出效果、`[DBG-TEMP]` 取证文件始终没生成，故以行序为准，filter 仅作兜底保留。
+- **apply 必须排在词频类脚本之后**：`reorder_samecode_block.py`、`reorder_family.py`、`normalize_shape.py` 都按词频排，会把置顶行顶回去；`verify_order.py` 和 `normalize_shape.py` 现已对表内码跳过校验/改码。
+- **顺序硬校验**：`tools/verify_same_code_first.py` 现在额外检查「表内词必须是该码段的头几行、顺序与表一致」，忘跑 apply 会直接 FAIL，CI 也会拦住。
 - 实现：`lua/xingbao/same_code_first.lua`（filter，直读 txt，一次组码只读一次盘）；schema filters 里注册 `lua_filter@*xingbao/same_code_first`，配置段 `same_code_first: {store_file: same_code_first.txt}`。这是键道 `xmjd6.same_code_short_first` 的同效果实现（键道靠编进 extended 词库，改表要重部署，星宝改为运行时直读）。
 - **为什么不能手改词频达成同样效果**：`convert_weight.py` 每次全库重算都用 `pinyin_simp` + `essay` 覆盖第三列，手写的数会被抹掉。要让某词在同码里靠前，只能走这张表。
 - 校验：`python tools/verify_same_code_first.py`（词必须存在、必须真有该码、该码不能只有它自己、同码不重复登记、与 `candidate_order.txt` 冲突会提示），已接进 CI 预检。

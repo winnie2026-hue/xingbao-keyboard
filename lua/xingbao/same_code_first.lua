@@ -89,7 +89,8 @@ end
 local function filter(input, env)
     local context = env and env.engine and env.engine.context
     local code = context and context.input or ""
-    local pins = get_pins(env, store_path(env))
+    local path = store_path(env)
+    local pins = get_pins(env, path)
     local want = pins[code]
     if not want then
         for cand in input:iter() do yield(cand) end

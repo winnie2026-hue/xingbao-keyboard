@@ -6,7 +6,9 @@
 3. 该词必须真的有这个码（否则优先表挂空）；
 4. 该码下必须不止这一个词（单打独斗的码不需要优先表）；
 5. 同一个码里同一个词不能重复登记；
-6. 与 candidate_order.txt 冲突时提示（优先表要求该词留在此码，调频记录却把它搬走）。
+6. 与 candidate_order.txt 冲突时提示（优先表要求该词留在此码，调频记录却把它搬走）；
+7. **行序必须已经按表排好**（表内词得是该码段最前面的几行、且顺序与表一致），
+   否则说明跑完 reorder_* 后忘了跑 tools/apply_same_code_first.py。
 
 用法：python tools/verify_same_code_first.py
 退出码：0 全部通过（或没有记录）；1 发现不一致。
@@ -26,13 +28,15 @@ CIZU = ROOT / "xingbao.cizu.dict.yaml"
 def load_cizu():
     codes = {}
     word_codes = {}
+    order = {}
     for line in CIZU.read_text(encoding="utf-8-sig").splitlines():
         if "\t" in line and not line.startswith("#"):
             parts = line.split("\t")
             word, code = parts[0], parts[1]
             codes.setdefault(code, set()).add(word)
             word_codes.setdefault(word, set()).add(code)
-    return codes, word_codes
+            order.setdefault(code, []).append(word)
+    return codes, word_codes, order
 
 
 def load_pins():
@@ -62,10 +66,11 @@ def load_orders():
 
 
 def main() -> int:
-    codes, word_codes = load_cizu()
+    codes, word_codes, order = load_cizu()
     orders = load_orders()
     problems, warnings = [], []
     seen = set()
+    pinned_by_code = {}
     checked = 0
 
     for no, line in load_pins():
@@ -90,8 +95,17 @@ def main() -> int:
         if (code, word) in seen:
             problems.append((no, word, f"{code} 重复登记"))
         seen.add((code, word))
+        pinned_by_code.setdefault(code, []).append((no, word))
         if (word, code) in orders:
             warnings.append((no, word, f"candidate_order.txt 正把 {word} 从 {code} 搬走，两表冲突"))
+
+    for code, pins in pinned_by_code.items():
+        want = [w for _, w in pins]
+        actual = order.get(code, [])[:len(want)]
+        if actual != want:
+            problems.append((pins[0][0], "/".join(want),
+                             f"{code} 行序未按表排（当前段首是 {'/'.join(actual)}）；"
+                             f"跑 python tools/apply_same_code_first.py --write"))
 
     print(f"记录 {checked} 条；问题 {len(problems)} 条；冲突提示 {len(warnings)} 条")
     for no, word, msg in problems[:40]:
