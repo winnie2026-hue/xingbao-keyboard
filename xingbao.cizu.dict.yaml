@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.32"
+version: "2026.12.25.33"
 sort: original
 ...
-#region 两字词（20030 条）
+#region 两字词（20032 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -6068,6 +6068,7 @@ sort: original
 花蛤	hqhs	487
 花红	hqhy	0
 花花	hqhq	1957
+画画	hqhqv	785
 哗哗	hqhqo	315
 花椒	hqjc	981
 花篮	hqlf	127
@@ -19274,6 +19275,7 @@ sort: original
 粽叶	zyye	0
 粽子	zyzk	1656
 宗门	zymn	0
+总价	zyjs	686
 走吧	zdbs	1690
 走呗	zdbw	0
 走出	zdjj	3981
@@ -20035,7 +20037,7 @@ sort: original
 二创	xjwx	0
 争吵	qrjz	801
 #endregion
-#region 三字词（8390 条）
+#region 三字词（8403 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -20851,6 +20853,7 @@ sort: original
 不知道	bfd	949
 不值得	bfdv	740
 百分之	bff	1211
+八分钟	bffu	0
 布依族	byz	691
 擦边球	cbq	121
 侧边栏	cbl	116
@@ -21215,7 +21218,8 @@ sort: original
 我服了	wflu	0
 传疯了	wfl	0
 吃饭没	wfm	0
-吃饭中	wff	0
+五分钟	wff	546
+吃饭中	wffou	0
 文绉绉	wffo	0
 吃嘎嘎	wgg	0
 吃瓜啊	wgx	0
@@ -22012,6 +22016,7 @@ sort: original
 都不在	dbz	658
 叠被子	dbza	0
 订货单	dhd	0
+大货单	dhdv	0
 定妆粉	dff	0
 丢掉了	ddl	0
 断电了	ddlo	0
@@ -24087,8 +24092,10 @@ sort: original
 冷得很	ldhou	0
 乱得很	ldhu	0
 辣飞飞	lffoa	0
-来份饭	lff	0
+两分钟	lff	390
+来份饭	lffvi	0
 量贩装	lff	0
+六分钟	lffou	0
 连轴转	lffv	0
 路转粉	lffo	0
 辣乎乎	lhh	310
@@ -24350,6 +24357,7 @@ sort: original
 流行舞	lxw	0
 练习本	lxb	0
 旅行社	lxe	2823
+俩小时	lxei	0
 老先生	lxeu	1240
 留学生	lxeuo	1027
 两小时	lxev	357
@@ -25712,6 +25720,7 @@ sort: original
 三只手	sfev	0
 三分糖	sft	0
 三分钟	sff	396
+四分钟	sffi	0
 死忠粉	sffv	0
 三个人	sgr	1059
 三个月	sgy	2244
@@ -27580,6 +27589,7 @@ sort: original
 一锅端	ygd	0
 应该的	ygdo	0
 硬功夫	ygf	469
+一个钟	ygfvi	0
 一锅粥	ygfv	0
 预估值	ygfa	0
 一锅煮	ygq	0
@@ -27676,6 +27686,7 @@ sort: original
 一只鸟	yfn	0
 用着呢	yfnu	0
 一只只	yff	0
+一分钟	yffv	0
 迂夫子	yfz	298
 一桌子	yfzv	0
 伊朗人	ylr	520
@@ -27791,6 +27802,7 @@ sort: original
 有很大	yhd	2512
 有空吗	ykm	0
 有可能	ykn	832
+一刻钟	ykf	0
 有破损	yps	0
 有人吗	yrm	0
 有事聊	yel	0
@@ -28192,6 +28204,7 @@ sort: original
 真远啊	qyx	0
 争口气	qkq	0
 蒸凤爪	qff	0
+七分钟	qffv	0
 蒸粽子	qzzi	0
 煮粽子	qzz	0
 整不了	qbl	0
@@ -28377,6 +28390,7 @@ sort: original
 做作业	zzy	253
 做做饭	zzf	0
 顺风车	efw	108
+十分钟	eff	881
 陪着我	pqw	849
 陪着你	pqn	797
 闹着玩	nqw	0
@@ -28393,6 +28407,7 @@ sort: original
 炒河粉	jhf	0
 潮汕菜	jec	0
 潮州菜	jfc	1
+九分钟	jff	0
 浙江人	qjr	726
 没辙吧	mqb	0
 改这个	gqg	0
@@ -28427,7 +28442,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8867 条）
+#region 四字词（8875 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -29067,6 +29082,7 @@ sort: original
 不管怎样	bgzy	312
 不光如此	bgrc	0
 不过尔尔	bgxx	0
+半个小时	bgxe	919
 不寒而栗	bhxl	115
 不好办啊	bhbx	0
 不好办吧	bhbb	0
@@ -32169,6 +32185,10 @@ sort: original
 快一点呀	kydy	0
 脍炙人口	kfrk	147
 宽宏大量	khdl	0
+客户等级	khdj	0
+客户画像	khhx	0
+客户标签	khbq	0
+客户人群	khrq	0
 宽以待人	kydr	0
 狂风暴雨	kfby	121
 旷日持久	krwj	0
@@ -37191,6 +37211,7 @@ sort: original
 你吃了没	nwl	0
 收起来了	eql	0
 随时找我	seqw	0
+三十分钟	seff	0
 陪着你啊	pqnx	0
 陪着你吧	pqnb	0
 都这样了	dqyl	0
@@ -37210,6 +37231,7 @@ sort: original
 跟着我吧	gqwb	0
 超前点播	jqdb	0
 认准这个	rqqg	0
+人群画像	rqhx	0
 螳臂当车	tbdj	0
 至于这样	fyqy	0
 肉丝炒饭	rsjf	0
@@ -37256,6 +37278,7 @@ sort: original
 忙完找你	mwqn	0
 得寸进尺	dcjj	0
 干炒牛河	gjnh	0
+国家地域	gjdy	0
 就这样啊	jqyx	0
 就这样了	jqyl	0
 就这个啊	jqgx	0
