@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.29"
+version: "2026.12.25.30"
 sort: original
 ...
-#region 两字词（20024 条）
+#region 两字词（20027 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -2067,6 +2067,7 @@ sort: original
 出神	jjena	781
 初审	jjeno	322
 出生	jjer	5521
+畜牲	jjero	677
 初始	jjek	1988
 出事	jjeka	1968
 出世	jjekav	1194
@@ -16612,6 +16613,7 @@ sort: original
 液晶	yejg	2858
 液体	yetk	1429
 腋下	yexs	797
+野狗	yegd	708
 一百	ykbh	2778
 衣摆	ykbho	0
 一般	ykbf	48505
@@ -20015,6 +20017,7 @@ sort: original
 双层	excr	417
 双份	exfn	0
 加床	jswx	0
+夹了	jsle	0
 别吵	bdjz	0
 创客	wxke	0
 创制	wxfk	0
@@ -20029,7 +20032,7 @@ sort: original
 二创	xjwx	0
 争吵	qrjz	801
 #endregion
-#region 三字词（8384 条）
+#region 三字词（8390 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -20057,7 +20060,8 @@ sort: original
 休闲鞋	xxxi	0
 醒醒啊	xxxv	0
 啊那个	xng	0
-哎妈呀	xmy	0
+畜牧业	xmy	401
+哎妈呀	xmyo	0
 哎呀呀	xyy	740
 喜羊羊	xyyvo	0
 喜洋洋	xyyv	655
@@ -22998,6 +23002,7 @@ sort: original
 还款日	hkr	0
 还来吗	hlmv	0
 好了吗	hlm	0
+狐狸毛	hlmu	0
 好了没	hlma	0
 黄粱梦	hlmva	0
 好妹妹	hmm	1
@@ -23297,7 +23302,8 @@ sort: original
 喝断片	hdp	0
 喝高了	hgl	0
 喝开开	hkk	0
-呼啦啦	hll	563
+灰溜溜	hll	590
+呼啦啦	hlloo	563
 唿喇喇	hllo	224
 哗拉拉	hlloi	0
 回来了	hlli	0
@@ -25276,7 +25282,8 @@ sort: original
 岂不是	qbe	1318
 瞧不上	qbei	0
 企管部	qgb	0
-企业版	qyb	261
+这一步	qyb	476
+企业版	qybii	261
 住院部	qybi	1
 企业号	qyh	0
 群英会	qyha	0
@@ -25965,6 +25972,7 @@ sort: original
 上万个	ewg	0
 上网区	ewq	0
 上小学	exx	0
+傻兮兮	exxi	0
 双线性	exxa	0
 谁信啊	exxo	0
 上一版	eyb	1
@@ -28255,7 +28263,8 @@ sort: original
 著作权	qzq	451
 铸造厂	qzj	0
 抓绒衣	fry	0
-专业版	fyb	333
+这一步	fyb	476
+专业版	fybv	333
 砖红色	fhs	0
 转达给	fdgv	0
 装门面	fmm	0
@@ -28415,7 +28424,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8861 条）
+#region 四字词（8867 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -31059,6 +31068,7 @@ sort: original
 航空公司	hkgs	1963
 沆瀣一气	hxyq	0
 毫不相干	hbxg	562
+互不相干	hbxgv	0
 毫无疑问	hwyw	612
 豪言壮语	hyfy	0
 好不好啊	hbhxa	0
@@ -31411,6 +31421,8 @@ sort: original
 货真价实	hqje	165
 获客助手	hkqe	0
 祸不单行	hbdx	0
+黑不溜秋	hblq	480
+互不干扰	hbgr	0
 祸从口出	hckj	0
 祸起萧墙	hqxq	0
 叽叽嘎嘎	jjgg	0
@@ -33888,6 +33900,7 @@ sort: original
 什么玩意	emwy	0
 什么意思	emys	2561
 神不守舍	ebee	473
+是不是傻	ebeeov	0
 数不胜数	ebeeo	156
 收不收拾	ebeea	0
 神采飞扬	ecfy	168
@@ -34167,6 +34180,7 @@ sort: original
 说不清吧	ebqb	0
 说不清楚	ebqj	524
 实不相瞒	ebxm	0
+傻不溜秋	eblq	0
 说得不错	edbc	0
 说得对吧	eddb	0
 说得很好	edhh	0
@@ -36612,6 +36626,7 @@ sort: original
 招财进宝	fcjb	0
 招财进宝	qcjb	0
 招商银行	feyh	852
+招商银行	qeyh	852
 专用发票	fyfp	155
 招摇撞骗	fyfpi	0
 昭然若揭	frrj	523
