@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.19"
+version: "2026.12.25.20"
 sort: original
 ...
-#region 两字词（19387 条）
+#region 两字词（19384 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -19762,7 +19762,7 @@ sort: original
 作用	zua	21534
 作者	zuo	11631
 #endregion
-#region 三字词（8277 条）
+#region 三字词（8282 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -19871,8 +19871,9 @@ sort: original
 小猪妹	xqmi	0
 安全期	xqq	804
 安全性	xqx	2436
-性取向	xqxo	742
+性取向	xqxov	742
 消气啊	xqxa	0
+星期二	xqxo	1182
 安装包	xfb	261
 按规定	xgd	942
 按理说	xle	218
@@ -26883,7 +26884,9 @@ sort: original
 新朋友	xpyo	1
 小批量	xpl	0
 小气鬼	xqg	0
-小巧思	xqs	0
+小巧思	xqsi	0
+星期三	xqs	1198
+星期四	xqso	1185
 小松鼠	xse	0
 小太阳	xty	0
 小推车	xtw	0
@@ -26928,6 +26931,8 @@ sort: original
 行政房	xqfu	0
 需求方	xqfv	0
 学区房	xqf	0
+星期五	xqw	1685
+星期日	xqr	1097
 形体课	xtk	0
 醒酒药	xjy	0
 杏仁色	xrs	0
