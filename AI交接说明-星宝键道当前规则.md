@@ -202,7 +202,7 @@
 - 用户按截图逐条批注删除：`=255>16`／`=16:ff>10` 进制转换、`=5~3` 异或、`=mem`／`=memc`、`=tp`、`=fx` 兼容前缀；`ej` 因与 `eo` 重复一并下架（`shijian_impl.lua` 里删掉整个 `ej` 分支，含那条 Unix 时间戳候选）。
 - `number_tools.lua`：删 `prefixed_base()` 与两个进制分支，保留 `M.convert_base`（其他脚本引用）。`xingbao_tools.lua`：`=mem`／`=memc` 只留 `return`，不再 `require mem_cleaner`（`for_hint.lua` 仍用该模块）。
 - `fx.lua`：删 `=fx` 前缀，只认 `hlr`／`=hlr`；注释改成「`hl` 是汇率拼音，但两码被『或』占用，所以补 `r`」。
-- **`repeated_char.lua` 的真正 bug**：原判断 `input:match("^([hs])%1+$")` 在 Lua 里匹配不到三个以上的重复——实测 `("ssss"):match("^([hs])%1+$")` 返回 nil，`hhh` 同样，所以连打 h/s 从来没有出过「哈／啊」。改成先取首字母、再 `input:match("^" .. first .. "+$")`；`Candidate` 的 quality 仍是 20000。
+- **`repeated_char.lua` 的真正 bug**：原判断 `input:match("^([hs])%1+$")` 在 Lua 里匹配不到三个以上的重复——实测 `("ssss"):match("^([hs])%1+$")` 返回 nil，`hhh` 同样，所以连打 h/s 从来没有出过「哈／啊」。改成先取首字母、再 `input:match("^" .. first .. "+$")`；`Candidate` 的 quality 仍是 20000。（2026-12-25 已整表重写：取键改为「基础码首键 + 零声母加 x 前缀」，`hhhh` 出「哈哈哈哈」、`hhh` 出「哈哈哈」不变；`sss` 已改出「嗖嗖嗖」，「啊啊啊」改走 `xsss」。见下文「同键连打拟声」条与《词库维护规则.md》。）
 - 验证：`build/_probe.ps1`（通用探针，参数 root/schema/keys，输出 preedit 与全部候选）加载 `build/_rep_diag` 夹具，`ssss` → 「啊啊啊啊」，`hhh` → 「哈哈哈」，各 1 条。
 - 顺手纠正常见误记：翻页在星宝里只有 `【】`（以及前端原生分页），没说过的 `-`／`...` 不是翻页键；`-` 是「编码后按 `-` 删动态词」，`...` 没有绑定。
 
@@ -737,7 +737,7 @@
 - 验证：隔离目录真实引擎对30个非引号标点的中英/半全角共120项检查通过，并核对实际编译后的符号表。未在实体 iPhone 验证，不可宣称已实机通过。检查脚本 tools/check_mobile_native.py 和 .ps1；只操作临时测试目录，不部署用户输入法。
 - fixed-punctuation 初版、V2、native-punctuation 包均已作废，不再导入。额外 mobile_punctuation.lua 及旧 Lua 模拟测试已移除。保留旧包仅用于历史追溯，不能恢复其注册方式。
 - AI 不替用户部署、不重启输入法、不上传 GitHub；电脑 schema/custom/symbols、词库、单字顺序及学习记录不改。
-- 重复字母快捷候选由 `lua/xmjd6/repeated_char.lua` 提供：连续输入至少 3 个 `h` 时，每个 `h` 对应一个“哈”；连续输入至少 3 个 `s` 时，每个 `s` 对应一个“啊”。1～2 个字母不触发，混合输入不触发；动态候选排在同码静态词之前，但不删除原有同码词。
+- 同键连打拟声由 `lua/xingbao/repeated_char.lua` 提供：同一个键连打 ≥3 次，出该键对应拟声字，连打几次出几个字；1～2 个字母不触发，混合输入不触发。取键唯一判据是字的基础码首键（哈 `hs`→h、咚 `dyou`→d、吱 `fkou`→f、啦 `lso`→l、嗖 `sdo`→s、呜 `wjou`→w、咦 `ykova`→y），零声母字加 `x` 前缀并用其韵母键（啊 `xs`→`xsss`、噢 `xl`→`xlll`、呃 `xe`→`xeee`、唉 `xh`→`xhhh`、诶 `xw`→`xwww`、嗷 `xz`→`xzzz`、嗯 `xn`／`xr`→`xnnn`／`xrrr`）；`噢` 读 o 不是 ou，故 x 层无 ou 位置，`xddd` 作废。飞键孪生码不作选键依据（吱另有 `zkouo` 仍取 f）。`x` 键自身直接连打是「嘻」（`xkov`）。拟声候选排在同码静态词之前但不删词（`bbb` 冰霸杯、`fff` 分分钟、`xxx` 啊啊啊等退第二）。`topup/enabled` 为 false 时第 4 码不会被顶出；将来开追顶需保护 `x` 开头与同键连打输入。完整键位表见《词库维护规则.md》。
 - i 前缀英文联想及 i／;f 重复上屏已取消，i 回归普通方案编码；英文使用正常中英切换。
 - 英文自动加空格开关为 `eng_space`。
 - 空码数字仍由 `lua/xmjd6/direct_ascii.lua` 直接上屏；该处理器不再处理任何标点。
