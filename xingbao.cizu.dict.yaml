@@ -1,6 +1,6 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.31"
+version: "2026.12.25.32"
 sort: original
 ...
 #region 两字词（20030 条）
@@ -2592,8 +2592,8 @@ sort: original
 大话	dshq	770
 大会	dshb	4253
 大火	dshl	1393
-大伙	dshlv	674
-大货	dshlvi	0
+大伙	dshlvi	674
+大货	dshlv	0
 大奖	dsjx	1682
 大将	dsjxv	373
 大疆	dsjxva	0
@@ -20559,8 +20559,8 @@ sort: original
 边角边	bjba	0
 别急吧	bjbo	0
 比较多	bjd	1836
-比价单	bjd	0
-比较大	bjdv	1799
+比价单	bjdv	0
+比较大	bjdvv	1799
 不记得	bjdvo	1561
 不见得	bjdvi	886
 报价单	bjdi	292
