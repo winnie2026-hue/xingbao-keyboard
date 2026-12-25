@@ -94,7 +94,9 @@ def main() -> int:
             if len(target_code) >= len(old_code):
                 problems.append((no, promoted, f"目标码 {target_code} 不比原码 {old_code} 短"))
             if new_code:
-                others = codes.get(new_code, set()) - {displaced}
+                # 被挤词新码通常就是置顶词的原码（0 键＝置顶词前移一位、被挤者落到它空出的位置），
+                # 所以置顶词自己出现在该码上是设计使然，不算占用。
+                others = codes.get(new_code, set()) - {displaced, promoted}
                 if others:
                     problems.append((no, displaced, f"被挤词新码 {new_code} 被 {sorted(others)} 占用"))
 
