@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.30"
+version: "2026.12.25.31"
 sort: original
 ...
-#region 两字词（20027 条）
+#region 两字词（20030 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -6397,6 +6397,7 @@ sort: original
 混杂	hwzs	281
 混子	hwzk	534
 混在	hwzh	856
+黑屏	hwpg	1389
 豁达	hlds	278
 豁辣	hlls	0
 豁朗	hllp	407
@@ -19922,6 +19923,8 @@ sort: original
 眼下	yfxs	1382
 相框	xxkx	1006
 想跑	xxpz	0
+箱规	xxgb	0
+箱数	xxej	0
 痔疮	fkwx	303
 牙床	yswx	0
 爽滑	exhq	0
