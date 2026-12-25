@@ -60,7 +60,7 @@ punctuator:
     ×: &id027
       commit: ×
     /: &id028
-      commit: /
+      commit: 、
     '=': &id029
       commit: '='
     '[': &id030
