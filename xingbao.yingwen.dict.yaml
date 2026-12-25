@@ -187,3 +187,15 @@ Grok	grok
 Llama	llam
 MiniMax	mini
 # END 国产/海外 AI 工具补充
+# BEGIN 常用邮箱后缀（2026-12-25）
+@qq.com	qqco
+@163.com	com
+@gmail.com	gmai
+@foxmail.com	foxm
+@outlook.com	outl
+@hotmail.com	hotm
+@sina.com	sina
+@sohu.com	sohu
+@yahoo.com	yaho
+@aliyun.com	aliy
+# END 常用邮箱后缀
