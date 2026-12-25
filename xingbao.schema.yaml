@@ -124,6 +124,7 @@ engine:
   translators:
     - lua_translator@*xingbao/manual_phrase # 快捷加词预览
     - lua_translator@*xingbao/repeated_char    # hhh/sss 起按输入长度生成等量“哈”/“啊”
+    - lua_translator@*xingbao/quotations      # 名句库：quotations.txt 整码命中时直接出整句（5~9 字）
     - lua_translator@*xingbao/dynamic_phrase   # 读取正式动态词；旧单引号命令已禁用
     - lua_translator@*xingbao/candidate_order  # candidate_order.txt 调频/挪码，改文件后无需重新部署
     - lua_translator@*xingbao/repeat_history   # 单独 a = again：显示最近上屏内容

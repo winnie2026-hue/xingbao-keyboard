@@ -1,0 +1,39 @@
+# 星宝键道 · 名句库（整码命中才出候选，不进普通候选）
+# 格式：整句<TAB>全码；全码 = 每字两位双拼码依次拼接（5~9 字）
+# 飞键孪生（zh=f/q、ch=w/j、uang=m/x）逐条列全，用户按哪种拼法打都能命中
+# 改完不用重新部署：lua 按 mtime + 文件大小自动重读
+
+举头三尺有神明	jltdsfjkydenmg
+举头三尺有神明	jltdsfwkydenmg
+天下熙熙皆为利来	tmxsxkxkjdwwlklh
+天下攘攘皆为利往	tmxsrprpjdwwlkwp
+山重水复疑无路	efjyebfjykwjlj
+山重水复疑无路	efwyebfjykwjlj
+柳暗花明又一村	lqxfhqmgydykcw
+长风破浪会有时	jpfrpllphbydek
+长风破浪会有时	wpfrpllphbydek
+直挂云帆济沧海	fkgqywffjkcphh
+直挂云帆济沧海	qkgqywffjkcphh
+海内存知己	hhnwcwfkjk
+海内存知己	hhnwcwqkjk
+天涯若比邻	tmysrlbklb
+落霞与孤鹜齐飞	llxsylgjwjqkfw
+秋水共长天一色	qqebgyjptmykse
+秋水共长天一色	qqebgywptmykse
+山不在高有仙则名	efbjzhgzydxmzemg
+水不在深有龙则灵	ebbjzhenydlyzelg
+书山有路勤为径	ejefydljqbwwjg
+学海无涯苦作舟	xhhhwjyskjzlfd
+学海无涯苦作舟	xhhhwjyskjzlqd
+世上无难事	ekepwjnfek
+只怕有心人	fkpsydxbrn
+只怕有心人	qkpsydxbrn
+路遥知马力	ljyzfkmslk
+路遥知马力	ljyzqkmslk
+日久见人心	rkjqjmrnxb
+不忘初心方得始终	bjwpjjxbfpdeekfy
+不忘初心方得始终	bjwpjjxbfpdeekqy
+不忘初心方得始终	bjwpwjxbfpdeekfy
+不忘初心方得始终	bjwpwjxbfpdeekqy
+千里之行始于足下	qmlkfkxgekylzjxs
+千里之行始于足下	qmlkqkxgekylzjxs
