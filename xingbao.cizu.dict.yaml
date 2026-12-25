@@ -28305,7 +28305,7 @@ sort: original
 住着呢	qqn	0
 他这人	tqr	0
 #endregion
-#region 四字词（8841 条）
+#region 四字词（8836 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -37142,13 +37142,8 @@ sort: original
 他这个人	tqgr	0
 仓储超市	cjje	0
 也就这样	yjqy	0
-巴哈马	bhmi	0
-伯利兹	blzv	0
-根西岛	gxdo	0
-泽西岛	zxdb	0
-利比亚	lbyv	172
 #endregion
-#region 国家，来源（255 条）
+#region 国家，来源（260 条）
 阿森松岛	xssd	0
 阿拉伯联合酋长国	xlbg	0
 阿富汗	xfh	1474
@@ -37404,6 +37399,11 @@ sort: original
 安道尔	xdx	0
 奥地利	xdl	573
 布韦岛	bwd	0
+巴哈马	bhmi	0
+伯利兹	blzv	0
+根西岛	gxdo	0
+泽西岛	zxdb	0
+利比亚	lbyv	172
 #endregion
 #region 其他长词（1 条）
 何乐而不为	hlxw	0
