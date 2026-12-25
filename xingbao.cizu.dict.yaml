@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.27"
+version: "2026.12.25.28"
 sort: original
 ...
-#region 两字词（20013 条）
+#region 两字词（20020 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -193,7 +193,8 @@ sort: original
 叭叭	bsbsoo	505
 鲅鲅	bsbsu	0
 巴闭	bsbk	0
-巴结	bsjd	152
+八戒	bsjd	1032
+巴结	bsjda	152
 巴黎	bslk	2976
 巴萨	bsss	1028
 巴士	bsek	1501
@@ -2625,6 +2626,7 @@ sort: original
 大厦	dses	3694
 大神	dsen	885
 大声	dser	2373
+大圣	dserv	127
 大师	dsek	4226
 大事	dsekv	3168
 大势	dsekvi	387
@@ -7999,6 +8001,8 @@ sort: original
 靠港	kzgp	438
 靠近	kzjb	3130
 靠谱	kzpj	554
+靠着	kzqe	1407
+靠着	kzfe	1407
 科技	kejk	11476
 柯基	kejkv	0
 科目	kemj	2223
@@ -8550,6 +8554,7 @@ sort: original
 老祖	lzzj	651
 老登	lzdr	0
 老母	lzmj	993
+老牛	lznq	1117
 乐队	yhdb	2172
 乐观	legt	2564
 乐呵	lehe	0
@@ -13814,6 +13819,7 @@ sort: original
 烫酒	tpjq	0
 烫了	tple	0
 趟子	tpzk	0
+唐僧	tpsr	1346
 掏出	tzjj	1763
 滔滔	tztz	992
 饕餮	tztd	861
@@ -19896,6 +19902,7 @@ sort: original
 蒲黄	pjhx	0
 莫慌	mlhx	0
 舞者	wjqe	961
+悟净	wjjg	0
 胡扯	hjje	1046
 肇庆	qzqg	312
 耳光	xjgx	1376
@@ -20018,7 +20025,7 @@ sort: original
 二创	xjwx	0
 争吵	qrjz	801
 #endregion
-#region 三字词（8374 条）
+#region 三字词（8382 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -23357,6 +23364,7 @@ sort: original
 喉咙痛	hlt	0
 后背肩	hbj	0
 火把节	hbjo	0
+好办法	hbf	357
 后来呢	hln	0
 后援会	hyhu	0
 缓一缓	hyha	0
@@ -23716,6 +23724,7 @@ sort: original
 金霉素	jms	0
 金字塔	jzt	1191
 仅退款	jtk	0
+九条命	jtm	0
 尽可能	jkn	2249
 就是啊	jex	1
 尽是些	jexa	0
@@ -25269,6 +25278,7 @@ sort: original
 企业家	qyj	1751
 照妖镜	qyjo	0
 前不久	qbj	1374
+猪八戒	qbju	353
 起步价	qbjv	0
 瞧不见	qbji	0
 起床了	qwlv	0
@@ -25929,6 +25939,7 @@ sort: original
 上海人	ehr	1541
 收货人	ehra	175
 上海市	ehe	3926
+沙和尚	ehea	518
 石灰水	ehev	507
 实话说	eheo	0
 睡懒觉	elj	180
@@ -26249,6 +26260,7 @@ sort: original
 睡了吗	elm	0
 睡了没	elmi	0
 睡午觉	ewj	110
+沙悟净	ewja	0
 顺口溜	ekl	116
 说不好	ebh	0
 说不停	ebt	0
@@ -26304,6 +26316,7 @@ sort: original
 送人头	srt	0
 送上来	sel	0
 送我去	swq	0
+孙悟空	swk	578
 送走了	szl	1
 搜索词	ssc	0
 搜索框	ssk	1
@@ -28165,7 +28178,8 @@ sort: original
 蒸粽子	qzzi	0
 煮粽子	qzz	0
 整不了	qbl	0
-整体上	qte	0
+前提是	qte	1
+整体上	qtev	0
 整挺好	qth	0
 正式版	qeb	1466
 之所以	fsy	4663
@@ -28228,6 +28242,7 @@ sort: original
 助力车	qlw	0
 助学金	qxj	160
 住得惯	qdg	0
+真的是	qde	832
 住院费	qyf	0
 注册表	qcb	1208
 注水口	qek	0
@@ -28394,7 +28409,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8854 条）
+#region 四字词（8856 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -30949,6 +30964,7 @@ sort: original
 过桥米线	gqmx	0
 过意不去	gybq	151
 过犹不及	gybj	0
+观音菩萨	gyps	0
 哈哈哈哈	hhhh	5170
 红红火火	hhhha	118
 哈萨克人	hskr	0
@@ -33354,6 +33370,7 @@ sort: original
 清楚了吗	qjlm	0
 清华大学	qhdx	1179
 蜻蜓点水	qtde	0
+齐天大圣	qtdeo	0
 情不自禁	qbzj	1128
 情非得已	qfdy	1
 晴转多云	qfdyo	0
