@@ -1,0 +1,8 @@
+# 星宝键道 · 候选调频记录（0 键）
+# 每行 4~5 个字段，用 TAB 分隔：
+#   置顶词 <TAB> 原码 <TAB> 被挤词 <TAB> 目标码 [<TAB> 被挤词新码]
+# 由 lua/xingbao/candidate_order_processor.lua 在按 0 时自动写入，也可手改；改完无需重新部署。
+# 撤销：输入 =tp 打开管理面板，选中〔调频·第N行·按0撤销〕再按一次 0。
+# 注意：记录里存的是「码」，词库改码/重排后可能失效，维护词库后跑 python tools/verify_candidate_order.py 核对。
+# 本文件属于个人偏好，安装包刻意不打包（与 phrase_usage.tsv 同级），换设备请手动拷贝到 Rime 用户目录。
+# cizu-version: 2026.12.25.10

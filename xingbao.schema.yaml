@@ -100,6 +100,7 @@ engine:
     - key_binder    
     - lua_processor@*xingbao/xingbao_topup_processor   #这个注释后不会顶功，使用流式请注释这两行
     - lua_processor@*xingbao/auto_fallback   #空码自动上屏前面首选
+    - lua_processor@*xingbao/candidate_order_processor   # 0 键调频：把高亮候选的码前移一位，记录写 candidate_order.txt
     - speller
     - punctuator
     - selector
@@ -298,6 +299,15 @@ cx_pinyin_hint:
 
 dynamic_phrase:
   store_file: dynamic_phrases.txt
+
+# 0 键调频（candidate_order_processor）：
+# 按 0 把当前高亮候选的编码前移一位，被挤掉的短码首词自动降级加一位形码，
+# 规则写入 candidate_order.txt（每行 4~5 字段：置顶词/原码/被挤词/目标码/被挤词新码）。
+# =tp 进入管理面板，选中〔调频·第N行·按0撤销〕再按 0 可撤销。改文件后无需重新部署。
+# 代价：有候选时 0 不再选第 10 条（第 10 条翻页后即第 1 条）。
+candidate_order:
+  hotkey: "0"
+  store_file: candidate_order.txt
 
 repeat_history:
   input: "a"

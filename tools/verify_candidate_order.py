@@ -1,0 +1,115 @@
+"""校验 candidate_order.txt（0 键调频记录）与当前词库是否一致。
+
+检查项：
+1. 置顶词在 cizu 里仍是原码（记录里的 原码）；
+2. 目标码属于被挤词（即短码的主人没换人）；
+3. 目标码确实比原码短（是「前移一位」而不是乱写）；
+4. 置顶词本身不已经在目标码上（重复记录）；
+5. 第五列的被挤词新码没有被别的词占用；
+6. 头部 # cizu-version 与词库版本不一致时提示（不判错，仅提醒核对）。
+
+用法：python tools/verify_candidate_order.py
+退出码：0 全部通过（或没有记录）；1 发现不一致。
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ORDER = ROOT / "candidate_order.txt"
+CIZU = ROOT / "xingbao.cizu.dict.yaml"
+
+
+def load_rows():
+    rows = []
+    for line in CIZU.read_text(encoding="utf-8-sig").splitlines():
+        if "\t" in line and not line.startswith("#"):
+            parts = line.split("\t")
+            rows.append((parts[0], parts[1]))
+    return rows
+
+
+def cizu_version():
+    for line in CIZU.read_text(encoding="utf-8-sig").splitlines()[:20]:
+        if line.startswith("version:"):
+            return line.split(":", 1)[1].strip().strip('"')
+    return ""
+
+
+def load_records(path):
+    records = []
+    if not path.exists():
+        return records
+    for no, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        parts = line.split("\t")
+        if len(parts) < 4:
+            records.append((no, parts + [""] * (4 - len(parts)), "字段不足 4 个"))
+            continue
+        records.append((no, parts, None))
+    return records
+
+
+def main() -> int:
+    rows = load_rows()
+    codes = {}
+    word_codes = {}
+    for word, code in rows:
+        codes.setdefault(code, set()).add(word)
+        word_codes.setdefault(word, set()).add(code)
+
+    records = load_records(ORDER)
+    broken = [(no, rec[0] if rec else "", reason) for no, rec, reason in records if reason]
+    checked = 0
+    problems = []
+
+    header_version = ""
+    if ORDER.exists():
+        m = re.search(r"#\s*cizu-version:\s*(\S+)", ORDER.read_text(encoding="utf-8-sig"))
+        if m:
+            header_version = m.group(1)
+
+    for no, rec, reason in records:
+        if reason:
+            continue
+        checked += 1
+        promoted, old_code, displaced, target_code = rec[0], rec[1], rec[2], rec[3]
+        new_code = rec[4] if len(rec) > 4 else ""
+
+        if old_code not in word_codes.get(promoted, set()):
+            problems.append((no, promoted, f"原码 {old_code} 在词库里已不是该词的码"))
+        else:
+            if target_code in word_codes.get(promoted, set()):
+                problems.append((no, promoted, f"该词已经在 {target_code} 上，记录重复"))
+            owners = codes.get(target_code, set()) - {promoted}
+            if displaced and owners != {displaced}:
+                problems.append(
+                    (no, promoted, f"目标码 {target_code} 现在是 {sorted(owners) or '空码'}，不是 {displaced}")
+                )
+            if len(target_code) >= len(old_code):
+                problems.append((no, promoted, f"目标码 {target_code} 不比原码 {old_code} 短"))
+            if new_code:
+                others = codes.get(new_code, set()) - {displaced}
+                if others:
+                    problems.append((no, displaced, f"被挤词新码 {new_code} 被 {sorted(others)} 占用"))
+
+    version = cizu_version()
+    if header_version and version and header_version != version:
+        print(f"提示：记录头标注 cizu-version {header_version}，当前词库 {version}，记录可能未同步")
+
+    print(f"记录 {checked} 条；格式错误 {len(broken)} 条；不一致 {len(problems)} 条")
+    for no, word, msg in broken[:20]:
+        print(f"  第{no}行 字段格式错误：{msg}")
+    for no, word, msg in problems[:40]:
+        print(f"  第{no}行 {word}：{msg}")
+    if broken or problems:
+        return 1
+    print("PASS: 调频记录与词库一致")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
