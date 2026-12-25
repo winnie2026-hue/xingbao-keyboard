@@ -2,7 +2,7 @@
 
 检查项：
 1. 置顶词在 cizu 里仍是原码（记录里的 原码）；
-2. 目标码属于被挤词（即短码的主人没换人）；
+2. 目标码属于被挤词（被挤词必须仍在目标码上；允许该码还有别的共存词）；
 3. 目标码确实比原码短（是「前移一位」而不是乱写）；
 4. 置顶词本身不已经在目标码上（重复记录）；
 5. 第五列的被挤词新码没有被别的词占用；
@@ -85,9 +85,11 @@ def main() -> int:
             if target_code in word_codes.get(promoted, set()):
                 problems.append((no, promoted, f"该词已经在 {target_code} 上，记录重复"))
             owners = codes.get(target_code, set()) - {promoted}
-            if displaced and owners != {displaced}:
+            # 目标码允许多个共存词（如 fkbf 上同时有 值班 与 置办）：
+            # 被挤者只是「该码原本的首位词」，其余共存词不动，所以只要求被挤者仍在码上。
+            if displaced and displaced not in owners:
                 problems.append(
-                    (no, promoted, f"目标码 {target_code} 现在是 {sorted(owners) or '空码'}，不是 {displaced}")
+                    (no, promoted, f"目标码 {target_code} 现在是 {sorted(owners) or '空码'}，里面没有被挤词 {displaced}")
                 )
             if len(target_code) >= len(old_code):
                 problems.append((no, promoted, f"目标码 {target_code} 不比原码 {old_code} 短"))
