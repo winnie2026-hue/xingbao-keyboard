@@ -2,7 +2,7 @@
 -- 同键连打 ≥3 次出拟声字：连打几次就出几个字（4 次 → 4 个）。
 --
 -- 取键依据（唯一判据）：字的基础码首键；零声母（元音起头）的字才加 x 前缀。
---   · 有母音/半元音起头 → 直接用该声母键：哈 hs→h、咚 dyou→d、喵 mcoi→m、吱 fkou→f、呜 wjou→w
+--   · 有母音/半元音起头 → 直接用该声母键：哈 hs→h、咚 dyou→d、喵 mcoi→m、吱 fkou→f、呜 wjou→w、啦 lso→l、嗖 sdo→s
 --   · 零声母 → x + 该字韵母键：啊 xs→xsss、嗯 xn/xr→xnnn/xrrr、噢 xl→xlll、呃 xe→xeee
 -- 飞键孪生码不作选键依据（吱另有 zkouo，仍取基础码 fkou 的 f）。
 -- 噢 读 o（xl，韵母 o 在 l 键），不是 ou —— 所以 x 层没有 ou 位置。
@@ -26,7 +26,7 @@ local direct = {
     l = "啦",  -- 啦 lso
     m = "喵",  -- 喵 mcoi
     p = "啪",  -- 啪 pso
-    s = "啊",  -- 啊 xs（零声母；保留 sss 老手感，属唯一例外）
+    s = "嗖",  -- 嗖 sdo（声母 s）
     w = "呜",  -- 呜 wjou
     x = "嘻",  -- 嘻 xkov（同时 x 也是零声母前缀，靠长度区分：xxx=嘻嘻嘻，xsss=啊啊啊）
     y = "咦",  -- 咦 ykova
