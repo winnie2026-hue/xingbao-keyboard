@@ -20199,7 +20199,7 @@ sort: original
 帮我带	bwdv	0
 别冲动	bwdo	0
 别插队	bwdoi	0
-不插队	bwd	0
+不插队	bwdvi	0
 别装了	bfloo	0
 不服来	bflv	0
 别着凉	bflo	0
@@ -20826,7 +20826,7 @@ sort: original
 曾祖父	czf	549
 曾祖母	czm	516
 蹭热度	crd	0
-插个队	wgd	0
+插个队	wgdii	0
 网咖店	wgdi	0
 插线板	wxbi	0
 我宣布	wxb	0
@@ -21320,7 +21320,7 @@ sort: original
 传出去	wjq	0
 传感器	wgq	1100
 传给我	wgw	0
-我哭了	wkl	806
+我哭了	wklu	806
 传开了	wkli	0
 网卡了	wklii	0
 传上来	wel	0
@@ -21705,7 +21705,7 @@ sort: original
 代理商	dle	2449
 地里收	dlev	0
 玳瑁猫	dmm	0
-电动车	ddw	673
+电动车	ddwi	673
 等等我	ddwu	1
 带带我	ddwv	0
 逗逗我	ddwvv	0
@@ -23674,7 +23674,7 @@ sort: original
 酒热了	jrl	0
 旧版本	jbb	0
 旧电脑	jdn	0
-就那样	jny	0
+就那样	jnyo	0
 就你行	jnx	0
 纪念册	jnc	0
 舅母子	jmzu	0
@@ -24322,7 +24322,7 @@ sort: original
 泸州市	lfe	0
 泸州站	lfq	0
 卤海带	lhd	0
-卤味店	lwd	0
+卤味店	lwdi	0
 卤猪蹄	lqt	0
 路人粉	lrf	0
 路人缘	lry	0
@@ -24472,7 +24472,7 @@ sort: original
 面包店	mbdv	0
 明白点	mbdo	0
 卖不动	mbd	0
-卖了车	mlw	0
+卖了车	mlwu	0
 卖了房	mlf	0
 忙碌中	mlfo	0
 蛮好的	mhd	0
@@ -24523,7 +24523,7 @@ sort: original
 忙晕了	mylo	0
 没有了	myla	0
 猫耳朵	mxdu	0
-没想到	mxd	0
+没想到	mxda	0
 墨水瓶	mep	472
 猫砂盆	mepu	0
 免费版	mfb	123
@@ -24546,7 +24546,7 @@ sort: original
 免箱期	mxq	0
 毛线衫	mxeu	0
 每小时	mxe	0
-毛线团	mxt	0
+毛线团	mxtu	0
 毛血旺	mxw	527
 毛线袜	mxwu	0
 莫须有	mxy	114
@@ -24722,7 +24722,7 @@ sort: original
 拿主意	nqy	554
 拿走了	nzl	1
 你咋了	nzli	0
-诺贝尔	nbx	372
+诺贝尔	nbxoa	372
 哪边啊	nbxo	0
 能不能	nbn	804
 你不能	nbni	1
@@ -24966,7 +24966,7 @@ sort: original
 柠檬酒	nmjv	0
 糯米酒	nmjo	0
 柠檬水	nme	0
-牛津纺	njf	0
+牛津纺	njfu	0
 牛肉卷	nrj	0
 牛肉面	nrm	185
 牛滩镇	ntq	0
@@ -24988,7 +24988,7 @@ sort: original
 欧莱雅	xlyv	238
 欧罗巴	xlbv	0
 销量榜	xlbio	0
-小笼包	xlb	0
+小笼包	xlbiu	0
 行了吧	xlbua	0
 悬了吧	xlbi	0
 血老表	xlbu	0
@@ -26246,7 +26246,7 @@ sort: original
 算什么	sem	568
 算是吧	sebu	0
 算数吧	seb	0
-算数啊	sex	0
+算数啊	sexu	0
 算账啊	sqx	0
 算账吧	sqb	0
 随便吧	sbb	0
@@ -26912,7 +26912,7 @@ sort: original
 下载中	xzf	0
 先做这	xzfu	0
 喜欢你	xhn	1244
-系带靴	xdx	0
+系带靴	xdxuv	0
 雪地靴	xdxv	0
 行的啊	xdxu	0
 细跟靴	xgxa	0
@@ -27278,7 +27278,7 @@ sort: original
 羊杂碎	yzs	0
 杨梅酒	ymjv	0
 衣帽间	ymjo	0
-姨妈巾	ymj	0
+姨妈巾	ymja	0
 又不是	ybe	3431
 一本书	ybe	0
 要不是	ybev	1779
@@ -37157,11 +37157,11 @@ sort: original
 安圭拉	xglo	429
 阿尔巴尼亚	xxbya	0
 亚美尼亚	ymny	0
-南极洲	njfu	0
+南极洲	njf	0
 阿根廷	xgt	2162
 美属萨摩亚	mesy	0
 澳大利亚	xdly	2596
-阿鲁巴	xlba	0
+阿鲁巴	xlb	0
 奥兰群岛	xlqd	0
 阿塞拜疆	xsbj	590
 波斯尼亚和黑塞哥维那	bsnn	0
@@ -37233,9 +37233,9 @@ sort: original
 法属圭亚那	fegn	0
 加纳	jsns	205
 直布罗陀	fblt	0
-格陵兰	gllva	0
+格陵兰	gll	0
 冈比亚	gby	0
-几内亚	jnyu	0
+几内亚	jny	0
 瓜德罗普	gdlp	0
 赤道几内亚	wdjy	0
 希腊	xkls	1082
@@ -37255,14 +37255,14 @@ sort: original
 新西兰	xxl	912
 爱尔兰	xxlu	598
 以色列	ysl	2417
-马恩岛	mxda	0
+马恩岛	mxd	0
 印度	ybdj	6113
 英属印度洋领地	yeydi	0
 伊拉克	ylk	3894
 伊朗	yklp	3293
 冰岛	bgdz	263
 意大利	ydl	5152
-牙买加	ymjva	0
+牙买加	ymj	0
 约旦	yhdf	212
 日本	rkbn	27319
 肯尼亚	kny	230
@@ -37303,10 +37303,10 @@ sort: original
 马提尼克	mtnk	0
 毛里塔尼亚	mlty	0
 蒙特塞拉特	mtst	380
-马耳他	mxta	0
+马耳他	mxt	0
 毛里求斯	mlqs	574
 马尔代夫	mxdf	207
-马拉维	mlwa	0
+马拉维	mlw	0
 墨西哥	mxg	1648
 马来西亚	mlxy	1394
 莫桑比克	msbk	553
@@ -37318,7 +37318,7 @@ sort: original
 尼加拉瓜	njlg	563
 荷兰	helf	1815
 挪威	nlww	1262
-尼泊尔	nbxa	356
+尼泊尔	nbx	356
 瑙鲁	nzlj	0
 纽埃	nqxh	0
 阿曼	xsmf	1120
@@ -37341,10 +37341,10 @@ sort: original
 罗马尼亚	lmny	297
 塞尔维亚	sxwy	182
 俄罗斯	xls	5402
-卢旺达	lwdi	0
+卢旺达	lwd	0
 沙特阿拉伯	etxb	608
 所罗门群岛	slmd	0
-塞舌尔	sexo	0
+塞舌尔	sex	0
 苏丹	sjdf	430
 瑞典	rbdm	1894
 新加坡	xjp	4517
@@ -37370,8 +37370,8 @@ sort: original
 多哥	dlge	569
 泰国	thgl	2255
 塔吉克斯坦	tjkt	554
-托克劳	tkli	0
-东帝汶	ddwvo	0
+托克劳	tkl	0
+东帝汶	ddw	0
 土库曼斯坦	tkmt	0
 突尼斯	tns	743
 汤加	tpjs	0
@@ -37380,8 +37380,8 @@ sort: original
 图瓦卢	twl	0
 台湾	thwf	14405
 坦桑尼亚	tsny	0
-乌克兰	wklu	675
-乌干达	wgdu	0
+乌克兰	wkl	675
+乌干达	wgd	0
 美国本土外小岛屿	mgby	0
 联合国	lhg	2532
 美国	mwgl	42227
@@ -37401,9 +37401,9 @@ sort: original
 马约特	myt	0
 南非	nffw	1595
 津巴布韦	jbbw	0
-安道尔	xdxo	0
+安道尔	xdx	0
 奥地利	xdl	573
-布韦岛	bwdvv	0
+布韦岛	bwd	0
 #endregion
 #region 其他长词（1 条）
 何乐而不为	hlxw	0
