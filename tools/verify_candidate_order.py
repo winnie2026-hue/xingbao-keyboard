@@ -23,14 +23,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ORDER = ROOT / "candidate_order.txt"
 CIZU = ROOT / "xingbao.cizu.dict.yaml"
+# 0 键调频对单字（danzi）和表情（emoji）同样生效，三本词库都要参与核对，
+# 否则在表情/单字上按 0 写出的记录会被误判成「原码不是该词的码」。
+OTHER_DICTS = [ROOT / "xingbao.danzi.dict.yaml", ROOT / "xingbao.emoji.dict.yaml"]
 
 
 def load_rows():
     rows = []
-    for line in CIZU.read_text(encoding="utf-8-sig").splitlines():
-        if "\t" in line and not line.startswith("#"):
-            parts = line.split("\t")
-            rows.append((parts[0], parts[1]))
+    for src in [CIZU] + [p for p in OTHER_DICTS if p.exists()]:
+        for line in src.read_text(encoding="utf-8-sig").splitlines():
+            if "\t" in line and not line.startswith("#"):
+                parts = line.split("\t")
+                rows.append((parts[0], parts[1]))
     return rows
 
 
