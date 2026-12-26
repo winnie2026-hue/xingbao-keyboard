@@ -29,7 +29,7 @@ local direct = {
     s = "嗖",  -- 嗖 sdo（声母 s）
     w = "呜",  -- 呜 wjou
     x = "嘻",  -- 嘻 xkov（同时 x 也是零声母前缀，靠长度区分：xxx=嘻嘻嘻，xsss=啊啊啊）
-    y = "咦",  -- 咦 ykova
+    y = "哟",  -- 哟 yloaa
     z = "啧",  -- 啧 zeov
 }
 
