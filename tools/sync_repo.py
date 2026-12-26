@@ -38,7 +38,8 @@ ADD_TOOLS = [
     "check_phrase_features.py", "check_phrase_features.ps1",
     "rebuild_on_demand_shapes.py", "rename_yuanshu_docs.py", "fix_yuanshu_wording.py",
     "probe_new_phrases.py", "review_new_phrases.py", "import_new_phrases.py",
-    "regroup_emoji_flags.py",
+    "regroup_emoji_flags.py", "clean_biaoqing.py", "probe_emoji_dead.py",
+    "verify_biaoqing.py",
     "sync_repo.py", "push_github.py", "open_queue.vbs", "keytao6-reverse.html",
 ]
 
