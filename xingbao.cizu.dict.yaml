@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.26.59"
+version: "2026.12.26.60"
 sort: original
 ...
-#region 两字词（20425 条）
+#region 两字词（20430 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -10447,6 +10447,7 @@ sort: original
 念叨	nmdz	316
 念咒	nmfd	0
 鲶鱼	nmyl	0
+年经	nmjgu	0
 娘家	nxjs	307
 娘舅	nxjq	0
 娘咧	nxld	0
@@ -11793,6 +11794,7 @@ sort: original
 劝解	qtjd	0
 劝酒	qtjq	0
 券商	qtep	2725
+全棉	qtmmiv	792
 缺德	qhde	892
 缺点	qhdm	3114
 缺乏	qhfs	8084
@@ -18280,6 +18282,8 @@ sort: original
 长姊	jpzk	0
 长租	jpzj	0
 长生	jper	219
+场子	jpzkv	340
+厂里	jplk	518
 丈夫	qpfj	5864
 涨幅	qpfja	2400
 涨停	qptg	3922
@@ -20415,6 +20419,7 @@ sort: original
 创制	wxfk	0
 几双	jkex	0
 鸡爪	jkfq	0
+季经	jkjgua	0
 军装	jwfx	335
 纯银	jwyb	118
 纯铜	jwty	0
@@ -20430,7 +20435,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8654 条）
+#region 三字词（8660 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21233,6 +21238,7 @@ sort: original
 不亏待	bkd	0
 不骂你	bmn	0
 白名单	bmdu	0
+变魔术	bmeo	0
 不能丢	bnd	0
 不能说	bne	0
 不如你	brn	1
@@ -22515,6 +22521,7 @@ sort: original
 大环境	dhj	462
 多看着	dkf	0
 多媒体	dmt	1986
+戴帽子	dmzu	369
 多弄点	dnd	0
 多任务	drw	0
 多少米	dem	1
@@ -24928,6 +24935,7 @@ sort: original
 龙眼肉	lyrv	0
 聋哑人	lyr	0
 留一个	lygu	0
+来月经	lyjv	155
 楼梯房	ltf	0
 楼梯间	ltj	0
 落汤鸡	ltji	0
@@ -25619,6 +25627,7 @@ sort: original
 暖水瓶	nep	478
 挪威人	nwr	498
 诺基亚	njy	3030
+暖场子	njz	0
 女儿红	nxh	0
 欧根纱	xgev	0
 想干啥	xge	0
@@ -27772,6 +27781,7 @@ sort: original
 小朝廷	xwt	456
 小问题	xwti	0
 小炒肉	xwr	0
+下晚班	xwbv	0
 小程序	xjx	672
 小单间	xdji	0
 小点劲	xdjii	0
@@ -27844,6 +27854,7 @@ sort: original
 新能源	xny	1
 新同事	xte	0
 新增词	xzc	0
+下早班	xzbv	0
 星期天	xqt	1952
 行行吧	xxb	0
 醒醒吧	xxbv	0
@@ -29086,7 +29097,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8961 条）
+#region 四字词（8967 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -31600,6 +31611,7 @@ sort: original
 光阴似箭	gysj	0
 光宗耀祖	gzyz	524
 广开言路	gkyl	0
+鬼哭狼嚎	gklh	546
 逛逛街啊	ggjx	0
 逛逛街吧	ggjb	0
 归根到底	ggdd	143
@@ -32577,6 +32589,7 @@ sort: original
 绝大部分	jdbf	1041
 绝大多数	jdde	2046
 夹带私货	jdsh	0
+几点下班	jdxb	0
 军令如山	jlre	0
 喀麦隆人	kmlr	0
 卡巴斯基	kbsj	2296
@@ -33802,6 +33815,7 @@ sort: original
 弄巧成拙	nqjf	589
 你这里面	nqlm	0
 弄虚作假	nxzj	230
+暖下场子	nxjz	0
 奴颜媚骨	nymg	0
 怒不可遏	nbkx	559
 怒发冲冠	nfwg	0
@@ -37740,6 +37754,7 @@ sort: original
 招猫逗狗	qmdg	0
 青面獠牙	qmly	464
 签名盖章	qmgqu	0
+全棉时代	qmedi	0
 装腔作势	fqze	0
 装什么装	femf	0
 法式刘海	felh	0
@@ -38013,6 +38028,7 @@ sort: original
 小心车啊	xxjx	0
 洗洗干净	xxgj	0
 多多关照	ddgq	0
+抵达工位	ddgwi	0
 堵车了呀	djly	0
 当季水果	djeg	0
 垂涎三尺	wxsj	550
@@ -38047,6 +38063,7 @@ sort: original
 仓储超市	cjje	0
 也就这样	yjqy	0
 饶你一命	rnym	0
+热闹热闹	rnrni	0
 流年不利	lnbl	506
 #endregion
 #region 国家，来源（260 条）
