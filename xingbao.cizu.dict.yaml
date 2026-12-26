@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.57"
+version: "2026.12.26.58"
 sort: original
 ...
-#region 两字词（20386 条）
+#region 两字词（20410 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -2706,6 +2706,9 @@ sort: original
 打拳	dsqt	546
 大山	dsef	1311
 大串	dswt	478
+打探	dstf	893
+打劫	dsjdi	1322
+大周	dsfdvu	0
 呆在	dhzh	2032
 呆子	dhzk	931
 歹毒	dhdj	567
@@ -4497,6 +4500,7 @@ sort: original
 覆灭	fjmd	0
 复工	fjgy	0
 府上	fjep	612
+复述	fjejuv	128
 旮旯	gsls	794
 嘎啦	gslso	608
 噶拉	gslsoi	569
@@ -5068,6 +5072,7 @@ sort: original
 狗眼	gdyf	502
 狗毛	gdmz	310
 够甜	gdtm	0
+苟到	gddzi	0
 估计	gjjk	37233
 孤寂	gjjka	1095
 股价	gjjs	4189
@@ -5965,6 +5970,7 @@ sort: original
 横行	hrxg	364
 衡量	hrlx	2232
 衡山	href	786
+横向	hrxx	855
 轰铿	hykr	0
 轰然	hyrf	184
 輷然	hyrf	0
@@ -7421,6 +7427,7 @@ sort: original
 借住	jdqji	527
 洁柔	jdrd	0
 芥蓝	jdlf	0
+杰克	jdkev	504
 巾帼	jbgl	171
 尽量	jblx	8120
 斤两	jblxu	0
@@ -9253,6 +9260,8 @@ sort: original
 六字	lqzk	0
 遛狗	lqgd	724
 遛猫	lqmz	0
+留痕	lqhn	1
+留存	lqcw	909
 龙东	lydy	0
 龙凤	lyfr	186
 龙岗	lygp	258
@@ -9363,6 +9372,7 @@ sort: original
 乱码	ltms	1125
 乱说	ltel	704
 孪生	lter	0
+乱签	ltqm	0
 伦敦	lwdw	1976
 沦陷	lwxm	226
 轮班	lwbf	0
@@ -9931,6 +9941,7 @@ sort: original
 面条	mmtc	812
 面向	mmxx	3794
 面子	mmzk	3599
+腼腆	mmtm	367
 喵喵	mcmc	966
 苗木	mcmj	996
 苗圃	mcpj	846
@@ -12495,7 +12506,8 @@ sort: original
 烧灰	ezhb	0
 烧酒	ezjq	0
 烧烤	ezkz	1250
-烧了	ezle	0
+烧了	ezleo	0
+少了	ezle	808
 烧麦	ezmho	0
 烧卖	ezmh	0
 烧水	ezeb	138
@@ -14643,10 +14655,12 @@ sort: original
 橐橐	tltl	352
 妥妥	tltlu	0
 妥当	tldp	375
-妥了	tlle	0
+妥了	tlleu	0
+脱了	tlle	506
 唾骂	tlms	0
 唾弃	tlqk	230
 托儿	tlxj	0
+脱掉	tldc	427
 挖坑	wskr	859
 娃呢	wsne	0
 瓦解	wsjd	946
@@ -17729,7 +17743,8 @@ sort: original
 御寒	ylhf	109
 御姐	yljd	766
 预判	ylpf	0
-鱼种	ylfy	0
+鱼种	ylfyu	0
+语种	ylfy	189
 原委	ytww	728
 鸢尾	ytwwv	0
 鸳鸯	ytyp	399
@@ -18001,6 +18016,8 @@ sort: original
 在做	zhzl	1847
 载体	zhtk	1348
 再会	zhhb	0
+再夸	zhkq	0
+再做	zhzlv	1381
 咱爸	zfbs	0
 咱弟	zfdk	0
 咱哥	zfge	0
@@ -19925,6 +19942,8 @@ sort: original
 目前	mo	46024
 哪儿	nsx	5329
 拿货	nshl	308
+那版	nsbf	0
+哪版	nsbfo	0
 哪怕	np	3670
 那个	nii	117323
 那么	nu	76230
@@ -20167,6 +20186,7 @@ sort: original
 山里	eflk	448
 山竹	efqj	551
 门框	mnkx	161
+门卫	mnww	326
 镜框	jgkx	0
 镇宅	qnqh	0
 阵营	qnyg	825
@@ -20286,6 +20306,7 @@ sort: original
 白鲢	bhlm	0
 换装	htfx	183
 鲩鱼	htyl	0
+换人	htrn	463
 招财	qzch	107
 招新	qzxb	0
 抄错	jzcl	0
@@ -20329,6 +20350,8 @@ sort: original
 小牛	xcnq	1474
 小哥	xcge	763
 小卷	xcjt	575
+小车	xcwe	765
+小车	xcje	765
 容光	rygx	586
 容颜	ryyf	457
 宅男	qhnf	691
@@ -20352,6 +20375,7 @@ sort: original
 圆框	ytkx	0
 怨女	ytnl	562
 圆寸	ytcw	0
+元老	ytlz	1065
 国潮	gljz	0
 果切	glqd	0
 商超	epjz	0
@@ -20391,7 +20415,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8629 条）
+#region 三字词（8644 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -22439,7 +22463,8 @@ sort: original
 都没有	dmy	0
 低马尾	dmyi	0
 都送去	dsq	0
-豆瓣酱	dbj	0
+豆瓣酱	dbjv	0
+打不出	dbj	1
 豆沙色	desv	0
 多少岁	des	0
 豆沙粽	dez	0
@@ -22464,6 +22489,7 @@ sort: original
 对话框	dhk	1319
 对接人	djr	0
 蛋卷头	djt	0
+点进去	djqiv	0
 对我说	dwe	1538
 对账单	dqd	151
 囤积症	tjq	0
@@ -24408,7 +24434,8 @@ sort: original
 可能性	knx	4271
 康乃馨	knxo	634
 考过没	kgm	0
-考勤机	kqj	0
+考勤机	kqju	0
+看清楚	kqj	1458
 考研人	kyr	0
 烤馒头	kmt	0
 靠边停	kbtu	0
@@ -24631,7 +24658,8 @@ sort: original
 烂泥巴	lnb	0
 烂泥地	lnd	0
 烂苹果	lpg	0
-烂摊子	ltz	0
+烂摊子	ltzo	0
+老头子	ltz	483
 烂透了	ltl	0
 路通了	ltlo	0
 烂尾楼	lwl	106
@@ -24880,9 +24908,11 @@ sort: original
 龙头股	ltg	0
 龙眼肉	lyrv	0
 聋哑人	lyr	0
+留一个	lygu	0
 楼梯房	ltf	0
 楼梯间	ltj	0
 落汤鸡	ltji	0
+老头儿	ltxu	117
 泸惠宝	lhb	0
 罗湖北	lhbi	0
 泸州话	lfh	0
@@ -25274,6 +25304,7 @@ sort: original
 牧羊犬	myq	734
 免验证	myqu	0
 没有人	myr	0
+每一个	myg	0
 拿不出	nbj	1
 拿出来	njl	1808
 拿得出	ndj	0
@@ -26765,6 +26796,7 @@ sort: original
 输入码	erm	0
 蔬菜区	ecq	0
 数据组	ejz	0
+世界上	ejev	851
 数字键	ezj	0
 刷火箭	ehj	0
 水蜜桃	emt	609
@@ -27232,6 +27264,7 @@ sort: original
 统计图	tjt	0
 捅娄子	tlz	0
 弹力素	tls	0
+脱了穿	tlwu	0
 头皮屑	tpx	0
 头一回	tyh	0
 太阳号	tyhv	0
@@ -27468,6 +27501,7 @@ sort: original
 物理机	wlj	0
 物联网	wlw	0
 雾蓝色	wls	0
+穿了脱	wlto	0
 西北菜	xbc	0
 西藏人	xcr	501
 西葫芦	xhl	0
@@ -28355,7 +28389,8 @@ sort: original
 有碰伤	ype	0
 有人吗	yrm	0
 有事聊	yel	0
-有位吗	ywm	0
+有位吗	ywmv	0
+英文名	ywm	1110
 有问题	ywt	0
 有戏吗	yxm	0
 有效期	yxq	1507
@@ -28364,6 +28399,7 @@ sort: original
 有用吗	yym	152
 有助于	yqy	2227
 又不能	ybn	1215
+一百五	ybw	0
 又忘了	ywl	0
 右飞键	yfj	0
 渔夫帽	yfm	0
@@ -28814,6 +28850,7 @@ sort: original
 中筒靴	ftx	0
 中午好	fwh	0
 服务号	fwhu	0
+中文名	fwm	959
 中型犬	fxq	0
 中转仓	ffc	0
 周转仓	ffcu	0
@@ -28858,6 +28895,7 @@ sort: original
 这三个	qsg	754
 装箱单	fxd	0
 装洋蒜	fys	0
+这一页	fyyo	0
 状态好	fth	0
 服帖烫	ftt	0
 追悼会	fdh	166
@@ -28976,6 +29014,7 @@ sort: original
 著作权	fzq	451
 累着呢	lqn	0
 两千年	lqnv	0
+乱签名	lqm	0
 电瓶车	dpj	117
 一千年	yqn	1
 用着呢	yqnu	0
@@ -29022,7 +29061,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8949 条）
+#region 四字词（8957 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -31575,6 +31614,7 @@ sort: original
 果不其然	gbqr	520
 裹足不前	gzbq	517
 该怎么办	gzmb	847
+工作留痕	gzlh	0
 过得好吗	gdhm	0
 过关斩将	ggqj	0
 过河拆桥	ghjq	0
@@ -32017,6 +32057,7 @@ sort: original
 豁达大度	hddd	0
 豁然贯通	hrgt	0
 豁然开朗	hrkl	157
+换人了吗	hrlm	0
 活蹦乱跳	hblt	114
 活动扳手	hdbe	0
 活动中心	hdfx	179
@@ -37629,6 +37670,7 @@ sort: original
 助纣为虐	qfwn	0
 住在一起	qzyq	0
 正在思考	qzsk	0
+签字盖章	qzgq	0
 注册商标	qceb	231
 注塑车间	qswj	0
 注塑车间	qsjj	0
@@ -37668,10 +37710,12 @@ sort: original
 招猫逗狗	fmdg	0
 招猫逗狗	qmdg	0
 青面獠牙	qmly	464
+签名盖章	qmgqu	0
 装腔作势	fqze	0
 装什么装	femf	0
 法式刘海	felh	0
 专属红包	fehb	0
+忠实信徒	fext	0
 撞枪口上	fqke	0
 追根究底	fgjd	509
 追加一个	fjyg	0
@@ -37826,6 +37870,7 @@ sort: original
 坐井观天	zjgt	0
 坐冷板凳	zlbd	479
 坐立不安	zlbx	590
+糟老头子	zltz	0
 坐失良机	zelj	0
 坐收渔利	zeyl	0
 坐享其成	zxqj	543
@@ -37893,6 +37938,7 @@ sort: original
 有这回事	yqhe	0
 元气森林	yqsl	0
 有事找我	yeqw	0
+一式两份	yelfv	0
 是这样吗	eqym	0
 既然这样	jrqy	0
 放这里呀	fqly	0
@@ -37945,6 +37991,7 @@ sort: original
 微信红包	wxhb	0
 微信电话	wxdh	0
 地下车库	dxjk	0
+灯芯绒裤	dxrk	0
 在这停啊	zqtx	0
 在这停吧	zqtb	0
 在开车啊	zkjx	0
