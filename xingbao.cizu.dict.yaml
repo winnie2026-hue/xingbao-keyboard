@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.26.62"
+version: "2026.12.26.63"
 sort: original
 ...
-#region 两字词（20441 条）
+#region 两字词（20443 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -9604,6 +9604,7 @@ sort: original
 慢些	mfxd	1
 慢性	mfxg	2024
 慢走	mfzd	714
+满满	mfmfaa	457
 芒果	mpgl	1302
 芒种	mpfy	0
 忙碌	mplq	2575
@@ -20369,6 +20370,7 @@ sort: original
 干爽	gfex	0
 甘蔗	gfqe	1005
 甘蔗	gffe	1005
+干货	gfhlv	0
 巨爽	jlex	0
 巨峰	jlfr	0
 小炒	xcjz	608
@@ -29112,7 +29114,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8968 条）
+#region 四字词（8969 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -31670,6 +31672,7 @@ sort: original
 过得好吗	gdhm	0
 过关斩将	ggqj	0
 过河拆桥	ghjq	0
+干货满满	ghmm	0
 过几天吧	gjtb	0
 过奖过奖	gjgj	0
 过奖了啊	gjlx	0
