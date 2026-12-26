@@ -412,8 +412,21 @@ function M.phrase_full_code(text, target_code, char_codes)
         codes[1] = choose_char_code(char_codes, chars[1], target_code:sub(1, 2))
         codes[2] = choose_char_code(char_codes, chars[2], target_code:sub(3, 4))
     else
+        -- ★ 3 字及以上：音码各位取的是「声母」，必须拿 target_code 的对应位当提示去选读音。
+        --   不给提示时 choose_char_code 取的是「最长的那条读音」，多音字会选错：
+        --   戏 有 xì / hū 两读，取到 h 就把 压轴戏 的音码算成 yfh，
+        --   补码随之外扩成 yfhvva（6 位），而正码应是 yfx + 形码（yfxv）。
+        --   2 字词那条分支早就在用 target_code:sub(1,2)/sub(3,4) 提示，这里补齐同一口径。
         for i, ch in ipairs(chars) do
-            codes[i] = choose_char_code(char_codes, ch)
+            local hint = nil
+            if target_code and target_code ~= "" then
+                if i <= 3 and #target_code >= i then
+                    hint = target_code:sub(i, i)
+                elseif i == n and #target_code >= 4 then
+                    hint = target_code:sub(4, 4)
+                end
+            end
+            codes[i] = choose_char_code(char_codes, ch, hint)
         end
     end
 
