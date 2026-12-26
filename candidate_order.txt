@@ -5,7 +5,7 @@
 # 撤销：输入 =tp 打开管理面板，选中〔调频·第N行·按0撤销〕再按一次 0。
 # 注意：记录里存的是「码」，词库改码/重排后可能失效，维护词库后跑 python tools/verify_candidate_order.py 核对。
 # 本文件属于个人偏好，安装包刻意不打包（与 phrase_usage.tsv 同级），换设备请手动拷贝到 Rime 用户目录。
-# cizu-version: 2026.12.26.68
+# cizu-version: 2026.12.26.69
 
 等一下	dyxu	顶一下	dyx	dyxv
 

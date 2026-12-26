@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.26.68"
+version: "2026.12.26.69"
 sort: original
 ...
-#region 两字词（20480 条）
+#region 两字词（20482 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -20088,6 +20088,7 @@ sort: original
 淘汰	tav	3253
 套话	tzh	0
 逃走	tzzd	1080
+讨教	tzjc	160
 特别	to	32102
 特殊	tvu	9231
 特征	tuu	5615
@@ -20451,6 +20452,7 @@ sort: original
 守在	edzh	1009
 守住	edqj	1061
 收钱	edqm	781
+收手	ededa	728
 双龙	exly	223
 双码	exms	0
 双星	exxg	161
@@ -20485,7 +20487,7 @@ sort: original
 争吵	qrjz	801
 正神	qren	0
 #endregion
-#region 三字词（8678 条）
+#region 三字词（8679 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -26890,6 +26892,7 @@ sort: original
 数码烫	emto	0
 耍滑头	eht	0
 水浒传	ehfa	128
+守护神	eheoi	125
 耍朋友	epy	0
 双皮奶	epn	0
 视频号	eph	0
@@ -29165,7 +29168,7 @@ sort: original
 天晴了	tqlvo	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8986 条）
+#region 四字词（8987 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -32630,6 +32633,7 @@ sort: original
 鞠躬尽瘁	jgjc	0
 局促不安	jcbx	0
 惊才艳艳	jcyy	0
+就此收手	jceeo	0
 局副局长	jfjj	1170
 局副局长	jfjq	1170
 举报电话	jbdh	2140
