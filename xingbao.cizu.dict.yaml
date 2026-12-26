@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.46"
+version: "2026.12.25.47"
 sort: original
 ...
-#region 两字词（20196 条）
+#region 两字词（20208 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -2245,6 +2245,7 @@ sort: original
 锤炼	wblm	137
 锤头	wbtd	0
 锤子	wbzk	1212
+捶背	wbbw	0
 春分	jwfn	581
 春风	jwfr	871
 春宫	jwgyv	0
@@ -3539,6 +3540,7 @@ sort: original
 短裤	dtkj	614
 短路	dtlj	1096
 短码	dtms	0
+断码	dtmso	0
 短期	dtqk	4957
 断气	dtqko	0
 短裙	dtqw	1033
@@ -3698,6 +3700,7 @@ sort: original
 舵手	dled	709
 剁手	dledu	0
 堕落	dlll	1494
+堕胎	dlth	205
 俄顷	xeqg	0
 鹅黄	xehm	0
 鹅毛	xemz	0
@@ -6211,7 +6214,8 @@ sort: original
 坏处	hgjj	385
 坏的	hgde	0
 坏话	hghq	427
-坏了	hgle	0
+怀了	hgle	109
+坏了	hglev	0
 坏人	hgrn	1565
 坏事	hgek	1272
 坏笑	hgxc	0
@@ -9714,6 +9718,7 @@ sort: original
 妹子	mwzk	1492
 魅族	mwzj	1101
 没穿	mwwt	179
+没怀	mwhg	0
 门道	mndz	150
 门店	mndm	837
 门垫	mndmo	0
@@ -11316,6 +11321,7 @@ sort: original
 巧妙	qcmc	1762
 俏皮	qcpk	892
 翘课	qcke	0
+敲背	qcbw	434
 茄子	qdzk	1315
 切菜	qdch	589
 切磋	qdcl	1036
@@ -13923,6 +13929,7 @@ sort: original
 掏出	tzjj	1763
 滔滔	tztz	992
 饕餮	tztd	861
+套头	tztdv	125
 逃避	tzbk	2395
 逃犯	tzff	792
 逃课	tzke	392
@@ -20010,6 +20017,8 @@ sort: original
 柜子	gbzk	656
 鳜鱼	gbyl	0
 桂鱼	gbylv	0
+跪着	gbqe	775
+跪着	gbfe	775
 霜冻	exdy	0
 闲逛	xmgx	322
 闲晃	xmhx	0
@@ -20024,11 +20033,13 @@ sort: original
 镇宅	qnqh	0
 阵营	qnyg	825
 真鲷	qndc	0
+真脏	qnzp	0
 铁框	tdkx	0
 金黄	jbhx	349
 酸爽	stex	0
 逼债	bkqh	0
 必穿	bkwt	0
+避开	bkkh	992
 边框	bmkx	650
 辰光	jngx	549
 路况	ljkx	367
@@ -20160,6 +20171,7 @@ sort: original
 太吵	thjz	0
 太爷	thye	0
 声光	ergx	0
+圣水	ereb	0
 城隍	jrhx	565
 城内	jrnw	296
 土黄	tjhx	0
@@ -20201,7 +20213,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8498 条）
+#region 三字词（8505 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -20430,6 +20442,7 @@ sort: original
 扑碌碌	pll	0
 霸权番	bqf	0
 白矮星	bxx	473
+不小心	bxxvi	1
 不详细	bxxvo	0
 别笑啊	bxxo	0
 不想啊	bxxv	0
@@ -20984,6 +20997,7 @@ sort: original
 不包邮	bbyv	0
 不存在	bcz	775
 不错哟	bcy	0
+白菜价	bcj	0
 不敢碰	bgp	0
 不规则	bgz	339
 不含早	bhz	0
@@ -21020,7 +21034,8 @@ sort: original
 不允许	byxv	0
 不要葱	byc	0
 不要蒜	bys	0
-不一样	byy	0
+避孕药	byy	316
+不一样	byyvv	0
 不营业	byyv	0
 不用怕	byp	1
 不晕车	byw	0
@@ -23288,6 +23303,7 @@ sort: original
 憨憨的	hhda	0
 会好的	hhdi	0
 含水量	hel	762
+怀上了	helo	0
 和事老	helu	474
 好商量	hela	1
 湖水蓝	helaa	0
@@ -23653,6 +23669,7 @@ sort: original
 活人感	hrg	0
 活死人	hsr	581
 活页本	hyb	0
+怀孕了	hyl	0
 火车票	hwp	946
 黑吃黑	hwh	0
 火车票	hjp	946
@@ -27512,6 +27529,7 @@ sort: original
 许可证	xkq	1200
 悬浮窗	xfw	0
 旋覆花	xfho	441
+媳妇儿	xfx	0
 削皮刀	xpd	380
 学雷锋	xlf	0
 学生票	xep	119
@@ -27982,6 +28000,7 @@ sort: original
 云南人	ynrv	0
 应该是	yge	0
 应援棒	yyb	0
+验孕棒	yyba	0
 语音吧	yybo	0
 游泳池	yyw	1254
 应援车	yywoi	0
