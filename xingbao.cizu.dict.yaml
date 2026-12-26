@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.56"
+version: "2026.12.25.57"
 sort: original
 ...
-#region 两字词（20377 条）
+#region 两字词（20386 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -6011,6 +6011,7 @@ sort: original
 鸿沟	hygd	161
 鸿蒙	hymr	0
 红牛	hynq	149
+红点	hydm	153
 喉结	hdjd	0
 喉咙	hdly	734
 吼隆	hdlyo	0
@@ -6362,6 +6363,7 @@ sort: original
 谎言	hmyf	1108
 黄牛	hmnq	382
 黄桃	hmtz	0
+黄钻	hmzt	249
 谎言	hxyf	1108
 灰白	hbbh	748
 灰尘	hbjn	994
@@ -10389,6 +10391,7 @@ sort: original
 腻烦	nkff	0
 腻歪	nkwh	0
 泥鳅	nkqq	208
+昵称	nkjr	800
 年初	nmjj	2910
 年代	nmdh	7011
 年的	nmde	5071
@@ -13575,6 +13578,7 @@ sort: original
 私下	skxs	1752
 四下	skxsi	803
 死心	skxb	997
+私信	skxbui	570
 私心	skxbu	876
 私语	skyl	264
 私自	skzk	1135
@@ -17955,6 +17959,7 @@ sort: original
 再加	zhjsv	3109
 再见	zhjm	3114
 再看	zhkf	2364
+在看	zhkfv	1519
 再来	zhlh	2901
 再三	zhsf	1225
 再审	zhen	191
@@ -20141,6 +20146,7 @@ sort: original
 黄人	hxrn	0
 黄牛	hxnq	382
 黄桃	hxtz	0
+黄钻	hxzt	249
 麻黄	mshx	0
 马鲛	msjc	0
 鬼扯	gbje	473
@@ -20293,6 +20299,7 @@ sort: original
 找事	qzek	752
 照明	qzmg	1764
 扩招	klqz	250
+扩列	klld	0
 快照	kgqz	992
 忘光	wpgx	0
 网套	wptz	0
@@ -20300,6 +20307,7 @@ sort: original
 为荣	wwry	412
 微卷	wwjt	522
 畏寒	wwhf	559
+微商	wwep	368
 彩照	chqz	595
 菜板	chbf	542
 踩脚	chjc	0
@@ -20327,6 +20335,7 @@ sort: original
 宅女	qhnl	673
 姓黄	xghx	0
 姓赵	xgqz	0
+星标	xgbc	0
 好爽	hzex	847
 好壮	hzfx	0
 好吵	hzjz	0
@@ -20382,7 +20391,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8612 条）
+#region 三字词（8629 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21436,6 +21445,7 @@ sort: original
 炊事兵	webo	0
 我说吧	web	0
 超喜欢	wxh	187
+微信号	wxhu	0
 我也去	wyq	1
 超预期	wyqva	0
 抽烟区	wyqi	0
@@ -21681,6 +21691,7 @@ sort: original
 出汗了	jhla	0
 捡回来	jhli	0
 出货样	jhy	0
+加好友	jhya	0
 精华液	jhyo	0
 出口版	jkb	0
 尽快办	jkba	0
@@ -22467,6 +22478,7 @@ sort: original
 多少米	dem	1
 多音字	dyz	526
 多元化	dyh	2036
+订阅号	dyho	0
 多做点	dzd	0
 躲开点	dkd	0
 呃这个	xfg	0
@@ -22738,6 +22750,7 @@ sort: original
 炸鸡腿	fjto	0
 知进退	fjtu	0
 防晒霜	fee	242
+发说说	feea	0
 智商税	feeu	0
 转售商	feev	0
 放鞭炮	fbp	594
@@ -24879,6 +24892,7 @@ sort: original
 礼盒装	lhf	0
 卤味店	lwdi	0
 卤猪蹄	lqt	0
+零钱通	lqtv	0
 路人粉	lrf	0
 路人缘	lry	0
 落水狗	leg	537
@@ -24887,6 +24901,7 @@ sort: original
 零售价	lej	328
 绿帽子	lmz	129
 氯霉素	lms	0
+厘米秀	lmx	0
 滤光片	lgp	0
 老骨头	lgt	0
 滤色片	lsp	0
@@ -25257,6 +25272,7 @@ sort: original
 仫佬族	mlz	515
 没礼貌	mlm	0
 牧羊犬	myq	734
+免验证	myqu	0
 没有人	myr	0
 拿不出	nbj	1
 拿出来	njl	1808
@@ -25685,6 +25701,7 @@ sort: original
 评分表	pfb	0
 评审会	peh	0
 坪山区	peq	0
+拼手气	peqi	0
 坪山站	peqv	0
 坪山围	pew	0
 坪西站	pxq	0
@@ -25814,6 +25831,7 @@ sort: original
 真热啊	qrxui	0
 气死了	qsl	0
 气雾剂	qwj	0
+群文件	qwja	0
 气消了	qxl	0
 煮稀烂	qxlu	0
 洽谈中	qtf	0
@@ -25884,6 +25902,7 @@ sort: original
 抢先版	qxbi	0
 猪儿粑	qxbu	0
 敲黑板	qhb	0
+抢红包	qhbi	0
 整好吧	qhbv	0
 真奇怪	qqg	1
 敲竹杠	qqgo	0
@@ -26028,6 +26047,7 @@ sort: original
 全品类	qpli	0
 全平台	qpt	0
 全渠道	qqd	0
+群签到	qqda	0
 整齐点	qqdv	0
 这首歌	qeg	1672
 这是个	qego	1104
@@ -26753,6 +26773,7 @@ sort: original
 耍滑头	eht	0
 耍朋友	epy	0
 双皮奶	epn	0
+视频号	eph	0
 双人餐	erc	0
 双人舞	erw	0
 双刃剑	erj	166
@@ -26834,6 +26855,7 @@ sort: original
 搜索框	ssk	1
 搜搜看	sski	0
 算一算	sys	1
+扫一扫	sysiv	0
 搜一搜	sysi	0
 苏丹人	sdr	0
 苏州话	sfh	0
@@ -26877,6 +26899,7 @@ sort: original
 他不能	tbn	1
 她不能	tbna	0
 谈不上	tbe	833
+坦白说	tbev	0
 他不说	tbei	0
 她不说	tbea	0
 土包子	tbz	542
@@ -27211,6 +27234,7 @@ sort: original
 弹力素	tls	0
 头皮屑	tpx	0
 头一回	tyh	0
+太阳号	tyhv	0
 投资者	tzq	8242
 透个话	tgh	0
 透个信	tgx	0
@@ -27927,6 +27951,7 @@ sort: original
 养不熟	ybeo	0
 养养鱼	yyyo	0
 一眼眼	yyy	0
+摇一摇	yyyiv	0
 伊优亚	yyyi	0
 样板间	ybj	137
 医保局	ybjv	0
@@ -28788,6 +28813,7 @@ sort: original
 中麻辣	fml	0
 中筒靴	ftx	0
 中午好	fwh	0
+服务号	fwhu	0
 中型犬	fxq	0
 中转仓	ffc	0
 周转仓	ffcu	0
@@ -28996,7 +29022,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8931 条）
+#region 四字词（8949 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -31524,6 +31550,7 @@ sort: original
 鬼迷心窍	gmxq	0
 逛下	gmxs	498
 逛下	gxxs	498
+个性签名	gxqm	231
 鬼使神差	geew	594
 贵气逼人	gqbr	0
 贵人相助	grxq	0
@@ -32737,10 +32764,12 @@ sort: original
 快捷菜单	kjcd	0
 快捷开关	kjkg	0
 快捷指令	kjfl	0
+空间动态	kjdt	0
 快快乐乐	kkll	150
 看看情况	kkqk	0
 快了快了	klkl	0
 看来看去	klkq	0
+口令红包	klhb	0
 快马加鞭	kmjb	0
 快起床啊	kqwxo	0
 快去吃啊	kqwx	0
@@ -32990,6 +33019,7 @@ sort: original
 聊天窗口	ltwk	0
 聊天记录	ltjl	449
 雷霆万钧	ltwj	0
+聊天背景	ltbj	0
 寥寥无几	llwj	165
 寥若晨星	lrjx	449
 料事如神	lere	479
@@ -34823,6 +34853,7 @@ sort: original
 说一声呀	eyey	0
 伸以援手	eyye	0
 说长道短	ejdd	0
+删除好友	ejhy	0
 说着玩的	efwd	0
 说正事啊	eqex	0
 说正事吧	eqeb	0
@@ -35449,6 +35480,7 @@ sort: original
 文体中心	wtfx	0
 文武双全	wweq	0
 文心一言	wxyy	0
+微信语音	wxyyu	0
 文质彬彬	wfbb	0
 纹丝不动	wsbd	0
 闻风而动	wfxd	0
@@ -36136,6 +36168,7 @@ sort: original
 行行行吧	xxxb	0
 行业资讯	hyzx	121
 花园宝宝	hybb	0
+好友申请	hyeq	0
 形式发票	xefp	0
 形影不离	xybl	0
 形影相吊	xyxd	0
@@ -36467,6 +36500,7 @@ sort: original
 一举成名	yjjm	0
 一举两得	yjld	119
 一举一动	yjyd	322
+一键已读	yjydvi	0
 一长一短	yjydv	0
 一决雌雄	yjcx	0
 一蹶不振	yjbq	697
@@ -36640,6 +36674,7 @@ sort: original
 源源不断	yybd	391
 以怨报德	yybda	0
 倚倚嚱嚱	yyxx	0
+语音消息	yyxxo	0
 义不容辞	ybrc	177
 义无反顾	ywfg	263
 义务劳动	ywld	0
@@ -36720,6 +36755,7 @@ sort: original
 迎头痛击	yttj	0
 营私舞弊	yswb	0
 营销方案	yxfx	0
+游戏中心	yxfxa	0
 营业执照	yyff	501
 蝇头小利	ytxl	0
 蝇营狗苟	yygg	0
@@ -37231,6 +37267,7 @@ sort: original
 张牙舞爪	qywq	0
 长话短说	jhde	0
 长句输入	jjer	0
+超级会员	jjhy	0
 长篇大论	jpdl	119
 鸡皮疙瘩	jpgd	160
 长驱直入	jqfr	0
@@ -37553,6 +37590,7 @@ sort: original
 众口一词	fkyc	0
 众目睽睽	fmkk	0
 众叛亲离	fpql	0
+发朋友圈	fpyq	0
 众矢之的	fefd	0
 众所周知	fsff	563
 众望所归	fwsg	0
@@ -37563,6 +37601,7 @@ sort: original
 重点任务	fdrw	0
 重复一遍	ffyb	0
 重见天日	wjtr	0
+超级会员	wjhy	0
 重启一下	fqyx	0
 重温旧梦	wwjm	0
 重新报价	fxbj	0
@@ -37632,6 +37671,7 @@ sort: original
 装腔作势	fqze	0
 装什么装	femf	0
 法式刘海	felh	0
+专属红包	fehb	0
 撞枪口上	fqke	0
 追根究底	fgjd	509
 追加一个	fjyg	0
@@ -37835,6 +37875,7 @@ sort: original
 认准这个	rqqg	0
 人群画像	rqhx	0
 螳臂当车	tbdj	0
+特别关心	tbgx	0
 至于这样	fyqy	0
 反咬一口	fyyk	495
 肉丝炒饭	rsjf	0
@@ -37900,6 +37941,9 @@ sort: original
 堵车了呀	djly	0
 当季水果	djeg	0
 垂涎三尺	wxsj	550
+微信转账	wxfq	0
+微信红包	wxhb	0
+微信电话	wxdh	0
 地下车库	dxjk	0
 在这停啊	zqtx	0
 在这停吧	zqtb	0
