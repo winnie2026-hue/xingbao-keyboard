@@ -1,6 +1,6 @@
 ---
 name: xingbao.wxw
-version: "Q1"
+version: "Q2"
 sort: original
 ...
 #region <630 声笔笔>
@@ -558,7 +558,6 @@ sort: original
 #endregion
 
 #region 容错单字
-嘁	qd
 他	t
 她	t
 它	t
