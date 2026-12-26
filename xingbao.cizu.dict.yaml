@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.26.67"
+version: "2026.12.26.68"
 sort: original
 ...
-#region 两字词（20479 条）
+#region 两字词（20480 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -12353,6 +12353,7 @@ sort: original
 傻样	esyp	0
 唼喋	esdd	307
 沙瓤	esrp	390
+杀伐	esfsu	0
 下滑	xshq	2516
 厦华	xshqv	113
 厦门	xsmn	4775
@@ -29164,7 +29165,7 @@ sort: original
 天晴了	tqlvo	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8985 条）
+#region 四字词（8986 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -35014,6 +35015,7 @@ sort: original
 说正事啊	eqex	0
 说正事吧	eqeb	0
 说重点吧	efdb	0
+杀伐果断	efgd	0
 说走就走	ezjz	0
 硕果累累	egll	0
 水果批发	egpf	0
