@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.26.58"
+version: "2026.12.26.59"
 sort: original
 ...
-#region 两字词（20410 条）
+#region 两字词（20425 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -2709,6 +2709,7 @@ sort: original
 打探	dstf	893
 打劫	dsjdi	1322
 大周	dsfdvu	0
+大群	dsqw	144
 呆在	dhzh	2032
 呆子	dhzk	931
 歹毒	dhdj	567
@@ -7428,6 +7429,7 @@ sort: original
 洁柔	jdrd	0
 芥蓝	jdlf	0
 杰克	jdkev	504
+洁婷	jdtg	0
 巾帼	jbgl	171
 尽量	jblx	8120
 斤两	jblxu	0
@@ -7776,6 +7778,7 @@ sort: original
 舅妈	jqms	261
 舅母	jqmj	564
 久了	jqle	1
+久等	jqdr	756
 拘禁	jljb	602
 拘谨	jljbi	169
 拘留	jllq	1181
@@ -8208,6 +8211,7 @@ sort: original
 氪金	kejb	0
 可有	keyd	1163
 磕碰	kepr	557
+可供	kegy	1727
 肯定	kndg	39761
 恳切	knqd	0
 坑坑	krkr	485
@@ -9551,6 +9555,7 @@ sort: original
 脉络	mhll	303
 唛头	mhtd	0
 买过	mhgl	868
+买样	mhyp	0
 蛮贵	mfgb	0
 蛮好	mfhz	1623
 蛮横	mfhr	160
@@ -13743,6 +13748,7 @@ sort: original
 塑造	sjzz	2156
 簌落	sjll	0
 素鸡	sjjk	0
+苏菲	sjfw	163
 酸菜	stch	841
 酸点	stdm	0
 算啦	stls	902
@@ -14661,6 +14667,7 @@ sort: original
 唾弃	tlqk	230
 托儿	tlxj	0
 脱掉	tldc	427
+驼绒	tlry	0
 挖坑	wskr	859
 娃呢	wsne	0
 瓦解	wsjd	946
@@ -16046,6 +16053,7 @@ sort: original
 谢咯	xdll	0
 谢啦	xdls	0
 谢邀	xdyz	0
+歇歇	xdxdo	841
 心爱	xbxh	1032
 新兵	xbbg	1027
 心病	xbbgo	843
@@ -20168,6 +20176,7 @@ sort: original
 黄钻	hxzt	249
 麻黄	mshx	0
 马鲛	msjc	0
+妈诶	msxw	0
 鬼扯	gbje	473
 柜子	gbzk	656
 鳜鱼	gbyl	0
@@ -20250,6 +20259,7 @@ sort: original
 香瓜	xxgq	566
 痔疮	fkwx	303
 志怪	fkgg	489
+值当	fkdp	0
 牙床	yswx	0
 衙门	ysmn	243
 鸭血	ysxh	0
@@ -20281,6 +20291,7 @@ sort: original
 河神	heen	570
 死状	skfx	0
 四斤	skjb	0
+私货	skhlu	0
 框线	kxxm	0
 框子	kxzk	484
 框住	kxqj	467
@@ -20293,6 +20304,7 @@ sort: original
 时装	ekfx	707
 事发	ekfs	711
 石榴	eklq	999
+时长	ekjpou	287
 方框	fpkx	747
 散光	sfgx	599
 散装	sffx	254
@@ -20329,6 +20341,7 @@ sort: original
 微卷	wwjt	522
 畏寒	wwhf	559
 微商	wwep	368
+薇尔	wwxj	0
 彩照	chqz	595
 菜板	chbf	542
 踩脚	chjc	0
@@ -20352,6 +20365,7 @@ sort: original
 小卷	xcjt	575
 小车	xcwe	765
 小车	xcje	765
+小群	xcqw	0
 容光	rygx	586
 容颜	ryyf	457
 宅男	qhnf	691
@@ -20395,6 +20409,7 @@ sort: original
 加床	jswx	0
 夹了	jsle	0
 甲鱼	jsyl	173
+夹带	jsdh	0
 别吵	bdjz	0
 创客	wxke	0
 创制	wxfk	0
@@ -20415,7 +20430,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8644 条）
+#region 三字词（8654 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21413,11 +21428,12 @@ sort: original
 几点见	jdju	0
 建党节	jdja	0
 剪刀架	jdjoa	0
-产地区	jdq	0
+产地区	jdqcd	0
 接地气	jdqi	0
 产地证	jdqo	0
 记得住	jdqou	0
 加得起	jdqa	0
+继电器	jdq	272
 产前样	jqy	0
 金枪鱼	jqyi	0
 矫正牙	jqyu	0
@@ -23348,6 +23364,7 @@ sort: original
 贵州菜	gfci	0
 冠军犬	gjq	0
 国际站	gjqi	0
+高洁丝	gjs	0
 管得宽	gdk	0
 管理层	glc	1521
 管理者	glf	2060
@@ -23900,7 +23917,8 @@ sort: original
 号码牌	hmp	0
 黄桑桑	hss	0
 灰扑扑	hpp	0
-灰水粑	heb	0
+灰水粑	hebh	0
+护舒宝	heb	0
 红薯藤	het	0
 红薯干	heg	0
 回家了	hjl	1
@@ -24851,6 +24869,7 @@ sort: original
 练习生	lxea	0
 练习题	lxt	107
 恋爱脑	lxn	0
+乐而雅	lxy	0
 链接呢	ljn	0
 梁启超	lqw	146
 两大块	ldk	0
@@ -26877,6 +26896,7 @@ sort: original
 松散度	ssd	0
 送孩子	shz	0
 送货单	shd	0
+四合一	shy	586
 送人了	srl	0
 送人头	srt	0
 送上来	sel	0
@@ -27287,6 +27307,7 @@ sort: original
 拖后腿	tht	0
 拖鞋架	txj	0
 拖油瓶	typ	496
+她研社	tye	0
 文件夹	wjj	3177
 文件架	wjjo	0
 挖掘机	wjji	181
@@ -27848,6 +27869,7 @@ sort: original
 学生票	xep	119
 安睡裤	xek	0
 学习词	xxc	0
+安尔乐	xxlou	0
 雪纳瑞	xnr	0
 雅戈尔	ygx	322
 压根儿	ygxv	0
@@ -28400,6 +28422,7 @@ sort: original
 有助于	yqy	2227
 又不能	ybn	1215
 一百五	ybw	0
+用不了	ybl	1137
 又忘了	ywl	0
 右飞键	yfj	0
 渔夫帽	yfm	0
@@ -28997,6 +29020,7 @@ sort: original
 做完了	zwl	0
 做一份	zyf	0
 作用于	zyy	0
+自由点	zyd	0
 做作业	zzy	253
 做做饭	zzf	0
 顺风车	efw	108
@@ -29042,6 +29066,7 @@ sort: original
 带着我	dqw	0
 带着你	dqn	0
 小货车	xhj	0
+二合一	xhyv	626
 存着点	cqd	0
 好着呢	hqn	0
 多看着	dkq	0
@@ -29061,7 +29086,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8957 条）
+#region 四字词（8961 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -32551,6 +32576,7 @@ sort: original
 绝处逢生	jjfe	0
 绝大部分	jdbf	1041
 绝大多数	jdde	2046
+夹带私货	jdsh	0
 军令如山	jlre	0
 喀麦隆人	kmlr	0
 卡巴斯基	kbsj	2296
@@ -34329,6 +34355,7 @@ sort: original
 三纲五常	sgwj	0
 三姑六婆	sglp	501
 三顾茅庐	sgml	0
+三个小时	sgxe	0
 三缄其口	sjqk	0
 三教九流	sjjl	533
 三令五申	slwe	521
@@ -35370,6 +35397,7 @@ sort: original
 拖拖拉拉	ttll	577
 脱口而出	tkxj	217
 脱胎换骨	tthg	167
+淘淘氧棉	ttyma	0
 脱颖而出	tyxj	536
 唾手可得	tekd	568
 哇喇哇喇	wlwlo	0
@@ -37488,6 +37516,7 @@ sort: original
 整整齐齐	qqqq	114
 正本清源	qbqy	507
 正大光明	qdgm	565
+七度空间	qdkj	0
 正襟危坐	qjwz	550
 正经事儿	qjex	0
 正南齐北	qnqb	0
