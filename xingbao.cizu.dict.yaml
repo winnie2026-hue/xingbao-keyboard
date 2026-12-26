@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.34"
+version: "2026.12.25.35"
 sort: original
 ...
-#region 两字词（20052 条）
+#region 两字词（20062 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -1265,6 +1265,7 @@ sort: original
 部长	bjqp	3161
 不胖	bjpp	840
 补赠	bjzr	0
+卜卦	bjgq	501
 擦擦	cscs	865
 擦窗	cswm	0
 擦地	csdk	0
@@ -4997,6 +4998,7 @@ sort: original
 够了	gdle	0
 够呛	gdqx	590
 狗眼	gdyf	502
+狗毛	gdmz	310
 估计	gjjk	37233
 孤寂	gjjka	1095
 股价	gjjs	4189
@@ -5603,7 +5605,8 @@ sort: original
 好惨	hzcf	280
 好吵	hzwz	0
 好吃	hzwk	3839
-好臭	hzwd	0
+好丑	hzwd	152
+好臭	hzwda	0
 好处	hzjj	5250
 好蠢	hzjw	0
 好大	hzds	2270
@@ -8568,6 +8571,7 @@ sort: original
 老登	lzdr	0
 老母	lzmj	993
 老牛	lznq	1117
+老贼	lzzw	0
 乐队	yhdb	2172
 乐观	legt	2564
 乐呵	lehe	0
@@ -10384,6 +10388,7 @@ sort: original
 暖暖	ntnt	1020
 暖贴	nttd	0
 暖心	ntxb	1
+暖气	ntqk	475
 虐到	nhdz	0
 虐杀	nhes	0
 挪客	nlke	0
@@ -11725,6 +11730,7 @@ sort: original
 热线	rexm	1399
 热心	rexb	1394
 热中	refy	0
+热死	resk	0
 人才	rnch	9360
 人参	rnen	460
 人潮	rnwz	846
@@ -13106,6 +13112,7 @@ sort: original
 书中	ejfy	1382
 书桌	ejfl	274
 疋塔	pkts	0
+皮草	pkcz	783
 枢纽	ejnq	434
 舒服	ejfj	8239
 束缚	ejfjv	1009
@@ -16475,6 +16482,7 @@ sort: original
 样本	ypbn	1326
 样品	yppb	2300
 洋节	ypjd	0
+羊皮	yppk	840
 要把	yzbs	4461
 幺爸	yzbsa	0
 幺儿	yzxj	0
@@ -17587,6 +17595,7 @@ sort: original
 院墙	ytqx	0
 院长	ytqp	2116
 愿意	ytyk	14068
+园艺	ytyki	257
 约定	yhdg	2801
 约饭	yhff	0
 约会	yhhb	1777
@@ -19930,6 +19939,7 @@ sort: original
 舞者	wjqe	961
 悟净	wjjg	0
 胡扯	hjje	1046
+虎皮	hjpk	712
 肇庆	qzqg	312
 耳光	xjgx	1376
 翻炒	ffjz	787
@@ -20057,7 +20067,7 @@ sort: original
 二创	xjwx	0
 争吵	qrjz	801
 #endregion
-#region 三字词（8416 条）
+#region 三字词（8419 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21358,6 +21368,7 @@ sort: original
 出门了	jml	0
 姐妹俩	jmla	0
 出门没	jmm	0
+姐妹们	jmmaa	0
 姐妹们	jmma	0
 出气筒	jqt	0
 竞争力	jql	2561
@@ -24325,6 +24336,7 @@ sort: original
 冷漠脸	lml	0
 累了吧	llb	0
 累死了	lsl	1
+辣死了	lslov	0
 冷死了	lslo	0
 乱死了	lslu	0
 累着呢	lfn	0
@@ -25473,6 +25485,7 @@ sort: original
 切尔西	qxx	1169
 真香啊	qxxu	0
 请等待	qdd	2178
+骑电动	qddai	0
 亲弟弟	qddoo	0
 主动点	qddo	0
 清淡点	qdda	0
@@ -28475,7 +28488,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8881 条）
+#region 四字词（8882 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -36397,6 +36410,7 @@ sort: original
 雨女无瓜	ynwgv	0
 与人为善	yrwe	0
 与日俱增	yrjz	168
+羽绒内胆	yrnd	0
 与时俱进	yejj	635
 与世无争	yewq	0
 与世长辞	yejc	0
