@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.41"
+version: "2026.12.25.42"
 sort: original
 ...
-#region 两字词（20113 条）
+#region 两字词（20140 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -332,6 +332,7 @@ sort: original
 斑驳	bfbl	188
 斑斓	bflf	136
 斑马	bfms	221
+办吗	bfmsa	0
 半麻	bfmso	0
 版主	bfqj	5219
 斑竹	bfqjv	3550
@@ -1199,6 +1200,7 @@ sort: original
 不热	bjre	401
 不日	bjrk	562
 不如	bjrj	11804
+不入	bjrjv	842
 步入	bjrji	2011
 不善	bjef	1089
 不少	bjez	19545
@@ -2327,6 +2329,7 @@ sort: original
 刺身	cken	567
 刺猬	ckww	318
 刺眼	ckyf	996
+此举	ckjl	953
 匆匆	cycy	2325
 葱花	cyhq	129
 璁珑	cyly	0
@@ -3072,6 +3075,7 @@ sort: original
 等死	drsk	843
 登高	drgz	829
 登山	dref	1417
+等了	drle	748
 底层	dkcr	1185
 低层	dkcri	136
 低潮	dkwz	824
@@ -3329,6 +3333,8 @@ sort: original
 定为	dgwwo	627
 定义	dgyk	7178
 定罪	dgzb	830
+顶住	dgqj	392
+顶上	dgep	490
 丢掉	dqdc	624
 丢件	dqjm	0
 丢了	dqle	1583
@@ -4446,6 +4452,7 @@ sort: original
 覆盖	fjgh	4122
 覆灭	fjmd	0
 复工	fjgy	0
+府上	fjep	612
 旮旯	gsls	794
 嘎啦	gslso	608
 噶拉	gslsoi	569
@@ -5226,6 +5233,7 @@ sort: original
 掼蛋	gtdf	0
 罐罐	gtgt	0
 关押	gtys	366
+官爷	gtye	0
 光彩	gmch	1496
 光彩	gxch	1496
 光电	gmdm	699
@@ -8298,6 +8306,7 @@ sort: original
 款款	ktkt	828
 款式	ktek	2251
 款项	ktxx	1053
+宽了	ktle	0
 哐啷	kmlp	470
 匡浪	kmlpv	0
 哐当	kmdp	0
@@ -8984,6 +8993,9 @@ sort: original
 缭绕	lcrz	216
 料酒	lcjq	777
 料理	lclk	1333
+聊斋	lcqh	126
+聊斋	lcfh	126
+獠牙	lcys	608
 列表	ldbc	5827
 列兵	ldbg	601
 列车	ldwe	1682
@@ -11544,7 +11556,8 @@ sort: original
 取号	qlhz	0
 取决	qljh	1532
 取款	qlkt	1008
-取码	qlms	0
+去吗	qlms	230
+取码	qlmsv	0
 取舍	qlee	400
 取消	qlxc	7808
 取证	qlqr	333
@@ -12516,7 +12529,8 @@ sort: original
 深切	enqd	1180
 深秋	enqq	946
 深入	enrj	7748
-神山	enef	741
+深山	enef	1005
+神山	enefo	741
 深汕	enefa	0
 深深	enen	4444
 审慎	eneno	228
@@ -12945,6 +12959,7 @@ sort: original
 似乎	skhj	18849
 势必	ekbk	954
 事变	ekbm	171
+尸变	ekbma	0
 试着	ekfe	1425
 侍者	ekfei	748
 试穿	ekwt	144
@@ -14506,6 +14521,7 @@ sort: original
 哇哦	wsxl	0
 哇塞	wssh	1192
 岔劈	wspk	0
+茶渣	wsfs	0
 歪了	whle	798
 外交	whjc	2340
 崴脚	whjci	0
@@ -14713,6 +14729,7 @@ sort: original
 胃炎	wwyf	792
 威严	wwyfv	330
 唯一	wwyk	10853
+危矣	wwykua	0
 惟一	wwyko	1891
 位移	wwyki	996
 逶迤	wwyku	571
@@ -14970,6 +14987,7 @@ sort: original
 卧推	wltb	0
 握手	wled	1531
 斡旋	wlxt	684
+卧操	wlcz	0
 乌龟	wjgb	1017
 乌黑	wjhw	234
 芜湖	wjhj	453
@@ -17569,6 +17587,7 @@ sort: original
 怨气	ytqku	246
 元戎	ytry	444
 元首	yted	885
+援手	ytedi	800
 元书	ytej	0
 元素	ytsj	5232
 院校	ytxc	2271
@@ -17945,7 +17964,8 @@ sort: original
 赠与	zryl	178
 扎扎	fsfs	625
 渣女	fsnl	0
-渣子	fszk	542
+法子	fszk	1080
+渣子	fszka	542
 乍然	fsrf	510
 诈骗	fspm	1033
 炸弹	fstf	1577
@@ -19557,6 +19577,7 @@ sort: original
 做主	zlqj	1161
 做作	zlzl	1122
 做错	zlcl	623
+作死	zlsk	474
 阿那	xsns	0
 阿剌	xsls	0
 阿叱	xswk	0
@@ -19649,6 +19670,7 @@ sort: original
 更加	ga	16063
 工作	gi	108766
 公有	gyy	833
+攻入	gyrj	837
 关键	gio	14622
 关系	gu	35644
 关于	gvv	28983
@@ -19990,6 +20012,7 @@ sort: original
 耳光	xjgx	1376
 翻炒	ffjz	787
 犯错	ffcl	456
+反咬	ffyz	540
 罪状	zbfx	0
 组装	zjfx	962
 米黄	mkhx	0
@@ -20002,6 +20025,7 @@ sort: original
 箱规	xxgb	0
 箱数	xxej	0
 痔疮	fkwx	303
+志怪	fkgg	489
 牙床	yswx	0
 衙门	ysmn	243
 爽滑	exhq	0
@@ -20034,11 +20058,13 @@ sort: original
 明黄	mghx	0
 旷工	kxgy	117
 时装	ekfx	707
+事发	ekfs	711
 方框	fpkx	747
 散光	sfgx	599
 擦窗	cswx	0
 摘菜	qhch	0
 掰扯	bhje	0
+白等	bhdr	0
 换装	htfx	183
 招财	qzch	107
 招新	qzxb	0
@@ -20085,6 +20111,7 @@ sort: original
 太爷	thye	0
 声光	ergx	0
 城隍	jrhx	565
+城内	jrnw	296
 土黄	tjhx	0
 圆框	ytkx	0
 国潮	gljz	0
@@ -20118,7 +20145,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8456 条）
+#region 三字词（8466 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -20277,6 +20304,7 @@ sort: original
 不仅是	bjevi	0
 绊脚石	bjea	0
 不得了	bdl	725
+白等了	bdluu	0
 八达岭	bdlu	128
 波动率	bdla	0
 背地里	bdli	0
@@ -20477,6 +20505,7 @@ sort: original
 不剌剌	bll	0
 不良率	bllvo	0
 摆一哈	byh	0
+不用慌	byhv	0
 拜把子	bbz	469
 拜财神	bce	0
 拜个年	bgni	0
@@ -20807,7 +20836,8 @@ sort: original
 别动呀	bdyo	0
 不顶用	bdyvv	0
 不等于	bdyv	0
-别犯傻	bfe	0
+不只是	bfe	744
+别犯傻	bfeou	0
 别装傻	bfeo	0
 别怪我	bgw	0
 别管我	bgwo	0
@@ -20924,6 +20954,7 @@ sort: original
 不听吧	btbv	0
 不同步	btb	0
 不心疼	bxt	0
+不想死	bxs	0
 不要啊	byx	1
 不用谢	byxvu	0
 不允许	byxv	0
@@ -24121,6 +24152,7 @@ sort: original
 口头语	kty	0
 扣帽子	kmz	490
 哭兮兮	kxx	0
+可恶啊	kxxv	0
 快醒醒	kxxo	0
 苦肉计	krj	0
 库存表	kcb	0
@@ -26124,6 +26156,7 @@ sort: original
 少放盐	efyio	0
 少放油	efyi	0
 少废话	efh	0
+事发后	efhv	0
 是符合	efho	0
 说重话	efhou	0
 少喝点	ehd	0
@@ -27526,6 +27559,7 @@ sort: original
 衣帽间	ymjo	0
 姨妈巾	ymja	0
 又不是	ybe	3431
+有本事	ybe	1
 一本书	ybe	0
 要不是	ybev	1779
 一把手	ybevi	1045
@@ -28046,6 +28080,7 @@ sort: original
 做多点	zddi	0
 再看看	zkk	1
 再考虑	zkl	0
+走宽了	zklvo	0
 走开了	zklv	0
 嘴快了	zklo	0
 再说吧	zeb	0
@@ -28517,6 +28552,7 @@ sort: original
 做生意	zey	1831
 做完了	zwl	0
 做一份	zyf	0
+作用于	zyy	0
 做作业	zzy	253
 做做饭	zzf	0
 顺风车	efw	108
@@ -28570,13 +28606,14 @@ sort: original
 别噎着	byq	0
 停车费	tjf	169
 你这个	nqg	0
+你去吗	nqm	0
 你看这	nkq	0
 你可以	nky	1
 住着呢	qqn	0
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8894 条）
+#region 四字词（8904 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -29454,6 +29491,7 @@ sort: original
 步步高升	bbge	562
 并不合适	bbhe	0
 白白嫩嫩	bbnn	1
+蹦蹦跳跳	bbtt	721
 步调一致	bdyf	0
 不对劲儿	bdjx	0
 步履维艰	blwj	0
@@ -34378,10 +34416,13 @@ sort: original
 说说话吧	eehb	0
 收拾收拾	eeee	0
 是生是死	eees	0
+深山老林	eell	553
+商商量量	eello	0
 说完了啊	ewlx	0
 说完了吧	ewlb	0
 说一声吧	eyeb	0
 说一声呀	eyey	0
+伸以援手	eyye	0
 说长道短	ejdd	0
 说着玩的	efwd	0
 说正事啊	eqex	0
@@ -34454,6 +34495,7 @@ sort: original
 算不算嘛	sbsm	0
 算得上啊	sdex	0
 算得上吧	sdeb	0
+撒豆成兵	sdjb	0
 算什么啊	semx	0
 算什么呀	semy	0
 算我倒霉	swdm	0
@@ -35900,6 +35942,7 @@ sort: original
 要你管呀	yngy	0
 要什么啊	yemx	0
 要什么呀	yemy	0
+有什么用	yemyv	0
 要死了啊	yslx	0
 要死了呀	ysly	0
 要我说啊	ywex	0
@@ -37179,6 +37222,7 @@ sort: original
 装模作样	fmzy	0
 招猫逗狗	fmdg	0
 招猫逗狗	qmdg	0
+青面獠牙	qmly	464
 装腔作势	fqze	0
 装什么装	femf	0
 撞枪口上	fqke	0
@@ -37385,6 +37429,7 @@ sort: original
 人群画像	rqhx	0
 螳臂当车	tbdj	0
 至于这样	fyqy	0
+反咬一口	fyyk	495
 肉丝炒饭	rsjf	0
 老这样啊	lqyx	0
 老这样呀	lqyy	0
@@ -37454,11 +37499,13 @@ sort: original
 只能这样	fnqy	0
 原来在这	ylzq	0
 动辄得咎	dqdj	0
+刀枪不入	dqbr	0
 别累着啊	blqx	0
 别累着吧	blqb	0
 别噎着啊	byqx	0
 别噎着吧	byqb	0
 别吵了吧	bjlb	0
+不出所料	bjsl	539
 光彩照人	gcqr	585
 先这样啊	xqyx	0
 先这样吧	xqyb	0
