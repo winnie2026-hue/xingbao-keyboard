@@ -39,3 +39,4 @@
 犯人	ffrn	犯人	ffrnu
 凡人	ffrnu	凡人	ffrnui
 烦人	ffrno	烦人	ffrn
+
