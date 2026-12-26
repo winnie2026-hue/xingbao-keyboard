@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.26.66"
+version: "2026.12.26.67"
 sort: original
 ...
-#region 两字词（20472 条）
+#region 两字词（20479 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -1000,6 +1000,7 @@ sort: original
 病娇	bgjc	0
 病情	bgqg	2379
 病逝	bgek	947
+冰封	bgfr	941
 拨打	blds	1643
 拨号	blhz	1018
 波浪	bllp	1080
@@ -2715,6 +2716,7 @@ sort: original
 打劫	dsjdi	1322
 大周	dsfdvu	0
 大群	dsqw	144
+大褂	dsgq	595
 呆在	dhzh	2032
 呆子	dhzk	931
 歹毒	dhdj	567
@@ -2977,6 +2979,7 @@ sort: original
 刀鱼	dzyl	0
 稻谷	dzgj	226
 稻米	dzmk	831
+道纹	dzwn	0
 嘚吧	debs	0
 嘚啵	debl	397
 嘚瑟	dese	0
@@ -13772,6 +13775,7 @@ sort: original
 簌落	sjll	0
 素鸡	sjjk	0
 苏菲	sjfw	163
+宿主	sjqj	781
 酸菜	stch	841
 酸点	stdm	0
 算啦	stls	902
@@ -19276,6 +19280,7 @@ sort: original
 祝贺	qjhe	1581
 祝你	qjnk	2445
 著作	qjzl	1975
+主子	qjzk	1136
 抓包	fqbz	0
 抓捕	fqbj	1021
 抓单	fqdf	0
@@ -20209,6 +20214,7 @@ sort: original
 麻黄	mshx	0
 马鲛	msjc	0
 妈诶	msxw	0
+麻绳	msero	0
 鬼扯	gbje	473
 柜子	gbzk	656
 鳜鱼	gbyl	0
@@ -20424,6 +20430,7 @@ sort: original
 声光	ergx	0
 圣水	ereb	0
 升序	erxl	534
+绳子	erzk	772
 城隍	jrhx	565
 城内	jrnw	296
 土黄	tjhx	0
@@ -20477,7 +20484,7 @@ sort: original
 争吵	qrjz	801
 正神	qren	0
 #endregion
-#region 三字词（8674 条）
+#region 三字词（8678 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21260,6 +21267,7 @@ sort: original
 脖子痛	bzt	0
 博物馆	bwg	1978
 补打卡	bdk	0
+白大褂	bdgu	1
 不必要	bby	732
 不包邮	bbyv	0
 波波头	bbt	0
@@ -23361,6 +23369,7 @@ sort: original
 工作群	gzq	0
 工作日	gzr	1461
 公测版	gcb	0
+跟错人	gcr	0
 公共仓	ggc	0
 公交车	gjj	1784
 公积金	gjju	1394
@@ -23434,6 +23443,7 @@ sort: original
 光秃秃	gtt	0
 广东人	gdr	368
 高档次	gdc	0
+跟对人	gdro	0
 广西菜	gxc	0
 广西人	gxr	0
 广州市	gfe	2235
@@ -28483,6 +28493,7 @@ sort: original
 又不能	ybn	1215
 一百五	ybw	0
 用不了	ybl	1137
+也不是	ybea	831
 又忘了	ywl	0
 右飞键	yfj	0
 渔夫帽	yfm	0
@@ -29153,7 +29164,7 @@ sort: original
 天晴了	tqlvo	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8982 条）
+#region 四字词（8985 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -31710,6 +31721,7 @@ sort: original
 该怎么办	gzmb	847
 工作留痕	gzlh	0
 过得好吗	gdhm	0
+跟对人了	gdrl	0
 过关斩将	ggqj	0
 过河拆桥	ghjq	0
 干货满满	ghmm	0
@@ -34995,6 +35007,7 @@ sort: original
 说一声吧	eyeb	0
 说一声呀	eyey	0
 伸以援手	eyye	0
+是也不是	eybe	0
 说长道短	ejdd	0
 删除好友	ejhy	0
 说着玩的	efwd	0
@@ -38124,6 +38137,7 @@ sort: original
 别吵了吧	bjlb	0
 不出所料	bjsl	539
 光彩照人	gcqr	585
+跟错人了	gcrl	0
 先这样啊	xqyx	0
 先这样吧	xqyb	0
 值这个价	fqgj	0
