@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.49"
+version: "2026.12.25.50"
 sort: original
 ...
-#region 两字词（20242 条）
+#region 两字词（20245 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -4359,6 +4359,7 @@ sort: original
 拂晓	fjxc	0
 服从	fjcy	1032
 服了	fjle	657
+付了	fjlei	628
 服饰	fjek	1376
 复试	fjeku	705
 俯视	fjeki	210
@@ -20126,6 +20127,7 @@ sort: original
 照料	qzlc	973
 煎炒	jmjz	503
 减掉	jmdc	174
+剪切	jmqd	1005
 炒饭	jzff	261
 炒面	jzmm	117
 炒蛋	jzdf	599
@@ -20177,6 +20179,7 @@ sort: original
 为荣	wwry	412
 微卷	wwjt	522
 彩照	chqz	595
+菜板	chbf	542
 异装	ykfx	0
 开光	khgx	115
 开刀	khdz	320
@@ -20247,7 +20250,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8547 条）
+#region 三字词（8553 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21347,6 +21350,7 @@ sort: original
 呜呀呀	wyy	0
 炒鱿鱼	jyyo	0
 加芋圆	jyy	0
+常用语	jyyi	0
 鸡鸭鱼	jyya	0
 车公庙	wgm	0
 问过没	wgmo	0
@@ -22118,6 +22122,7 @@ sort: original
 当事人	der	3102
 多少人	deru	1753
 动起来	dql	162
+到账了	dqlva	0
 当真了	dqli	0
 到站了	dqlv	0
 党组织	dzf	1017
@@ -22437,6 +22442,7 @@ sort: original
 发际线	fjx	0
 发快递	fkd	0
 发了吗	flm	0
+付了吗	flmi	0
 发了嘛	flma	0
 发了没	flmaa	0
 这里面	flmo	0
@@ -23881,7 +23887,8 @@ sort: original
 加个冰	jgba	0
 加盟店	jmd	923
 加蓬人	jpr	0
-加强版	jqb	0
+剪切板	jqb	1
+加强版	jqbaa	0
 节气表	jqbi	0
 结账吧	jqba	0
 进去吧	jqbv	0
@@ -27770,6 +27777,7 @@ sort: original
 一眨眼	yfyv	635
 咬着牙	yfyo	0
 一百多	ybd	1274
+用不到	ybdu	597
 要不得	ybdv	720
 要不然	ybr	2842
 一般人	ybrv	2000
@@ -28587,6 +28595,7 @@ sort: original
 中国红	fgh	0
 中科院	fky	1537
 放开我	fkw	0
+付款了	fkl	0
 中辣吧	flbi	0
 重来吧	flbu	0
 中麻辣	fml	0
@@ -28796,7 +28805,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8914 条）
+#region 四字词（8916 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -31794,6 +31803,7 @@ sort: original
 好大一只	hdyf	0
 活学活用	hxhy	0
 火冒三丈	hmsq	575
+还没到账	hmdq	0
 火钳刘明	hqlm	0
 火上浇油	hejy	0
 火烧眉毛	hemm	0
@@ -37396,6 +37406,7 @@ sort: original
 转达一下	fdyx	0
 转给你了	fgnl	0
 转口贸易	fkmy	0
+付款凭证	fkpq	0
 转售合同	feht	0
 转售价格	fejg	0
 转售平台	fept	0
