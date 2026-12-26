@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.54"
+version: "2026.12.25.55"
 sort: original
 ...
-#region 两字词（20349 条）
+#region 两字词（20367 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -145,6 +145,7 @@ sort: original
 暗自	xfzk	1171
 暗点	xfdm	0
 暗礁	xfjc	564
+安睡	xfeb	590
 肮脏	xpzp	572
 昂贵	xpgb	1036
 昂然	xprf	574
@@ -2703,6 +2704,7 @@ sort: original
 大额	dsxe	298
 打拳	dsqt	546
 大山	dsef	1311
+大串	dswt	478
 呆在	dhzh	2032
 呆子	dhzk	931
 歹毒	dhdj	567
@@ -5984,6 +5986,7 @@ sort: original
 红米	hymk	0
 红色	hyse	5573
 红烧	hyez	343
+红苕	hyeza	0
 红薯	hyej	300
 红糖	hytp	208
 红外	hywh	670
@@ -6458,6 +6461,7 @@ sort: original
 惠普	hbpj	2386
 惠州	hbfd	1478
 回你	hbnk	0
+会儿	hbxj	855
 昏沉	hwjn	565
 昏迷	hwmk	1520
 荤菜	hwch	0
@@ -8931,6 +8935,7 @@ sort: original
 连按	lmxf	0
 鲢鱼	lmyl	0
 莲藕	lmxd	0
+连脚	lmjc	0
 两侧	lxce	1308
 良策	lxceo	598
 两册	lxcev	0
@@ -9748,6 +9753,7 @@ sort: original
 美观	mwgt	926
 美好	mwhz	6568
 美甲	mwjs	850
+没加	mwjsa	0
 美军	mwjw	1978
 美丽	mwlk	10302
 魅力	mwlku	5654
@@ -10262,6 +10268,7 @@ sort: original
 难以	nfyk	7178
 难整	nfqr	0
 难顶	nfdg	0
+难搞	nfgz	107
 恼怒	nznj	192
 脑残	nzcf	0
 脑袋	nzdh	3201
@@ -10593,6 +10600,7 @@ sort: original
 派件	phjma	0
 拍卖	phmh	2436
 拍拍	phph	1778
+牌牌	phphu	0
 拍片	phpm	977
 拍摄	phee	7178
 拍手	phed	807
@@ -12654,6 +12662,7 @@ sort: original
 神明	enmg	800
 神女	ennl	621
 神奇	enqk	3523
+神器	enqkoo	921
 神气	enqko	222
 神曲	enql	612
 神圣	ener	1424
@@ -13523,6 +13532,7 @@ sort: original
 说辞	elck	132
 说词	elcko	0
 司法	skfs	2972
+私发	skfsu	0
 死法	skfsv	1
 司机	skjk	4476
 死机	skjkv	1771
@@ -15166,6 +15176,7 @@ sort: original
 无间	wjjm	310
 五键	wjjmv	0
 无尽	wjjb	846
+五斤	wjjbv	0
 无赖	wjlh	569
 无聊	wjlc	11684
 物料	wjlcu	1953
@@ -18491,7 +18502,8 @@ sort: original
 贞洁	qnjd	108
 针对	qndb	11241
 针剂	qnjki	0
-真迹	qnjk	0
+真机	qnjk	148
+真迹	qnjku	0
 针灸	qnjq	374
 针线	qnxm	0
 侦查	qnws	844
@@ -20171,13 +20183,16 @@ sort: original
 装卸	fxxd	243
 装傻	fxes	230
 藤黄	trhx	0
+藤藤	trtr	0
 蒲黄	pjhx	0
 莫慌	mlhx	0
 抹零	mllg	427
+魔术	mlej	642
 舞者	wjqe	961
 悟净	wjjg	0
 胡扯	hjje	1046
 虎皮	hjpk	712
+护垫	hjdm	0
 肇庆	qzqg	312
 耳光	xjgx	1376
 翻炒	ffjz	787
@@ -20230,6 +20245,7 @@ sort: original
 河床	hewx	174
 河神	heen	570
 死状	skfx	0
+四斤	skjb	0
 框线	kxxm	0
 框子	kxzk	484
 框住	kxqj	467
@@ -20246,6 +20262,7 @@ sort: original
 散光	sfgx	599
 散装	sffx	254
 散装	sffm	254
+三斤	sfjb	0
 擦窗	cswx	0
 摘菜	qhch	0
 掰扯	bhje	0
@@ -20275,6 +20292,7 @@ sort: original
 微卷	wwjt	522
 彩照	chqz	595
 菜板	chbf	542
+踩脚	chjc	0
 异装	ykfx	0
 一筐	ykkx	0
 一筐	ykkm	0
@@ -20354,7 +20372,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8596 条）
+#region 三字词（8607 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21156,6 +21174,7 @@ sort: original
 不可以	bky	813
 不亏待	bkd	0
 不骂你	bmn	0
+白名单	bmdu	0
 不能丢	bnd	0
 不能说	bne	0
 不如你	brn	1
@@ -21474,6 +21493,7 @@ sort: original
 车牌号	wph	123
 唯品会	wpho	0
 车牌号	jph	123
+成品号	jphv	0
 车辋镇	wwqv	0
 宠物犬	wwq	0
 我不在	wbz	853
@@ -22931,7 +22951,8 @@ sort: original
 刮刮乐	ggluu	0
 改过去	ggqa	0
 搞搞震	ggq	0
-改好啊	ghx	0
+过会儿	ghx	173
+改好啊	ghxa	0
 改好吧	ghb	0
 搞好了	ghl	1
 改好了	ghlaa	0
@@ -23393,7 +23414,8 @@ sort: original
 还买吗	hmmva	0
 坏妹妹	hmmv	0
 还没到	hmdv	0
-喝慢点	hmd	0
+黑名单	hmd	723
+喝慢点	hmdo	0
 还没睡	hmev	0
 好名声	hme	0
 还钱啊	hqxv	0
@@ -23822,9 +23844,12 @@ sort: original
 黑长直	hjfi	0
 哈密瓜	hmg	714
 黄木岗	hmgv	0
+号码牌	hmp	0
 黄桑桑	hss	0
 灰扑扑	hpp	0
 灰水粑	heb	0
+红薯藤	het	0
+红薯干	heg	0
 回家了	hjl	1
 回城里	hjli	0
 回复中	hff	0
@@ -24381,6 +24406,7 @@ sort: original
 克答扑	kdp	0
 可还行	khx	0
 可回收	khe	569
+烤红薯	kheo	0
 可能吧	knb	1
 可能是	kne	845
 可算是	kse	617
@@ -25128,7 +25154,8 @@ sort: original
 没瞧见	mqja	0
 没啥事	meea	0
 没收拾	meeaa	0
-懵盛盛	mee	0
+魔术师	mee	243
+懵盛盛	meeo	0
 没上传	mew	0
 没什么	mem	11019
 秘书长	meq	1689
@@ -27747,6 +27774,7 @@ sort: original
 削皮刀	xpd	380
 学雷锋	xlf	0
 学生票	xep	119
+安睡裤	xek	0
 学习词	xxc	0
 雪纳瑞	xnr	0
 雅戈尔	ygx	322
@@ -28303,6 +28331,7 @@ sort: original
 愉园站	yyq	0
 愚人节	yrj	221
 羽毛球	ymq	1962
+羊毛群	ymqo	0
 羽绒被	yrb	0
 羽绒服	yrf	269
 郁金香	yjx	246
@@ -28781,6 +28810,7 @@ sort: original
 转达给	fdgv	0
 装门面	fmm	0
 这么早	fmz	0
+分泌物	fmw	1028
 装傻吧	feb	0
 装孙子	fsz	0
 这三个	fsg	754
@@ -28951,7 +28981,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8925 条）
+#region 四字词（8926 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -31497,6 +31527,7 @@ sort: original
 国内市场	gnej	761
 国色天香	gstx	0
 国泰民安	gtmx	0
+光腿神器	gteq	0
 国有企业	gyqy	1409
 果不其然	gbqr	520
 裹足不前	gzbq	517
