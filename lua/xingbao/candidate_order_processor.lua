@@ -643,6 +643,24 @@ local function processor(key, env)
         return kAccepted
     end
 
+    -- ══ ★★ 2026-12-26 整族重排（用户要求） ═══════════════════════════════
+    -- 「调频不只是作用于我调频的那个词：yfx 底下所有的词，不管有没有加码，
+    --   都要按规则重新评估，重新决定哪些加码减码、哪些维持不变。」
+    -- 所以主路径不再是 append_order（它只把被挤者往外推一位），而是
+    -- core.apply_family_promotion：置顶词占 base，同字数整族按词频+各自形码
+    -- 重新落码，只有落点变了的词才写记录。append_order 仅作兜底。
+    local family_ok = core.apply_family_promotion({
+        promoted = promoted,
+        promoted_code = promoted_code,
+        base = short_code,
+    }, core.store_path(store_file))
+
+    if family_ok then
+        menu_first_cache = {}
+        context:clear()
+        return kAccepted
+    end
+
     local ok = core.append_order({
         promoted = promoted,
         old_code = promoted_code, -- 隐藏 promoted 在**真实码**处的原生/补全副本

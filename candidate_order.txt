@@ -22,4 +22,5 @@
 
 这件事	fjeo	浙江省	fje	fjea
 
-运费险	yfxv	压轴戏	yfx	yfxv
+运费险	yfxv	运费险	yfx
+压轴戏	yfx	压轴戏	yfxv

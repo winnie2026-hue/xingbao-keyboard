@@ -1,6 +1,9 @@
 """校验 candidate_order.txt（0 键调频记录）与当前词库是否一致。
 
 检查项：
+0. 自指记录（promoted == displaced）＝「就地落定／整族重排」写出来的行：
+   只要求原码仍是该词的码、目标码与它原有的码不同，不要求「目标码比原码短」，
+   也不要求目标码上有别的词（它本来就是把这个词搬到新码上）；
 1. 置顶词在 cizu 里仍是原码（记录里的 原码）；
 2. 目标码属于被挤词（被挤词必须仍在目标码上；允许该码还有别的共存词）；
 3. 目标码确实比原码短（是「前移一位」而不是乱写）；
@@ -79,8 +82,18 @@ def main() -> int:
         promoted, old_code, displaced, target_code = rec[0], rec[1], rec[2], rec[3]
         new_code = rec[4] if len(rec) > 4 else ""
 
+        self_record = displaced == promoted
         if old_code not in word_codes.get(promoted, set()):
             problems.append((no, promoted, f"原码 {old_code} 在词库里已不是该词的码"))
+        elif self_record:
+            # 自指记录：promoted == displaced，只是「把这个词就地搬到 target_code」。
+            # 「0 键整族重排」（lua apply_family_promotion）给每个落点变了的词都写一条
+            # 这样的行：被挤出 base 的词落到自己的形码上（target 比 old 长），
+            # 置顶词落到 base 上（target 比 old 短），两种方向都合法。
+            if target_code == old_code:
+                problems.append((no, promoted, f"自指记录的目标码与原码相同 {target_code}"))
+            elif target_code in word_codes.get(promoted, set()):
+                problems.append((no, promoted, f"该词已经在 {target_code} 上，记录重复"))
         else:
             if target_code in word_codes.get(promoted, set()):
                 problems.append((no, promoted, f"该词已经在 {target_code} 上，记录重复"))

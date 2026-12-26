@@ -1366,6 +1366,127 @@ local function resolve_displaced_chain(moved_text, moved_from_code, target_code,
 end
 
 
+-- ══ 整族重排：0 不只挪一个词，而是把该码底下同字数的整族词按规则重算一遍 ══
+-- 用户 2026-12-26 要求（原话）：
+--   「调频不只是作用于我调频的那个词。比如我调频的运费险，那 yfx 底下所有的词，
+--     不管有没有加码，你都要全部重新评估，根据规则重新决定哪些加码减码、
+--     哪些维持不变。」
+-- 旧路径（append_order 自动补码）只把**被挤的那一个**往外推一位，其余挂在同一
+-- base 上的词一概不管 —— 于是会出现「运费险 上去了，压轴戏 只挪了一位，
+-- 而 已放行/其它 该不该动没人算」。这里改成整族重算：
+--   ① 从词库扫出 base 开头、**同字数**的整族词（码、词频、行序）；
+--   ② 排序：置顶词固定第一，其余按词频降序（同频码短优先，再按词库行序）；
+--   ③ 依次落码：置顶词占 base；其余各取「自己的音码 + 自己的形码前缀」
+--      里最短且未被本族占用的那一个（键道「形码逐位加」规则）；
+--   ④ 只给「落点 ≠ 词库里的码」的词写一条**自指记录**（promoted == displaced，
+--      只做「就地落成 + 隐藏原码副本」）；落点没变的，一个字都不写。
+function M.apply_family_promotion(opts, path)
+    if type(opts) ~= "table" then return false end
+    local promoted = trim(opts.promoted)
+    local base = trim(opts.base):lower()
+    local promoted_code = trim(opts.promoted_code):lower()
+    if promoted == "" or not is_code(base) or not is_code(promoted_code) then return false end
+    if #promoted_code <= #base or promoted_code:sub(1, #base) ~= base then return false end
+
+    local chars = split_chars(promoted)
+    local n = #chars
+    if n <= 1 then return false end
+
+    local base_dir = M.user_data_dir()
+    local family, order = {}, 0
+    local function take_line(line)
+        if line == "" or line:sub(1, 1) == "#" then return end
+        local word, code, rest = line:match("^([^\t]+)\t([a-z]+)\t*(%d*)")
+        if not word or not is_code(code) then return end
+        if code:sub(1, #base) ~= base then return end
+        local ok_len, len = pcall(utf8.len, word)
+        if not ok_len or len ~= n then return end
+        if family[word] then return end
+        order = order + 1
+        family[word] = { word = word, code = code, freq = tonumber(rest or "") or 0, ord = order }
+    end
+    for _, name in ipairs({ "xingbao.cizu.dict.yaml", "xingbao.user.dict.yaml" }) do
+        local blob = read_blob(join_path(base_dir, name))
+        if blob then each_blob_line(blob, take_line) end
+    end
+
+    local entry = family[promoted]
+    if not entry then
+        order = order + 1
+        entry = { word = promoted, code = promoted_code, freq = 0, ord = order }
+        family[promoted] = entry
+    end
+    entry.code = promoted_code
+
+    local rest = {}
+    for _, e in pairs(family) do
+        if e.word ~= promoted then rest[#rest + 1] = e end
+    end
+    table.sort(rest, function(a, b)
+        if a.freq ~= b.freq then return a.freq > b.freq end
+        if #a.code ~= #b.code then return #a.code < #b.code end
+        return a.ord < b.ord
+    end)
+
+    local wanted = {}
+    add_text_chars(wanted, promoted)
+    for _, e in ipairs(rest) do add_text_chars(wanted, e.word) end
+    local char_codes = load_char_codes(base_dir, wanted)
+
+    local taken = { [base] = true }
+    local moves = {}
+    for _, e in ipairs(rest) do
+        local full = M.phrase_full_code(e.word, base, char_codes)
+        local cands = M.candidate_new_codes(base, full)
+        local chosen = nil
+        for _, c in ipairs(cands) do
+            if not taken[c] then chosen = c; break end
+        end
+        if not chosen then chosen = cands[#cands] end
+        if chosen then
+            taken[chosen] = true
+            if chosen ~= e.code then moves[#moves + 1] = { e.word, e.code, chosen } end
+        end
+    end
+    if promoted_code ~= base then
+        moves[#moves + 1] = { promoted, promoted_code, base }
+    end
+
+    path = path or M.store_path(M.default_filename)
+    local kept = {}
+    local f = io.open(path, "r")
+    if f then
+        for line in f:lines() do
+            local parsed = M.parse_line(line, 0)
+            if not parsed then
+                kept[#kept + 1] = line
+            else
+                -- 只清「跟本族词有关的旧记录」：凡是 promoted / displaced 落在本族里的
+                -- 行都作废重算。★ 不要按「码前缀命中就删」—— 同一个前缀下可能挂着
+                -- 别的字数的词（4 字词的 4 位码也以 yfx 开头），删了它的记录又不在
+                -- 本次重排范围里，那条调频就凭空丢了。
+                local same = (parsed.promoted == promoted)
+                    or family[parsed.promoted] ~= nil
+                    or family[parsed.displaced] ~= nil
+                if not same then
+                    kept[#kept + 1] = line
+                end
+            end
+        end
+        f:close()
+    end
+
+    local out = io.open(path, "w")
+    if not out then return false end
+    for _, line in ipairs(kept) do out:write(line, "\n") end
+    for _, m in ipairs(moves) do
+        out:write(format_record_line(m[1], m[2], m[1], m[3]), "\n")
+    end
+    out:close()
+    M._last_family_moves = moves
+    return true
+end
+
 function M.append_order(rec, path)
     if type(rec) ~= "table" then return false end
     local promoted = trim(rec.promoted)
