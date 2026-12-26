@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.55"
+version: "2026.12.25.56"
 sort: original
 ...
-#region 两字词（20367 条）
+#region 两字词（20377 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -1595,6 +1595,7 @@ sort: original
 铲雪	jfxh	0
 铲子	jfzk	113
 阐述	jfej	1563
+颤抖	jfdd	983
 昌明	jpmg	574
 猖獗	jpjh	933
 猖狂	jpkm	890
@@ -3493,6 +3494,7 @@ sort: original
 鲽鱼	ddyl	0
 斗鱼	ddylo	0
 豆泡	ddpz	0
+抖腿	ddtb	0
 督查	djws	1193
 督促	djcj	1755
 嘟嘟	djdj	1343
@@ -3722,6 +3724,7 @@ sort: original
 堕落	dlll	1494
 堕胎	dlth	205
 多汁	dlfk	579
+哆嗦	dlsl	995
 俄顷	xeqg	0
 鹅黄	xehm	0
 鹅毛	xemz	0
@@ -3752,6 +3755,7 @@ sort: original
 噩耗	xehz	844
 鳄鱼	xeyl	566
 恶臭	xewd	145
+恶寒	xehf	0
 恩爱	xnxh	344
 恩赐	xnck	188
 恩典	xndm	751
@@ -5638,6 +5642,8 @@ sort: original
 汗液	hfye	589
 悍马	hfms	280
 悍跳	hftc	0
+寒颤	hfqfo	0
+寒战	hfqf	0
 杭育	hpyl	355
 杭州	hpfd	11397
 航班	hpbf	2400
@@ -18126,6 +18132,8 @@ sort: original
 炸毛	fsmz	0
 榨取	fsql	558
 栅栏	fslf	178
+发抖	fsdd	509
+发冷	fslr	0
 摘菜	fhch	0
 摘要	fhyz	1914
 摘要	qhyz	1914
@@ -18165,6 +18173,7 @@ sort: original
 战斗	qfdd	4210
 战功	qfgy	148
 战力	qflk	111
+战栗	qflki	105
 战略	qflh	8000
 战马	qfms	122
 战胜	qfer	1797
@@ -20290,6 +20299,7 @@ sort: original
 微创	wwwx	148
 为荣	wwry	412
 微卷	wwjt	522
+畏寒	wwhf	559
 彩照	chqz	595
 菜板	chbf	542
 踩脚	chjc	0
@@ -20372,7 +20382,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8607 条）
+#region 三字词（8612 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21938,6 +21948,7 @@ sort: original
 打官司	dgs	1023
 打光棍	dgg	520
 打哈欠	dhq	566
+打寒战	dhqi	0
 带回去	dhqv	0
 打呼噜	dhl	0
 打几折	djfi	0
@@ -21952,6 +21963,7 @@ sort: original
 打瞌睡	dke	793
 多看书	dkeu	0
 打篮球	dlq	376
+打冷战	dlqi	0
 丹林镇	dlquv	0
 丢了钱	dlqu	0
 独立站	dlquo	0
@@ -22392,6 +22404,7 @@ sort: original
 掉头吧	dtbi	0
 对头不	dtb	0
 都不在	dbz	658
+打摆子	dbzi	0
 叠被子	dbza	0
 订货单	dhd	0
 大货单	dhdv	0
@@ -22436,6 +22449,7 @@ sort: original
 断舍离	del	0
 断夜奶	dyn	0
 对的吧	ddb	0
+打哆嗦	dds	527
 对话框	dhk	1319
 对接人	djr	0
 蛋卷头	djt	0
@@ -28596,6 +28610,7 @@ sort: original
 帐篷钉	qpd	0
 账单日	qdr	0
 招待所	fds	1071
+直哆嗦	fdsu	0
 招待所	qds	1071
 中国式	fge	268
 招股书	fgei	0
@@ -28776,7 +28791,7 @@ sort: original
 中型犬	fxq	0
 中转仓	ffc	0
 周转仓	ffcu	0
-中转站	fffi	0
+中转站	ffq	0
 种草啊	fcx	0
 种草吧	fcb	0
 重庆话	fqh	0
@@ -28981,7 +28996,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8926 条）
+#region 四字词（8931 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -30804,6 +30819,7 @@ sort: original
 多冒昧啊	dmmx	0
 多肉葡萄	drpt	0
 多如牛毛	drnm	564
+抖如筛糠	drek	0
 多少公里	degl	0
 多少钱啊	deqx	0
 多少钱呢	deqn	0
@@ -31986,6 +32002,7 @@ sort: original
 火上浇油	hejy	0
 火烧眉毛	hemm	0
 火树银花	heyh	0
+浑身发抖	hefd	0
 火中取栗	hfql	496
 货真价实	hqje	165
 获客助手	hkqe	0
@@ -33055,6 +33072,7 @@ sort: original
 孪生姐妹	lejm	0
 孪生兄弟	lexd	0
 绿豆淀粉	lddf	0
+冷得发抖	ldfd	0
 绿肥红瘦	lfhe	0
 略微不同	lwbt	0
 麻痹大意	mbdy	514
@@ -33370,6 +33388,7 @@ sort: original
 目光短浅	mgdq	0
 目光炯炯	mgjj	505
 目光如炬	mgrj	474
+毛骨悚然	mgsr	798
 目空一切	mkyq	539
 蛮可爱的	mkxd	0
 玛卡巴卡	mkbk	0
@@ -37213,6 +37232,7 @@ sort: original
 长话短说	jhde	0
 长句输入	jjer	0
 长篇大论	jpdl	119
+鸡皮疙瘩	jpgd	160
 长驱直入	jqfr	0
 长生不老	jebl	0
 长尾流量	jyll	0
