@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.26.61"
+version: "2026.12.26.62"
 sort: original
 ...
-#region 两字词（20438 条）
+#region 两字词（20441 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -7433,6 +7433,7 @@ sort: original
 芥蓝	jdlf	0
 杰克	jdkev	504
 洁婷	jdtg	0
+结界	jdjda	172
 巾帼	jbgl	171
 尽量	jblx	8120
 斤两	jblxu	0
@@ -20439,11 +20440,13 @@ sort: original
 光子	gxzk	910
 人潮	rnjz	846
 人傻	rnes	0
+人后	rnhd	0
+人前	rnqm	769
 二创	xjwx	0
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8663 条）
+#region 三字词（8664 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -29087,6 +29090,7 @@ sort: original
 干着呢	gqn	0
 带着我	dqw	0
 带着你	dqn	0
+搭帐篷	dqp	0
 小货车	xhj	0
 二合一	xhyv	626
 存着点	cqd	0
@@ -29108,7 +29112,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8967 条）
+#region 四字词（8968 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -37974,6 +37978,7 @@ sort: original
 超前点播	jqdb	0
 认准这个	rqqg	0
 人群画像	rqhx	0
+人前人后	rqrh	0
 螳臂当车	tbdj	0
 特别关心	tbgx	0
 至于这样	fyqy	0
