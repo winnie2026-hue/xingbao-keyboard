@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.50"
+version: "2026.12.25.52"
 sort: original
 ...
-#region 两字词（20245 条）
+#region 两字词（20279 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -1343,6 +1343,7 @@ sort: original
 彩色	chse	2692
 彩霞	chxs	813
 彩信	chxb	1729
+菜心	chxbi	365
 彩照	chfz	595
 彩妆	chfm	357
 彩妆	chfx	357
@@ -2597,6 +2598,7 @@ sort: original
 大菜	dsch	559
 大餐	dscf	1319
 大厂	dsjp	338
+大肠	dsjpv	260
 大锤	dswb	0
 大促	dscj	0
 大跌	dsdd	2325
@@ -3479,6 +3481,7 @@ sort: original
 逗狗	ddgd	0
 鲽鱼	ddyl	0
 斗鱼	ddylo	0
+豆泡	ddpz	0
 督查	djws	1193
 督促	djcj	1755
 嘟嘟	djdj	1343
@@ -6533,6 +6536,7 @@ sort: original
 霍索	hlsl	0
 藿香	hlxx	604
 嚯哟	hlyl	0
+活鱼	hlyla	0
 瀖泋	hlhb	0
 绩效	jkxc	1346
 讥笑	jkxco	107
@@ -7130,6 +7134,7 @@ sort: original
 绛紫	jxzka	0
 酱料	jxlc	0
 降罪	jxzb	0
+豇豆	jxdd	576
 交班	jcbf	540
 交叉	jcws	2150
 交错	jccl	436
@@ -7387,6 +7392,7 @@ sort: original
 借助	jdqj	2180
 借住	jdqji	527
 洁柔	jdrd	0
+芥蓝	jdlf	0
 巾帼	jbgl	171
 尽量	jblx	8120
 斤两	jblxu	0
@@ -8251,6 +8257,7 @@ sort: original
 扣钱	kdqm	210
 扣押	kdys	905
 口才	kdch	1045
+口蘑	kdml	531
 枯槁	kjgz	535
 枯寂	kjjk	447
 枯竭	kjjd	897
@@ -8462,6 +8469,7 @@ sort: original
 拉满	lsmf	0
 拉人	lsrn	1010
 拉直	lsfk	575
+腊肠	lsjp	0
 来啊	lhxs	227
 来吧	lhbs	1474
 来呗	lhbw	0
@@ -8675,6 +8683,7 @@ sort: original
 累死	lwski	2218
 蕾丝	lwskia	295
 肋骨	legj	904
+肋排	leph	489
 肋骨	lwgj	904
 泪奔	lwbn	0
 泪崩	lwbr	0
@@ -8899,6 +8908,7 @@ sort: original
 脸熟	lmej	0
 连按	lmxf	0
 鲢鱼	lmyl	0
+莲藕	lmxd	0
 两侧	lxce	1308
 良策	lxceo	598
 两册	lxcev	0
@@ -10434,6 +10444,9 @@ sort: original
 纽扣	nqkd	202
 纽曼	nqmf	249
 纽约	nqyh	2638
+牛腱	nqjm	437
+牛筋	nqjb	582
+牛排	nqph	1049
 农村	nycw	11875
 农夫	nyfj	345
 农户	nyhj	1321
@@ -11571,6 +11584,7 @@ sort: original
 球鞋	qqxd	932
 球员	qqyt	5580
 囚笼	qqly	0
+秋葵	qqkb	490
 区别	qlbd	8040
 区分	qlfn	1882
 区间	qljm	1224
@@ -13661,6 +13675,7 @@ sort: original
 塑普	sjpj	0
 塑造	sjzz	2156
 簌落	sjll	0
+素鸡	sjjk	0
 酸菜	stch	841
 酸点	stdm	0
 算啦	stls	902
@@ -14312,6 +14327,7 @@ sort: original
 同党	tydp	0
 同等	tydr	1621
 同好	tyhz	770
+茼蒿	tyhzi	335
 同伙	tyhl	221
 同居	tyjl	1787
 同框	tykm	0
@@ -14699,6 +14715,7 @@ sort: original
 万元	wfyt	6736
 腕托	wftl	0
 完啦	wfls	0
+晚市	wfek	0
 王家	wpjs	1033
 汪家	wpjsa	0
 往往	wpwp	11042
@@ -15049,6 +15066,7 @@ sort: original
 握手	wled	1531
 斡旋	wlxt	684
 卧操	wlcz	0
+莴笋	wlsw	0
 乌龟	wjgb	1017
 乌黑	wjhw	234
 芜湖	wjhj	453
@@ -15865,6 +15883,7 @@ sort: original
 校阅	jcyh	0
 叫声	jcer	564
 交货	jchl	729
+茭白	jcbh	571
 校招	xcfz	0
 笑翻	xcff	0
 笑疯	xcfr	0
@@ -16605,6 +16624,7 @@ sort: original
 样品	yppb	2300
 洋节	ypjd	0
 羊皮	yppk	840
+羊排	ypph	568
 要把	yzbs	4461
 幺爸	yzbsa	0
 幺儿	yzxj	0
@@ -18523,6 +18543,7 @@ sort: original
 征服	qrfju	2207
 正负	qrfjv	149
 征集	qrjk	1266
+整鸡	qrjkva	0
 整机	qrjkv	697
 征求	qrqq	913
 征收	qred	1662
@@ -19065,6 +19086,7 @@ sort: original
 主犯	qjff	748
 煮饭	qjffu	396
 主干	qjgf	279
+猪肝	qjgfu	168
 主顾	qjgj	0
 主管	qjgt	4610
 主观	qjgto	1467
@@ -19088,6 +19110,7 @@ sort: original
 主线	qjxm	781
 主演	qjyf	2421
 主要	qjyz	47767
+猪腰	qjyzu	0
 主站	qjqf	877
 主张	qjqp	2430
 助长	qjqpi	255
@@ -19099,6 +19122,7 @@ sort: original
 嘱托	qjtl	0
 助手	qjed	1919
 助学	qjxh	400
+猪血	qjxhu	0
 住的	qjde	1815
 住房	qjfp	4491
 住院	qjyt	2452
@@ -20069,12 +20093,14 @@ sort: original
 铁框	tdkx	0
 金黄	jbhx	349
 酸爽	stex	0
+蒜苔	stth	0
 逼债	bkqh	0
 必穿	bkwt	0
 避开	bkkh	992
 边框	bmkx	650
 辰光	jngx	549
 路况	ljkx	367
+芦笋	ljsw	0
 超量	jzlx	568
 超赞	jzzf	0
 超话	jzhq	0
@@ -20092,6 +20118,7 @@ sort: original
 藤黄	trhx	0
 蒲黄	pjhx	0
 莫慌	mlhx	0
+抹零	mllg	427
 舞者	wjqe	961
 悟净	wjjg	0
 胡扯	hjje	1046
@@ -20117,11 +20144,15 @@ sort: original
 志怪	fkgg	489
 牙床	yswx	0
 衙门	ysmn	243
+鸭血	ysxh	0
+鸭脖	ysbl	0
+鸭掌	ysqp	0
 爽滑	exhq	0
 爽气	exqk	0
 爽口	exkd	784
 爽利	exlk	501
 爆炒	bzjz	765
+包菜	bzch	551
 煸炒	bmjz	0
 照看	qzkf	842
 照料	qzlc	973
@@ -20211,6 +20242,7 @@ sort: original
 城隍	jrhx	565
 城内	jrnw	296
 土黄	tjhx	0
+土鸡	tjjk	0
 圆框	ytkx	0
 怨女	ytnl	562
 圆寸	ytcw	0
@@ -20236,10 +20268,12 @@ sort: original
 创客	wxke	0
 创制	wxfk	0
 几双	jkex	0
+鸡爪	jkfq	0
 军装	jwfx	335
 纯银	jwyb	118
 纯铜	jwty	0
 纯金	jwjb	0
+春笋	jwsw	0
 入宅	rjqh	0
 光电	gxdm	699
 光泽	gxze	714
@@ -20250,7 +20284,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8553 条）
+#region 三字词（8570 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -20620,6 +20654,7 @@ sort: original
 不怪你	bgn	0
 本姑娘	bgnv	0
 玻璃杯	blb	783
+白萝卜	blbu	124
 拜了拜	blbi	0
 避雷吧	blba	0
 病历本	blbo	0
@@ -20828,6 +20863,7 @@ sort: original
 不明智	bmfv	1
 贝宁人	bnr	0
 背单词	bdc	230
+本地菜	bdcv	0
 背黑锅	bhgi	0
 不好改	bhgv	0
 不合规	bhg	0
@@ -21587,6 +21623,7 @@ sort: original
 机械轴	jxfv	0
 急先锋	jxfu	0
 出洋相	jyx	533
+称一下	jyxu	0
 加一下	jyxa	0
 讲一下	jyxov	0
 鸡鸭鹅	jyxai	0
@@ -22269,6 +22306,7 @@ sort: original
 订货单	dhd	0
 大货单	dhdv	0
 定妆粉	dff	0
+豆腐皮	dfp	570
 丢掉了	ddl	0
 断电了	ddlo	0
 丢东西	ddx	0
@@ -23213,6 +23251,7 @@ sort: original
 过世了	gel	0
 过塑机	gsj	0
 过新年	gxn	0
+干香菇	gxg	0
 哈戳戳	hww	0
 憨戳戳	hwwaa	0
 好娃娃	hwwa	0
@@ -23607,6 +23646,7 @@ sort: original
 换电池	hdw	0
 核桃壳	htk	0
 核桃仁	htr	593
+后腿肉	htru	0
 会疼人	htri	0
 核销单	hxdv	0
 换鞋凳	hxd	0
@@ -23645,6 +23685,7 @@ sort: original
 呼啦圈	hlq	568
 红岭站	hlqa	0
 红绿灯	hld	253
+荷兰豆	hldio	0
 黄辣丁	hldv	0
 葫芦岛	hldi	153
 红霉素	hms	0
@@ -24292,6 +24333,7 @@ sort: original
 快捷键	kjj	743
 空城计	kjjo	0
 空格键	kgj	0
+开个价	kgjv	0
 空技能	kjn	0
 空心菜	kxc	572
 控评组	kpz	0
@@ -24482,6 +24524,7 @@ sort: original
 楼道里	ldlv	119
 立冬了	ldlo	0
 劳动者	ldf	1815
+老豆腐	ldfuv	485
 老地方	ldfu	802
 两顿饭	ldfv	0
 劳动者	ldq	1815
@@ -25174,6 +25217,7 @@ sort: original
 那当然	ndr	0
 那倒是	nde	507
 那顿饭	ndf	0
+嫩豆腐	ndfa	0
 那个啥	nge	0
 那好吧	nhb	1
 难喝吧	nhba	0
@@ -25574,6 +25618,7 @@ sort: original
 真厉害	qlhu	0
 整理好	qlhv	0
 其他人	qtr	3336
+前腿肉	qtro	0
 奇峰镇	qfq	0
 秋风起	qfqu	0
 奇异果	qygv	0
@@ -26905,6 +26950,7 @@ sort: original
 挺好用	thyi	1
 挑花眼	thyii	0
 桃木剑	tmj	0
+甜面酱	tmju	0
 陶瓷碗	tcw	0
 陶瓷烫	tct	0
 淘气鬼	tqg	0
@@ -27553,6 +27599,7 @@ sort: original
 新塘围	xtwo	0
 小腿肚	xtd	0
 小小的	xxd	3107
+新鲜的	xxdo	0
 小心点	xxdi	291
 小心车	xxw	0
 小姨妹	xym	0
@@ -27562,6 +27609,7 @@ sort: original
 幸运咖	xykv	0
 笑不活	xbh	0
 笑不停	xbt	0
+杏鲍菇	xbg	0
 笑死啊	xsx	0
 笑死人	xsr	584
 笑死我	xsw	1
@@ -27898,6 +27946,7 @@ sort: original
 有点油	ydyvi	0
 约等于	ydya	0
 用得着	ydf	866
+油豆腐	ydfa	0
 运动服	ydfv	121
 一顿饭	ydfvv	0
 有点烦	ydfvi	0
@@ -28182,6 +28231,7 @@ sort: original
 预收款	yek	0
 原材料	ycl	1986
 院门口	ymk	0
+油麦菜	ymc	0
 约一下	yyx	0
 云贵菜	ygc	0
 云南菜	ync	0
@@ -28736,6 +28786,7 @@ sort: original
 做饭了	zfl	0
 做饭中	zff	0
 做功课	zgk	0
+紫甘蓝	zgl	0
 做两份	zlf	0
 做三份	zsf	0
 做啥子	zez	0
@@ -28805,7 +28856,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8916 条）
+#region 四字词（8918 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -30515,6 +30566,7 @@ sort: original
 顶层设计	dcej	0
 顶礼膜拜	dlmb	0
 顶天立地	dtld	0
+当天到的	dtdd	0
 鼎力相助	dlxq	529
 订酒店啊	djdxo	0
 多加点啊	djdxu	0
