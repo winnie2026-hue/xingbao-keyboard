@@ -89,7 +89,6 @@ def main() -> None:
                          "lua/xingbao/manual_phrase.lua",
                          "wanxiang-lts-zh-hans.gram"):
             assert required in names, required
-        assert "xingbao.user.dict.yaml" in names
         cizu = z.read("xingbao.cizu.dict.yaml").decode("utf-8-sig")
         assert 'version: "2026.12.23.1"' in cizu
 

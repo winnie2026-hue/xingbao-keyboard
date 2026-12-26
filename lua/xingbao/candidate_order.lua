@@ -1405,7 +1405,7 @@ function M.apply_family_promotion(opts, path)
         order = order + 1
         family[word] = { word = word, code = code, freq = tonumber(rest or "") or 0, ord = order }
     end
-    for _, name in ipairs({ "xingbao.cizu.dict.yaml", "xingbao.user.dict.yaml" }) do
+    for _, name in ipairs({ "xingbao.cizu.dict.yaml" }) do
         local blob = read_blob(join_path(base_dir, name))
         if blob then each_blob_line(blob, take_line) end
     end

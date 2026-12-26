@@ -88,9 +88,6 @@ jobs:
               assert '...' in emoji and any(line.strip() and not line.lstrip().startswith('#') and '\t' in line for line in emoji.split('...', 1)[1].splitlines()), 'Emoji dictionary is empty'
           # Never bundle private dynamic phrases from a working computer.
           Path('dynamic_phrases.txt').write_text('', encoding='utf-8')
-          user = Path('xingbao.user.dict.yaml').read_text(encoding='utf-8-sig')
-          assert '...' in user, 'User dictionary needs a standard YAML header'
-          assert all(not line.strip() or line.lstrip().startswith('#') for line in user.split('...', 1)[1].splitlines()), 'Private user entries are not permitted in installer'
           PY
       - name: 获取固定版本的长句模型
         env:

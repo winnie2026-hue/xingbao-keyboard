@@ -2,7 +2,7 @@
 
 流程（2026-12-17 起）：
   new_phrase_pending.tsv → 取读音 → 按星宝规则算基础码（含飞键、uang 左右互击）
-  → 在 7 份普通候选词库查同码 → 无冲突则写入 xingbao.cizu 核心词库区、
+  → 在 6 份普通候选词库查同码 → 无冲突则写入 xingbao.cizu 核心词库区、
   从 dynamic_phrases.txt 删同名条目、从待加清单移除；
   有冲突或读音不唯一的留在清单里，日志记「待人工加形码」。
   写完后按现有流程整表重建 xingbao.cizu（rebuild_on_demand_shapes.py），

@@ -2,6 +2,13 @@
 
 > 2026-12-23 维护者确认（表情检索）：普通字词首选不变。Unicode 表情与颜文字只按中文含义/已确认的星宝编码加入 xingbao.emoji；国家/地区只保留裸国旗候选，不再保留两位字母缩写+旗形式，废止258条直接输入英文国别缩写的专用旗帜码及专用英文缩写区。不得从停用的 OpenCC 原始表重新导入英文旗帜码；中文单字与词组均检查，简繁同义归并，不猜无证据的读音，不把文字解释、宣传语加入表情词库。新增或改码后检查表情对应现有中文码，运行 python tools/import_country_flag_emoji.py --check；不改其他词库及逐码设置。（此条覆盖下文所有旧国旗缩写输入及合并候选说明。）
 
+## 2026-12-26 彻底移除 xingbao.user 静态词库（当前）
+
+- 维护者确认：`xingbao.user.dict.yaml` 已是 0 条词条的空模板；人工/动态加词统一走 `xingbao.cizu` 与 `dynamic_phrases.txt`（满 3 次经 `tools/promote_pending.py` 提升），该文件“星宝用不到、以后都不需要”，故彻底删除。
+- 同步清理：`xingbao.extended.dict.yaml` 移除 `- xingbao.user` 导入（现 7 个导入表：danzi、wxw、cizu、fuhao、emoji、chaojizici、yingwen）；`lua/xingbao/candidate_order.lua` 调频词表移除该文件；`.github/workflows/release-full.yml` 删除“user 必须为空模板”的 CI 校验；`tools/build_mobile_full.py`（expected 集合）、`build_mobile_bundle.py`（assert）、`suggest_common_phrases.py`（ACTIVE_TABLES）、`check_shape_rime.py`/`audit_roots.py`（TABLES）、`import_country_flag_emoji.py`/`sync_emoji_codes.py`/`clean_biaoqing.py`/`probe_emoji_dead.py`（短名 TABLES/ALIVE_TABLES）、`sync_repo.py`（SKIP_NAMES 与空模板清洗死代码）全部移除 user 表项。
+- 不影响：动态加词、`xingbao_fallback.userdb` 学习库、`user.yaml` 配置、`enable_user_dict` 学习开关（与本静态词表无关，保留）。旧 `xmjd6.user.dict.yaml` 属更早方案，历史记录保留。
+- 本机 `D:\Rime` 已删除并清理运行时引用，由维护者自行托盘重新部署；其他设备/手机若残留该文件，升级后不再被导入，可手动删除。
+
 ## 2026-12-25 同码基础码收敛（当前最高优先级，取代「撞码不同音各留基础码」）
 
 **同编码下（只看编码，不看拼音），两字词／三字词／四字词各只留一个基础码，其余全部加形码。**
@@ -258,8 +265,8 @@
 - 删除态只列该编码下的动态词，沿用 `manual_phrase_piece` 的写法：候选正文为空、显示文字放 comment，任何误触都不会把词提交进应用。
 - 按键：回车＝删除当前高亮（复用 `dynamic_phrase.core.delete_phrase`）；Esc 或退格＝取消并还原原编码；空格与数字 1–5 只移动高亮、不提交；方向键与方括号翻页照常；其他键退出删除态并还原原编码。过滤器中删除态只放行删除项与提示行，挡掉工具类噪声候选。
 - 删除后停在删除态并刷新剩余候选，行内提示「已删除动态词：X」；若该编码在静态库还有同名词，提示补一句「（仅删除动态词，静态库仍有同名词）」；该编码已无动态词时追加「该编码已无动态词，Esc 回到编码」。
-- 静态词（`xingbao.cizu` / `xingbao.user` 等）一律不可删、不给入口。若该词已在 `new_phrase_pending.tsv`，删除时一并剔除，防止刚删又被自动提升。
-- 提升脚本 `tools/promote_pending.py`：读清单 → 取读音（`pinyin_simp`）→ 按星宝规则算基础码并补齐飞键与 `uang` 左右互击（复用 `suggest_common_phrases.py` 的 `FINAL_KEYS`／`double_codes`／`encode`）→ 在7份普通候选词库查同码 → 无冲突则写入 `xingbao.cizu` 核心词库区、从 `dynamic_phrases.txt` 删同名条目、从清单移除；有冲突或读音不唯一的留在清单并记「待人工加形码」。写入后按现有流程整表重建 `xingbao.cizu`（`rebuild_on_demand_shapes.py --write`），保持按需形码口径。结果只写 `phrase_promotion_log.txt`，不提醒用户。
+- 静态词（`xingbao.cizu` 等）一律不可删、不给入口（`xingbao.user` 已于 2026-12-26 彻底移除，不再存在）。若该词已在 `new_phrase_pending.tsv`，删除时一并剔除，防止刚删又被自动提升。
+- 提升脚本 `tools/promote_pending.py`：读清单 → 取读音（`pinyin_simp`）→ 按星宝规则算基础码并补齐飞键与 `uang` 左右互击（复用 `suggest_common_phrases.py` 的 `FINAL_KEYS`／`double_codes`／`encode`）→ 在6份普通候选词库（`ACTIVE_TABLES` 已移除 user）查同码 → 无冲突则写入 `xingbao.cizu` 核心词库区、从 `dynamic_phrases.txt` 删同名条目、从清单移除；有冲突或读音不唯一的留在清单并记「待人工加形码」。写入后按现有流程整表重建 `xingbao.cizu`（`rebuild_on_demand_shapes.py --write`），保持按需形码口径。结果只写 `phrase_promotion_log.txt`，不提醒用户。
 - 脚本默认 `--min-count 3`，与新的登记阈值一致；清单里旧格式的 1–2 次历史行不会被自动提升，需要时用 `--min-count 1` 显式处理。默认 dry-run，加 `--write` 才落盘。
 - 验证：`tools/check_phrase_features.py`（隔离夹具 + 真 `weasel-0.17.4/rime.dll`，x64）5 项全过——无动态词编码按 `-` 仍是标点、`-` 只为动态词开删除态且 Esc/退格取消、空格与数字不提交、回车只删动态词且静态库同名副本仍在、清单同步剔除；另含等号加词的逐字选取、单字编码保护、五字码长校验、Esc/退格取消回归。阈值与跨重启继承另用 Lua 层测试逐条覆盖。
 - 已知限制：**iPhone 元书不运行 `phrase_usage` 的 Windows 记录器**（该模块在非 Windows 宿主直接返回空实现），手机上加的动造词不会被计数、不会进待加清单，也不会有 `phrase_usage.tsv` 增长；记录的只有 Windows 小狼毫这一侧。手机与电脑的 `dynamic_phrases.txt` 也不会自动合并，仍按原来的 WebDAV 手动单向传输处理。

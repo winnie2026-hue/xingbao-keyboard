@@ -232,7 +232,6 @@
 | `xingbao.chaojizici.dict.yaml` | 超级字词 |
 | `xingbao.wxw.dict.yaml` | 声笔词组 |
 | `xingbao.fuhao.dict.yaml` | 符号词库 |
-| `xingbao.user.dict.yaml` | 用户自定义词库模板 |
 | `xingbao.cx.dict.yaml` | 反查词典 |
 | `xingbao_punctuation.yaml` | 标点配置 |
 | `hamster.yaml` | 元书自定义键盘布局 |

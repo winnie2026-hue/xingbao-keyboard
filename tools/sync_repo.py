@@ -10,7 +10,6 @@
 
 隐私铁律（仓库 = 初始方案，个人改动只留本地）：
 - dynamic_phrases.txt：直接删除，绝不入库。
-- xingbao.user.dict.yaml：仓库版只留注释模板，不被本地覆盖。
 - days.txt：上传前脱敏——「自定义」段里的有效行全部注释掉，只保留写法示例；
   公共节日、节气照常保留（不含个人信息）。
 - xingbao.cizu.dict.yaml：个人词不得写进核心词库，本机能删就删，词改放动态词库。
@@ -60,7 +59,7 @@ SKIP_NAMES = {
     "new_phrase_pending.tsv", "phrase_usage.tsv", "dynamic_phrases.txt",
     "phrase_promotion_log.txt",
     # 隐私：个人词表只留本地；days.txt 由 anonymize_days() 单独写脱敏版
-    "xingbao.user.dict.yaml", "days.txt",
+    "days.txt",
     # The repository homepage and permanent download URL are maintained in GitHub.
     "README.md",
 }
@@ -222,19 +221,6 @@ def main() -> None:
         if not target.is_file() or target.read_text(encoding="utf-8") != clean:
             target.write_text(clean, encoding="utf-8", newline="\n")
             copied += 1
-
-    # xingbao.user.dict.yaml：仓库版只留注释模板，把有效词行去掉
-    user_dict = repo / "xingbao.user.dict.yaml"
-    if user_dict.is_file():
-        raw = user_dict.read_text(encoding="utf-8")
-        kept = [l for l in raw.splitlines()
-                if not l.strip() or l.startswith("#")]
-        cleaned = "\n".join(kept).rstrip("\n") + "\n\n" + (
-            '---\nname: xingbao.user\nversion: "1.0"\nsort: original\n'
-            'use_preset_vocabulary: false\ncolumns:\n  - text\n  - code\n...\n'
-        )
-        if cleaned != raw:
-            user_dict.write_text(cleaned, encoding="utf-8", newline="\n")
 
     print(f"覆盖 {copied} 个文件，补入 {added} 个文件，删除 {deleted} 个历史文件")
 

@@ -18,7 +18,7 @@ from suggest_common_phrases import ROOT, double_codes, entries  # noqa: E402
 
 HAN = re.compile(r"^[\u3400-\u9fff]+$")
 ROOT_LETTERS = set("viuoa")
-TABLES = ("xingbao.user.dict.yaml", "xingbao.danzi.dict.yaml", "xingbao.wxw.dict.yaml",
+TABLES = ("xingbao.danzi.dict.yaml", "xingbao.wxw.dict.yaml",
           "xingbao.cizu.dict.yaml", "xingbao.fuhao.dict.yaml", "xingbao.emoji.dict.yaml",
           "xingbao.chaojizici.dict.yaml", "xingbao.yingwen.dict.yaml")
 PROTECTED_REGIONS = ("核心词库", "口语功能词", "日常高频短语", "日常语气与应答",

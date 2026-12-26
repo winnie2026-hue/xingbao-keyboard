@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "词库来源" / "emojiall.xlsx"
 EMOJI = ROOT / "xingbao.emoji.dict.yaml"
 ENGLISH = ROOT / "xingbao.yingwen.dict.yaml"
-TABLES = ("user", "danzi", "wxw", "cizu", "chaojizici", "yingwen")
+TABLES = ("danzi", "wxw", "cizu", "chaojizici", "yingwen")
 KEYS = str.maketrans("aiou", "sklj")
 NS = {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 

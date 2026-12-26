@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from suggest_common_phrases import ROOT  # noqa: E402
 
-TABLES = ("xingbao.user.dict.yaml", "xingbao.danzi.dict.yaml", "xingbao.wxw.dict.yaml",
+TABLES = ("xingbao.danzi.dict.yaml", "xingbao.wxw.dict.yaml",
           "xingbao.cizu.dict.yaml", "xingbao.fuhao.dict.yaml", "xingbao.emoji.dict.yaml",
           "xingbao.chaojizici.dict.yaml", "xingbao.yingwen.dict.yaml")
 

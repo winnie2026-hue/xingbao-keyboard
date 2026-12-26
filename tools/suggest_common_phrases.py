@@ -8,7 +8,6 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 ACTIVE_TABLES = (
-    "xingbao.user.dict.yaml",
     "xingbao.fuhao.dict.yaml",
     "xingbao.danzi.dict.yaml",
     "xingbao.wxw.dict.yaml",

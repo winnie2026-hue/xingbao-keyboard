@@ -22,8 +22,6 @@ encoder:
     - length_in_range: [4, 99]
       formula: "AaBaCaZa"
 import_tables:
-  # 自己维护的固定词：优先放在前面。
-  - xingbao.user
   # 星宝键道基础单字与简码。
   - xingbao.danzi
   - xingbao.wxw

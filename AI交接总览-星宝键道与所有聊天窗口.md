@@ -45,7 +45,7 @@ Codex 项目：输入法
 - `xingbao.cizu.dict.yaml`：日常词组、用户确认的增删词、主词典入口。
 - `xingbao.wxw.dict.yaml`：原有 30 条简码词组层。
 - `xingbao.extended.dict.yaml`：兼容/扩展词库入口。
-- `xingbao.user.dict.yaml`：个人静态词；不要误用旧的 `xmjd6.user.dict.yaml`。
+- 原 `xingbao.user.dict.yaml` 已于 2026-12-26 彻底移除（原为 0 条空模板）；人工固定词写 `xingbao.cizu`，动态词走 `dynamic_phrases.txt`。不要误用旧的 `xmjd6.user.dict.yaml`。
 - `xingbao.yingwen.dict.yaml`：普通星宝方案的英文和中英混合快捷词。
 - `xingbao.cx.dict.yaml`：反查/拆分提示相关词库。
 - `xingbao.fuhao.dict.yaml`：符号相关词库。
@@ -155,7 +155,7 @@ rime setup: …/Documents/RimeSharedSupport/, …/Documents/RimeUserData/wanxian
 | 元书输入法 | `01a27df4-a393-7503-9308-f91b88121c33` | 研究元书双击大小写、制作 Cat/橙色皮肤、首次安装包、处理 iPhone 部署 | 当前方案仍未出现在方案列表；优先处理导入目录和部署日志 |
 | cizu加词 | `01a2790a-3be1-7d11-b6ae-9f1b5d247509` | 用户发送词组时默认处理到词组词库 | 最近“不煮饭了/煮饭/煮饭了”未确认写入，先查重和编码 |
 | 星宝键道 | `01a25a02-c095-77c2-8120-532e980d50e5` | 主维护窗口：规则、词库、候选、手机配置、安装包、交接说明 | 当前 idle；修改前先判断候选来源，改后同步交接文档 |
-| user加词 | `01a2790b-379f-7223-a95d-5a0b66aa75cd` | 历史上将用户词加入个人词库 | 先确认当前有效文件是 `xingbao.user.dict.yaml`，不要盲改旧 `xmjd6` 文件 |
+| user加词 | `01a2790b-379f-7223-a95d-5a0b66aa75cd` | 历史上将用户词加入个人词库 | 2026-12-26 起 `xingbao.user.dict.yaml` 已彻底移除，旧加词流程废弃；若该窗口/自动化仍启用请停用或改走 cizu/动态词，勿重建 user 文件 |
 
 ### 6.2 归档/背景窗口
 

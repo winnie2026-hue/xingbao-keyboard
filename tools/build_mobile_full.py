@@ -49,7 +49,7 @@ def verify(files, universal=False):
         "xingbao.extended.dict.yaml", "xingbao.fuhao.dict.yaml",
         "xingbao.ostroke_common.dict.yaml", "xingbao.biaoqing.dict.yaml",
 
-        "xingbao.user.dict.yaml", "xingbao.wxw.dict.yaml",
+        "xingbao.wxw.dict.yaml",
     }
     assert {Path(name).name for name in files if name.endswith(".dict.yaml")} == expected_dictionaries
     # Flat ZIP matches Hamster's direct-import contract and Windows copy install.

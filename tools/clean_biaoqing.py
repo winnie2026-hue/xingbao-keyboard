@@ -17,7 +17,7 @@ import emoji
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "xingbao.emoji.dict.yaml"
-ALIVE_TABLES = ("user", "danzi", "wxw", "cizu", "chaojizici", "yingwen", "fuhao")
+ALIVE_TABLES = ("danzi", "wxw", "cizu", "chaojizici", "yingwen", "fuhao")
 FLAG_RE = re.compile("[\U0001F1E6-\U0001F1FF]{2}")
 
 # ---- 区块白名单：保留聊天表情 ----
