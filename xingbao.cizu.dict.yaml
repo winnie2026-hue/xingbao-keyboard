@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.48"
+version: "2026.12.25.49"
 sort: original
 ...
-#region 两字词（20237 条）
+#region 两字词（20242 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -2693,6 +2693,7 @@ sort: original
 大作	dszl	1403
 大额	dsxe	298
 打拳	dsqt	546
+大山	dsef	1311
 呆在	dhzh	2032
 呆子	dhzk	931
 歹毒	dhdj	567
@@ -9314,6 +9315,7 @@ sort: original
 乱来	ltlh	308
 乱码	ltms	1125
 乱说	ltel	704
+孪生	lter	0
 伦敦	lwdw	1976
 沦陷	lwxm	226
 轮班	lwbf	0
@@ -15861,6 +15863,7 @@ sort: original
 校园	xcyt	3458
 校阅	jcyh	0
 叫声	jcer	564
+交货	jchl	729
 校招	xcfz	0
 笑翻	xcff	0
 笑疯	xcfr	0
@@ -19743,6 +19746,7 @@ sort: original
 工作	gi	108766
 公有	gyy	833
 攻入	gyrj	837
+工期	gyqk	1080
 关键	gio	14622
 关系	gu	35644
 关于	gvv	28983
@@ -20054,6 +20058,7 @@ sort: original
 善人	efrn	604
 善者	efqe	0
 善者	effe	0
+山里	eflk	448
 门框	mnkx	161
 镜框	jgkx	0
 镇宅	qnqh	0
@@ -20242,7 +20247,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8543 条）
+#region 三字词（8547 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -21113,6 +21118,7 @@ sort: original
 菜单栏	cdl	123
 菜单呢	cdn	0
 菜篮子	clz	0
+草履虫	clw	0
 菜市场	cej	338
 菜籽油	czy	598
 餐边柜	cbg	0
@@ -26572,12 +26578,14 @@ sort: original
 双人舞	erw	0
 双刃剑	erj	166
 双沙镇	eeq	0
+深山里	eel	0
 爽肤水	efe	140
 水果茶	egw	474
 水口镇	ekq	0
 水垮垮	ekk	0
 水立方	elf	768
 水龙头	elt	331
+山里头	elti	0
 睡告告	egg	0
 睡了吗	elm	0
 睡了没	elmi	0
@@ -26585,7 +26593,8 @@ sort: original
 沙悟净	ewja	0
 顺口溜	ekl	116
 说不好	ebh	0
-说不停	ebt	0
+双胞胎	ebt	480
+说不停	ebto	0
 说归说	ege	0
 说过没	egm	0
 说了算	els	471
@@ -28787,7 +28796,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8912 条）
+#region 四字词（8914 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -32854,6 +32863,8 @@ sort: original
 屡见不鲜	ljbx	183
 屡教不改	ljbg	0
 屡试不爽	lebe	0
+孪生姐妹	lejm	0
+孪生兄弟	lexd	0
 绿豆淀粉	lddf	0
 绿肥红瘦	lfhe	0
 略微不同	lwbt	0
