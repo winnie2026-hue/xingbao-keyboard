@@ -195,7 +195,7 @@
 
 ### 下载星宝键道
 
-- **完整安装包（Windows 小狼毫、iPhone／iPad 元书）：** [下载最新完整安装包](https://github.com/winnie2026-hue/xingbao-keyboard/releases/latest/download/xingbao-full.zip)（含完整词库、方案、长句模型及星宝元书皮肤，约 333 MB；首次安装、重装或覆盖更新均可使用）。
+- **完整安装包（Windows 小狼毫、iPhone／iPad 元书）：** [下载最新完整安装包](https://github.com/winnie2026-hue/xingbao-keyboard/releases/latest)（在最新发布页的 Assets 中下载 `xingbao-full-日期-提交号.zip`；含完整词库、方案、长句模型及星宝元书皮肤，约 333 MB；首次安装、重装或覆盖更新均可使用）。
 - **历史版本：** [Releases 发布记录](https://github.com/winnie2026-hue/xingbao-keyboard/releases)。旧版增量更新包只用于对应旧版本，不能独立安装。升级前请备份个人词库。
 
 > **不要用 Code → Download ZIP 安装。** 它下载的是仓库源码，不是完整安装包。

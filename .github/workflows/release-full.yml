@@ -161,13 +161,19 @@ jobs:
         run: |
           set -euo pipefail
           sha=$(git rev-parse HEAD)
+          short="${sha:0:7}"
+          date=$(TZ=Asia/Shanghai date +%Y%m%d)
           tag="full-${sha:0:12}"
-          title="星宝键道完整安装包 $(TZ=Asia/Shanghai date +%Y.%m.%d) (${sha:0:7})"
+          title="星宝键道完整安装包 $(TZ=Asia/Shanghai date +%Y.%m.%d) ($short)"
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release already exists; refusing to overwrite it."
             exit 0
           fi
-          gh release create "$tag" "$RUNNER_TEMP/xingbao-full.zip" "$RUNNER_TEMP/xingbao-full.zip.sha256" \
+          # 资产文件名带日期与短提交号，便于在 Releases 中区分历史版本。
+          asset="xingbao-full-${date}-${short}.zip"
+          cp "$RUNNER_TEMP/xingbao-full.zip" "$RUNNER_TEMP/$asset"
+          (cd "$RUNNER_TEMP" && sha256sum "$asset" > "$asset.sha256")
+          gh release create "$tag" "$RUNNER_TEMP/$asset" "$RUNNER_TEMP/$asset.sha256" \
             --repo "$GITHUB_REPOSITORY" --target "$sha" --title "$title" --draft \
             --notes "完整安装包（含当前词库、方案和长句模型）。源码提交：$sha。通过 ZIP、词库一致性及 Rime 空目录编译检查。内含星宝元书皮肤 xingbao.cskin，需在元书皮肤页面单独导入；Windows 可忽略。"
           gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
