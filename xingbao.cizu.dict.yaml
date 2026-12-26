@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.45"
+version: "2026.12.25.46"
 sort: original
 ...
-#region 两字词（20173 条）
+#region 两字词（20196 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -144,6 +144,7 @@ sort: original
 暗中	xffy	1218
 暗自	xfzk	1171
 暗点	xfdm	0
+暗礁	xfjc	564
 肮脏	xpzp	572
 昂贵	xpgb	1036
 昂然	xprf	574
@@ -1299,6 +1300,7 @@ sort: original
 材质	chfk	1303
 彩纸	chfku	0
 财报	chbz	302
+财宝	chbza	121
 财产	chjf	3134
 财富	chfj	4675
 财经	chjg	1217
@@ -1945,6 +1947,7 @@ sort: original
 赤芍	wkez	557
 炽热	wkre	219
 翅膀	wkbp	2546
+痴男	wknf	0
 冲榜	wybp	0
 冲淡	wydf	227
 冲抵	wydk	0
@@ -2333,6 +2336,7 @@ sort: original
 刺猬	ckww	318
 刺眼	ckyf	996
 此举	ckjl	953
+赐下	ckxs	0
 匆匆	cycy	2325
 葱花	cyhq	129
 璁珑	cyly	0
@@ -3691,7 +3695,8 @@ sort: original
 躲让	dlrp	0
 躲在	dlzh	1867
 躲着	dlfe	881
-剁手	dled	0
+舵手	dled	709
+剁手	dledu	0
 堕落	dlll	1494
 俄顷	xeqg	0
 鹅黄	xehm	0
@@ -5130,6 +5135,7 @@ sort: original
 顾虑	gjll	744
 顾盼	gjpf	0
 汩汩	gjgja	598
+古井	gjjg	780
 瓜分	gqfn	876
 瓜葛	gqge	731
 瓜蒌	gqld	0
@@ -7084,7 +7090,8 @@ sort: original
 僵硬	jxyg	1157
 讲吧	jxbs	0
 讲错	jxcl	0
-讲和	jxhe	0
+江河	jxhe	1085
+讲和	jxheo	0
 讲解	jxjd	1731
 奖励	jxlk	5750
 讲理	jxlko	266
@@ -7469,7 +7476,8 @@ sort: original
 进展	jbqf	4112
 近期	jbqk	7374
 近亲	jbqb	110
-近音	jbyb	0
+金银	jbyb	381
+近音	jbybu	0
 妗子	jbzk	439
 劲敌	jgdk	0
 静滴	jgdkv	0
@@ -7711,6 +7719,7 @@ sort: original
 舅父	jqfj	588
 舅妈	jqms	261
 舅母	jqmj	564
+久了	jqle	1
 拘禁	jljb	602
 拘谨	jljbi	169
 拘留	jllq	1181
@@ -8343,6 +8352,7 @@ sort: original
 框架	kmjs	4286
 框架	kxjs	4286
 框框	kmkm	841
+框框	kxkx	841
 框线	kmxm	0
 框住	kmqj	467
 框子	kmzk	484
@@ -12600,6 +12610,7 @@ sort: original
 神人	enrn	847
 神力	enlk	788
 神性	enxg	576
+神罚	enfs	0
 升高	ergz	1891
 升级	erjk	13705
 省级	erjki	2033
@@ -15673,7 +15684,8 @@ sort: original
 橡皮	xxpk	979
 相背	xxbw	503
 骁勇	xcyy	0
-逍遥	xcyz	1147
+小妖	xcyz	1179
+逍遥	xcyzi	1147
 消除	xcjj	4227
 消毒	xcdj	2044
 消防	xcfp	2236
@@ -17492,6 +17504,7 @@ sort: original
 鱼刺	ylck	0
 鱼肚	yldj	0
 鱼干	ylgf	0
+鱼竿	ylgfu	0
 鱼钩	ylgd	0
 预估	ylgj	371
 鱼骨	ylgju	0
@@ -17593,6 +17606,7 @@ sort: original
 御寒	ylhf	109
 御姐	yljd	766
 预判	ylpf	0
+鱼种	ylfy	0
 原委	ytww	728
 鸢尾	ytwwv	0
 鸳鸯	ytyp	399
@@ -20003,6 +20017,8 @@ sort: original
 闪光	efgx	647
 善报	efbz	0
 善人	efrn	604
+善者	efqe	0
+善者	effe	0
 门框	mnkx	161
 镜框	jgkx	0
 镇宅	qnqh	0
@@ -20042,6 +20058,7 @@ sort: original
 翻炒	ffjz	787
 犯错	ffcl	456
 反咬	ffyz	540
+反转	ffft	414
 罪状	zbfx	0
 组装	zjfx	962
 米黄	mkhx	0
@@ -20077,6 +20094,7 @@ sort: original
 潮州	jzfd	1135
 浙贝	qebw	0
 河床	hewx	174
+河神	heen	570
 死状	skfx	0
 框线	kxxm	0
 框子	kxzk	484
@@ -20146,8 +20164,10 @@ sort: original
 城内	jrnw	296
 土黄	tjhx	0
 圆框	ytkx	0
+怨女	ytnl	562
 国潮	gljz	0
 商超	epjz	0
+上贡	epgy	0
 同框	tykx	0
 捅破	typl	1
 受潮	edjz	593
@@ -20168,6 +20188,9 @@ sort: original
 创制	wxfk	0
 几双	jkex	0
 军装	jwfx	335
+纯银	jwyb	118
+纯铜	jwty	0
+纯金	jwjb	0
 入宅	rjqh	0
 光电	gxdm	699
 光泽	gxze	714
@@ -20178,7 +20201,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8489 条）
+#region 三字词（8498 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -20315,7 +20338,8 @@ sort: original
 写一写	xyxo	0
 叙永县	xyxi	0
 鳌太线	xtxv	0
-新同学	xtx	0
+小天鹅	xtx	144
+新同学	xtxo	0
 想不起	xbq	1
 坳背站	xbqv	0
 闲不住	xbqo	0
@@ -23520,6 +23544,7 @@ sort: original
 贺新房	hxf	0
 赫哲族	hfz	508
 黑龙江	hlj	1404
+糊辣椒	hljo	0
 回老家	hlji	1052
 狐狸精	hlju	875
 回了家	hljia	0
@@ -23815,6 +23840,7 @@ sort: original
 家常菜	jjc	803
 金渐层	jjci	0
 将就用	jjy	0
+常见鱼	jjyi	0
 加吉鱼	jjya	0
 解酒药	jjyu	0
 家人们	jrm	0
@@ -23921,6 +23947,7 @@ sort: original
 金字塔	jzt	1191
 仅退款	jtk	0
 九条命	jtm	0
+姜太公	jtg	556
 尽可能	jkn	2249
 就是啊	jex	1
 尽是些	jexa	0
@@ -25050,6 +25077,7 @@ sort: original
 你应该	nygi	0
 哪一家	nyj	0
 那一刻	nyk	2135
+内衣裤	nyki	0
 哪一款	nyko	1
 哪一年	nyn	1
 那一天	nyt	1815
@@ -25482,6 +25510,7 @@ sort: original
 岂不是	qbe	1318
 瞧不上	qbei	0
 企管部	qgb	0
+正规兵	qgbv	0
 这一步	qyb	476
 企业版	qybii	261
 住院部	qybi	1
@@ -27734,6 +27763,7 @@ sort: original
 一百个	ybgv	0
 硬邦邦	ybb	547
 一般吧	ybb	0
+鱼摆摆	ybbu	0
 一杯杯	ybbv	501
 一般般	ybbvu	1
 有病吧	ybbvo	0
@@ -28061,6 +28091,7 @@ sort: original
 云南省	yne	826
 要你说	ynev	0
 云输入	yer	0
+已输入	yera	0
 云同步	ytb	0
 云吞面	ytm	0
 云主机	yqj	0
@@ -28462,6 +28493,7 @@ sort: original
 中国队	fgd	1986
 中国红	fgh	0
 中科院	fky	1537
+放开我	fkw	0
 中辣吧	flbi	0
 重来吧	flbu	0
 中麻辣	fml	0
@@ -28470,7 +28502,7 @@ sort: original
 中型犬	fxq	0
 中转仓	ffc	0
 周转仓	ffcu	0
-中转站	ffq	0
+中转站	fffi	0
 种草啊	fcx	0
 种草吧	fcb	0
 重庆话	fqh	0
@@ -28669,7 +28701,7 @@ sort: original
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8906 条）
+#region 四字词（8908 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -34359,6 +34391,7 @@ sort: original
 手脚冰凉	ejbl	194
 手脚麻利	ejml	0
 手忙脚乱	emjl	227
+神明降临	emjlo	0
 手伸太长	eetj	0
 手下留情	exlq	604
 手写输入	exer	0
@@ -36893,6 +36926,7 @@ sort: original
 长尾流量	jyll	0
 经营看板	jykb	0
 几月几号	jyjh	0
+金银财宝	jycb	0
 涨知识了	qfel	0
 仗义疏财	qyec	0
 招兵买马	fbmm	0
