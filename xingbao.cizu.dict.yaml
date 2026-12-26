@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.25.36"
+version: "2026.12.25.37"
 sort: original
 ...
-#region 两字词（20062 条）
+#region 两字词（20065 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -531,6 +531,7 @@ sort: original
 报警	bzjg	2036
 报考	bzkz	1791
 报名	bzmg	5998
+保命	bzmgi	742
 报盘	bzpf	0
 报社	bzee	1029
 报喜	bzxk	0
@@ -11477,6 +11478,7 @@ sort: original
 球袜	qqws	0
 球鞋	qqxd	932
 球员	qqyt	5580
+囚笼	qqly	0
 区别	qlbd	8040
 区分	qlfn	1882
 区间	qljm	1224
@@ -13964,6 +13966,7 @@ sort: original
 替我	tkwl	1270
 提拔	tkbs	1208
 体感	tkgf	0
+提点	tkdm	181
 天下	tmxs	7124
 天啊	tmxsv	994
 天才	tmch	2822
@@ -20067,7 +20070,7 @@ sort: original
 二创	xjwx	0
 争吵	qrjz	801
 #endregion
-#region 三字词（8419 条）
+#region 三字词（8425 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -20264,6 +20267,7 @@ sort: original
 巴林人	blr	0
 波兰人	blra	0
 不是吧	beb	1
+不上班	bebvi	1
 巴适不	beba	0
 甭说吧	bebv	0
 别说吧	bebo	0
@@ -21339,6 +21343,7 @@ sort: original
 脚指头	jftu	0
 出风头	jfta	0
 出货量	jhl	223
+出汗了	jhla	0
 捡回来	jhli	0
 出货样	jhy	0
 精华液	jhyo	0
@@ -22657,6 +22662,7 @@ sort: original
 改一遍	gybav	0
 搁一边	gyb	0
 改一下	gyx	1
+高意向	gyxo	0
 改语气	gyq	0
 甘雨镇	gyqv	0
 改这个	gfg	0
@@ -25309,6 +25315,7 @@ sort: original
 整好啊	qhxva	0
 真好啊	qhxu	0
 妻妹子	qmz	0
+这么早	qmzo	0
 期末周	qmfv	0
 敲门砖	qmf	0
 真麻烦	qmfu	0
@@ -26967,6 +26974,7 @@ sort: original
 沃尔玛	wxm	879
 沃集鲜	wjx	0
 无彩工	wcg	0
+误操作	wcz	134
 无怪乎	wgh	0
 无厘头	wlt	273
 无明火	wmh	0
@@ -28328,6 +28336,7 @@ sort: original
 砖红色	fhs	0
 转达给	fdgv	0
 装门面	fmm	0
+这么早	fmz	0
 装傻吧	feb	0
 装孙子	fsz	0
 这三个	fsg	754
@@ -28483,11 +28492,12 @@ sort: original
 停车费	tjf	169
 你这个	nqg	0
 你看这	nkq	0
+你可以	nky	1
 住着呢	qqn	0
 他这人	tqr	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8882 条）
+#region 四字词（8885 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -29242,6 +29252,7 @@ sort: original
 不是一个	beyg	1425
 不说别的	bebd	0
 不说不说	bebe	0
+不睡懒觉	belj	0
 不松不急	bsbj	0
 不速之客	bsfk	640
 不算什么	bsem	260
@@ -32217,6 +32228,7 @@ sort: original
 快捷指令	kjfl	0
 快快乐乐	kkll	150
 快了快了	klkl	0
+看来看去	klkq	0
 快马加鞭	kmjb	0
 快起床啊	kqwxo	0
 快去吃啊	kqwx	0
@@ -33027,6 +33039,7 @@ sort: original
 你解释下	njex	0
 你看看你	nkkn	0
 你看一下	nkyx	0
+你可以啊	nkyxi	0
 你看着办	nkfb	0
 你看着办	nkqb	0
 你可真行	nkqx	0
