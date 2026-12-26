@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.26.63"
+version: "2026.12.26.64"
 sort: original
 ...
-#region 两字词（20443 条）
+#region 两字词（20447 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -12726,6 +12726,7 @@ sort: original
 神力	enlk	788
 神性	enxg	576
 神罚	enfs	0
+神格	enge	609
 升高	ergz	1891
 升级	erjk	13705
 省级	erjki	2033
@@ -14355,6 +14356,7 @@ sort: original
 挺远	tgyt	105
 挺住	tgqj	767
 听劝	tgqt	0
+停了	tgle	740
 同胞	tybz	2381
 通报	tybza	1721
 痛包	tybzo	0
@@ -15086,6 +15088,7 @@ sort: original
 问她	wntso	0
 问我	wnwl	4333
 问讯	wnxw	0
+瘟神	wneno	574
 嗡嗡	wrwr	832
 喔喔	wlwl	690
 龌龊	wlwli	476
@@ -20220,6 +20223,7 @@ sort: original
 逼债	bkqh	0
 必穿	bkwt	0
 避开	bkkh	992
+陛下	bkxs	1129
 边框	bmkx	650
 辰光	jngx	549
 路况	ljkx	367
@@ -20448,7 +20452,7 @@ sort: original
 二班	xjbf	747
 争吵	qrjz	801
 #endregion
-#region 三字词（8664 条）
+#region 三字词（8665 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -29112,9 +29116,10 @@ sort: original
 你可以	nky	1
 住着呢	qqn	0
 他这人	tqr	0
+天晴了	tqlvo	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8969 条）
+#region 四字词（8970 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -38061,6 +38066,7 @@ sort: original
 在开车啊	zkjx	0
 围魏救赵	wwjq	0
 哪有这事	nyqe	0
+你又行了	nyxl	0
 只能这样	fnqy	0
 原来在这	ylzq	0
 动辄得咎	dqdj	0
