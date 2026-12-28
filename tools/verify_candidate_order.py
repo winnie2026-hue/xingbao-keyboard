@@ -23,9 +23,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ORDER = ROOT / "candidate_order.txt"
 CIZU = ROOT / "xingbao.cizu.dict.yaml"
-# 0 键调频对单字（danzi）和表情（emoji）同样生效，三本词库都要参与核对，
-# 否则在表情/单字上按 0 写出的记录会被误判成「原码不是该词的码」。
-OTHER_DICTS = [ROOT / "xingbao.danzi.dict.yaml", ROOT / "xingbao.emoji.dict.yaml"]
+# 0 键调频可作用于 xingbao.extended.dict.yaml 的 import_tables 导入的全部候选表，
+# 这里必须与该清单保持一致；漏加载 wxw/fuhao/chaojizici/yingwen 时，在这些表候选上
+# 按 0 写出的记录会被误判成「原码不是该词的码」（如 wxw 表的「巛 aaa」）。
+OTHER_DICTS = [
+    ROOT / "xingbao.danzi.dict.yaml",
+    ROOT / "xingbao.wxw.dict.yaml",
+    ROOT / "xingbao.fuhao.dict.yaml",
+    ROOT / "xingbao.emoji.dict.yaml",
+    ROOT / "xingbao.chaojizici.dict.yaml",
+    ROOT / "xingbao.yingwen.dict.yaml",
+]
 
 
 def load_rows():

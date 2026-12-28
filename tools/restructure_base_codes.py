@@ -4,6 +4,10 @@ r"""同码基础码收敛（2026-12-25 维护者新口径）：
 其余词补形码（形码=依次各字的首字根，一位不够两位，两位仍撞则共存）；
 单字、简码（码长不足）、国家块、超长词一律不动。
 
+飞键（zh=f/q、ch=w/j）与 uang 左右互击（m/x）的孪生行是同一词的合法编码
+变体（2026-12-28 维护者确认）：脚本按读音识别 twin 行并锁定原码（含形码后缀），
+不参与 winner／补形码；孪生码被同字数词占用时按同码共存处理，不在此收敛。
+
 用法：python restructure_base_codes.py [--write]
 """
 import sys
@@ -89,23 +93,74 @@ for r in normal:
     if (r['base'], r['w']) in PINS:
         r['f'] = 10 ** 9
 
+# 飞键/uang 孪生变体识别：同一读音下存在多个合法基础码（zh f|q、ch w|j、uang m|x），
+# 且词库中已出现另一孪生基础码的行。这类行是「编码变体」而非竞争同码的不同词，
+# 收敛时原样保留（含形码后缀），不参与 winner/补形码，也不被改码。
+import check_candidate_rules as C  # noqa: E402
+_snap = C.Snapshot(ROOT, None)
+_tables, _groups, _rows, _shapes = C.load(_snap)
+_weights, _readings, _usage = C.corpus(_snap)
+_chars = C.char_readings(_snap)
+_bases_cache = {}
+
+
+def _legal_bases(word):
+    if word not in _bases_cache:
+        out = []
+        for rd in C.word_readings(word, _readings, _chars):
+            try:
+                bases, _allowed = C.base_and_shapes(word, rd)
+            except (KeyError, IndexError):
+                continue
+            if bases:
+                out.append(set(bases))
+        _bases_cache[word] = out
+    return _bases_cache[word]
+
+
+_present_bases = defaultdict(set)
+for r in normal:
+    _present_bases[r['w']].add(r['base'])
+
+for r in normal:
+    r['twin'] = False
+    for bset in _legal_bases(r['w']):
+        if len(bset) > 1 and r['base'] in bset and any(
+                b != r['base'] and b in _present_bases[r['w']] for b in bset):
+            r['twin'] = True
+            break
+
 groups = defaultdict(list)
 for r in normal:
     groups[(r['base'], r['n'])].append(r)
 
 occupied = {r['c'] for r in fixed} | {r['base'] for r in normal}
-stat = {'组': len(groups), '多词组': 0, '保基础码': 0, '补一位': 0, '补两位': 0, '共存': 0}
+stat = {'组': len(groups), '多词组': 0, '保基础码': 0, '补一位': 0, '补两位': 0,
+        '共存': 0, '孪生变体保留': 0}
 for key in sorted(groups, key=lambda k: (k[0], k[1])):
     mem = sorted(groups[key], key=lambda r: (-r['f'], r['w'], r['old']))
     base = key[0]
+    variants = [r for r in mem if r.get('twin')]
+    canon = [r for r in mem if not r.get('twin')]
+    for r in variants:
+        r['new'] = r['c']  # 原样保留，形码后缀也不动
+    stat['孪生变体保留'] += len(variants)
     if len(mem) == 1:
-        mem[0]['new'] = base
-        stat['保基础码'] += 1
+        if not mem[0].get('twin'):
+            mem[0]['new'] = base
+            stat['保基础码'] += 1
+        # 孪生变体行已在上面锁定为原码（可能带形码后缀），不再剥后缀
         continue
     stat['多词组'] += 1
-    mem[0]['new'] = base
+    if not canon:
+        # 整组都是孪生变体：全部共存，不补形码
+        for r in mem:
+            r['new'] = r['c']
+        stat['共存'] += len(mem)
+        continue
+    canon[0]['new'] = base
     stat['保基础码'] += 1
-    for r in mem[1:]:
+    for r in canon[1:]:
         pick = None
         for s in suffixes(r['w']):
             code = base + s
@@ -123,7 +178,10 @@ for key in sorted(groups, key=lambda k: (k[0], k[1])):
 changed = [r for r in normal if r['new'] != r['old']]
 print('分组', stat['组'], '多词组', stat['多词组'], '保基础码', stat['保基础码'],
       '补一位', stat['补一位'], '补两位', stat['补两位'], '仍共存', stat['共存'],
-      '改码行', len(changed))
+      '孪生变体保留', stat['孪生变体保留'], '改码行', len(changed))
+twin_changed = [r for r in changed if r.get('twin')]
+if twin_changed:
+    print('!! 孪生变体被改码（应为 0）:', [(r['w'], r['old'], r['new']) for r in twin_changed[:10]])
 for r in changed[:8]:
     print(f"  {r['w']}\t{r['old']} -> {r['new']}\t词频={r['f']}")
 if '--write' not in sys.argv:
@@ -149,13 +207,16 @@ while i < len(lines):
             head = head[:head.rindex('（')] + f'（{len(idx)} 条）'
         out.append(head)
         codeseen = defaultdict(list)
+        twin_by_i = {r['i']: r.get('twin', False) for r in normal}
         for k in idx:
             codeseen[newcode[k]].append(k)
         for k in idx:
             code = newcode[k]
             if not codeseen[code]:
                 continue
-            mem = sorted(codeseen[code], key=lambda x: (-freq[lines[x].split('\t')[0]], len(newcode[x]), lines[x].split('\t')[0]))
+            mem = sorted(codeseen[code], key=lambda x: (
+                1 if twin_by_i.get(x) else 0,
+                -freq[lines[x].split('\t')[0]], len(newcode[x]), lines[x].split('\t')[0]))
             for x in mem:
                 f = lines[x].split('\t')
                 out.append('\t'.join([f[0], newcode[x]] + f[2:]))

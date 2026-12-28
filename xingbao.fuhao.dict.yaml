@@ -1,6 +1,6 @@
 ---
 name: xingbao.fuhao
-version: "2026.12.25.1"
+version: "2026.12.28.1"
 sort: original
 ...
 
@@ -150,6 +150,7 @@ Pa	psk
 B	zkjd
 千字节	qzj
 兆字节	qzj
+兆字节	fzj
 MB	fzj
 吉字节	jzj
 太字节	tzj
@@ -200,6 +201,7 @@ Gy	gerb
 连字符	lzf
 ‐	lzf
 破折号	pfh
+破折号	pqh
 —	pfh
 双竖线	eex
 ‖	eex
@@ -507,6 +509,7 @@ E£	xjb
 菱形	lgxg
 ◊	lgxg
 双破折号	epqh
+双破折号	epfh
 ⸺	epqh
 方括号	fkh
 [ ]	fkh
