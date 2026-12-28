@@ -7,7 +7,7 @@
 -- 飞键孪生码不作选键依据（吱另有 zkouo，仍取基础码 fkou 的 f）。
 -- 噢 读 o（xl，韵母 o 在 l 键），不是 ou —— 所以 x 层没有 ou 位置。
 --
--- 3 位同字母码被三字词占用的（bbb/ddd/fff/hhh/lll/mmm/www/xxx/yyy），拟声候选按
+-- 3 位同字母码被三字词占用的（bbb/ddd/fff/hhh/jjj/lll/mmm/www/xxx/yyy），拟声候选按
 -- quality 20000 排第一，原三字词退第二，不删除。
 --
 -- 注意：Lua 的 `%1` 是反向引用，`^(x)%1+$` 这种写法匹配不到三个以上的重复，
@@ -22,6 +22,7 @@ local direct = {
     f = "吱",  -- 吱 fkou
     g = "嘎",  -- 嘎 gs
     h = "哈",  -- 哈 hs
+    j = "嚼",  -- 嚼 jcou（基础码首键 j；另读 jué 的 jhouo 不作依据）
     k = "咔",  -- 咔 ksoi
     l = "啦",  -- 啦 lso
     m = "喵",  -- 喵 mcoi

@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.26.69"
+version: "2026.12.28.71"
 sort: original
 ...
-#region 两字词（20482 条）
+#region 两字词（20495 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -3560,6 +3560,7 @@ sort: original
 度量	djlx	979
 堵车	djje	608
 毒圈	djqt	0
+赌注	djqj	302
 端口	dtkd	4294
 端倪	dtnk	892
 端匹	dtpk	0
@@ -3772,6 +3773,7 @@ sort: original
 鳄鱼	xeyl	566
 恶臭	xewd	145
 恶寒	xehf	0
+鹅绒	xery	0
 恩爱	xnxh	344
 恩赐	xnck	188
 恩典	xndm	751
@@ -10688,6 +10690,7 @@ sort: original
 牌桌	phfl	546
 派别	phbd	184
 派送	phsy	896
+排版	phbfiu	1430
 攀岩	pfyf	178
 盘查	pfws	0
 盘点	pfdm	685
@@ -15108,6 +15111,7 @@ sort: original
 问我	wnwl	4333
 问讯	wnxw	0
 瘟神	wneno	574
+问鼎	wndgo	140
 嗡嗡	wrwr	832
 喔喔	wlwl	690
 龌龊	wlwli	476
@@ -19820,6 +19824,7 @@ sort: original
 阿那	xsns	0
 阿剌	xsls	0
 阿叱	xswk	0
+下注	xsqj	922
 安全	xiv	21523
 白天	bvv	6128
 办法	bav	21119
@@ -20237,12 +20242,14 @@ sort: original
 山竹	efqj	551
 门框	mnkx	161
 门卫	mnww	326
+闷痘	mndd	0
 镜框	jgkx	0
 镇宅	qnqh	0
 阵营	qnyg	825
 真鲷	qndc	0
 真脏	qnzp	0
 铁框	tdkx	0
+投广	tdgm	0
 金黄	jbhx	349
 酸爽	stex	0
 蒜苔	stth	0
@@ -20274,6 +20281,7 @@ sort: original
 莫慌	mlhx	0
 抹零	mllg	427
 魔术	mlej	642
+摸着	mlfe	1118
 舞者	wjqe	961
 悟净	wjjg	0
 胡扯	hjje	1046
@@ -20305,6 +20313,8 @@ sort: original
 痔疮	fkwx	303
 志怪	fkgg	489
 值当	fkdp	0
+直通	fktyua	1010
+直达	fkds	749
 牙床	yswx	0
 衙门	ysmn	243
 鸭血	ysxh	0
@@ -20406,6 +20416,7 @@ sort: original
 干货	gfhlv	0
 巨爽	jlex	0
 巨峰	jlfr	0
+聚量	jllxvo	0
 小炒	xcjz	608
 小命	xcmg	769
 小牛	xcnq	1474
@@ -20463,7 +20474,9 @@ sort: original
 夹了	jsle	0
 甲鱼	jsyl	173
 夹带	jsdh	0
+假货	jshli	612
 别吵	bdjz	0
+别扔	bdrr	0
 创客	wxke	0
 创制	wxfk	0
 几双	jkex	0
@@ -20487,7 +20500,7 @@ sort: original
 争吵	qrjz	801
 正神	qren	0
 #endregion
-#region 三字词（8679 条）
+#region 三字词（8685 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -20693,7 +20706,8 @@ sort: original
 北欧人	bxri	0
 变性人	bxro	0
 巴掌大	bqda	0
-不住地	bqd	0
+不住地	bqdv	0
+不确定	bqd	0
 冰淇淋	bql	1375
 不去了	bqlv	1
 巴掌脸	bqla	0
@@ -23988,7 +24002,8 @@ sort: original
 红薯藤	het	0
 红薯干	heg	0
 回家了	hjl	1
-回城里	hjli	0
+回城里	hjliv	0
+含金量	hjli	896
 回复中	hff	0
 回购吧	hgb	0
 回龙埔	hlp	0
@@ -25840,6 +25855,7 @@ sort: original
 普速速	psso	0
 葡萄酒	ptj	1680
 蒲公英	pgy	900
+拍个图	pgt	0
 普拉达	pld	0
 普利策	plc	0
 普米族	pmz	511
@@ -27006,6 +27022,7 @@ sort: original
 随便啦	sbl	0
 随便你	sbn	0
 随便挑	sbt	0
+搜不到	sbdi	1
 随你啊	snxa	0
 孙女婿	snx	0
 随你吧	snba	0
@@ -27370,6 +27387,7 @@ sort: original
 土家族	tjz	851
 菟丝子	tsz	0
 团购券	tgq	0
+投广告	tgg	0
 团团转	ttf	114
 腿肚子	tdz	482
 退课吧	tkb	0
@@ -28998,6 +29016,7 @@ sort: original
 这一页	fyyo	0
 状态好	fth	0
 服帖烫	ftt	0
+直通车	ftw	286
 追悼会	fdh	166
 准备好	qbh	1395
 资生堂	zet	158
@@ -29168,7 +29187,7 @@ sort: original
 天晴了	tqlvo	0
 泼脏水	pze	0
 #endregion
-#region 四字词（8987 条）
+#region 四字词（8990 条）
 阿巴阿巴	xbxba	0
 行吧行吧	xbxb	0
 阿迪达斯	xdds	181
@@ -34014,6 +34033,7 @@ sort: original
 破防了啊	pflx	0
 破防了呀	pfly	0
 破釜沉舟	pfjf	583
+拍着胸脯	pfxp	0
 破镜重圆	pjwy	0
 破口大骂	pkdm	167
 贫苦百姓	pkbx	0
@@ -35007,6 +35027,7 @@ sort: original
 是生是死	eees	0
 深山老林	eell	553
 商商量量	eello	0
+双手奉上	eefe	0
 说完了啊	ewlx	0
 说完了吧	ewlb	0
 说一声吧	eyeb	0
@@ -38114,6 +38135,7 @@ sort: original
 就算这样	jsqy	0
 少来这套	elqt	0
 时令水果	eleg	0
+实力不济	elbj	0
 小心车啊	xxjx	0
 洗洗干净	xxgj	0
 多多关照	ddgq	0
