@@ -7,7 +7,7 @@
 # 排序规则：主体按编码 ASCII 升序；同码内保持原行序（行序即候选先后）；国家/地区裸旗区固定在文件末尾。
 ---
 name: xingbao.emoji
-version: "2026.12.26.3"
+version: "2026.12.28.1"
 sort: original
 use_preset_vocabulary: false
 columns:
@@ -475,10 +475,9 @@ columns:
 🧔	dhz
 📃	djb
 🎰	djbl
-🦄	dje
 🔖	djej
 🏙	djek
-🦄	djet
+🦄	djeu
 🎰	djjp
 🏖	djjs
 ⛴	djlw
