@@ -1,6 +1,6 @@
 ---
 name: xingbao.cizu
-version: "2026.12.28.78"
+version: "2026.12.28.79"
 sort: original
 ...
 #region 两字词（20711 条）
@@ -20716,7 +20716,7 @@ sort: original
 正神	qren	0
 整晚	qrwf	778
 #endregion
-#region 三字词（8999 条）
+#region 三字词（8994 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -23331,7 +23331,6 @@ sort: original
 富贵命	fgm	0
 这个吗	fgm	0
 这个吗	fgmo	0
-这个吗	qgmo	0
 富坪站	fpq	0
 覆盆子	fpz	537
 馥芮白	frb	0
@@ -23368,7 +23367,6 @@ sort: original
 够呛啊	gqx	0
 干这些	gqx	0
 干这些	gqxvo	0
-干这些	gfxvo	0
 尬住吧	gqbv	0
 够呛吧	gqb	0
 敢不敢	gbg	843
@@ -25133,7 +25131,6 @@ sort: original
 篮球场	lqj	257
 梁启超	lqj	146
 梁启超	lqja	146
-梁启超	lqwa	146
 篮球队	lqd	143
 篮球服	lqf	0
 篮球馆	lqg	0
@@ -26304,7 +26301,6 @@ sort: original
 妻妹子	qmz	0
 这么早	qmz	0
 这么早	qmzo	0
-这么早	fmzo	0
 期末周	qmfv	0
 敲门砖	qmf	0
 这么着	qmf	0
@@ -28936,7 +28932,6 @@ sort: original
 右耳出	yxjvv	0
 与会者	yhf	221
 樱花粉	yhfv	0
-与会者	yhfv	221
 樱桃色	yts	0
 已推送	ytsa	0
 硬硬的	yydv	0
