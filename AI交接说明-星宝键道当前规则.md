@@ -744,7 +744,7 @@
 - 验证：隔离目录真实引擎对30个非引号标点的中英/半全角共120项检查通过，并核对实际编译后的符号表。未在实体 iPhone 验证，不可宣称已实机通过。检查脚本 tools/check_mobile_native.py 和 .ps1；只操作临时测试目录，不部署用户输入法。
 - fixed-punctuation 初版、V2、native-punctuation 包均已作废，不再导入。额外 mobile_punctuation.lua 及旧 Lua 模拟测试已移除。保留旧包仅用于历史追溯，不能恢复其注册方式。
 - AI 不替用户部署、不重启输入法、不上传 GitHub；电脑 schema/custom/symbols、词库、单字顺序及学习记录不改。
-- 同键连打拟声由 `lua/xingbao/repeated_char.lua` 提供：同一个键连打 ≥3 次，出该键对应拟声字，连打几次出几个字；1～2 个字母不触发，混合输入不触发。取键唯一判据是字的基础码首键（哈 `hs`→h、咚 `dyou`→d、吱 `fkou`→f、啦 `lso`→l、嗖 `sdo`→s、呜 `wjou`→w、咦 `ykova`→y），零声母字加 `x` 前缀并用其韵母键（啊 `xs`→`xsss`、噢 `xl`→`xlll`、呃 `xe`→`xeee`、唉 `xh`→`xhhh`、诶 `xw`→`xwww`、嗷 `xz`→`xzzz`、嗯 `xn`／`xr`→`xnnn`／`xrrr`）；`噢` 读 o 不是 ou，故 x 层无 ou 位置，`xddd` 作废。飞键孪生码不作选键依据（吱另有 `zkouo` 仍取 f）。`x` 键自身直接连打是「嘻」（`xkov`）。拟声候选排在同码静态词之前但不删词（`bbb` 冰霸杯、`fff` 分分钟、`xxx` 啊啊啊等退第二）。`topup/enabled` 为 false 时第 4 码不会被顶出；将来开追顶需保护 `x` 开头与同键连打输入。完整键位表见《词库维护规则.md》。
+- 同键连打拟声由 `lua/xingbao/repeated_char.lua`（翻译器）+ `lua/xingbao/repeated_char_stream.lua`（处理器）提供，**只有两档**：恰好 3 个字出三字候选（`hhh` 哈哈哈）；4 个字及以上不再造整串候选，改为长按流水上屏，同键一直按就一直出（按 5 下 `h` = 5 个「哈」）。该长度已被真词占用时让位（`hhhh` 嗨嗨、`jjjj` 出处/斤斤计较、`dddd` 豆豆、`wwww` 微微……，全表见 `tools/check_repeated_char_blocked.py` 与《词库维护规则.md》）；自身重复词（`hhhh` 哈哈哈哈）不算真词。1～2 个字母不触发，混合输入不触发。取键唯一判据是字的基础码首键（哈 `hs`→h、咚 `dyou`→d、吱 `fkou`→f、啦 `lso`→l、嗖 `sdo`→s、呜 `wjou`→w、咦 `ykova`→y），零声母字加 `x` 前缀并用其韵母键（啊 `xs`→`xsss`、噢 `xl`→`xlll`、呃 `xe`→`xeee`、唉 `xh`→`xhhh`、诶 `xw`→`xwww`、嗷 `xz`→`xzzz`、嗯 `xn`／`xr`→`xnnn`／`xrrr`）；`噢` 读 o 不是 ou，故 x 层无 ou 位置，`xddd` 作废。飞键孪生码不作选键依据（吱另有 `zkouo` 仍取 f）。`x` 键自身直接连打是「嘻」（`xkov`）。3 字拟声候选排在同码静态词之前但不删词（`bbb` 冰霸杯、`fff` 分分钟等退第二）。`topup/enabled` 为 false 时第 4 码不会被顶出；将来开追顶需保护 `x` 开头与同键连打输入。完整键位表见《词库维护规则.md》。
 - i 前缀英文联想及 i／;f 重复上屏已取消，i 回归普通方案编码；英文使用正常中英切换。
 - 英文自动加空格开关为 `eng_space`。
 - 空码数字仍由 `lua/xmjd6/direct_ascii.lua` 直接上屏；该处理器不再处理任何标点。

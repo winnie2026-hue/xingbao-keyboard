@@ -1,5 +1,16 @@
 -- repeated_char.lua
--- 同键连打 ≥3 次出拟声字：连打几次就出几个字（4 次 → 4 个）。
+-- 同键连打只有两档：
+--   1) 恰好 3 个字 → 出三字候选（hhh → 哈哈哈，quality 20000 排第一）
+--   2) 4 个字及以上 → 不再生成整串候选，改为「长按流水上屏」：
+--      同键一直按下去，每按一次就把当前这一串直接上屏（见 repeated_char_stream.lua）
+--
+-- 为什么不再生成 4 个字以上的候选：4 连的码会被真词占用（hhhh=嗨嗨、jjjj=出处/斤斤计较、
+-- dddd=豆豆、xxxx=想想……），自动造的「哈哈哈哈」/「嚼嚼嚼嚼」会把真词挤下去。
+--
+-- 抢不抢的判据：这个长度上有没有真词（全库 danzi/wxw/cizu/chaojizici 扫一遍；
+-- 「同一个字重复 N 次」的自身词不算真词，如 hhhh=哈哈哈哈 不算）。有真词就让位，
+-- 流式从下一个空着的长度开始（哈：4 连让给「嗨嗨」，5 连起开始流式）。
+-- 改动词库后可用 tools/check_repeated_char_blocked.py 复算核对本文件的 blocked 表。
 --
 -- 取键依据（唯一判据）：字的基础码首键；零声母（元音起头）的字才加 x 前缀。
 --   · 有母音/半元音起头 → 直接用该声母键：哈 hs→h、咚 dyou→d、喵 mcoi→m、吱 fkou→f、呜 wjou→w、啦 lso→l、嗖 sdo→s
@@ -46,6 +57,24 @@ local prefixed = {
     r = "嗯",  -- 嗯 xr（ng）
 }
 
+-- 长度 → 该长度的同字母码已被真词占用（真词 = 不是「同一个字重复 N 次」的自身词）。
+-- 由 tools/check_repeated_char_blocked.py 全库复算生成，改动词库后可重跑核对。
+local blocked = {
+    d = { [4] = true },  -- 咚 4 连：豆豆、滴滴答答
+    f = { [4] = true },  -- 吱 4 连：泛泛、重中之重
+    g = { [4] = true },  -- 嘎 4 连：乖乖
+    h = { [4] = true },  -- 哈 4 连：嗨嗨（hhhh=哈哈哈哈 属自身重复词，不算）
+    j = { [4] = true },  -- 嚼 4 连：出处、斤斤计较
+    l = { [4] = true },  -- 啦 4 连：落落、来了来了
+    m = { [4] = true },  -- 喵 4 连：密密麻麻
+    p = { [4] = true },  -- 啪 4 连：胖胖、乒乒乓乓
+    s = { [4] = true },  -- 嗖 4 连：飒洒
+    w = { [4] = true },  -- 呜 4 连：微微
+    x = { [4] = true },  -- 嘻 4 连：想想、啊啊啊啊
+    y = { [4] = true },  -- 哟 4 连：用用、呦呦嘤嘤
+    z = { [4] = true },  -- 啧 4 连：早早
+}
+
 local function translator(input, seg)
     if #input < 3 then
         return
@@ -58,7 +87,7 @@ local function translator(input, seg)
         -- 同一字母连打：hhh → 哈哈哈，xxx → 嘻嘻嘻
         ch, count = direct[first], #input
     elseif first == "x" and #input >= 4 then
-        -- x + 同一韵母键连打 ≥3：xsss → 啊啊啊（x 不计入字数）
+        -- x + 同一韵母键连打：xsss → 啊啊啊（x 不计入字数）
         local rest = input:sub(2)
         local vowel = rest:sub(1, 1)
         if prefixed[vowel] and rest:match("^" .. vowel .. "+$") then
@@ -70,6 +99,11 @@ local function translator(input, seg)
         return
     end
 
+    -- 只出 3 个字这一档；4 个字起交给流水上屏（repeated_char_stream.lua），不再生成整串候选
+    if count ~= 3 then
+        return
+    end
+
     local text = string.rep(ch, count)
     local cand = Candidate("repeated_char", seg.start, seg._end, text, "")
     cand.quality = 20000
@@ -77,5 +111,10 @@ local function translator(input, seg)
 end
 
 M.func = translator
+
+-- 供 repeated_char_stream.lua（流水上屏处理器）共用同一套键位与占用表
+M.direct = direct
+M.prefixed = prefixed
+M.blocked = blocked
 
 return M
