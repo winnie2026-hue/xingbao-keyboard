@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.99"
+version: "2026.12.29.100"
 sort: original
 ...
-#region 两字词（21481 条）
+#region 两字词（21495 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -21437,6 +21437,20 @@ sort: original
 顶功	dggy	0
 懂我	dywl	0
 狗哥	gdge	0
+单量	dflx	0
+单箱	dfxx	0
+核下	hexs	0
+海派	hhph	0
+加完	jswfa	0
+卡车	ksje	0
+卡派	ksphi	0
+偏远	pmyti	0
+起运	qkyw	0
+取大	qlds	0
+整数	qrejv	0
+如实	rjeka	0
+超重	wzfy	0
+一撇	ykpd	0
 缓冲	htwy	0
 借你	jdnki	0
 借我	jdwli	0
@@ -21486,7 +21500,7 @@ sort: original
 内乱	nwlt	0
 小熊	xcxy	827
 油壶	ydhj	0
-#region 三字词（8291 条）
+#region 三字词（8296 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -29706,6 +29720,11 @@ sort: original
 大傻子	dezv	0
 神剧情	ejq	0
 垃圾堆	ljdvv	0
+材积重	cjfv	0
+附加费	fjf	0
+取大值	qdfv	0
+起运量	qylv	0
+体积重	tjfi	0
 四小时	sxe	0
 不稀罕	bxhvu	1
 右上角	yejvi	1054
@@ -29780,7 +29799,7 @@ sort: original
 有优惠	yyhv	0
 最近好	zjh	0
 最近忙	zjm	0
-#region 四字词（6771 条）
+#region 四字词（6775 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -36551,6 +36570,10 @@ sort: original
 不知所谓	bfsw	0
 客户信息	khxx	0
 客户邮箱	khyx	0
+实际重量	ejflo	0
+偏远地区	pydq	0
+其他费用	qtfy	0
+向上取整	xeqq	0
 #endregion
 格杀勿论	gewl	0
 #region 国家，来源（259 条）
