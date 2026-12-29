@@ -1,6 +1,6 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.95"
+version: "2026.12.29.96"
 sort: original
 ...
 #region 两字词（21463 条）
@@ -661,7 +661,7 @@ sort: original
 被罩	bwfz	542
 被罩	bwqz	542
 背头	bwtd	0
-北疆	bwjxi	613
+北疆	bwjx	613
 北域	bwyl	0
 奔驰	bnwk	1092
 奔放	bnfp	1087
@@ -15165,7 +15165,7 @@ sort: original
 臀部	twbj	1333
 屯兵	twbg	562
 囤粮	twlx	0
-屯粮	twlxvo	0
+屯粮	twlxv	0
 托班	tlbf	0
 托板	tlbfi	0
 托管	tlgt	1142
@@ -21279,7 +21279,7 @@ sort: original
 干粮	gflx	169
 巨爽	jlex	0
 巨峰	jlfr	0
-聚量	jllxvo	0
+聚量	jllxv	0
 巨款	jlkt	177
 小炒	xcjz	608
 小命	xcmg	769
@@ -31613,7 +31613,7 @@ sort: original
 交流平台	jlpt	2391
 触类旁通	jlptu	0
 触目惊心	jmjx	255
-揣摩一下	wmyxi	0
+揣摩一下	wmyx	0
 穿凿附会	wzfh	0
 穿针引线	wqyx	0
 传为佳话	wwjh	0
@@ -31878,7 +31878,7 @@ sort: original
 多大点事	dddeu	0
 多读点书	dddeuo	0
 独断专行	ddfxu	0
-订单分析	ddfxo	0
+订单分析	ddfx	0
 到店自取	ddzq	0
 到店自提	ddzt	0
 到家回我	djhw	0
@@ -32337,7 +32337,7 @@ sort: original
 改了多久	gldj	0
 改了就好	gljh	0
 改天换地	gthd	0
-沟通一下	gtyxa	0
+沟通一下	gtyx	0
 改头换面	gthm	122
 改完再说	gwze	0
 改弦更张	gxgq	0
@@ -33380,7 +33380,7 @@ sort: original
 开发环境	kfhj	152
 开怀畅饮	khjy	0
 开会讨论	khtl	0
-客户分析	khfxo	0
+客户分析	khfx	0
 开卷有益	kjyy	0
 开门见山	kmje	0
 开门揖盗	kmyd	0
@@ -33817,7 +33817,7 @@ sort: original
 马上回复	mehf	0
 马上回来	mehl	0
 马上就好	mejh	0
-马上联系	melxai	0
+马上联系	melx	0
 马上马上	memea	0
 没事没事	meme	0
 马绍尔人	mexr	0
@@ -35025,7 +35025,7 @@ sort: original
 首要任务	eyrw	205
 寿终正寝	efqq	0
 受宠若惊	ewrj	147
-山高路远	eglyi	0
+山高路远	egly	0
 售后客服	ehkf	0
 书面规定	emgd	0
 殊途同归	ettg	0
@@ -35156,7 +35156,7 @@ sort: original
 耸人听闻	srtw	0
 送到门口	sdmk	0
 送货上门	shem	164
-随时联系	selxa	0
+随时联系	selx	0
 搜肠刮肚	sjgd	0
 搜来搜去	slsq	0
 搜索引擎	ssyq	2894
@@ -36223,7 +36223,7 @@ sort: original
 一板一眼	ybyyv	522
 愿不愿意	ybyyvv	0
 移花接木	yhjm	559
-有什么用	yemyv	0
+有什么用	yemy	0
 也不一定	ybyd	1
 也不知道	ybfd	4053
 也就是说	yjee	2385
@@ -36851,7 +36851,7 @@ sort: original
 怎么样了	zmylu	0
 怎么又来	zmyl	0
 怎么也得	zmyd	0
-琢磨一下	zmyxv	0
+琢磨一下	zmyx	0
 怎么这样	zmfy	0
 怎么知道	zmfd	0
 债台高筑	ftgq	0
