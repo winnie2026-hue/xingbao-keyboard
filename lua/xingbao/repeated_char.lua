@@ -18,8 +18,8 @@
 -- 飞键孪生码不作选键依据（吱另有 zkouo，仍取基础码 fkou 的 f）。
 -- 噢 读 o（xl，韵母 o 在 l 键），不是 ou —— 所以 x 层没有 ou 位置。
 --
--- 3 位同字母码被三字词占用的（bbb/ddd/fff/hhh/jjj/lll/mmm/www/xxx/yyy），拟声候选按
--- quality 20000 排第一，原三字词退第二，不删除。
+-- 3 位同字母码被三字词占用的（bbb/ddd/eee/fff/hhh/jjj/lll/mmm/www/xxx/yyy），拟声候选按
+-- quality 20000 排第一，原三字词退第二，不删除（eee 原三字词为「手术室」）。
 --
 -- 注意：Lua 的 `%1` 是反向引用，`^(x)%1+$` 这种写法匹配不到三个以上的重复，
 -- 所以下面统一用 "前缀 + 单字母 + `+`" 的拼接写法。
@@ -30,6 +30,7 @@ local direct = {
     b = "叭",  -- 叭 bsou（另读 pā 有 psou，不作依据）
     c = "嚓",  -- 嚓 cso
     d = "咚",  -- 咚 dyou
+    e = "是",  -- 是 e（单字基础码即 e；e 同时是 x 层韵母键 xe=呃，x 开头走 x 层，不冲突）
     f = "吱",  -- 吱 fkou
     g = "嘎",  -- 嘎 gs
     h = "哈",  -- 哈 hs
@@ -61,6 +62,7 @@ local prefixed = {
 -- 由 tools/check_repeated_char_blocked.py 全库复算生成，改动词库后可重跑核对。
 local blocked = {
     d = { [4] = true },  -- 咚 4 连：豆豆、滴滴答答
+    e = { [4] = true },  -- 是 4 连：收拾收拾（eeee）；eee 三字档由 translator 出「是是是」，手术室退第二
     f = { [4] = true },  -- 吱 4 连：泛泛、重中之重
     g = { [4] = true },  -- 嘎 4 连：乖乖
     h = { [4] = true },  -- 哈 4 连：嗨嗨（hhhh=哈哈哈哈 属自身重复词，不算）
