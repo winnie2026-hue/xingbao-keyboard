@@ -230,7 +230,9 @@ def build(destination, shared, universal=False):
                 "dynamic_phrases.txt", "days.txt", "fx_rates.tsv", "xingbao.ico"):
         files["Rime/" + rel] = (ROOT / rel).read_bytes()
     files["Rime/hamster.yaml"] = files["hamster.yaml"]
-    for folder in ("lua", "opencc", "cidian"):
+    # 只打包运行时必需目录；cidian/ 是用户自备离线词典数据（cidian.lua 已声明不进发布包），
+    # 留在仓库供用户按需下载，随包发送既涨体积又泄露个人词库。
+    for folder in ("lua", "opencc"):
         for path in (ROOT / folder).rglob("*"):
             if path.is_file() and path.suffix in {".lua", ".json", ".txt", ".ocd2", ".tsv"}:
                 if path.name not in {"phrase_usage.lua", "mobile_punctuation.lua", "eng_quick.lua",
@@ -263,9 +265,8 @@ def build(destination, shared, universal=False):
     # Preserve the source version and display name instead of restoring old names.
     instructions = "通用安装说明.md" if universal else "手机完整安装说明.md"
     files["INSTALL.md"] = (ROOT / instructions).read_bytes()
-    files["AI交接说明-星宝键道当前规则.md"] = (ROOT / "AI交接说明-星宝键道当前规则.md").read_bytes()
+    # 用户只需安装说明与功能说明；内部维护记录（AI 交接说明、词库维护规则）只留仓库，不进安装包。
     files["星宝键道-功能说明.md"] = (ROOT / "星宝键道-功能说明.md").read_bytes()
-    files["词库维护规则.md"] = (ROOT / "词库维护规则.md").read_bytes()
     flat = {}
     for name, data in files.items():
         name = name.removeprefix("Rime/")

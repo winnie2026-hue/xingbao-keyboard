@@ -7,7 +7,6 @@ on:
       - '*.yaml'
       - 'lua/**'
       - 'opencc/**'
-      - 'cidian/**'
       - 'days.txt'
       - 'fx_rates.tsv'
       - 'essay.txt'
