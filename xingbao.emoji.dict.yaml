@@ -7,7 +7,7 @@
 # 排序规则：主体按编码 ASCII 升序；同码内保持原行序（行序即候选先后）；国家/地区裸旗区固定在文件末尾。
 ---
 name: xingbao.emoji
-version: "2026.12.28.1"
+version: "2026.12.29.1"
 sort: original
 use_preset_vocabulary: false
 columns:
@@ -107,7 +107,7 @@ columns:
 🏬	bhgs
 ⚜	bhhe
 💮	bhhq
-🤑	bhjb
+🤑	bhj
 🧑‍💼	bhlg
 👩‍🦳	bhmz
 🦢	bhnc
@@ -117,7 +117,7 @@ columns:
 ⚪	bhse
 🙏	bhtl
 ☀	bhtm
-🤍	bhxb
+🤍	bhxov
 🙄	bhyf
 🙇	bhys
 🥯	bjb
@@ -184,7 +184,7 @@ columns:
 🎳	blq
 🎁	blw
 🅿	blwe
-🩰	blwx
+🩰	blwov
 〰	blx
 🦵	blxg
 🫓	bmb
@@ -214,8 +214,8 @@ columns:
 📓	bnzk
 💁	bpqj
 ⚾	bpqq
-🔨	bpwb
 🌇	bpwf
+🔨	bpwo
 ⚾	bqbs
 🫤	bqd
 🏒	bqg
@@ -506,7 +506,7 @@ columns:
 🫑	dlj
 🚮	dlj
 🧽	dlky
-🔯	dlmx
+🔯	dlmva
 🏀	dlq
 🏳️‍🌈	dlse
 💠	dlx
@@ -655,13 +655,13 @@ columns:
 🚇	dxtl
 🃏	dxw
 🦍	dxx
-🌇	dxxy
+🌇	dxxu
 🤪	dxy
 🧰	dxz
 🔠	dxzm
 🕳	dya
 ↗	dybw
-😏	dydx
+😏	dyd
 🎣	dyg
 🥇	dyh
 😃	dyj
@@ -725,8 +725,8 @@ columns:
 💤	ebmm
 🐃	ebnq
 🏺	ebpg
+🔫	ebqo
 🤽	ebqq
-🔫	ebqx
 💤	ebqz
 🔞	ebs
 🦦	ebts
@@ -1038,7 +1038,7 @@ columns:
 🏝	etgd
 ‼	eth
 🛒	etj
-🩴	etlx
+🩴	etl
 🧑‍🦽	etly
 🤽	etpq
 🏖	ets
@@ -1073,8 +1073,8 @@ columns:
 👢	exz
 ♊	exzk
 🕚	eyd
-🕦	eydb
 🕚	eydf
+🕦	eydi
 🔬	eye
 ⏮	eye
 ⏮	eyg
@@ -1272,8 +1272,8 @@ columns:
 🤪	fryf
 😡	fsbc
 🤑	fsch
+💕	fsd
 💣	fsdf
-💕	fsdx
 🚀	fsee
 🤬	fsek
 🧙	fsek
@@ -1430,7 +1430,7 @@ columns:
 🧌	gged
 📢	gggb
 🎉	ggj
-👡	gglx
+👡	gglv
 🚎	ggqj
 🩼	ggqp
 🚎	ggqw
@@ -1638,8 +1638,6 @@ columns:
 🧃	hefm
 🍜	hefn
 🏯	hefr
-❤️‍🔥	hefx
-🧃	hefx
 🈴	hege
 🙂	hehe
 🍻	hejq
@@ -1855,7 +1853,6 @@ columns:
 ♻	htbz
 🛵	htdz
 ❗	hth
-💱	hthb
 ♠	hths
 ♥	hths
 ♻	htjg
@@ -1865,9 +1862,9 @@ columns:
 🦝	htxy
 🤗	htyg
 🖤	hw
+🤩	hwba
 ♟	hwbg
 🐼	hwbh
-🤩	hwbx
 😀	hwhw
 🧑‍💻	hwke
 💒	hwlk
@@ -1915,7 +1912,7 @@ columns:
 🀄	hyfy
 🥑	hyg
 🦩	hygt
-⛸	hyhb
+⛸	hyha
 🦰	hymz
 ⭕	hyq
 💬	hyqp
@@ -1978,7 +1975,7 @@ columns:
 🪢	jdaa
 🕤	jdb
 👩‍👩‍👦	jddk
-🚰	jdeb
+🚰	jdea
 📲	jded
 🔚	jdej
 💁	jdez
@@ -1989,7 +1986,7 @@ columns:
 ⛪	jdj
 🚳	jdj
 🔭	jdjj
-🔶	jdlx
+🔶	jdlu
 📺	jdmj
 👩‍👧‍👧	jdmw
 🧞	jdnk
@@ -2031,6 +2028,7 @@ columns:
 🛟	jeyj
 👱	jfby
 🙅	jfee
+🤚	jfei
 🏋️‍♂️	jff
 🧻	jffj
 ⛪	jfhb
@@ -2060,7 +2058,7 @@ columns:
 🚷	jfxr
 🚭	jfxy
 🚱	jfye
-🎲	jfyx
+🎲	jfyoo
 🚨	jgbz
 🚨	jgdr
 🖱	jgeb
@@ -2244,7 +2242,6 @@ columns:
 ✋	jqe
 🧑‍💼	jqe
 🌲	jqe
-🤚	jqeb
 🏗	jqeg
 🛟	jqer
 🤑	jqfe
@@ -2355,7 +2352,7 @@ columns:
 🏆	jxbw
 🥬	jxc
 😱	jxdj
-🦾	jxeb
+🦾	jxeaa
 🧟	jxek
 🏅	jxep
 👨‍🔧	jxg
@@ -2366,7 +2363,7 @@ columns:
 🥫	jxlc
 🏆	jxlk
 🛬	jxll
-🔸	jxlx
+🔸	jxlo
 🏆	jxpb
 🏅	jxph
 🛷	jxq
@@ -2481,9 +2478,9 @@ columns:
 🎴	ksph
 📇	kspm
 🛻	kswe
+⏬	ksx
 ⏫	ksxe
 ⏬	ksxj
-⏬	ksxx
 🌖	kty
 😪	kw
 🥀	kwdh
@@ -2823,8 +2820,8 @@ columns:
 🔆	mglx
 💵	mgly
 📛	mgph
+🧘	mgx
 🧑‍🎤	mgxg
-🧘	mgxx
 🔮	mgyw
 ♣	mhhs
 🧑‍🎨	mhj
@@ -3233,7 +3230,6 @@ columns:
 👩‍⚕️	nye
 👨‍🎨	nyej
 👩‍🎨	nyej
-🤌	nyem
 👨‍🌾	nyfj
 👩‍🌾	nyfj
 🧞‍♂️	nyg
@@ -3650,7 +3646,7 @@ columns:
 ⛔	qwrn
 🐸	qwt
 ⛹	qwwz
-🚱	qwyy
+🚱	qwy
 👗	qwzk
 🤌	qxdc
 📶	qxdj
@@ -3687,7 +3683,7 @@ columns:
 🗾	rbjy
 💴	rbly
 🍦	rbql
-🎎	rbrx
+🎎	rbriv
 🎎	rbww
 🏣	rbyj
 🥩	rd
@@ -3887,7 +3883,7 @@ columns:
 🪖	tdkb
 🫣	tdkf
 🚞	tdlj
-⛓	tdlm
+⛓	tdloo
 👨‍🦲	tdn
 👩‍🦲	tdn
 🧠	tdnz
@@ -4082,7 +4078,7 @@ columns:
 🛠	wbe
 ↕	wbfk
 😮‍💨	wbqk
-🍵	wbwb
+🍵	wbwu
 😮	wbx
 🤤	wbxm
 🎷	wbzd
@@ -4096,7 +4092,6 @@ columns:
 🌡	wdj
 🕠	wdse
 😯	wdt
-🤦	wdtn
 🅾	wdxh
 🦨	wdyd
 🚬	wdyf
@@ -4294,8 +4289,8 @@ columns:
 🤭	wwex
 📍	wwfk
 🥸	wwfm
+🥸	wwfo
 🎐	wwfr
-🥸	wwfx
 ❓	wwhe
 🧣	wwjb
 🤱	wwnh
@@ -4763,7 +4758,6 @@ columns:
 🧰	xxzk
 🫲	xxzl
 🔡	xxzm
-🤢	xxzx
 🐻	xy
 🥠	xybg
 👨	xydk
@@ -4831,7 +4825,7 @@ columns:
 🖊	ydbk
 🏣	ydbm
 ⛽	ydbr
-🎽	ydbx
+🎽	ydbv
 🤏	ydd
 📱	yddh
 📭	yddk
@@ -4865,7 +4859,7 @@ columns:
 🛕	ydsm
 ⛵	ydtg
 🕍	ydth
-📱	ydtx
+📱	ydtv
 🛢	ydty
 📮	ydty
 🍊	ydtz
@@ -5546,3 +5540,4 @@ columns:
 🇮🇱	ysl
 🇿🇲	zby
 🇯🇪	zxdb
+
