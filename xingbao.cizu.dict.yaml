@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.111"
+version: "2026.12.29.113"
 sort: original
 ...
-#region 两字词（21637 条）
+#region 两字词（21641 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -21429,7 +21429,11 @@ sort: original
 小了	xclei	0
 送去	syql	0
 #endregion
+做证	zlqri	0
 达标	dsbcv	0
+收齐	edqka	0
+实收	ekedo	0
+挨在	xhzh	0
 不熟	bjejv	0
 挡挡	dpdpi	0
 备着	bwfeu	0
@@ -21642,7 +21646,7 @@ sort: original
 内乱	nwlt	0
 小熊	xcxy	827
 油壶	ydhj	0
-#region 三字词（8331 条）
+#region 三字词（8333 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -29877,7 +29881,9 @@ sort: original
 吵什么	jemo	0
 现成的	xjd	0
 已暂停	yzt	0
+做证书	zqe	0
 #endregion
+总金额	zjxo	0
 大傻子	dezv	0
 挡不住	dbq	0
 使不得	ebd	0
@@ -29976,7 +29982,7 @@ sort: original
 有优惠	yyhv	0
 最近好	zjh	0
 最近忙	zjm	0
-#region 四字词（6784 条）
+#region 四字词（6785 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -36760,6 +36766,7 @@ sort: original
 靠山靠水	kekeu	0
 雷公电母	lgdmv	0
 六六大顺	llde	0
+实收运费	eeyf	0
 #endregion
 格杀勿论	gewl	0
 #region 国家，来源（259 条）
