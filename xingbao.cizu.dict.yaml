@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.162"
+version: "2026.12.29.170"
 sort: original
 ...
-#region 两字词（21928 条）
+#region 两字词（21970 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -21439,7 +21439,49 @@ sort: original
 移入	ykrj	0
 不改	bjghv	0
 要改	yzgh	0
+恨你	hnnk	0
+恨意	hnyk	0
+滔天	tztm	0
 #endregion
+蹲蹲	dwdwo	0
+没货	mwhl	0
+悔恨	hbhn	0
+怀恨	hghn	0
+恨死	hnsk	0
+恨透	hntd	0
+忌恨	jkhn	0
+记恨	jkhn	0
+埋怨	mfyt	0
+恼恨	nzhn	0
+心寒	xbhf	0
+心凉	xblx	0
+爱恨	xhhn	0
+憎恨	zrhn	0
+好价	hzjs	0
+求踢	qqtk	0
+波轮	bllw	0
+蹲守	dwed	0
+蹲个	dwge	0
+神价	enjso	0
+求转	qqft	0
+求购	qqgd	0
+抢券	qxqt	0
+热销	rexc	0
+踢我	tkwlo	0
+双筒	emty	0
+干果	gfglv	0
+滚筒	gwty	0
+凝珠	ngqj	0
+单筒	dfty	0
+甩干	eggf	0
+果干	glgfi	0
+炒货	jzhl	0
+快洗	kgxk	0
+蜜饯	mkjm	0
+漂洗	pcxk	0
+脱水	tleb	0
+预洗	ylxka	0
+年节	nmjd	0
 新开	xbkh	0
 搬移	bfyk	0
 季军	jkjw	0
@@ -21933,7 +21975,7 @@ sort: original
 内乱	nwlt	0
 小熊	xcxy	827
 油壶	ydhj	0
-#region 三字词（8496 条）
+#region 三字词（8520 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -30198,8 +30240,32 @@ sort: original
 回车键	hjji	0
 回退键	htji	0
 新开业	xky	0
+求分享	qfx	0
+没货了	mhl	0
+洗碗机	xwja	0
 #endregion
+蹲一下	dyx	0
+集成灶	jjzi	0
+破壁机	pbjv	0
+漂洗剂	pxj	0
+缺货中	qhf	0
+蒸烤箱	qkxi	0
+消毒柜	xdga	0
+洗碗粉	xwfa	0
+洗碗块	xwk	0
+洗碗盐	xwy	0
+暂无货	zwhv	0
+分享价	fxju	0
+求补货	qbhv	0
+团购价	tgji	0
 石板灰	ebhv	0
+除菌液	jjy	0
+空气洗	kqxo	0
+强力洗	qlxa	0
+囤年货	tnhi	0
+洗涤剂	xdja	0
+洗衣粉	xyf	0
+洗衣皂	xyza	0
 改报价	gbja	0
 电子签	dzqi	0
 半决赛	bjs	0
@@ -30432,7 +30498,7 @@ sort: original
 有优惠	yyhv	0
 最近好	zjh	0
 最近忙	zjm	0
-#region 四字词（6943 条）
+#region 四字词（6952 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -37375,6 +37441,15 @@ sort: original
 正式营业	qeyy	0
 新店开张	xdkq	0
 新店开业	xdky	0
+洗衣凝珠	xynq	0
+洗烘套装	xhtf	0
+洗烘一体	xhyta	0
+分享链接	fxlj	0
+电压力锅	dylg	0
+洗碗凝珠	xwnq	0
+滔天罪行	ttzx	0
+爱恨情仇	xhqw	0
+罪恶滔天	zxtt	0
 #endregion
 格杀勿论	gewl	0
 #region 国家，来源（259 条）
