@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.113"
+version: "2026.12.29.115"
 sort: original
 ...
-#region 两字词（21641 条）
+#region 两字词（21650 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -21432,10 +21432,19 @@ sort: original
 做证	zlqri	0
 达标	dsbcv	0
 收齐	edqka	0
+货件	hljmi	0
+敬请	jgqg	0
+三手	sfed	0
 实收	ekedo	0
 挨在	xhzh	0
 不熟	bjejv	0
 挡挡	dpdpi	0
+电阻	dmzj	0
+接电	jddmi	0
+缺电	qhdmu	0
+缺纸	qhfk	0
+下行	xsxg	0
+也该	yegh	0
 备着	bwfeu	0
 大嫂	dsszv	0
 抓了	fqle	0
@@ -21646,7 +21655,7 @@ sort: original
 内乱	nwlt	0
 小熊	xcxy	827
 油壶	ydhj	0
-#region 三字词（8333 条）
+#region 三字词（8340 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -29884,6 +29893,13 @@ sort: original
 做证书	zqe	0
 #endregion
 总金额	zjxo	0
+干接电	gjd	0
+有一手	yyev	0
+接电口	jdk	0
+接线口	jxki	0
+零基础	ljjv	0
+线路板	xlba	0
+已核实	yhe	0
 大傻子	dezv	0
 挡不住	dbq	0
 使不得	ebd	0
@@ -29982,7 +29998,7 @@ sort: original
 有优惠	yyhv	0
 最近好	zjh	0
 最近忙	zjm	0
-#region 四字词（6785 条）
+#region 四字词（6790 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -36767,6 +36783,11 @@ sort: original
 雷公电母	lgdmv	0
 六六大顺	llde	0
 实收运费	eeyf	0
+经济上行	jjex	0
+经济下行	jjxx	0
+国内海关	gnhg	0
+国外海关	gwhg	0
+更新消息	gxxx	0
 #endregion
 格杀勿论	gewl	0
 #region 国家，来源（259 条）
