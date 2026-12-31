@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.550"
+version: "2026.12.29.565"
 sort: original
 ...
-#region 两字词（24152 条）
+#region 两字词（24143 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -125,7 +125,6 @@ sort: original
 安详	xfxx	290
 安心	xfxb	2484
 安逸	xfyk	1984
-小众	xfy	185
 小众	xcfy	185
 安置	xffk	2160
 安装	xffm	19379
@@ -20577,9 +20576,7 @@ sort: original
 必须	buu	34984
 毕竟	bov	11047
 表情	boo	7498
-表示	be	31214
 别人	bii	40576
-并且	bq	17738
 不但	bio	5874
 不断	bou	19068
 不对	bao	6376
@@ -20591,14 +20588,11 @@ sort: original
 不然	bua	12776
 不少	biu	19545
 不是	bo	174223
-不同	bt	38439
-不行	bx	24505
 不足	boi	9071
 部分	buo	36350
 才能	cao	21015
 参加	ca	23246
 参与	cva	13485
-操心	cx	1606
 操作	ci	21274
 曾经	caa	15582
 成绩	jaa	9716
@@ -20609,8 +20603,6 @@ sort: original
 除了	jai	25136
 创造	wuv	7950
 此外	cua	2407
-聪明	cm	5757
-从此	cc	3161
 从来	cvo	9186
 从事	cvi	7295
 从头	coo	595
@@ -20621,7 +20613,6 @@ sort: original
 打算	duv	14513
 大概	dva	18224
 大家	doo	68652
-大小	dx	8332
 大约	daa	4877
 单位	dio	25176
 但是	do	106453
@@ -20640,15 +20631,11 @@ sort: original
 方向	fui	13289
 非常	fio	41962
 否则	fao	10668
-服从	fc	1032
 服务	fua	38555
-符合	fh	11161
 改变	gov	16876
 尴尬	gvu	2908
-赶快	gk	3265
 感觉	go	61600
 感情	goo	14991
-刚才	gc	28875
 刚刚	gia	17849
 高级	gaa	6906
 告诉	goa	33658
@@ -20700,7 +20687,6 @@ sort: original
 看来	kvo	20962
 靠近	kuu	3130
 可爱	kuo	10575
-可靠	kk	3343
 可能	kao	101707
 可是	ko	35090
 可以	ka	304894
@@ -20724,12 +20710,10 @@ sort: original
 留下	lvi	9616
 妈妈	maa	20017
 马上	miv	18050
-满意	my	6513
 慢慢	moo	16924
 没有	mv	325559
 美好	mau	6568
-闷声	mne	0
-梦想	mx	6051
+闷声	mner	0
 面对	mao	13120
 明白	mu	20825
 明确	mvu	10341
@@ -20740,7 +20724,6 @@ sort: original
 拿货	nshl	308
 那版	nsbf	0
 哪版	nsbfo	0
-哪怕	np	3670
 那个	nii	117323
 那么	nu	76230
 那些	niv	35254
@@ -20758,12 +20741,9 @@ sort: original
 牌子	pai	4975
 判断	pou	8070
 旁边	pau	8621
-泡脚	pzj	0
 配合	pi	10133
 朋友	pv	59782
-脾气	pq	2865
 漂亮	pov	17065
-平安	px	3253
 平常	pio	3436
 平衡	puu	6259
 平静	pvv	3558
@@ -20788,7 +20768,6 @@ sort: original
 然而	rv	6637
 然后	ru	69601
 人才	rvi	9360
-人工	rg	3337
 人家	roo	26381
 人民	ra	12488
 认识	roa	26695
@@ -20797,7 +20776,6 @@ sort: original
 容易	roi	21017
 柔软	rva	1233
 如果	ri	155831
-如何	rh	35406
 如今	rio	6477
 若干	rvv	3277
 上来	evo	8949
@@ -20811,7 +20789,6 @@ sort: original
 实际	eai	15312
 实力	eau	7195
 实验	eaa	6586
-使用	ey	56706
 世界	eia	31747
 事情	eoo	51952
 适当	eio	4976
@@ -20820,7 +20797,6 @@ sort: original
 数量	eoi	11199
 说法	eav	6021
 私下	svi	1752
-思想	sx	13086
 四周	sua	1795
 素质	suu	5057
 速度	sov	22239
@@ -20836,7 +20812,7 @@ sort: original
 他们	ti	156264
 太阳	tai	6545
 淘汰	tav	3253
-套话	tzh	0
+套话	tzhq	0
 逃走	tzzd	1080
 讨教	tzjc	160
 天作之合	tzfh	519
@@ -20847,23 +20823,19 @@ sort: original
 特殊	tvu	9231
 特征	tuu	5615
 天赋	tao	2681
-天气	tq	7331
 天天	tvv	14130
 听说	toa	11626
 通过	tvi	56313
 通知	tuv	16759
 同时	toi	39627
-同学	tx	29715
 统一	tv	12220
 突然	tua	18752
 推荐	tii	17173
 外面	wvu	11427
 完成	wv	30214
-完全	wq	26205
 完整	wvi	6866
 往往	wuu	11042
 忘记	woa	10937
-为此	wc	2501
 为了	wa	43078
 未来	wvo	15797
 位置	wia	17476
@@ -20886,7 +20858,7 @@ sort: original
 享受	xuo	11682
 小时	xoi	21172
 信息	xui	49642
-行话	xgh	0
+行话	hphq	0
 学习	xao	31468
 样子	yai	13284
 一般	yu	48505
@@ -20902,15 +20874,11 @@ sort: original
 一种	yuv	28059
 已经	ya	129784
 以后	yuu	58095
-以及	yj	40546
 以为	you	19968
 意思	yia	33319
-因此	yc	21791
-有些	yx	29865
-因而	yx	3599
 因为	yo	121338
 应该	yoa	97684
-硬话	ygh	0
+硬话	yghq	0
 樱桃	ygtz	723
 硬底	ygdk	0
 营地	ygdki	651
@@ -20919,9 +20887,7 @@ sort: original
 应战	ygqfo	112
 优势	yiu	12544
 游戏	yao	32383
-郁闷	ym	14732
 原来	yvo	28696
-仔细	zx	6059
 再说	zoa	10897
 咱们	zio	9900
 暂时	zoi	9740
@@ -24157,7 +24123,32 @@ sort: original
 只买	fkmh	0
 圈圈	qtqti	0
 里吗	lkmsi	0
-#region 三字词（9165 条）
+改到	ghdz	0
+改着	ghfe	0
+你改	nkgh	0
+首拼	edpb	0
+缩窄	slfh	0
+加高	jsgz	0
+叫不	jcbjo	0
+哪座	nszl	0
+趁你	jnnk	0
+趁我	jnwl	0
+趁着	jnfe	0
+也得	yede	0
+饿死	xesk	0
+两声	lxerv	0
+着呢	feneo	0
+超跑	wzpz	0
+见我	jmwl	0
+见谁	jmeb	0
+见他	jmtsi	0
+见她	jmts	0
+助攻	qjgy	0
+围住	wwqji	0
+围了	wwlei	0
+种下	fyxsu	0
+种了	fyleu	0
+#region 三字词（9166 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -33325,7 +33316,8 @@ sort: original
 中高领	fgli	0
 还不止	hbfv	0
 小拳拳	xqqi	0
-#region 四字词（7318 条）
+神助攻	eqgo	0
+#region 四字词（7320 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -40645,7 +40637,9 @@ sort: original
 #endregion
 格杀勿论	gewl	0
 对我来说	dwle	0
-#region 国家，来源（259 条）
+你不觉得	nbjd	0
+有头有脸	ytylv	0
+#region 国家，来源（257 条）
 阿森松岛	xssd	0
 阿联酋	xlq	0
 阿富汗	xfh	1474
@@ -40691,7 +40685,6 @@ sort: original
 智利	fklk	1047
 喀麦隆	kml	111
 科摩罗	kmlu	0
-中国	fg	106588
 中国	fygl	106588
 哥伦比亚	glby	366
 克利珀顿	klpd	0
