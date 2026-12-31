@@ -101,8 +101,12 @@ engine:
     - lua_processor@*xingbao/phrase_usage # 记录多字中文候选的实际上屏时间、文字和编码
     - lua_processor@*xingbao/help_panel   # =? 帮助面板：空格执行高亮功能、数字 1~9 直选当页功能（仅 input 恰为 =? 时接管）
     - lua_processor@*xingbao/direct_ascii        # 仅保留空码数字直接上屏；标点统一交给 punctuator
-    - lua_processor@*xingbao/xingbao_math_star   # 算式模式下把 + - / * % 送进组合；其余放行
+    # ascii_composer 必须排在 math_star 之前：单击 Shift 切中英，靠的是“Shift 按住期间有没有按过别的键”。
+    # 若 math_star 先把 Shift+8 的 8 键按下事件吞掉，ascii_composer 收不到“这是组合键”的信号，
+    # 一旦先松开 Shift（快速连打常见），就会把 Shift+8 误判成“单击 Shift”，执行 commit_code 并切到英文，
+    # 表现为计算器里按 * 却“切换大小写/中英文”、算式被原样上屏。
     - ascii_composer
+    - lua_processor@*xingbao/xingbao_math_star   # 算式模式下把 + - / * % 送进组合；其余放行（中文模式下 ascii_composer 对这些键放行，不影响接管）
     - recognizer
     - key_binder    
     - lua_processor@*xingbao/xingbao_topup_processor   #这个注释后不会顶功，使用流式请注释这两行
