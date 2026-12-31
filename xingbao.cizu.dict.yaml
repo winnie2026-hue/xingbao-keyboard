@@ -1,6 +1,6 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.590"
+version: "2026.12.29.591"
 sort: original
 ...
 #region 两字词（24428 条）
@@ -41269,4 +41269,41 @@ sort: original
 泽西岛	zxdb	0
 利比亚	lbyv	172
 #endregion
+#endregion
+
+# >>>ERJIAN-RESTORE-20270101<<<
+#region 恢复的二级简码（2027-01-01 从 jianma-cleanup-20261231-220503 备份原样恢复；两码全音二字词简码，与四码全码并存；共 33 行）
+表示	be	31214
+并且	bq	17738
+不同	bt	38439
+不行	bx	24505
+操心	cx	1606
+聪明	cm	5757
+从此	cc	3161
+大小	dx	8332
+服从	fc	1032
+符合	fh	11161
+赶快	gk	3265
+刚才	gc	28875
+可靠	kk	3343
+满意	my	6513
+梦想	mx	6051
+哪怕	np	3670
+脾气	pq	2865
+平安	px	3253
+人工	rg	3337
+如何	rh	35406
+使用	ey	56706
+思想	sx	13086
+天气	tq	7331
+同学	tx	29715
+完全	wq	26205
+为此	wc	2501
+以及	yj	40546
+因此	yc	21791
+有些	yx	29865
+因而	yx	3599
+郁闷	ym	14732
+仔细	zx	6059
+中国	fg	106588
 #endregion
