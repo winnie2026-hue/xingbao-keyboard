@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.535"
+version: "2026.12.29.539"
 sort: original
 ...
-#region 两字词（24127 条）
+#region 两字词（24137 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -21907,10 +21907,20 @@ sort: original
 真要	qnyz	0
 要被	yzbwv	0
 纵向	zyxx	0
+例字	lkzki	0
+硬塞	ygsh	0
+动了	dylev	0
+没动	mwdy	0
+竖着	ejfe	0
+横着	hrfe	0
 #endregion
 加回	jshb	0
 丑死	wdska	0
 改回	ghhb	0
+笔顺	bkew	0
+次码	ckms	0
+键名	jmmgi	0
+先讲	xmjx	0
 你这	nkfe	0
 没选	mwxt	0
 有选	ydxtv	0
@@ -24132,7 +24142,7 @@ sort: original
 内乱	nwlt	0
 小熊	xcxy	827
 油壶	ydhj	0
-#region 三字词（9157 条）
+#region 三字词（9158 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -32725,6 +32735,7 @@ sort: original
 #endregion
 超便宜	jbyv	0
 超好看	jhk	0
+双字根	ezg	0
 超好玩	jhwv	0
 超厉害	jlhv	0
 超无聊	jwlv	0
@@ -33292,7 +33303,7 @@ sort: original
 有优惠	yyhv	0
 最近好	zjh	0
 最近忙	zjm	0
-#region 四字词（7314 条）
+#region 四字词（7317 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -40606,6 +40617,9 @@ sort: original
 超越自我	jyzw	0
 上下左右	exzy	0
 居中对齐	jfdq	0
+笔画笔顺	bhbe	0
+横竖撇捺	hepn	0
+偏旁部首	ppbe	0
 #endregion
 格杀勿论	gewl	0
 #region 国家，来源（259 条）
