@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.541"
+version: "2026.12.29.544"
 sort: original
 ...
-#region 两字词（24139 条）
+#region 两字词（24141 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -24144,7 +24144,9 @@ sort: original
 内乱	nwlt	0
 小熊	xcxy	827
 油壶	ydhj	0
-#region 三字词（9158 条）
+音形	ybxg	0
+别用	bdyyo	0
+#region 三字词（9160 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -33305,6 +33307,8 @@ sort: original
 有优惠	yyhv	0
 最近好	zjh	0
 最近忙	zjm	0
+这不是	fbeo	0
+这不是	qbeo	0
 #region 四字词（7317 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
