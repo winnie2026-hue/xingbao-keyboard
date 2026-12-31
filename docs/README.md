@@ -35,14 +35,14 @@
       <td><a href="https://winnie-3.gitbook.io/winnie-docs/yin-ma-xing-ma-xue-xi/xing-ma">https://winnie-3.gitbook.io/winnie-docs/yin-ma-xing-ma-xue-xi/xing-ma</a></td>
     </tr>
     <tr>
-      <td><strong>词组</strong></td>
-      <td>两字／三字／四字词组的取码公式与例子。</td>
-      <td><a href="https://winnie-3.gitbook.io/winnie-docs/ci-zu-he-630/ci-zu">https://winnie-3.gitbook.io/winnie-docs/ci-zu-he-630/ci-zu</a></td>
-    </tr>
-    <tr>
       <td><strong>简码</strong></td>
       <td>声笔与声笔笔简码、630 全表 PDF。</td>
       <td><a href="https://winnie-3.gitbook.io/winnie-docs/ci-zu-he-630/jian-ma">https://winnie-3.gitbook.io/winnie-docs/ci-zu-he-630/jian-ma</a></td>
+    </tr>
+    <tr>
+      <td><strong>词组</strong></td>
+      <td>两字／三字／四字词组的取码公式与例子。</td>
+      <td><a href="https://winnie-3.gitbook.io/winnie-docs/ci-zu-he-630/ci-zu">https://winnie-3.gitbook.io/winnie-docs/ci-zu-he-630/ci-zu</a></td>
     </tr>
     <tr>
       <td><strong>快捷功能</strong></td>
