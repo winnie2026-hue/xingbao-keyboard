@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.539"
+version: "2026.12.29.541"
 sort: original
 ...
-#region 两字词（24137 条）
+#region 两字词（24139 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -21913,6 +21913,8 @@ sort: original
 没动	mwdy	0
 竖着	ejfe	0
 横着	hrfe	0
+一页	ykyev	0
+不放	bjfpv	0
 #endregion
 加回	jshb	0
 丑死	wdska	0
