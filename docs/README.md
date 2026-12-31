@@ -1,8 +1,5 @@
 # 星宝键道
 
-> ⬇️ **[下载最新完整安装包](https://github.com/winnie2026-hue/xingbao-keyboard/releases/latest)**（Windows 小狼毫／iPhone·iPad 元书通用，约 330 MB）
-> 📖 第一次使用？从 **[安装与更新](安装与更新.md)** 开始。
-
 星宝键道是键道输入法中的一款音形码中文输入法方案，「Rime 键道」是该方案借助 RIME 开源输入平台的实现。
 
 星宝衍生自键道。
