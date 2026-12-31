@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.565"
+version: "2026.12.29.568"
 sort: original
 ...
-#region 两字词（24143 条）
+#region 两字词（24174 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -24148,7 +24148,38 @@ sort: original
 围了	wwlei	0
 种下	fyxsu	0
 种了	fyleu	0
-#region 三字词（9166 条）
+会会	hbhbi	0
+交底	jcdko	0
+谁叫	ebjco	0
+他叫	tsjc	0
+她叫	tsjca	0
+没叫	mwjca	0
+叫了	jcleo	0
+叫吗	jcmso	0
+没被	mwbwa	0
+没听	mwtga	0
+没讲	mwjx	0
+没打	mwds	0
+没签	mwqma	0
+乱求	ltqq	0
+乱请	ltqg	0
+乱看	ltkf	0
+乱听	lttg	0
+乱开	ltkh	0
+乱跳	lttc	0
+乱认	ltrn	0
+乱怼	ltdb	0
+怼人	dbrn	0
+怼谁	dbeb	0
+怒怼	njdb	0
+真容	qnryu	0
+乱拼	ltpb	0
+话糙	hqczo	0
+不糙	bjcz	0
+怒了	njle	0
+怒火	njhl	0
+死蛇	skee	0
+#region 三字词（9168 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -33317,6 +33348,8 @@ sort: original
 还不止	hbfv	0
 小拳拳	xqqi	0
 神助攻	eqgo	0
+交个底	jgdo	0
+理不糙	lbcv	0
 #region 四字词（7320 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
