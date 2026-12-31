@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.568"
+version: "2026.12.29.571"
 sort: original
 ...
-#region 两字词（24174 条）
+#region 两字词（24192 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -24179,7 +24179,25 @@ sort: original
 怒了	njle	0
 怒火	njhl	0
 死蛇	skee	0
-#region 三字词（9168 条）
+开了	khle	0
+没开	mwkh	0
+烧开	ezkh	0
+没热	mwre	0
+热了	rele	0
+冷了	lrle	0
+冰了	bgle	0
+冻了	dyleo	0
+化开	hqkh	0
+煮开	qjkh	0
+烧热	ezre	0
+温了	wnlea	0
+母子	mjzka	0
+母女	mjnla	0
+父子	fjzku	0
+父女	fjnlu	0
+母语	mjyla	0
+母校	mjxc	0
+#region 三字词（9177 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -33350,7 +33368,16 @@ sort: original
 神助攻	eqgo	0
 交个底	jgdo	0
 理不糙	lbcv	0
-#region 四字词（7320 条）
+元旦好	ydh	0
+春节好	jjhv	0
+节日好	jrh	0
+烧开水	ekeo	0
+烧热水	ere	0
+白开水	bkeu	0
+水开了	ekla	0
+母女俩	mnla	0
+一家人	yjr	0
+#region 四字词（7340 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -40672,6 +40699,26 @@ sort: original
 对我来说	dwle	0
 你不觉得	nbjd	0
 有头有脸	ytylv	0
+元旦快乐	ydkl	0
+端午快乐	dwkl	0
+节日快乐	jrkl	0
+新春快乐	xjkl	0
+元宵快乐	yxkl	0
+中秋快乐	fqkli	0
+国庆快乐	gqkl	0
+周末快乐	fmkl	0
+圣诞快乐	edkla	0
+端午安康	dwxk	0
+学业有成	xyyjo	0
+平安喜乐	pxxlv	0
+新年进步	xnjb	0
+开工大吉	kgdj	0
+节日安康	jrxki	0
+节日问候	jrwhi	0
+中秋团圆	fqty	0
+节日祝福	jrqf	0
+母子连心	mzlxa	0
+母女情深	mnqe	0
 #region 国家，来源（257 条）
 阿森松岛	xssd	0
 阿联酋	xlq	0
