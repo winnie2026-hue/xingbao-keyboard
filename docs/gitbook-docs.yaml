@@ -1,0 +1,11 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: 星宝键道
+  structure:
+    - type: space
+      key: winnie-docs
+      title: 星宝键道
+      path: docs
+      default: true
+      content:
+        directory: ./
