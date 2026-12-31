@@ -36,7 +36,7 @@
     </tr>
     <tr>
       <td><strong>简码</strong></td>
-      <td>声笔与声笔笔简码、630 全表 PDF。</td>
+      <td>一级简码、二级简码（二字词组）、630 特殊编码与全表 PDF。</td>
       <td><a href="https://winnie-3.gitbook.io/winnie-docs/ci-zu-he-630/jian-ma">https://winnie-3.gitbook.io/winnie-docs/ci-zu-he-630/jian-ma</a></td>
     </tr>
     <tr>
