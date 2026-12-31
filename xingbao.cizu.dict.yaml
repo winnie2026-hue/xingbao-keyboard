@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.519"
+version: "2026.12.29.525"
 sort: original
 ...
-#region 两字词（24099 条）
+#region 两字词（24108 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -21885,7 +21885,16 @@ sort: original
 提吗	tkms	0
 踢吗	tkms	0
 提着	tkqe	0
+币种	bkfyu	0
+付谁	fjebi	0
+付给	fjgw	0
+冗杂	ryzs	0
+开篇	khpm	0
+承载	jrzh	0
+求拉	qqls	0
 #endregion
+没选	mwxt	0
+有选	ydxtv	0
 图谱	tjpj	0
 搭到	dsdz	0
 搭着	dsfe	0
@@ -24104,7 +24113,7 @@ sort: original
 内乱	nwlt	0
 小熊	xcxy	827
 油壶	ydhj	0
-#region 三字词（9151 条）
+#region 三字词（9152 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -32688,6 +32697,7 @@ sort: original
 该怎办	gzb	0
 该做的	gzd	0
 键位图	jwti	0
+还有个	hygv	0
 #endregion
 超便宜	jbyv	0
 超好看	jhk	0
