@@ -33,4 +33,4 @@
 
 ---
 
-> 仓库地址：<https://github.com/winnie2026-hue/xingbao-keyboard>。安装包与历史版本都在 [Releases](https://github.com/winnie2026-hue/xingbao-keyboard/releases)。
+> 仓库地址：<https://github.com/winnie2026-hue/xingbao-keyboard>。

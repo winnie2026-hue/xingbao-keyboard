@@ -9,13 +9,11 @@
 
 ---
 
-## 下载
+## 下载须知
 
-- **最新完整安装包（Windows／iOS 通用）**：[Releases → Latest](https://github.com/winnie2026-hue/xingbao-keyboard/releases/latest)，在 Assets 中下载 `xingbao-full-日期-提交号.zip`（约 330 MB，含完整词库、方案、长句模型和元书皮肤 `xingbao.cskin`），同目录附 `.sha256` 校验文件。
-- **历史版本**：[Releases 发布记录](https://github.com/winnie2026-hue/xingbao-keyboard/releases)。旧版增量更新包只对应特定旧版本，不能独立安装。
-- ⚠️ **不要点绿色 `Code → Download ZIP`**：下载的是仓库源码，不是可安装的完整包。
-
-词库、方案或皮肤更新推送到 main 后，GitHub Actions 会自动打包、校验并发布到 Releases；最新可用版本始终以 Latest 为准。
+- ⚠️ 请点上方「**下载最新完整安装包**」按钮；不要点绿色 `Code → Download ZIP`，那是仓库源码，不是可安装的完整包。
+- 完整包约 330 MB，Windows 小狼毫与 iPhone／iPad 元书通用，含完整词库、方案、长句模型和元书皮肤 `xingbao.cskin`，同目录附 `.sha256` 校验文件。
+- 旧版增量更新包只对应特定旧版本、不能独立安装；[Releases 发布记录](https://github.com/winnie2026-hue/xingbao-keyboard/releases) 可查历史版本，最新可用版始终以 **Latest** 为准。
 
 ## 安装与更新
 
@@ -48,11 +46,7 @@
 
 ## 在线教程
 
-编码规则、词组取码、简码与功能用法等教程统一放在 GitBook，仓库首页不再展开：
-
-### 📖 [星宝键道使用教程（GitBook）](https://winnie-3.gitbook.io/winnie-docs/)
-
-教程包含：
+编码规则、词组取码、简码与功能用法等教程统一放在 GitBook，点上方「**打开在线教程**」即可阅读，仓库首页不再展开。教程包含：
 
 - **安装与更新**：Windows／iOS 安装、覆盖更新、备份、卸载与常见问题
 - **音码与形码**：双拼键位、音码、形码与字根概念
