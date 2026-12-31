@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.525"
+version: "2026.12.29.535"
 sort: original
 ...
-#region 两字词（24108 条）
+#region 两字词（24127 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -21892,7 +21892,26 @@ sort: original
 开篇	khpm	0
 承载	jrzh	0
 求拉	qqls	0
+这页	feyeo	0
+放个	fpge	0
+两页	lxye	0
+那页	nsyea	0
+先放	xmfp	0
+先改	xmgh	0
+研习	yfxkv	0
+拆词	jhck	0
+拆句	jhjl	0
+拆字	jhzk	0
+假要	jsyz	0
+假药	jsyz	0
+真要	qnyz	0
+要被	yzbwv	0
+纵向	zyxx	0
 #endregion
+加回	jshb	0
+丑死	wdska	0
+改回	ghhb	0
+你这	nkfe	0
 没选	mwxt	0
 有选	ydxtv	0
 图谱	tjpj	0
@@ -24113,7 +24132,7 @@ sort: original
 内乱	nwlt	0
 小熊	xcxy	827
 油壶	ydhj	0
-#region 三字词（9152 条）
+#region 三字词（9157 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -32698,6 +32717,11 @@ sort: original
 该做的	gzd	0
 键位图	jwti	0
 还有个	hygv	0
+看不清	kbq	0
+丑死了	wsla	0
+加回去	jhq	0
+第三页	dsy	0
+零声母	lemv	0
 #endregion
 超便宜	jbyv	0
 超好看	jhk	0
@@ -33268,7 +33292,7 @@ sort: original
 有优惠	yyhv	0
 最近好	zjh	0
 最近忙	zjm	0
-#region 四字词（7312 条）
+#region 四字词（7314 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -40580,6 +40604,8 @@ sort: original
 破旧立新	pjlx	0
 拿走多少	nzde	0
 超越自我	jyzw	0
+上下左右	exzy	0
+居中对齐	jfdq	0
 #endregion
 格杀勿论	gewl	0
 #region 国家，来源（259 条）
