@@ -15,3 +15,4 @@ jjjg	出镜
 tyms	同码
 fkbf	直板
 qtjs	全加
+emm	EMMM

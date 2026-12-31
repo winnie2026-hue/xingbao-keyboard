@@ -23197,6 +23197,7 @@ sort: by_weight
 地区	di qu	16667
 地穴	di xue	125
 滴血	di xue	168
+滴血	di xie	0
 底细	di xi	147
 低吸	di xi	160
 低下	di xia	1090
@@ -66555,3 +66556,1586 @@ sort: by_weight
 二货	er huo	0
 傻缺	sha que	0
 二缺	er que	0
+下拉列表	xia la lie biao	0
+勾选框	gou xuan kuang	0
+单选框	dan xuan kuang	0
+弹出层	tan chu ceng	0
+折叠面板	zhe die mian ban	0
+标签页	biao qian ye	0
+轮播图	lun bo tu	0
+气泡提示	qi pao ti shi	0
+占位符	zhan wei fu	0
+禁用态	jin yong tai	0
+选错	xuan cuo	0
+选对	xuan dui	0
+选错人	xuan cuo ren	0
+选对了	xuan dui le	0
+错选	cuo xuan	0
+押对	ya dui	0
+押错	ya cuo	0
+蒙对	meng dui	0
+蒙错	meng cuo	0
+答错	da cuo	0
+念错	nian cuo	0
+再便宜	zai pian yi	0
+暂估	zan gu	0
+无伤大雅	wu shang da ya	0
+拉粑粑	la ba ba	0
+一大笔	yi da bi	0
+概念版	gai nian ban	0
+再贵	zai gui	0
+卖不出去	mai bu chu qu	0
+花了	hua le	0
+只花了	zhi hua le	0
+我不管	wo bu guan	0
+出掉	chu diao	0
+好出	hao chu	0
+收不收	shou bu shou	0
+回本	hui ben	0
+回不了	hui bu liao	0
+已出	yi chu	0
+已没	yi mei	0
+说这话	shuo zhe hua	0
+说这	shuo zhe	0
+安全锁	an quan suo	0
+上锁	shang suo	0
+密码锁	mi ma suo	0
+指纹锁	zhi wen suo	0
+电子锁	dian zi suo	0
+锁具	suo ju	0
+权限组	quan xian zu	0
+超管	chao guan	0
+登录态	deng lu tai	0
+双重验证	shuang chong yan zheng	0
+根因	gen yin	0
+根因分析	gen yin fen xi	0
+复现	fu xian	0
+热修复	re xiu fu	0
+复测	fu ce	0
+回归测试	hui gui ce shi	0
+原金额	yuan jin e	0
+实付	shi fu	0
+灰底	hui di	0
+透明底	tou ming di	0
+纯色底	chun se di	0
+底图	di tu	0
+白底图	bai di tu	0
+切图	qie tu	0
+抠图	kou tu	0
+边距	bian ju	0
+色值	se zhi	0
+缩图	suo tu	0
+压图	ya tu	0
+一单	yi dan	0
+两单	liang dan	0
+磨洋工	mo yang gong	0
+洋工	yang gong	0
+忙完	mang wan	0
+忙过	mang guo	0
+忙了	mang le	0
+去忙	qu mang	0
+去忙了	qu mang le	0
+收清了	shou qing le	0
+收清	shou qing	0
+未接来电	wei jie lai dian	0
+小红点	xiao hong dian	0
+去电	qu dian	0
+未接	wei jie	0
+已接	yi jie	0
+拒接	ju jie	0
+忙音	mang yin	0
+骚扰电话	sao rao dian hua	0
+通话时长	tong hua shi chang	0
+语音留言	yu yin liu yan	0
+响铃	xiang ling	0
+已读回执	yi du hui zhi	0
+角标	jiao biao	0
+徽标	hui biao	0
+未读消息	wei du xiao xi	0
+消息列表	xiao xi lie biao	0
+会话列表	hui hua lie biao	0
+稍后提醒	shao hou ti xing	0
+提醒设置	ti xing she zhi	0
+数字角标	shu zi jiao biao	0
+红点提示	hong dian ti shi	0
+未处理	wei chu li	0
+未回复	wei hui fu	0
+已回复	yi hui fu	0
+消息推送	xiao xi tui song	0
+系统通知	xi tong tong zhi	0
+通知设置	tong zhi she zhi	0
+订阅消息	ding yue xiao xi	0
+无人接听	wu ren jie ting	0
+无法接通	wu fa jie tong	0
+未接通	wei jie tong	0
+接通率	jie tong lv	0
+呼叫失败	hu jiao shi bai	0
+呼叫中	hu jiao zhong	0
+呼入	hu ru	0
+对方忙	dui fang mang	0
+已关机	yi guan ji	0
+空号	kong hao	0
+漏接	lou jie	0
+漏接电话	lou jie dian hua	0
+秒挂	miao gua	0
+来电提醒	lai dian ti xing	0
+来电转接	lai dian zhuan jie	0
+通话记录	tong hua ji lu	0
+通话详单	tong hua xiang dan	0
+通话录音	tong hua lu yin	0
+来电号码	lai dian hao ma	0
+陌生号码	mo sheng hao ma	0
+陌生来电	mo sheng lai dian	0
+骚扰拦截	sao rao lan jie	0
+拦截记录	lan jie ji lu	0
+免提	mian ti	0
+最近通话	zui jin tong hua	0
+紧急呼叫	jin ji hu jiao	0
+国际长途	guo ji chang tu	0
+拨号盘	bo hao pan	0
+拨入	bo ru	0
+重拨	chong bo	0
+来电弹屏	lai dian tan ping	0
+点掉	dian diao	0
+点没	dian mei	0
+可升降	ke sheng jiang	0
+语音信箱	yu yin xin xiang	0
+留言信箱	liu yan xin xiang	0
+呼叫限制	hu jiao xian zhi	0
+勿扰时段	wu rao shi duan	0
+静音时段	jing yin shi duan	0
+号码标记	hao ma biao ji	0
+骚扰标记	sao rao biao ji	0
+拦截设置	lan jie she zhi	0
+拦截名单	lan jie ming dan	0
+回拨提醒	hui bo ti xing	0
+未接提醒	wei jie ti xing	0
+未接回拨	wei jie hui bo	0
+短信验证	duan xin yan zheng	0
+短信提醒	duan xin ti xing	0
+短信通知	duan xin tong zhi	0
+短信记录	duan xin ji lu	0
+短信拦截	duan xin lan jie	0
+短信轰炸	duan xin hong zha	0
+群发短信	qun fa duan xin	0
+未读短信	wei du duan xin	0
+短信列表	duan xin lie biao	0
+群聊消息	qun liao xiao xi	0
+消息撤回	xiao xi che hui	0
+通话质量	tong hua zhi liang	0
+信号强度	xin hao qiang du	0
+无信号	wu xin hao	0
+弱信号	ruo xin hao	0
+重连	chong lian	0
+耳机模式	er ji mo shi	0
+免提通话	mian ti tong hua	0
+没经验	mei jing yan	0
+有经验	you jing yan	0
+日常保洁	ri chang bao jie	0
+问诊	wen zhen	0
+洗护	xi hu	0
+深度保洁	shen du bao jie	0
+开荒保洁	kai huang bao jie	0
+玻璃清洗	bo li qing xi	0
+除菌	chu jun	0
+洗地	xi di	0
+保洁员	bao jie yuan	0
+家政阿姨	jia zheng a yi	0
+育儿嫂	yu er sao	0
+上门费	shang men fei	0
+空调清洗	kong tiao qing xi	0
+在线问诊	zai xian wen zhen	0
+图文问诊	tu wen wen zhen	0
+视频问诊	shi pin wen zhen	0
+电话问诊	dian hua wen zhen	0
+初诊	chu zhen	0
+接诊	jie zhen	0
+候诊	hou zhen	0
+排号	pai hao	0
+熨烫	yun tang	0
+身体乳	shen ti ru	0
+护手霜	hu shou shuang	0
+姜茶	jiang cha	0
+姜糖	jiang tang	0
+姜汁	jiang zhi	0
+姜丝	jiang si	0
+红糖姜茶	hong tang jiang cha	0
+白茶	bai cha	0
+黑茶	hei cha	0
+毛尖	mao jian	0
+茶粉	cha fen	0
+茶点	cha dian	0
+冰茶	bing cha	0
+抹茶粉	mo cha fen	0
+热饮	re yin	0
+单杯	dan bei	0
+杯型	bei xing	0
+不标	bu biao	0
+不拍	bu pai	0
+拍了	pai le	0
+已拍	yi pai	0
+私你	si ni	0
+转线	zhuan xian	0
+放鸽子	fang ge zi	0
+标错	biao cuo	0
+标品	biao pin	0
+待拍	dai pai	0
+流拍	liu pai	0
+拍错	pai cuo	0
+拍品	pai pin	0
+私单	si dan	0
+鸽了	ge le	0
+被鸽	bei ge	0
+爽约	shuang yue	0
+毁约	hui yue	0
+催付	cui fu	0
+催发	cui fa	0
+未付	wei fu	0
+待付	dai fu	0
+面交	mian jiao	0
+干粉	gan fen	0
+湿粉	shi fen	0
+挂面	gua mian	0
+刀削面	dao xiao mian	0
+花卷	hua juan	0
+烙饼	lao bing	0
+白粥	bai zhou	0
+八宝粥	ba bao zhou	0
+糯米饭	nuo mi fan	0
+蒸饺	zheng jiao	0
+锅贴	guo tie	0
+春卷	chun juan	0
+凉面	liang mian	0
+又臭	you chou	0
+又硬	you ying	0
+又臭又硬	you chou you ying	0
+甩不掉	shuai bu diao	0
+牛皮糖	niu pi tang	0
+人骨	ren gu	0
+颅骨	lu gu	0
+胸骨	xiong gu	0
+肩胛骨	jian jia gu	0
+肱骨	gong gu	0
+尺骨	chi gu	0
+桡骨	rao gu	0
+腕骨	wan gu	0
+指骨	zhi gu	0
+髋骨	kuan gu	0
+股骨	gu gu	0
+胫骨	jing gu	0
+腓骨	fei gu	0
+髌骨	bin gu	0
+跟骨	gen gu	0
+骶骨	di gu	0
+骨裂	gu lie	0
+骨刺	gu ci	0
+骨龄	gu ling	0
+骨密度	gu mi du	0
+遗骨	yi gu	0
+叽哩咕噜	ji li gu lu	0
+先按	xian an	0
+是会	shi hui	0
+单按	dan an	0
+反锁	fan suo	0
+不薄	bu bao	0
+死当	si dang	0
+活当	huo dang	0
+金标	jin biao	0
+银标	yin biao	0
+铜标	tong biao	0
+黑标	hei biao	0
+白标	bai biao	0
+蓝标	lan biao	0
+红标	hong biao	0
+溯源码	su yuan ma	0
+原包装	yuan bao zhuang	0
+拆封	chai feng	0
+价签	jia qian	0
+要吐	yao tu	0
+嘴痒	zui yang	0
+反酸	fan suan	0
+烧心	shao xin	0
+干呕	gan ou	0
+嘴苦	zui ku	0
+嘴干	zui gan	0
+嘴麻	zui ma	0
+抓痒	zhua yang	0
+挠痒	nao yang	0
+肠胃不好	chang wei bu hao	0
+合上	he shang	0
+瞪眼	deng yan	0
+伸开	shen kai	0
+撬开	qiao kai	0
+摊平	tan ping	0
+邪物	xie wu	0
+能成	neng cheng	0
+那碗	na wan	0
+最里面	zui li mian	0
+坑了	keng le	0
+坑我	keng wo	0
+坑货	keng huo	0
+坑人	keng ren	0
+坑钱	keng qian	0
+坑爹	keng die	0
+被坑	bei keng	0
+踩坑	cai keng	0
+填坑	tian keng	0
+坑位	keng wei	0
+坑蒙拐骗	keng meng guai pian	0
+暴雷	bao lei	0
+翻车	fan che	0
+白干	bai gan	0
+咋还	za hai	0
+咋还	za huan	0
+复古风	fu gu feng	0
+古着	gu zhe	0
+怀旧风	huai jiu feng	0
+老货	lao huo	0
+做旧	zuo jiu	0
+文玩	wen wan	0
+老家具	lao jia ju	0
+老唱片	lao chang pian	0
+老钟表	lao zhong biao	0
+老牌子	lao pai zi	0
+岳家	yue jia	0
+夫家	fu jia	0
+前院	qian yuan	0
+单元门	dan yuan men	0
+亲戚家	qin qi jia	0
+朋友家	peng you jia	0
+雄鸡	xiong ji	0
+鸡冠	ji guan	0
+鸡冠花	ji guan hua	0
+鸡崽	ji zai	0
+鸡仔	ji zai	0
+鸡舍	ji she	0
+鸡笼	ji long	0
+鸡叫	ji jiao	0
+打鸣	da ming	0
+报晓	bao xiao	0
+走地鸡	zou di ji	0
+柴鸡	chai ji	0
+凤凰牌	feng huang pai	0
+买不	mai bu	0
+小村子	xiao cun zi	0
+领你	ling ni	0
+领我	ling wo	0
+领他	ling ta	0
+领她	ling ta	0
+领路	ling lu	0
+领进门	ling jin men	0
+跟来	gen lai	0
+跟丢	gen diu	0
+接人	jie ren	0
+接回来	jie hui lai	0
+带回来	dai hui lai	0
+大晚上	da wan shang	0
+大中午	da zhong wu	0
+上半夜	shang ban ye	0
+下半夜	xia ban ye	0
+祖奶奶	zu nai nai	0
+蛆虫	qu chong	0
+蚂蟥	ma huang	0
+水蛭	shui zhi	0
+毛虫	mao chong	0
+知了	zhi liao	0
+米虫	mi chong	0
+螨虫	man chong	0
+瓢虫	piao chong	0
+松土	song tu	0
+腐殖土	fu zhi tu	0
+堆肥	dui fei	0
+刷视频	shua shi pin	0
+刷手机	shua shou ji	0
+刷抖音	shua dou yin	0
+刷微博	shua wei bo	0
+刷剧	shua ju	0
+刷夜	shua ye	0
+看直播	kan zhi bo	0
+弹幕	dan mu	0
+发弹幕	fa dan mu	0
+阴宅	yin zhai	0
+凶宅	xiong zhai	0
+放了	fang le	0
+瞎扯蛋	xia che dan	0
+含冤	han yuan	0
+求而不得	qiu er bu de	0
+选了	xuan le	0
+活埋	huo mai	0
+黑斑	hei ban	0
+乱吐	luan tu	0
+乱咬	luan yao	0
+绑住	bang zhu	0
+选到	xuan dao	0
+害了	hai le	0
+先不	xian bu	0
+顶事	ding shi	0
+害你	hai ni	0
+害他	hai ta	0
+害惨	hai can	0
+害事	hai shi	0
+先别急	xian bie ji	0
+先等等	xian deng deng	0
+先不要	xian bu yao	0
+先不说	xian bu shuo	0
+不顶事	bu ding shi	0
+签个字	qian ge zi	0
+签了	qian le	0
+送的	song de	0
+签个名	qian ge ming	0
+扭转乾坤	niu zhuan qian kun	0
+找她	zhao ta	0
+找了	zhao le	0
+金针	jin zhen	0
+拔刺	ba ci	0
+扎我	zha wo	0
+有刺	you ci	0
+砍了	kan le	0
+你干	ni gan	0
+我干	wo gan	0
+他干	ta gan	0
+她干	ta gan	0
+追来	zhui lai	0
+扎针	zha zhen	0
+扎手	zha shou	0
+扎心	zha xin	0
+刺儿	ci er	0
+选的	xuan de	0
+选着	xuan zhe	0
+反选	fan xuan	0
+还信	hai xin	0
+又信	you xin	0
+信了	xin le	0
+不太平	bu tai ping	0
+瞎晃	xia huang	0
+晃悠悠	huang you you	0
+心肝脾肺	xin gan pi fei	0
+六腑	liu fu	0
+五脏六腑	wu zang liu fu	0
+脾脏	pi zang	0
+肺脏	fei zang	0
+心梗	xin geng	0
+脑梗	nao geng	0
+定能	ding neng	0
+斗法	dou fa	0
+神佛	shen fo	0
+熊心	xiong xin	0
+豹胆	bao dan	0
+去那儿	qu na er	0
+救得	jiu de	0
+鸠占鹊巢	jiu zhan que chao	0
+木像	mu xiang	0
+玉像	yu xiang	0
+泥塑	ni su	0
+像章	xiang zhang	0
+遗像	yi xiang	0
+神龛	shen kan	0
+香案	xiang an	0
+供桌	gong zhuo	0
+直系	zhi xi	0
+直系亲属	zhi xi qin shu	0
+血亲	xue qin	0
+宗亲	zong qin	0
+老丈人	lao zhang ren	0
+义父	yi fu	0
+义母	yi mu	0
+妻弟	qi di	0
+亲哥	qin ge	0
+亲姐	qin jie	0
+属兔	shu tu	0
+属虎	shu hu	0
+属鼠	shu shu	0
+属牛	shu niu	0
+属龙	shu long	0
+属蛇	shu she	0
+属马	shu ma	0
+属羊	shu yang	0
+属猴	shu hou	0
+属鸡	shu ji	0
+属狗	shu gou	0
+属猪	shu zhu	0
+鼠年	shu nian	0
+牛年	niu nian	0
+龙年	long nian	0
+蛇年	she nian	0
+马年	ma nian	0
+羊年	yang nian	0
+猴年	hou nian	0
+鸡年	ji nian	0
+风油精	feng you jing	0
+清凉油	qing liang you	0
+红花油	hong hua you	0
+钙片	gai pian	0
+驱蚊	qu wen	0
+驱蚊液	qu wen ye	0
+止痒膏	zhi yang gao	0
+爽身粉	shuang shen fen	0
+痱子粉	fei zi fen	0
+退热贴	tui re tie	0
+漱口水	shu kou shui	0
+润喉糖	run hou tang	0
+双氧水	shuang yang shui	0
+云南白药	yun nan bai yao	0
+来电铃声	lai dian ling sheng	0
+消息提示	xiao xi ti shi	0
+响铃模式	xiang ling mo shi	0
+震动模式	zhen dong mo shi	0
+没响	mei xiang	0
+不响	bu xiang	0
+一直在响	yi zhi zai xiang	0
+响一声	xiang yi sheng	0
+震动提醒	zhen dong ti xing	0
+调音量	diao yin liang	0
+最大音量	zui da yin liang	0
+外放	wai fang	0
+苛责	ke ze	0
+追责	zhui ze	0
+怨我	yuan wo	0
+怪他们	guai ta men	0
+责罚	ze fa	0
+骂他	ma ta	0
+嫌我	xian wo	0
+翻旧账	fan jiu zhang	0
+怪她	guai ta	0
+怨你	yuan ni	0
+怨他	yuan ta	0
+推责	tui ze	0
+佛堂	fo tang	0
+神坛	shen tan	0
+诵经	song jing	0
+上香	shang xiang	0
+还愿	huan yuan	0
+求签	qiu qian	0
+解签	jie qian	0
+念珠	nian zhu	0
+佛珠	fo zhu	0
+袈裟	jia sha	0
+蒲团	pu tuan	0
+晨钟	chen zhong	0
+暮鼓	mu gu	0
+禅修	chan xiu	0
+素斋	su zhai	0
+香客	xiang ke	0
+跪拜	gui bai	0
+超度	chao du	0
+蛇毒	she du	0
+蜂毒	feng du	0
+蝎毒	xie du	0
+毒液	du ye	0
+蛇咬	she yao	0
+被咬	bei yao	0
+毒牙	du ya	0
+蝮蛇	fu she	0
+眼镜蛇	yan jing she	0
+五步蛇	wu bu she	0
+响尾蛇	xiang wei she	0
+银环蛇	yin huan she	0
+菜花蛇	cai hua she	0
+蛇皮	she pi	0
+蛇胆	she dan	0
+送医	song yi	0
+催吐	cui tu	0
+洗胃	xi wei	0
+蛇药	she yao	0
+防蛇	fang she	0
+驱蛇	qu she	0
+蛇窝	she wo	0
+蛇咬伤	she yao shang	0
+黑狗	hei gou	0
+策应	ce ying	0
+后援	hou yuan	0
+援兵	yuan bing	0
+援军	yuan jun	0
+搭救	da jiu	0
+救兵	jiu bing	0
+接济	jie ji	0
+断后	duan hou	0
+殿后	dian hou	0
+伸援手	shen yuan shou	0
+小身板	xiao shen ban	0
+咬破	yao po	0
+咬断	yao duan	0
+咬紧	yao jin	0
+咬我	yao wo	0
+咬他	yao ta	0
+咬合	yao he	0
+咬舌	yao she	0
+啃咬	ken yao	0
+撕咬	si yao	0
+咬碎	yao sui	0
+咬烂	yao lan	0
+牙关	ya guan	0
+牙印	ya yin	0
+齿痕	chi hen	0
+狂犬	kuang quan	0
+打疫苗	da yi miao	0
+被狗咬	bei gou yao	0
+咬一口	yao yi kou	0
+咬不动	yao bu dong	0
+咬下来	yao xia lai	0
+带了	dai le	0
+太善	tai shan	0
+你善	ni shan	0
+人善	ren shan	0
+测谎	ce huang	0
+测谎仪	ce huang yi	0
+黑布	hei bu	0
+红布	hong bu	0
+蓝布	lan bu	0
+花布	hua bu	0
+盖布	gai bu	0
+织布	zhi bu	0
+染布	ran bu	0
+亚麻布	ya ma bu	0
+无纺布	wu fang bu	0
+遮阳布	zhe yang bu	0
+防尘布	fang chen bu	0
+窗帘布	chuang lian bu	0
+沙发布	sha fa bu	0
+雨布	yu bu	0
+油布	you bu	0
+篷布	peng bu	0
+梭织	suo zhi	0
+对咧	dui lie	0
+抱抱你	bao bao ni	0
+没跑	mei pao	0
+周末双休	zhou mo shuang xiu	0
+再搬	zai ban	0
+搬着	ban zhe	0
+搬离	ban li	0
+没搬	mei ban	0
+涨粉	zhang fen	0
+掉粉	diao fen	0
+涨了	zhang le	0
+涨得快	zhang de kuai	0
+掉得快	diao de kuai	0
+涨粉快	zhang fen kuai	0
+掉粉多	diao fen duo	0
+爆红	bao hong	0
+上热门	shang re men	0
+评论区	ping lun qu	0
+掉光	diao guang	0
+掉没了	diao mei le	0
+涨不动	zhang bu dong	0
+播放量	bo fang liang	0
+完播率	wan bo lv	0
+推流	tui liu	0
+涨粉量	zhang fen liang	0
+越来	yue lai	0
+越短	yue duan	0
+越晚	yue wan	0
+越慢	yue man	0
+越贵	yue gui	0
+越难	yue nan	0
+越差	yue cha	0
+越冷	yue leng	0
+越热	yue re	0
+越忙	yue mang	0
+越穷	yue qiong	0
+越富	yue fu	0
+越黑	yue hei	0
+越亮	yue liang	0
+越像	yue xiang	0
+越累	yue lei	0
+越怕	yue pa	0
+越稳	yue wen	0
+越准	yue zhun	0
+越看越像	yue kan yue xiang	0
+越想越气	yue xiang yue qi	0
+越吃越胖	yue chi yue pang	0
+越早越好	yue zao yue hao	0
+越快越好	yue kuai yue hao	0
+越大越好	yue da yue hao	0
+越少越好	yue shao yue hao	0
+越贵越好	yue gui yue hao	0
+越级	yue ji	0
+越界	yue jie	0
+越权	yue quan	0
+越境	yue jing	0
+越轨	yue gui	0
+越湿	yue shi	0
+越干	yue gan	0
+越香	yue xiang	0
+越臭	yue chou	0
+越甜	yue tian	0
+越咸	yue xian	0
+越辣	yue la	0
+越酸	yue suan	0
+越软	yue ruan	0
+越硬	yue ying	0
+越厚	yue hou	0
+越薄	yue bao	0
+越宽	yue kuan	0
+越窄	yue zhai	0
+越重	yue zhong	0
+越轻	yue qing	0
+越急	yue ji	0
+越慌	yue huang	0
+越气	yue qi	0
+越说越	yue shuo yue	0
+越拖越	yue tuo yue	0
+越等越	yue deng yue	0
+丑态	chou tai	0
+黑料	hei liao	0
+不干净	bu gan jing	0
+掌眼	zhang yan	0
+你吧	ni ba	0
+更矮	geng ai	0
+更红	geng hong	0
+更黑	geng hei	0
+更短	geng duan	0
+更慢	geng man	0
+更便宜	geng pian yi	0
+更狠	geng hen	0
+更坏	geng huai	0
+更帅	geng shuai	0
+更胖	geng pang	0
+更瘦	geng shou	0
+更白	geng bai	0
+更黄	geng huang	0
+更绿	geng lv	0
+更蓝	geng lan	0
+更亮	geng liang	0
+更稳	geng wen	0
+更准	geng zhun	0
+更严	geng yan	0
+更松	geng song	0
+更香	geng xiang	0
+更臭	geng chou	0
+更冷	geng leng	0
+更热	geng re	0
+更甜	geng tian	0
+人设	ren she	0
+带节奏	dai jie zou	0
+当给	dang gei	0
+反噬	fan shi	0
+没本事	mei ben shi	0
+要还	yao huan	0
+还的	huan de	0
+要还的	yao huan de	0
+不该做	bu gai zuo	0
+附身	fu shen	0
+然也	ran ye	0
+笑也	xiao ye	0
+哭也	ku ye	0
+割的	ge de	0
+割了	ge le	0
+包票	bao piao	0
+打包票	da bao piao	0
+用他	yong ta	0
+用她	yong ta	0
+他她它	ta ta ta	0
+遮阴	zhe yin	0
+蔽阴	bi yin	0
+遮光	zhe guang	0
+遮丑	zhe chou	0
+遮雨	zhe yu	0
+遮风	zhe feng	0
+背阴	bei yin	0
+纳凉	na liang	0
+荫蔽	yin bi	0
+遮阳伞	zhe yang san	0
+遮阳网	zhe yang wang	0
+遮阳棚	zhe yang peng	0
+遮光帘	zhe guang lian	0
+遮阳板	zhe yang ban	0
+挡雨	dang yu	0
+凉棚	liang peng	0
+天幕	tian mu	0
+斗笠	dou li	0
+防晒衣	fang shai yi	0
+冰袖	bing xiu	0
+林荫	lin yin	0
+绿荫	lv yin	0
+浓荫	nong yin	0
+荫凉	yin liang	0
+树底下	shu di xia	0
+遮雨棚	zhe yu peng	0
+避光	bi guang	0
+挡光	dang guang	0
+留了	liu le	0
+超级英雄	chao ji ying xiong	0
+紧身衣	jin shen yi	0
+宿敌	su di	0
+恶战	e zhan	0
+挡下	dang xia	0
+飞檐走壁	fei yan zou bi	0
+茅厕	mao ce	0
+厕间	ce jian	0
+解手	jie shou	0
+盥洗室	guan xi shi	0
+如厕	ru ce	0
+内急	nei ji	0
+尿急	niao ji	0
+厕纸	ce zhi	0
+冲水	chong shui	0
+憋尿	bie niao	0
+茅坑	mao keng	0
+蹲厕	dun ce	0
+蹲位	dun wei	0
+门闩	men shuan	0
+洗手台	xi shou tai	0
+洗手液	xi shou ye	0
+烘手器	hong shou qi	0
+除臭	chu chou	0
+该说不说	gai shuo bu shuo	0
+踢了	ti le	0
+踢倒	ti dao	0
+踢着	ti zhe	0
+小人作祟	xiao ren zuo sui	0
+美利奴	mei li nu	0
+克重	ke zhong	0
+垂感	chui gan	0
+抗皱	kang zhou	0
+甜的	tian de	0
+苦的	ku de	0
+酸的	suan de	0
+咸的	xian de	0
+涩的	se de	0
+鲜的	xian de	0
+淡的	dan de	0
+浓的	nong de	0
+腻的	ni de	0
+甜腻	tian ni	0
+发甜	fa tian	0
+发苦	fa ku	0
+发酸	fa suan	0
+变酸	bian suan	0
+酸涩	suan se	0
+涩味	se wei	0
+含糖	han tang	0
+控糖	kong tang	0
+减糖	jian tang	0
+砂糖	sha tang	0
+糖精	tang jing	0
+齁甜	hou tian	0
+太淡	tai dan	0
+苦口	ku kou	0
+苦药	ku yao	0
+苦水	ku shui	0
+苦胆	ku dan	0
+酸得	suan de	0
+涩口	se kou	0
+没味	mei wei	0
+苦哈哈	ku ha ha	0
+酸掉牙	suan diao ya	0
+齁咸	hou xian	0
+麻嘴	ma zui	0
+辣嘴	la zui	0
+嘴里发苦	zui li fa ku	0
+三二一	san er yi	0
+真让	zhen rang	0
+真说	zhen shuo	0
+真丑	zhen chou	0
+真怕	zhen pa	0
+真恨	zhen hen	0
+真敢	zhen gan	0
+真傻	zhen sha	0
+真懂我	zhen dong wo	0
+真聪明	zhen cong ming	0
+真坏	zhen huai	0
+真惨	zhen can	0
+真倒霉	zhen dao mei	0
+真吓人	zhen xia ren	0
+真烦人	zhen fan ren	0
+真气人	zhen qi ren	0
+真有意思	zhen you yi si	0
+真真假假	zhen zhen jia jia	0
+真金	zhen jin	0
+真货	zhen huo	0
+真事	zhen shi	0
+真性情	zhen xing qing	0
+扛造	kang zao	0
+扛揍	kang zou	0
+扛住	kang zhu	0
+扛起	kang qi	0
+扛上	kang shang	0
+扛过	kang guo	0
+扛下	kang xia	0
+硬扛	ying kang	0
+死扛	si kang	0
+生扛	sheng kang	0
+能扛	neng kang	0
+扛饿	kang e	0
+扛冻	kang dong	0
+扛热	kang re	0
+扛晒	kang shai	0
+扛压	kang ya	0
+扛事	kang shi	0
+扛活	kang huo	0
+扛包	kang bao	0
+扛枪	kang qiang	0
+扛得起	kang de qi	0
+扛得动	kang de dong	0
+扛把子	kang ba zi	0
+扛不了	kang bu liao	0
+看吗	kan ma	0
+说吗	shuo ma	0
+打吗	da ma	0
+上吗	shang ma	0
+有吗	you ma	0
+来吗	lai ma	0
+吃吗	chi ma	0
+买吗	mai ma	0
+用吗	yong ma	0
+能吗	neng ma	0
+会吗	hui ma	0
+想吗	xiang ma	0
+敢吗	gan ma	0
+信吗	xin ma	0
+怕吗	pa ma	0
+听吗	ting ma	0
+到吗	dao ma	0
+给吗	gei ma	0
+好了吗	hao le ma	0
+吃了吗	chi le ma	0
+睡了吗	shui le ma	0
+行了吧	xing le ba	0
+一篮	yi lan	0
+一坛	yi tan	0
+满杯	man bei	0
+一杯茶	yi bei cha	0
+一杯咖啡	yi bei ka fei	0
+一碗面	yi wan mian	0
+一勺糖	yi shao tang	0
+一捧	yi peng	0
+一勺盐	yi shao yan	0
+一勺醋	yi shao cu	0
+一碗汤	yi wan tang	0
+一杯奶	yi bei nai	0
+收服	shou fu	0
+吸干	xi gan	0
+吸完	xi wan	0
+拴住	shuan zhu	0
+拴在	shuan zai	0
+拴了	shuan le	0
+私我	si wo	0
+私他	si ta	0
+私她	si ta	0
+私念	si nian	0
+私情	si qing	0
+私仇	si chou	0
+私交	si jiao	0
+私了	si liao	0
+私吞	si tun	0
+私藏	si cang	0
+私运	si yun	0
+偏私	pian si	0
+私信我	si xin wo	0
+私聊我	si liao wo	0
+私你了	si ni le	0
+挺你	ting ni	0
+抬你	tai ni	0
+挺我	ting wo	0
+挺他	ting ta	0
+挺她	ting ta	0
+挺过	ting guo	0
+挺胸	ting xiong	0
+挺身	ting shen	0
+挺美	ting mei	0
+挺帅	ting shuai	0
+挺逗	ting dou	0
+抬我	tai wo	0
+抬脚	tai jiao	0
+抬腿	tai tui	0
+抬价	tai jia	0
+抬走	tai zou	0
+抬起来	tai qi lai	0
+抬轿子	tai jiao zi	0
+不怎么	bu zen me	0
+虚标	xu biao	0
+仿品	fang pin	0
+正牌	zheng pai	0
+虚开	xu kai	0
+虚增	xu zeng	0
+虚数	xu shu	0
+虚价	xu jia	0
+实标	shi biao	0
+虚标参数	xu biao can shu	0
+虚标容量	xu biao rong liang	0
+虚标功率	xu biao gong lv	0
+虚标重量	xu biao zhong liang	0
+抢东西	qiang dong xi	0
+活下来	huo xia lai	0
+吹口	chui kou	0
+吹口气	chui kou qi	0
+没吹	mei chui	0
+香灰	xiang hui	0
+死啦	si la	0
+死了死了	si le si le	0
+死啦死啦	si la si la	0
+一姐	yi jie	0
+一哥	yi ge	0
+高冷	gao leng	0
+走起	zou qi	0
+偷了	tou le	0
+谁偷	shui tou	0
+卖你	mai ni	0
+买你	mai ni	0
+生辰八字	sheng chen ba zi	0
+火不	huo bu	0
+火吗	huo ma	0
+夺舍	duo she	0
+坐视不管	zuo shi bu guan	0
+见光	jian guang	0
+不见光	bu jian guang	0
+没留	mei liu	0
+枯木	ku mu	0
+活物	huo wu	0
+死物	si wu	0
+八音盒	ba yin he	0
+费了	fei le	0
+白瞎	bai xia	0
+白搞	bai gao	0
+不白来	bu bai lai	0
+白说	bai shuo	0
+白整	bai zheng	0
+前老板	qian lao ban	0
+在响	zai xiang	0
+在哭	zai ku	0
+在笑	zai xiao	0
+在叫	zai jiao	0
+在喊	zai han	0
+在跑	zai pao	0
+在走	zai zou	0
+在跳	zai tiao	0
+在吃	zai chi	0
+在睡	zai shui	0
+在等	zai deng	0
+在念	zai nian	0
+在找	zai zhao	0
+在骗	zai pian	0
+在装	zai zhuang	0
+在演	zai yan	0
+在唱	zai chang	0
+在骂	zai ma	0
+在问	zai wen	0
+在猜	zai cai	0
+在赌	zai du	0
+谁信	shui xin	0
+谁怕	shui pa	0
+谁买	shui mai	0
+谁卖	shui mai	0
+谁给	shui gei	0
+谁想	shui xiang	0
+谁问	shui wen	0
+谁做	shui zuo	0
+谁看	shui kan	0
+谁听	shui ting	0
+谁在意	shui zai yi	0
+谁不知道	shui bu zhi dao	0
+先回	xian hui	0
+红烛	hong zhu	0
+白烛	bai zhu	0
+香烛	xiang zhu	0
+烛台	zhu tai	0
+烛火	zhu huo	0
+烛泪	zhu lei	0
+烛芯	zhu xin	0
+蜡泪	la lei	0
+烛影	zhu ying	0
+蜡油	la you	0
+蜡纸	la zhi	0
+点烛	dian zhu	0
+吹灭	chui mie	0
+灯烛	deng zhu	0
+烛花	zhu hua	0
+烛光晚餐	zhu guang wan can	0
+蜡像	la xiang	0
+蜡染	la ran	0
+烛照	zhu zhao	0
+非说	fei shuo	0
+非也	fei ye	0
+非去	fei qu	0
+非来	fei lai	0
+非买	fei mai	0
+非吃	fei chi	0
+非做	fei zuo	0
+非你	fei ni	0
+非我	fei wo	0
+非他	fei ta	0
+非卖品	fei mai pin	0
+非人类	fei ren lei	0
+非必要	fei bi yao	0
+非自愿	fei zi yuan	0
+非常规	fei chang gui	0
+非要命	fei yao ming	0
+怪了	guai le	0
+包下	bao xia	0
+床脚	chuang jiao	0
+怪话	guai hua	0
+怪癖	guai pi	0
+怪笑	guai xiao	0
+怪声	guai sheng	0
+怪味	guai wei	0
+怪相	guai xiang	0
+包起	bao qi	0
+包起来	bao qi lai	0
+床尾	chuang wei	0
+床板	chuang ban	0
+床沿	chuang yan	0
+床底	chuang di	0
+铺床	pu chuang	0
+小床	xiao chuang	0
+双人床	shuang ren chuang	0
+单人床	dan ren chuang	0
+床品	chuang pin	0
+床笠	chuang li	0
+床垫套	chuang dian tao	0
+赔你	pei ni	0
+赔谁	pei shui	0
+赔他	pei ta	0
+两回	liang hui	0
+三回	san hui	0
+三趟	san tang	0
+三棵	san ke	0
+三辆	san liang	0
+三双	san shuang	0
+三对	san dui	0
+三把	san ba	0
+三片	san pian	0
+三碗	san wan	0
+三袋	san dai	0
+三盒	san he	0
+三箱	san xiang	0
+三堆	san dui	0
+一二三	yi er san	0
+多补	duo bu	0
+补些	bu xie	0
+补了	bu le	0
+没补	mei bu	0
+一月前	yi yue qian	0
+两月前	liang yue qian	0
+三月前	san yue qian	0
+一月后	yi yue hou	0
+两月后	liang yue hou	0
+三月后	san yue hou	0
+一天前	yi tian qian	0
+两天前	liang tian qian	0
+三天前	san tian qian	0
+一天后	yi tian hou	0
+两天后	liang tian hou	0
+三天后	san tian hou	0
+一周前	yi zhou qian	0
+两周前	liang zhou qian	0
+三周前	san zhou qian	0
+一周后	yi zhou hou	0
+两周后	liang zhou hou	0
+三周后	san zhou hou	0
+一星期前	yi xing qi qian	0
+两星期前	liang xing qi qian	0
+三星期前	san xing qi qian	0
+一分钟前	yi fen zhong qian	0
+两分钟前	liang fen zhong qian	0
+三分钟前	san fen zhong qian	0
+一分钟后	yi fen zhong hou	0
+两分钟后	liang fen zhong hou	0
+三分钟后	san fen zhong hou	0
+两个月前	liang ge yue qian	0
+三个月前	san ge yue qian	0
+两个月后	liang ge yue hou	0
+三个月后	san ge yue hou	0
+我付	wo fu	0
+你付	ni fu	0
+谁付	shui fu	0
+谁付钱	shui fu qian	0
+你付钱	ni fu qian	0
+我付钱	wo fu qian	0
+查了	cha le	0
+贪念	tan nian	0
+贪财	tan cai	0
+贪睡	tan shui	0
+贪求	tan qiu	0
+贪看	tan kan	0
+贪多	tan duo	0
+贪快	tan kuai	0
+贪便	tan pian yi	0
+贪小便宜	tan xiao pian yi	0
+贪便宜	tan pian yi	0
+贪生	tan sheng	0
+贪生畏死	tan sheng wei si	0
+贪生怕死	tan sheng pa si	0
+贪色	tan se	0
+贪功	tan gong	0
+贪慕	tan mu	0
+贪求无度	tan qiu wu du	0
+贪腐	tan fu	0
+贪贿	tan hui	0
+贪念已起	tan nian yi qi	0
+谋财	mou cai	0
+贪赃	tan zang	0
+贪墨	tan mo	0
+贪富	tan fu	0
+恋财	lian cai	0
+爱财	ai cai	0
+亮话	liang hua	0
+那幅	na fu	0
+哪幅	na fu	0
+发凉	fa liang	0
+发寒	fa han	0
+别看别看	bie kan bie kan	0
+看她	kan ta	0
+看他	kan ta	0
+看没	kan mei	0
+了呀	le ya	0
+和啥	he sha	0
+和它	he ta	0
+和风	he feng	0
+和事佬	he shi lao	0
+和局	he ju	0
+唱和	chang he	0
+和煦	he xu	0
+和悦	he yue	0
+两滴	liang di	0
+滴血认亲	di xue ren qin	0
+变笨		0
+变傻		0
+变蠢		0
+变呆		0
+变愣		0
+变懵		0
+变疯		0
+变狂		0
+变强		0
+变弱		0
+变丑		0
+变美		0
+变瘦		0
+变胖		0
+变冷		0
+变热		0
+变凉		0
+变干		0
+变湿		0
+变硬		0
+变软		0
+变脆		0
+变苦		0
+变咸		0
+变臭		0
+变馊		0
+变卦		0
+变笨了		0
+变傻了		0
+变蠢了		0
+变坏了		0
+变好了		0
+变强了		0
+变胖了		0
+变瘦了		0
+变美了		0
+变老了		0
+变味了		0
+变样了		0
+变没了		0
+太垃了	tai la le	0
+太垃	tai la	0
+外漏	wai lou	0
+内泄	nei xie	0
+挺正	ting zheng	0
+挺傻	ting sha	0
+挺酷	ting ku	0
+挺坏	ting huai	0
+挺强	ting qiang	0
+挺弱	ting ruo	0
+挺矮	ting ai	0
+挺瘦	ting shou	0
+挺丑	ting chou	0
+挺黑	ting hei	0
+挺白	ting bai	0
+挺红	ting hong	0
+挺亮	ting liang	0
+挺暗	ting an	0
+挺闲	ting xian	0
+挺烦	ting fan	0
+挺赞	ting zan	0
+挺牛	ting niu	0
+挺犟	ting jiang	0
+挺倔	ting jue	0
+挺轴	ting zhou	0
+挺木	ting mu	0
+挺呆	ting dai	0
+挺蔫	ting nian	0
+挺怂	ting song	0
+挺抠	ting kou	0
+挺馋	ting chan	0
+挺懒	ting lan	0
+挺傲	ting ao	0
+挺狂	ting kuang	0
+挺狠	ting hen	0
+挺毒	ting du	0
+挺损	ting sun	0
+挺阴	ting yin	0
+挺贼	ting zei	0
+挺滑	ting hua	0
+挺横	ting heng	0
+挺浑	ting hun	0
+挺野	ting ye	0
+挺糙	ting cao	0
+挺虚	ting xu	0
+挺飘	ting piao	0
+挺闷	ting men	0
+挺憋	ting bie	0
+挺燥	ting zao	0
+挺可爱	ting ke ai	0
+挺有趣	ting you qu	0
+挺靠谱	ting kao pu	0
+挺实在	ting shi zai	0
+挺大方	ting da fang	0
+挺抠门	ting kou men	0
+挺要强	ting yao qiang	0
+新公司	xin gong si	0
+辞旧迎新	ci jiu ying xin	0
+辞旧	ci jiu	0
+喜逢	xi feng	0
+全域	quan yu	0
+各行	ge hang	0
+各业	ge ye	0
+各系	ge xi	0
+各户	ge hu	0
+各店	ge dian	0
+各厂	ge chang	0
+各局	ge ju	0
+各部门	ge bu men	0
+各单位	ge dan wei	0
+各地区	ge di qu	0
+各方面	ge fang mian	0
+喜报	xi bao	0
+喜感	xi gan	0
+辞旧岁	ci jiu sui	0
+迎新年	ying xin nian	0
+除旧布新	chu jiu bu xin	0
+破旧立新	po jiu li xin	0
+全境	quan jing	0
+新员工	xin yuan gong	0
+新项目	xin xiang mu	0
+新订单	xin ding dan	0
+新合同	xin he tong	0
+新老板	xin lao ban	0
+老公司	lao gong si	0
+压不	ya bu	0
+不压	bu ya	0
+压了	ya le	0
+压注	ya zhu	0
+技多	ji duo	0
+压身	ya shen	0
+不压身	bu ya shen	0
+能憋	neng bie	0
+不抬		0
+不坐		0
+不站		0
+不喊		0
+不爬		0
+不推		0
+不扔		0
+不骂		0
+不借		0
+不签		0
+不修		0
+不抢		0
+不偷		0
+不骗		0
+不怂		0
+不软		0
+不硬		0
+不困		0
+不渴		0
+不恼		0
+不吵		0
+不闹		0
+不吃饭		0
+不签字		0
+不买单		0
+不改口		0
+不认账		0
+不讲理		0
+不抬杠		0
+不干活		0
+不吭声		0
+不吱声		0
+不露脸		0
+不打紧		0
+是人吗	shi ren ma	0
+住了	zhu le	0
+来住	lai zhu	0
+气哭	qi ku	0
+气笑	qi xiao	0
+抵了	di le	0
+抵给	di gei	0
+赌债	du zhai	0
+纸人	zhi ren	0
+上宽		0
+上窄		0
+下宽		0
+下窄		0
+左宽		0
+左窄		0
+右宽		0
+右窄		0
+内宽		0
+内窄		0
+外宽		0
+外窄		0
+上厚		0
+下薄		0
+上平		0
+下斜		0
+上长		0
+下短		0
+上大		0
+下小		0
+上移		0
+下加		0
+宽窄		0
+收窄		0
+变宽		0
+变窄		0
+窄门		0
+窄路		0
+窄道		0
+窄巷		0
+窄缝		0
+窄带		0
+上凹		0
+下凹		0
+上凸		0
+下凸		0
+可怜人	ke lian ren	0
+哪处	na chu	0
+偏得	pian dei	0
+得说	dei shuo	0
+得要	dei yao	0
+年尾	nian wei	0
+搭着	da zhe	0
+搭到	da dao	0
+鸟样	niao yang	0
+鸟样儿	niao yang er	0
+该用		0
+该打		0
+该来		0
+该走		0
+该吃		0
+该喝		0
+该睡		0
+该买		0
+该卖		0
+该给		0
+该问		0
+该查		0
+该签		0
+该改		0
+该换		0
+该修		0
+该停		0
+该管		0
+该罚		0
+该夸		0
+该骂		0
+该笑		0
+该哭		0
+该慌		0
+该怕		0
+该急		0
+该交		0
+该付		0
+该还		0
+该退		0
+该批		0
+该扔		0
+该洗		0
+该刷		0
+该认		0
+该扛		0
+该忍		0
+该受		0
+该藏		0
+该记账		0
+该怎办	gai zen ban	0
+该做的		0
+该来的		0
+该给的		0
+该说的		0
+该忍的		0
+该担的		0
+该罚的		0
+你先	ni xian	0
+他先	ta xian	0
+她先	ta xian	0
+勒痕	lei hen	0
+画皮	hua pi	0
+摘了		0
+摘帽		0
+摘牌		0
+摘星		0
+摘果		0
+摘花		0
+摘瓜		0
+摘桃		0
+摘苹果	zhai ping guo	0
+摘草莓	zhai cao mei	0
+摘下来	zhai xia lai	0
+摘不到	zhai bu dao	0
+摘不完	zhai bu wan	0
+摘得下	zhai de xia	0
+摘干净	zhai gan jing	0
+拿开		0
+拿住		0
+拿稳		0
+拿错		0
+拿不准	na bu zhun	0
+拿不起	na bu qi	0
+拿得动	na de dong	0
+拿过去	na guo qu	0
+拿干净	na gan jing	0
+摘完		0
+摘光		0
+拿完		0
+拿光		0
+拿走多少	na zou duo shao	0
+刺挠	ci nao	0
+烧着	shao zhe	0
+没烧	mei shao	0
+浇了	jiao le	0
+没浇	mei jiao	0
+道心	dao xin	0
+超俗		0
+超支		0
+超绝		0
+超爱		0
+超帅		0
+超美		0
+超烦		0
+超累		0
+超难		0
+超贵		0
+超甜		0
+超暖		0
+超慢		0
+超想		0
+超怕		0
+超恨		0
+超笨		0
+超傻		0
+超坏		0
+超狠		0
+超贱		0
+超便宜	chao pian yi	0
+超好看	chao hao kan	0
+超好玩	chao hao wan	0
+超厉害	chao li hai	0
+超无聊	chao wu liao	0
+超有范	chao you fan	0
+超有料	chao you liao	0
+超越自我	chao yue zi wo	0
+加的	jia de	0
+没写	mei xie	0
+写对	xie dui	0
+写没	xie mei	0
+提得	ti de	0
+提了	ti le	0
+提吗	ti ma	0
+踢吗	ti ma	0
+没题	mei ti	0
+没提	mei ti	0
+没踢	mei ti	0
+键位图	jian wei tu	0
