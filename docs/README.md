@@ -1,10 +1,8 @@
 # 星宝键道
 
-星宝键道是键道输入法中的一款音形码中文输入法方案，「Rime 键道」是该方案借助 RIME 开源输入平台的实现。
+星宝键道衍生自星空键道（键道），键道是一款音形码中文输入法方案，「Rime 键道」是该方案借助 RIME 开源输入平台的实现。
 
-星宝衍生自键道。
-
-感谢星空键道创始人吅吅大山，以及带我入门的星猫键道使用者热热。
+感谢键道创始人吅吅大山，以及带我入门键道的星猫键道维护者热热。
 
 **[下载最新安装包](https://github.com/winnie2026-hue/xingbao-keyboard/releases/latest)** ｜ **[GitHub 仓库](https://github.com/winnie2026-hue/xingbao-keyboard)**
 
