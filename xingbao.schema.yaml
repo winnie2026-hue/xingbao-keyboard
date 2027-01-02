@@ -132,7 +132,7 @@ engine:
     - lua_translator@*xingbao/quotations      # 名句库：quotations.txt 整码命中时直接出整句（5~9 字）
     - lua_translator@*xingbao/dynamic_phrase   # 读取正式动态词；旧单引号命令已禁用
     - lua_translator@*xingbao/candidate_order  # candidate_order.txt 调频/挪码，改文件后无需重新部署
-    - lua_translator@*xingbao/repeat_history   # 单独 a = again：显示最近上屏内容
+    - lua_translator@*xingbao/repeat_history   # =a = again：显示最近上屏内容（单按 a 保留原生候选；长按 a 连打见下方 processor）
     - lua_translator@*xingbao/xingbao_tools      # = 工具集：=? 帮助 / =pw密码 / =时间戳
     - lua_translator@*xingbao/app_launcher # Windows 的 =o 应用列表
     - lua_translator@*xingbao/number_tools     # 金额、进制、单位转换
@@ -333,8 +333,9 @@ same_code_first:
   store_file: same_code_first.txt
 
 repeat_history:
-  input: "a"
-  size: 6
+  input: "a"        # 长按连打处理器使用的单键（键码比较要求单字符）；请勿改成 =a
+  menu_input: "=a"  # 历史候选菜单触发码；配回 "a" 可恢复旧的单按 a 出历史
+  size: 3           # =a 历史候选条数（去重后的不同上屏内容）；候选窗每页 3 个，一屏显示完
 
 xingbao_user:
   dictionary: ""

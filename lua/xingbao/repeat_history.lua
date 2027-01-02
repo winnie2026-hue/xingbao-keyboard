@@ -4,8 +4,11 @@
 
 local M = {}
 
+-- 长按连打 processor 仍使用单键 a（键码比较要求单字符）；历史候选菜单的触发码
+-- 另由 menu_input 决定，默认 =a，避免单按 a 被高权重历史候选遮盖原生候选。
 local DEFAULT_INPUT = "a"
-local DEFAULT_SIZE = 6
+local DEFAULT_MENU_INPUT = "=a"
+local DEFAULT_SIZE = 3
 
 local function get_config_string(env, key, default)
     local config = env and env.engine and env.engine.schema and env.engine.schema.config
@@ -52,7 +55,10 @@ local function translator(input, seg, env)
     if context and context:get_option("ascii_mode") then
         return
     end
-    local trigger = get_config_string(env, "repeat_history/input", DEFAULT_INPUT)
+    -- 历史菜单入口读 repeat_history/menu_input（默认 =a）；把该配置配回 "a"
+    -- 即可恢复旧的「单按 a 出历史」行为。长按连打由下方 processor 负责，仍读
+    -- repeat_history/input（单键 a，键码比较要求单字符），两者解耦。
+    local trigger = get_config_string(env, "repeat_history/menu_input", DEFAULT_MENU_INPUT)
     if input ~= trigger then
         return
     end

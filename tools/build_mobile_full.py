@@ -97,7 +97,7 @@ def verify(files, universal=False):
     assert not any(term in item for item in active for term in
                    ("eng_quick", "sentence_buffer", "quick_symbol", "select_character"))
     assert active.count("lua_translator@*xingbao/repeat_history") == 1
-    assert main["repeat_history"] == {"input": "a", "size": "6"}
+    assert main["repeat_history"] == {"input": "a", "menu_input": "=a", "size": "3"}
     assert main["recognizer"]["patterns"]["expression"] == "^=.*$"
     assert main["recognizer"]["patterns"]["uppercase"] == "[A-Z][-_+.'0-9A-Za-z]*$"
     assert "input_stats" not in main
