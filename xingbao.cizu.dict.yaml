@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.608"
+version: "2026.12.29.615"
 sort: original
 ...
-#region 两字词（24699 条）
+#region 两字词（24722 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -24704,7 +24704,30 @@ sort: original
 锅具	gljl	0
 来点	lhdmv	0
 晕了	ywle	0
-#region 三字词（9260 条）
+禁了	jble	0
+金链	jblmi	0
+多味	dlww	0
+五味	wjwwv	0
+五香	wjxxv	0
+冤魂	ythw	0
+分针	fnqn	0
+时针	ekqno	0
+秒针	mcqn	0
+到点	dzdm	0
+准点	qwdm	0
+仙逆	xmnk	0
+遮天	fetm	0
+神墓	enmjo	0
+剑来	jmlhi	0
+灵笼	lglya	0
+哪吒	nefs	0
+深海	enhh	0
+国创	glwm	0
+国动	gldyi	0
+修仙	xqxmi	0
+玄幻	xtht	0
+仙侠	xmxsi	0
+#region 三字词（9282 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -33967,7 +33990,29 @@ sort: original
 要一点	yyd	0
 来一点	lyd	0
 越野车	yywv	0
-#region 四字词（7378 条）
+五香粉	wxfv	0
+五香豆	wxdv	0
+十三香	esxu	0
+一点半	ydb	0
+两点半	ldbv	0
+三点半	sdbv	0
+四点半	sdbi	0
+五点半	wdbv	0
+六点半	ldbo	0
+七点半	qdbv	0
+八点半	bdbu	0
+九点半	jdb	0
+十点半	edbu	0
+星辰变	xjbo	0
+莽荒纪	mhji	0
+择天记	ztj	0
+非人哉	frz	0
+镇魂街	qhj	0
+画江湖	hjhv	0
+熊出没	xjma	0
+姜子牙	jzyo	0
+罗小黑	lxh	0
+#region 四字词（7399 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -41347,6 +41392,27 @@ sort: original
 圆圆圈圈	yyqq	0
 多行不义	dxby	0
 计生用品	jeyp	0
+五味杂陈	wwzj	0
+多味花生	dwhe	0
+十一点半	eydb	0
+十二点半	exdbu	0
+斗破苍穹	dpcq	0
+完美世界	wmej	0
+吞噬星空	texk	0
+斗罗大陆	dldl	0
+武动乾坤	wdqkv	0
+一念永恒	ynyh	0
+大道朝天	ddwt	0
+雾山五行	wewxv	0
+少年歌行	engx	0
+一人之下	yrfx	0
+秦时明月	qemy	0
+大鱼海棠	dyht	0
+白蛇缘起	beyqu	0
+大圣归来	deglv	0
+雄狮少年	xeen	0
+全职高手	qfgei	0
+妖怪名单	ygmd	0
 #region 国家，来源（257 条）
 阿森松岛	xssd	0
 阿联酋	xlq	0
