@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.591"
+version: "2026.12.29.594"
 sort: original
 ...
-#region 两字词（24428 条）
+#region 两字词（24458 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -24433,7 +24433,37 @@ sort: original
 退还	tbhta	0
 交还	jchto	0
 返还	ffht	0
-#region 三字词（9212 条）
+穿戴	wtdh	0
+夜灯	yedr	0
+插电	wsdm	0
+再找	zhfzv	0
+你喊	nkhf	0
+你讲	nkjx	0
+你去	nkql	0
+戴的	dhde	0
+带的	dhdev	0
+反着	fffe	0
+倒反	dzffi	0
+命数	mgej	0
+害的	hhdeo	0
+骗钱	pmqm	0
+骗了	pmle	0
+为谁	wwew	0
+长绒	jpry	0
+短绒	dtry	0
+老的	lzde	0
+老得	lzdeu	0
+白发	bhfsu	0
+黑发	hwfs	0
+戴了	dhleu	0
+中了	fylei	0
+沉水	jneb	0
+沉底	jndk	0
+往哪	wpns	0
+插口	wskd	0
+灯串	drwt	0
+反串	ffwtu	0
+#region 三字词（9217 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -33648,7 +33678,12 @@ sort: original
 还给你	hgnv	0
 还给他	hgt	0
 还给她	hgtv	0
-#region 四字词（7360 条）
+小夜灯	xyd	0
+平安符	pxfv	0
+这么快	fmko	0
+长绒棉	jrmu	0
+拍拍灯	ppdi	0
+#region 四字词（7362 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -41010,6 +41045,8 @@ sort: original
 鲜血淋漓	xxll	0
 芝麻绿豆	fmld	0
 绿豆大小	lddx	0
+龙头企业	ltqy	0
+倒反天罡	dftg	0
 #region 国家，来源（257 条）
 阿森松岛	xssd	0
 阿联酋	xlq	0
