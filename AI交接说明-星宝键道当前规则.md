@@ -1,5 +1,12 @@
 # 星宝键道 Rime 配置：AI 交接说明
 
+## 2027-01-02 历史候选入口迁至 `=a`、条数 6→3；教程文档同步（当前；功能/lua/yaml/文档，不改词库）
+
+- **功能（commit 73e9a16，已推 main 并发 release `full-73e9a1665cae`）**：`repeat_history` 候选菜单触发码由单键 `a` 改为 `=a`（`repeat_history/menu_input: "=a"`，把它配回 `"a"` 可恢复旧的单按 a 出历史），历史条数 `size` 6→3；单按 `a` 不再被高权重历史候选抢占、还原本键原生候选。Windows 长按 `a` 的连打 processor 仍读 `repeat_history/input: "a"`，与菜单触发码解耦；长按连打最近一次完整上屏内容（字、词、短句、长句），松手停，普通 `a`/`aa`/`aaa` 不变。同批更新 `xingbao.schema.yaml`、`lua/xingbao/repeat_history.lua`、`lua/xingbao/help_panel.lua`、随包《星宝键道-功能说明.md》、`PERSONAL-CHANGES.md`、`tools/build_mobile_full.py`（手机包三键配置断言）。
+- **教程文档（commit b654705）**：GitBook 源 `docs/星宝功能.md`（H1「快捷功能」）L31 旧「单按 a 列最近 6 条」改为 `=a` 列最近 3 条不同上屏、单按 a 仍是普通候选、Windows 长按 a 连打；docs-only 提交被 release-full.yml 的 paths 过滤、不触发完整包。`CHANGELOG.md` 与本文件中 2026-12-11 的历史条目不回改，只在顶部追加当前记录。
+- **KP_Percent（维护者拍板「照仓库的来」＝保留 D 盘现状）**：`D:\Rime\xingbao.schema.yaml` 已含远端 L391 `KP_Percent` 行、与 origin/main 逐字节一致，并经 WeaselDeployer `/deploy` 热加载；本机 `weasel-0.17.4\rime.dll` 键名表有其余 `KP_*` 但唯独没有 `KP_Percent`，加载期报 `key_event.cc:77 unrecognized key 'KP_Percent'` 与 `key_binder.cc:181 invalid key binding #15`，该绑定被跳过，属无害的前向兼容配置（该行由 2b97c5b 为手机端/新版 librime 加入；普通小键盘本无独立 `%` 键，算式 `%` 由 math_star 处理），将来升级 Weasel/librime 自动识别，不撤回、不改仓库。
+- **遗留与归档**：`xingbao.schema.yaml:13` 顶部总注释仍写「a 单键重复历史」，因改 yaml 会命中 `*.yaml` 触发一次 331MB 完整包构建，留待下次 yaml/功能提交顺带修改；`教程/功能说明.md` 是不随包、不在 `docs/` 文档源的星猫键道6（xmjd6）上游旧稿（CRLF、784 行），本次仅在其顶部加历史归档与现行指南指引，正文不重写、不删除。
+
 ## 2026-12-29 语气助词尾四字词清理 + 第 103–104 批加词（当前，cizu `2026.12.29.93` / emoji `2026.12.29.1`）
 
 - **清理**：维护者要求「四字词里语气助词结尾的把助词删掉，再按星宝规则重新编码排序」，并明确「所有语气助词」「直接全部处理不要分批」。助词全集 啊呢吧呀嘛啦哈哦呗咯喔嘞喽嗷呐欸吗哩咧哟罢哇哪么嗯喂，分三轮一次扫全四字区：四字区 9,336 → 6,768。去尾后三字词已在库的直接删行；库里没有的按三声母新建三字码行（孪生码补齐、撞码补一位/两位首字根）；纯填充词删行；成词保留（哎呀妈呀等叹词、电竞网吧、你想干嘛族）。表情挂靠词先迁表情到三字词现码再删行，目标码已有一码一候选的按规则丢弃（❤️‍🔥、🧃、💱、🤢、🤦、🤌 等）。
