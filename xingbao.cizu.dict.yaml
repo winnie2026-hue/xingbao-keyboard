@@ -1,9 +1,9 @@
 ---
 name: xingbao.cizu
-version: "2026.12.29.604"
+version: "2026.12.29.608"
 sort: original
 ...
-#region 两字词（24682 条）
+#region 两字词（24699 条）
 下巴	xsbs	1614
 阿爸	xsbsa	582
 阿伯	xsbl	583
@@ -24687,7 +24687,24 @@ sort: original
 自毙	zkbku	0
 毙命	bkmg	0
 毙了	bkle	0
-#region 三字词（9254 条）
+接狗	jdgdi	0
+接你	jdnk	0
+接谁	jdew	0
+接他	jdts	0
+接她	jdtsi	0
+洗好	xkhza	0
+闭目	bkmjo	0
+不言	bjyfv	0
+旗子	qkzko	0
+小旗	xcqk	0
+六楼	lqld	0
+几楼	jkldu	0
+几层	jkcru	0
+铁锅	tdgli	0
+锅具	gljl	0
+来点	lhdmv	0
+晕了	ywle	0
+#region 三字词（9260 条）
 小舅子	xjz	558
 阿昌族	xjza	486
 形近字	xjzv	0
@@ -33944,7 +33961,13 @@ sort: original
 剃个头	tgto	0
 干女儿	gnxv	0
 干儿子	gxzv	0
-#region 四字词（7377 条）
+避孕套	byta	0
+安全套	xqto	0
+小旗子	xqz	0
+要一点	yyd	0
+来一点	lyd	0
+越野车	yywv	0
+#region 四字词（7378 条）
 阿巴阿巴	xbxba	0
 阿迪达斯	xdds	181
 阿尔卑斯	xxbs	0
@@ -41323,6 +41346,7 @@ sort: original
 帝国主义	dgqy	0
 圆圆圈圈	yyqq	0
 多行不义	dxby	0
+计生用品	jeyp	0
 #region 国家，来源（257 条）
 阿森松岛	xssd	0
 阿联酋	xlq	0
